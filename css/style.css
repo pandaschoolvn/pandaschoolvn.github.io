@@ -323,4 +323,5 @@ label.full select { width: 100%; }
 .adv-exam span { grid-row: span 2; font-size: 2.2em; } .adv-exam small { opacity: .95; }
 .adv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .adv-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 10px; background: #fff; border-radius: 20px; box-shadow: 0 4px 0 #d1c4e9; border: 2px solid #ede7f6; text-align: center; color: var(--ink); }
+.adv-mang { margin: 18px 0 10px; font-size: 1.1em; } .adv-mang small { color: var(--mut); font-weight: 600; }
 .adv-card .ai { font-size: 2.2em; } .adv-card small { color: var(--mut); } .adv-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #d1c4e9; }

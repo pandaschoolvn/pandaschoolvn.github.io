@@ -17,11 +17,11 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Soát lại (12/12): cả 448 bài Toán và mọi bài Tiếng Anh đều có câu hỏi, 0 lỗi.
 - [x] Tách bài chia số thập phân: "chia cho số tự nhiên" và "chia cho số thập phân" (mỗi dạng có cách làm riêng).
 - [x] Khu Nâng cao Toán: thêm 17 dạng tư duy (`js/advmath2.js`), nay có 34 dạng.
-- [ ] So với Cú Pi (lớp 5 có 196 dạng tư duy, chia 6 mảng: Tư duy logic, Lý thuyết số, Tổ hợp/Đếm, Số học, Hình học, Thống kê),
-      còn thiếu: Sudoku 6×6, nói thật – nói dối, quy luật bốn số ở bốn góc / ma phương, đếm đường đi trên lưới,
-      trường hợp xấu nhất nhiều màu, cân & hệ biểu tượng nhiều bước, số thập phân tuần hoàn, dãy phân số sai phân.
-      Mảng Hình học và Thống kê của Cú Pi chưa xem danh sách.
-- [ ] Chia khu Nâng cao thành các mảng như trên cho dễ tìm (hiện là một lưới thẻ).
+- [x] Thêm Sudoku 6×6, nói thật – nói dối, bốn số ở bốn góc / ma phương, đường đi trên lưới, trường hợp xấu nhất, hệ biểu tượng,
+      số thập phân tuần hoàn, dãy phân số, đếm hình vuông / chữ nhật, khối sơn màu, biểu đồ (`js/advmath3.js`).
+- [x] Khu Nâng cao chia 6 mảng như Cú Pi; lớp 5 có 44 dạng.
+- [ ] Cú Pi lớp 5 có 196 bài (nhiều dạng có 2 bài: cơ bản và khó). Muốn sát hơn: thêm mức khó cho từng dạng;
+      xem danh sách mảng Hình học và Thống kê của Cú Pi (chưa xem) để bổ sung.
 - [ ] Xem cách Cú Pi dạy lớp 3 (đổi lớp trong tài khoản của bé, **chỉ xem**), so với các dạng lớp 3 hiện có.
 - [ ] Đề giữa kì / cuối kì theo đúng ma trận đề thật: tỉ lệ trắc nghiệm / tự luận, mức độ nhận biết → vận dụng.
 
