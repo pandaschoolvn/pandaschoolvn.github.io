@@ -644,5 +644,5 @@
     const t0 = tipOf(sp[0]) || TIPS.mrvt, t1 = tipOf(sp[1]);
     return [[...t0[0], ...(t1 ? [t1[0][0]] : []), `Chính tả: luyện viết đúng ${CTTIP[sp[2]]}.`, 'Đọc hiểu: đọc kĩ đoạn văn, gạch chân ý chính rồi mới chọn đáp án.'], t0[1]];
   };
-  window.TV_DEBUG = { ctQ, misspell, SKILL, runSkill, readQ, RD, WEEK };
+  window.TV_DEBUG = { ctQ, misspell, SKILL, runSkill, readQ, RD, WEEK, SS, MRVT, THEME };
 })();

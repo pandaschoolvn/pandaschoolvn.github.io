@@ -248,6 +248,7 @@
     return Q(`Sắp xếp các câu thành đoạn văn hợp lí:<br>${order.map((i, k) => `(${k + 1}) ${d[i]}`).join('<br>')}`, label([0, 1, 2, 3]), [...wrong], d.join(' '));
   }
 
+  window.ADV_TV_DATA = { SAI };
   const T = (id, name, icon, g1, g2, tips, gen) => ({ id, name, icon, g1, g2, tips, gen });
   window.ADV_TV = [
     T('vantieng', 'Tiếng cùng vần', '🎵', 1, 2, [['Vần là phần đứng sau âm đầu.', 'Bỏ âm đầu và dấu thanh rồi so phần còn lại.'], 'Chọn tiếng cùng âm đầu thay vì cùng vần.'], vanTieng),

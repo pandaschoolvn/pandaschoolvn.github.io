@@ -14,7 +14,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Ngữ văn 6–9 (12/12, `js/nguvan.js`): câu hỏi theo từng bài (tác phẩm, tiếng Việt, viết – nói, đọc hiểu).
       Còn: thứ tự bài "Thực hành tiếng Việt" xếp gần đúng; vài tác phẩm chưa có câu riêng (Con hổ nghĩa tình, Dấu ấn Hồ Khanh, dự án đọc sách);
       đọc hiểu mới có 8 ngữ liệu; chưa đối chiếu sách giáo khoa. Chưa có khu Nâng cao Ngữ văn.
-- [x] Khu Nâng cao Tiếng Việt lớp 1–5 (12/12, `js/advtv.js`, 16 dạng). Muốn phong phú hơn: thêm câu cho từng kho.
+- [x] Khu Nâng cao Tiếng Việt lớp 1–5 (12/12, `js/advtv.js`, 16 dạng). Thêm 13 dạng bám theo bài Luyện từ và câu KNTT lớp 2–5 (`js/advtv2.js`), chia 5 mảng. Muốn phong phú hơn: thêm câu cho từng kho.
 
 ## 2. Toán: hoàn thiện thêm
 - [x] Soát lại (12/12): cả 448 bài Toán và mọi bài Tiếng Anh đều có câu hỏi, 0 lỗi.
