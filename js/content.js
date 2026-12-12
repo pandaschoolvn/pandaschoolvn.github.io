@@ -20,7 +20,6 @@ function rawGen(g, s, ci, li) {
   if (s === 'en') return enGenFor(g, T.t + ' ' + title, title);
   const bank = tvBankFor(g, title), old = bank.length ? deckGen(bank) : null;
   const nw = s === 'tv' && window.tvGenFor ? tvGenFor(g, T.t, title, li) : null;
-  if (nw && old && (g === 2 || g === 4)) return () => Math.random() < .25 ? old() : nw();
   return nw || old;
 }
 /** rút lần lượt từ ngân hàng (xáo trộn, không lặp cho tới khi hết) */

@@ -1,4 +1,4 @@
-/* PandaSchool – Tiếng Việt theo tuần (ưu tiên lớp 3 và lớp 5, bộ Kết nối tri thức).
+/* PandaSchool – Tiếng Việt theo tuần (lớp 2–5, bộ Kết nối tri thức).
    Câu hỏi và các đoạn đọc hiểu do PandaSchool tự viết; mỗi bài lấy dạng câu theo
    tuần học: luyện từ và câu, chính tả, đọc hiểu theo chủ điểm. Thứ tự dạng theo tuần là xếp gần đúng. */
 'use strict';
@@ -15,10 +15,13 @@
     if (pair === 'sx') return /^[sx]/.test(s) ? [s[0], s.slice(1)] : null;
     if (pair === 'chtr') return /^(ch|tr)/.test(s) ? [s.slice(0, 2), s.slice(2)] : null;
     if (pair === 'ln') return /^l/.test(s) || (/^n/.test(s) && !/^n[gh]/.test(s)) ? [s[0], s.slice(1)] : null;
+    if (pair === 'ck') return /^k(?!h)/.test(s) || /^c(?!h)/.test(s) ? [s[0], s.slice(1)] : null;
+    if (pair === 'gh') return /^gh/.test(s) ? ['gh', s.slice(2)] : /^g(?![i])/.test(s) ? ['g', s.slice(1)] : null;
+    if (pair === 'ngh') return /^ngh/.test(s) ? ['ngh', s.slice(3)] : /^ng/.test(s) ? ['ng', s.slice(2)] : null;
     if (pair === 'rdgi') { if (/^gi/.test(s)) return isV(s[2]) ? ['gi', s.slice(2)] : null; return /^[rd]/.test(s) ? [s[0], s.slice(1)] : null; }
     return null;
   };
-  const ALT = { sx: { s: ['x'], x: ['s'] }, chtr: { ch: ['tr'], tr: ['ch'] }, ln: { l: ['n'], n: ['l'] }, rdgi: { r: ['d', 'gi'], d: ['r', 'gi'], gi: ['r', 'd'] } };
+  const ALT = { sx: { s: ['x'], x: ['s'] }, chtr: { ch: ['tr'], tr: ['ch'] }, ln: { l: ['n'], n: ['l'] }, rdgi: { r: ['d', 'gi'], d: ['r', 'gi'], gi: ['r', 'd'] }, ck: { c: ['k'], k: ['c'] }, gh: { g: ['gh'], gh: ['g'] }, ngh: { ng: ['ngh'], ngh: ['ng'] } };
   const joinI = (ini, rest) => ini === 'gi' && rest.normalize('NFD')[0] === 'i' ? 'g' + rest : ini + rest;
   function misspell(word, pair) {
     const sy = word.split(' '), out = new Set();
@@ -36,6 +39,9 @@
     chtr: { opts: ['ch', 'tr'], note: 'Nhớ cách viết từng từ: ch / tr đọc gần giống nhau.', words: ['chăm chỉ', 'trong trẻo', 'che chở', 'trò chuyện', 'chân thành', 'trung thực', 'chênh vênh', 'tròn trịa', 'trắng tinh', 'chong chóng', 'chói chang', 'trang trí', 'chơi đùa', 'trẻ em', 'con trâu', 'cây tre', 'chú chim', 'trống trường', 'chiếc thuyền', 'trầm trồ', 'chật chội', 'tranh vẽ', 'buổi trưa', 'trái cây', 'chăn trâu', 'trải nghiệm', 'chiến sĩ', 'truyện tranh'] },
     ln: { opts: ['l', 'n'], note: 'Đặt lưỡi đúng chỗ khi đọc: l (lưỡi cong lên), n (âm mũi).', words: ['lo lắng', 'náo nức', 'lung linh', 'lấp lánh', 'nết na', 'nồng nàn', 'lững lờ', 'non nớt', 'lóng lánh', 'nắng nóng', 'long lanh', 'nao núng', 'lặng lẽ', 'nõn nà', 'lúa non', 'nước lũ', 'làng quê', 'nón lá', 'lên nương', 'lanh lợi', 'no nê', 'lời nói', 'nụ cười', 'lá non', 'năm học'] },
     rdgi: { opts: ['r', 'd', 'gi'], note: 'r / d / gi đọc gần giống nhau, cần nhớ mặt chữ và nghĩa của từ.', words: ['rì rào', 'dịu dàng', 'gia đình', 'rung rinh', 'róc rách', 'dồn dập', 'giản dị', 'rực rỡ', 'dạy dỗ', 'giữ gìn', 'reo hò', 'dẻo dai', 'gió thổi', 'ríu rít', 'dòng sông', 'giọt mưa', 'rộn ràng', 'dũng cảm', 'giúp đỡ', 'rừng cây', 'dỗ dành', 'giặt giũ', 'rạng rỡ', 'giao thông', 'diễn văn', 'giải thưởng', 'rau cải'] },
+    ck: { opts: ['c', 'k'], note: 'k đứng trước e, ê, i; c đứng trước các chữ còn lại.', words: ['con cá', 'cái kéo', 'kể chuyện', 'cái cân', 'quả cam', 'kính mắt', 'cặp sách', 'con kiến', 'cổng làng', 'kẹo ngọt', 'con công', 'cái kệ', 'kì nghỉ', 'cây cau', 'con cua', 'thước kẻ'] },
+    gh: { opts: ['g', 'gh'], note: 'gh đứng trước e, ê, i; g đứng trước các chữ còn lại.', words: ['bàn ghế', 'ghi nhớ', 'gà gáy', 'gọn gàng', 'ghé thăm', 'gấu bông', 'con ghẹ', 'gõ cửa', 'ghép hình', 'gặp gỡ', 'ghim giấy', 'gốc cây', 'ghế đá', 'nhà ga'] },
+    ngh: { opts: ['ng', 'ngh'], note: 'ngh đứng trước e, ê, i; ng đứng trước các chữ còn lại.', words: ['nghỉ hè', 'ngôi nhà', 'nghe giảng', 'ngọn núi', 'suy nghĩ', 'ngả nghiêng', 'con nghé', 'ngủ ngon', 'củ nghệ', 'bắp ngô', 'nghề nghiệp', 'con ngựa', 'ngộ nghĩnh', 'ngân nga'] },
     hoinga: { note: 'Mẹo với từ láy: tiếng có dấu hỏi thường đi với tiếng không dấu hoặc dấu sắc (lủng lẳng); dấu ngã đi với dấu huyền, dấu nặng (mạnh mẽ). Từ không phải từ láy thì cần nhớ nghĩa.', words: ['nghỉ ngơi', 'suy nghĩ', 'sửa chữa', 'vững chãi', 'mải miết', 'sẵn sàng', 'cửa sổ', 'gỗ quý', 'bẽn lẽn', 'rủ rê', 'nhõng nhẽo', 'vẽ tranh', 'ngẫm nghĩ', 'lủng lẳng', 'đỏ thẫm', 'mạnh mẽ', 'vẻ đẹp', 'ngõ nhỏ', 'thẳng thắn', 'dũng cảm', 'sạch sẽ', 'bão lũ', 'lẽ phải', 'mũ len', 'cũ kĩ', 'nghiêng ngả', 'giữ gìn', 'ngả mũ', 'hiểu biết', 'kể chuyện'] },
     van: { list: [['khăn quàng', 'khăn quàn', 'vần ang'], ['buôn làng', 'buông làng', 'vần uôn'], ['chuông gió', 'chuôn gió', 'vần uông'], ['bền vững', 'bềnh vững', 'vần ên'], ['bập bênh', 'bập bên', 'vần ênh'], ['xin lỗi', 'xinh lỗi', 'vần in'], ['xinh đẹp', 'xin đẹp', 'vần inh'], ['ngoằn ngoèo', 'ngoằng ngoèo', 'vần oăn'], ['loay hoay', 'loai hoai', 'vần oay'], ['khoai lang', 'khoay lang', 'vần oai'], ['cứu giúp', 'cíu giúp', 'vần ưu'], ['dìu dắt', 'dừu dắt', 'vần iu'], ['bát ngát', 'bác ngác', 'vần at'], ['bác sĩ', 'bát sĩ', 'vần ac'], ['xanh biếc', 'xanh biết', 'vần iêc'], ['hiểu biết', 'hiểu biếc', 'vần iêt'], ['vườn tược', 'vường tược', 'vần ươn'], ['con đường', 'con đườn', 'vần ương'], ['nuôi dưỡng', 'nui dưỡng', 'vần uôi'], ['ngọn núi', 'ngọn nuối', 'vần ui'], ['chuyên cần', 'chuên cần', 'vần uyên'], ['ngoan ngoãn', 'ngoang ngoãn', 'vần oan'], ['mênh mông', 'mên mông', 'vần ênh'], ['thân thiết', 'thâng thiết', 'vần ân'], ['vâng lời', 'vân lời', 'vần âng']] },
   };
@@ -297,9 +303,97 @@
     return mc('Biện pháp điệp từ, điệp ngữ có tác dụng gì?', 'Nhấn mạnh ý, gây ấn tượng, tăng sức biểu cảm', ['Gọi sự vật bằng từ ngữ dùng cho người', 'Đối chiếu sự vật này với sự vật khác', 'Giúp câu văn ngắn gọn hơn'], 'Điệp từ, điệp ngữ: lặp lại một từ ngữ để nhấn mạnh, gây ấn tượng.');
   }
 
+  /* ================= RIÊNG LỚP 2, 4 ================= */
+  const ABC = 'a ă â b c d đ e ê g h i k l m n o ô ơ p q r s t u ư v x y'.split(' ');
+  const NAMES = ['An', 'Bình', 'Chi', 'Dũng', 'Đào', 'Giang', 'Hà', 'Khánh', 'Lan', 'Minh', 'Nam', 'Oanh', 'Phúc', 'Quân', 'Sơn', 'Tú', 'Uyên', 'Vy', 'Xuân', 'Yến'];
+  function abcQ() {
+    const t = ri(0, 2);
+    if (t === 2) { const i = ri(0, ABC.length - 2); return mc(`Trong bảng chữ cái, chữ nào đứng ngay sau chữ <b>${ABC[i]}</b>?`, ABC[i + 1], sample(ABC.filter((x, j) => j !== i && j !== i + 1), 3), `Thứ tự: …${ABC.slice(Math.max(0, i - 1), i + 3).join(', ')}…`); }
+    const set = sample(NAMES, 4), sorted = [...set].sort((a, b) => NAMES.indexOf(a) - NAMES.indexOf(b));
+    if (t === 0) return mc(`Xếp tên theo bảng chữ cái, bạn nào đứng <b>đầu tiên</b>: ${set.join(', ')}?`, sorted[0], sorted.slice(1), `Thứ tự đúng: ${sorted.join(', ')}.`);
+    return mc(`Xếp tên theo bảng chữ cái, bạn nào đứng <b>cuối cùng</b>: ${set.join(', ')}?`, sorted[3], sorted.slice(0, 3), `Thứ tự đúng: ${sorted.join(', ')}.`);
+  }
+  const PHAY = ['Mẹ mua cam, táo và chuối.', 'Lan, Mai và Hà là bạn thân.', 'Em quét nhà, rửa bát giúp mẹ.', 'Vườn hoa có hoa hồng, hoa cúc và hoa huệ.', 'Trong cặp em có sách, vở và bút.', 'Chú mèo nhà em nhanh nhẹn, đáng yêu.', 'Bạn Nam học giỏi, hát hay.', 'Sân trường rộng rãi, sạch sẽ.'];
+  function dau2Q() {
+    if (Math.random() < .4) {
+      const s = pick(PHAY), w = s.replace('.', '').split(' '), c = s.indexOf(','), bare = s.replace(',', '');
+      const at = i => w.map((x, j) => (j === i ? x + ',' : x)).join(' ') + '.';
+      const good = s.slice(0, c).split(' ').length - 1, bad = sample(w.map((x, i) => i).filter(i => i !== good && i < w.length - 1 && w[i + 1] !== 'và'), 3);
+      return mc(`Câu nào đặt dấu phẩy <b>đúng</b>? “${bare}”`, s, bad.map(at), 'Dấu phẩy ngăn cách các từ ngữ cùng loại (cùng chỉ người, vật, hoạt động, đặc điểm).');
+    }
+    const k = pick(['ke', 'hoi', 'cam']), s = pick(CAU[k]), m = s.slice(-1), names = { '.': 'dấu chấm (.)', '?': 'dấu chấm hỏi (?)', '!': 'dấu chấm than (!)' };
+    return mc(`Chọn dấu câu đặt ở cuối câu: “${s.slice(0, -1)} …”`, names[m], Object.values(names).filter(x => x !== names[m]).concat(['dấu phẩy (,)']), CAUX[k]);
+  }
+  const DTR = [['bạn học sinh', 'Nguyễn Ngọc Mai'], ['dòng sông', 'Hương Giang'], ['thành phố', 'Đà Nẵng'], ['ngọn núi', 'Phan Xi Păng'], ['vị anh hùng', 'Trần Quốc Toản'], ['nhà thơ', 'Trần Đăng Khoa'], ['con sông', 'Cửu Long'], ['hòn đảo', 'Phú Quốc'], ['thủ đô', 'Hà Nội'], ['hồ nước', 'Ba Bể'], ['nhà bác học', 'Lê Quý Đôn'], ['bãi biển', 'Sầm Sơn']];
+  function dtriengQ() {
+    const t = ri(0, 2), [c, r] = pick(DTR), others = sample(DTR.filter(x => x[1] !== r), 3);
+    if (t === 0) return mc('Từ nào là <b>danh từ riêng</b>?', r, others.map(x => x[0]), `“${r}” là tên riêng của một người, một nơi nên là danh từ riêng và được viết hoa.`);
+    if (t === 1) return mc('Từ nào là <b>danh từ chung</b>?', c, others.map(x => x[1]), `“${c}” là tên chung của một loại người, vật.`);
+    return mc(`Trong cụm từ “${c} ${r}”, danh từ riêng là:`, r, [c, c.split(' ')[0], c.split(' ').slice(-1)[0]], `“${r}” là tên riêng, viết hoa; “${c}” là danh từ chung.`);
+  }
+  function cnvnQ() {
+    const s = pick(SENTS), cn = Math.random() < .5, c = cn ? s.cn : s.vn, words = s.t.replace('.', '').split(' ');
+    return mc(`${cn ? 'Chủ ngữ' : 'Vị ngữ'} của câu “${s.t}” là:`, c, [cn ? s.vn : s.cn, words.slice(0, 2).join(' '), words.slice(-2).join(' '), words.slice(1, 3).join(' ')], 'Chủ ngữ trả lời câu hỏi Ai? Cái gì? Con gì?; vị ngữ trả lời câu hỏi Làm gì? Thế nào? Là gì?');
+  }
+
   /* ================= ĐỌC HIỂU (đoạn văn PandaSchool tự viết) ================= */
   const R = (t, qs) => ({ t, qs });
   const RD = {
+    2: {
+      lonlen: [
+        R('Sáng nay, Bi tự dậy sớm mà không cần mẹ gọi. Bi gấp chăn gọn gàng rồi đi đánh răng, rửa mặt. Mẹ ngạc nhiên lắm. Bi cười: “Con lên lớp Hai rồi mà mẹ!”.', [
+          ['Ai gọi Bi dậy?', 'Không ai, Bi tự dậy', ['Mẹ', 'Bố', 'Bà']], ['Dậy rồi, việc đầu tiên Bi làm là gì?', 'Gấp chăn', ['Ăn sáng', 'Đi học', 'Xem ti vi']], ['Bi nói mình đã lên lớp mấy?', 'Lớp Hai', ['Lớp Một', 'Lớp Ba', 'Lớp Bốn']], ['Từ nào chỉ đặc điểm trong bài?', 'gọn gàng', ['gấp', 'chăn', 'đánh răng']]])],
+      dihoc: [
+        R('Giờ ra chơi, sân trường thật vui. Các bạn gái nhảy dây dưới gốc phượng. Các bạn trai đá cầu ở giữa sân. Riêng Na ngồi trên ghế đá đọc truyện. Trống vào lớp vang lên, ai cũng nhanh chân xếp hàng.', [
+          ['Các bạn gái chơi gì?', 'Nhảy dây', ['Đá cầu', 'Đọc truyện', 'Kéo co']], ['Na làm gì trong giờ ra chơi?', 'Đọc truyện', ['Nhảy dây', 'Đá cầu', 'Vẽ tranh']], ['Nghe trống, các bạn làm gì?', 'Nhanh chân xếp hàng', ['Chạy ra cổng', 'Tiếp tục chơi', 'Ngồi trên ghế đá']], ['Từ nào chỉ sự vật?', 'ghế đá', ['nhảy', 'vui', 'đọc']]])],
+      tuoitho: [
+        R('Chiều nay, Tí và Tôm làm thuyền giấy. Tí gấp chiếc thuyền màu đỏ, Tôm gấp chiếc màu xanh. Hai bạn thả thuyền xuống chậu nước rồi thổi nhẹ. Thuyền của Tôm chạy nhanh hơn. Tí vỗ tay khen bạn.', [
+          ['Hai bạn làm đồ chơi gì?', 'Thuyền giấy', ['Diều giấy', 'Đèn ông sao', 'Máy bay giấy']], ['Thuyền của Tí màu gì?', 'Màu đỏ', ['Màu xanh', 'Màu vàng', 'Màu trắng']], ['Thuyền của ai chạy nhanh hơn?', 'Tôm', ['Tí', 'Cả hai bằng nhau', 'Không thuyền nào chạy']], ['Tí vỗ tay khen bạn cho thấy Tí là người thế nào?', 'Biết vui cùng bạn', ['Hay giận dỗi', 'Thích ganh tị', 'Nhút nhát']]])],
+      giadinh: [
+        R('Bà ngoại bị đau lưng. Bé Mi lấy chiếc gối mềm kê cho bà. Mi rót một cốc nước ấm, hai tay bưng mời bà. Bà xoa đầu Mi và khen: “Cháu bà ngoan quá!”. Mi thấy trong lòng vui như có hoa nở.', [
+          ['Bà ngoại bị làm sao?', 'Đau lưng', ['Đau răng', 'Đau chân', 'Bị ho']], ['Mi mời bà uống gì?', 'Nước ấm', ['Nước cam', 'Sữa nóng', 'Nước chè']], ['Bà khen Mi thế nào?', 'Cháu bà ngoan quá!', ['Cháu bà giỏi quá!', 'Cháu bà xinh quá!', 'Cháu bà lớn quá!']], ['Việc làm của Mi thể hiện điều gì?', 'Biết quan tâm, chăm sóc bà', ['Thích được khen', 'Thích uống nước', 'Muốn đi chơi']]])],
+      vedep: [
+        R('Mùa xuân đã về trên khu vườn nhỏ. Cây đào nở hoa hồng thắm. Cây quất trĩu quả vàng. Mấy chú chim sâu chuyền từ cành này sang cành khác, hót líu lo. Cả khu vườn như khoác áo mới.', [
+          ['Khu vườn đang vào mùa nào?', 'Mùa xuân', ['Mùa hè', 'Mùa thu', 'Mùa đông']], ['Cây đào nở hoa màu gì?', 'Hồng thắm', ['Vàng', 'Trắng', 'Tím']], ['Chim sâu làm gì?', 'Chuyền cành và hót líu lo', ['Ngủ trong tổ', 'Bay đi xa', 'Ăn quả quất']], ['Từ nào tả tiếng chim?', 'líu lo', ['thắm', 'trĩu', 'nhỏ']]])],
+      hanhtinh: [
+        R('Một chú rùa con bị mắc vào túi ni lông trên bãi biển. Bạn Sóc nhìn thấy liền gỡ túi ra cho rùa. Sau đó, Sóc nhặt chiếc túi bỏ vào thùng rác. Rùa con chậm rãi bò về phía biển, như muốn nói lời cảm ơn.', [
+          ['Rùa con bị mắc vào đâu?', 'Túi ni lông', ['Tấm lưới', 'Sợi dây', 'Cành cây']], ['Ai đã giúp rùa?', 'Bạn Sóc', ['Bạn Thỏ', 'Chú bộ đội', 'Bác ngư dân']], ['Sóc làm gì với chiếc túi?', 'Bỏ vào thùng rác', ['Vứt xuống biển', 'Mang về chơi', 'Chôn dưới cát']], ['Bài đọc khuyên em điều gì?', 'Không vứt rác bừa bãi', ['Không ra biển', 'Nuôi rùa trong nhà', 'Dùng nhiều túi ni lông']]])],
+      giaotiep: [
+        R('Bố của Lam đi công tác xa. Tối nào Lam cũng gọi điện cho bố. Lam kể chuyện ở lớp, khoe được cô khen. Bố dặn Lam ngủ sớm và nghe lời mẹ. Tắt máy rồi, Lam vẫn còn nhớ giọng nói ấm áp của bố.', [
+          ['Bố của Lam đang ở đâu?', 'Đi công tác xa', ['Ở cơ quan gần nhà', 'Ở quê', 'Ở trường']], ['Lam liên lạc với bố bằng cách nào?', 'Gọi điện', ['Viết thư', 'Gửi bưu thiếp', 'Gửi quà']], ['Bố dặn Lam điều gì?', 'Ngủ sớm và nghe lời mẹ', ['Ăn nhiều rau', 'Học thuộc bài', 'Trông em']], ['Giọng nói của bố thế nào?', 'Ấm áp', ['Lạnh lùng', 'Ồn ào', 'Nhỏ xíu']]])],
+      connguoi: [
+        R('Sáng sớm, khi mọi người còn ngủ, cô lao công đã cầm chổi quét đường. Mùa hè nóng bức, mùa đông giá rét, cô vẫn làm việc chăm chỉ. Nhờ có cô, đường phố lúc nào cũng sạch đẹp. Em không vứt rác ra đường để cô đỡ vất vả.', [
+          ['Cô lao công làm việc gì?', 'Quét đường', ['Bán hàng', 'Trồng rau', 'Lái xe']], ['Cô làm việc vào lúc nào?', 'Sáng sớm', ['Giữa trưa', 'Buổi chiều', 'Nửa đêm']], ['Nhờ có cô, đường phố thế nào?', 'Sạch đẹp', ['Đông vui', 'Rộng hơn', 'Nhiều cây']], ['Bạn nhỏ làm gì để cô đỡ vất vả?', 'Không vứt rác ra đường', ['Mang chổi cho cô', 'Dậy sớm cùng cô', 'Tặng hoa cho cô']]])],
+      quehuong: [
+        R('Quê em có con đê dài chạy dọc bờ sông. Chiều chiều, đàn trâu thong thả gặm cỏ trên đê. Xa xa, cánh đồng lúa chín vàng như tấm thảm. Gió đưa hương lúa thơm ngát. Em rất yêu quê hương mình.', [
+          ['Con đê chạy dọc theo đâu?', 'Bờ sông', ['Bờ biển', 'Chân núi', 'Phố chợ']], ['Đàn trâu làm gì trên đê?', 'Thong thả gặm cỏ', ['Kéo cày', 'Tắm mát', 'Ngủ say']], ['Cánh đồng lúa chín được ví với gì?', 'Tấm thảm', ['Dải lụa', 'Chiếc gương', 'Biển xanh']], ['Từ “thơm ngát” tả cái gì?', 'Hương lúa', ['Con đê', 'Đàn trâu', 'Dòng sông']]])],
+    },
+    4: {
+      moinguoi: [
+        R('Lớp 4B chuẩn bị biểu diễn văn nghệ. Hằng hát hay nên nhận phần đơn ca. Khôi nhút nhát, không dám lên sân khấu, nhưng vẽ rất đẹp nên xin được làm phông nền. Đến ngày diễn, bức phông có dòng sông và cánh diều của Khôi khiến cả hội trường trầm trồ. Cô giáo nói: “Mỗi người một vẻ, ai cũng có thể tỏa sáng theo cách của mình.”', [
+          ['Vì sao Hằng nhận phần đơn ca?', 'Vì Hằng hát hay', ['Vì Hằng vẽ đẹp', 'Vì không ai nhận', 'Vì Hằng là lớp trưởng']], ['Khôi đã đóng góp bằng cách nào?', 'Làm phông nền', ['Hát đơn ca', 'Đánh đàn', 'Dẫn chương trình']], ['Từ “trầm trồ” cho thấy mọi người cảm thấy thế nào?', 'Thán phục, khen ngợi', ['Buồn chán', 'Lo lắng', 'Tức giận']], ['Lời cô giáo muốn nói điều gì?', 'Mỗi người đều có điểm mạnh riêng', ['Ai cũng phải hát', 'Chỉ người vẽ đẹp mới giỏi', 'Không nên biểu diễn']], ['Trong câu “Khôi nhút nhát”, từ “nhút nhát” là:', 'tính từ', ['danh từ', 'động từ', 'danh từ riêng']]])],
+      trainghiem: [
+        R('Hè năm ngoái, Phong theo ông đi câu cá ở đầm sen. Lúc đầu, cứ thấy phao động đậy là Phong giật cần ngay, nên chẳng được con nào. Ông cười, bảo cậu phải chờ cho phao chìm hẳn. Phong nín thở ngồi đợi. Một lúc sau, cậu kéo lên được con cá rô béo tròn. Phong hiểu rằng nhiều việc muốn thành công thì phải biết kiên nhẫn.', [
+          ['Phong đi câu cá ở đâu?', 'Ở đầm sen', ['Ở bờ biển', 'Ở suối trên núi', 'Ở bể cá']], ['Vì sao lúc đầu Phong không câu được cá?', 'Vì giật cần quá sớm', ['Vì không có mồi', 'Vì trời mưa', 'Vì cần bị gãy']], ['Ông khuyên Phong điều gì?', 'Chờ phao chìm hẳn', ['Giật cần thật nhanh', 'Đổi chỗ ngồi', 'Đi về nhà']], ['Phong rút ra bài học gì?', 'Phải biết kiên nhẫn', ['Câu cá rất dễ', 'Không nên nghe ai', 'Làm gì cũng phải thật nhanh']], ['“Một lúc sau” trong câu là:', 'trạng ngữ chỉ thời gian', ['chủ ngữ', 'vị ngữ', 'trạng ngữ chỉ nơi chốn']]])],
+      sangtao: [
+        R('An muốn tặng bà một món quà nhưng không có tiền. Cậu nghĩ ra cách làm một chiếc hộp đựng kim chỉ từ vỏ hộp bánh cũ. An dán giấy màu bên ngoài, chia bên trong thành từng ngăn nhỏ. Cậu làm đi làm lại ba lần mới vừa ý. Nhận quà, bà ngắm mãi rồi bảo đó là chiếc hộp đẹp nhất bà từng có.', [
+          ['An làm chiếc hộp từ vật gì?', 'Vỏ hộp bánh cũ', ['Gỗ', 'Đất sét', 'Vỏ chai nhựa']], ['Chiếc hộp dùng để làm gì?', 'Đựng kim chỉ', ['Đựng bút', 'Đựng bánh', 'Đựng tiền']], ['Chi tiết nào cho thấy An rất cẩn thận, kiên trì?', 'Làm đi làm lại ba lần mới vừa ý', ['Không có tiền', 'Dán giấy màu', 'Tặng quà cho bà']], ['Vì sao bà cho là chiếc hộp đẹp nhất?', 'Vì cháu tự làm với tất cả tình cảm', ['Vì hộp rất đắt', 'Vì hộp mua ở xa', 'Vì hộp đựng bánh ngon']], ['Từ nào là động từ?', 'ngắm', ['hộp', 'đẹp', 'nhỏ']]])],
+      uocmo: [
+        R('Từ bé, Vân đã thích ngắm bầu trời đêm. Bạn ghi vào cuốn sổ tay hình dạng của Mặt Trăng mỗi tối. Ước mơ của Vân là trở thành nhà thiên văn học. Bạn bè bảo ước mơ ấy xa vời quá. Vân chỉ mỉm cười, vì bạn biết mỗi trang sổ hôm nay là một bước nhỏ đến gần những vì sao.', [
+          ['Vân thích làm gì từ bé?', 'Ngắm bầu trời đêm', ['Trồng hoa', 'Nuôi cá', 'Đá cầu']], ['Vân ghi gì vào sổ tay?', 'Hình dạng của Mặt Trăng mỗi tối', ['Số điểm mỗi ngày', 'Tên các bạn', 'Công thức nấu ăn']], ['Vân ước mơ làm nghề gì?', 'Nhà thiên văn học', ['Phi công', 'Họa sĩ', 'Bác sĩ']], ['Từ “xa vời” có nghĩa gần với từ nào?', 'viển vông', ['gần gũi', 'dễ dàng', 'chắc chắn']], ['Bài đọc muốn nói điều gì?', 'Kiên trì từng bước thì sẽ đến gần ước mơ', ['Không nên ước mơ lớn', 'Chỉ cần ước là được', 'Ước mơ phải giống bạn bè']]])],
+      yeuthuong: [
+        R('Đầu xóm có cụ Bảy sống một mình. Trận bão vừa qua làm mái nhà cụ bị tốc mấy tấm tôn. Sáng hôm sau, bố của Tú sang lợp lại mái, còn Tú cùng các bạn quét dọn sân vườn. Mẹ Tú nấu một nồi cháo nóng mang sang. Cụ rơm rớm nước mắt, nắm tay mọi người mãi không rời.', [
+          ['Chuyện gì đã xảy ra với nhà cụ Bảy?', 'Mái nhà bị tốc vì bão', ['Nhà bị ngập', 'Vườn bị cháy', 'Cổng bị đổ']], ['Ai đã lợp lại mái nhà?', 'Bố của Tú', ['Tú', 'Mẹ của Tú', 'Cụ Bảy']], ['Mẹ Tú mang sang món gì?', 'Cháo nóng', ['Cơm nắm', 'Bánh mì', 'Canh cá']], ['Vì sao cụ Bảy rơm rớm nước mắt?', 'Vì cảm động trước tình làng nghĩa xóm', ['Vì bị đau chân', 'Vì giận bọn trẻ', 'Vì mất đồ']], ['Thành ngữ, tục ngữ nào hợp với câu chuyện?', 'Lá lành đùm lá rách', ['Đèn nhà ai nhà nấy rạng', 'Nước đổ lá khoai', 'Ếch ngồi đáy giếng']]])],
+      nhonguon: [
+        R('Ngày 27 tháng 7, trường em đến thắp hương ở nghĩa trang liệt sĩ. Chúng em nhổ cỏ, lau từng tấm bia và đặt lên mộ những bông cúc vàng. Cô giáo kể rằng nhiều chú bộ đội nằm đây khi mới mười tám, đôi mươi. Cả đoàn đứng lặng. Trên đường về, không ai nói to, ai cũng tự hứa sẽ học tập thật tốt.', [
+          ['Trường em đến nghĩa trang vào ngày nào?', 'Ngày 27 tháng 7', ['Ngày 20 tháng 11', 'Ngày 2 tháng 9', 'Ngày 1 tháng 6']], ['Các bạn đặt hoa gì lên mộ?', 'Hoa cúc vàng', ['Hoa hồng đỏ', 'Hoa sen', 'Hoa ly']], ['Vì sao cả đoàn đứng lặng?', 'Vì xúc động và biết ơn các liệt sĩ', ['Vì mệt', 'Vì trời nắng', 'Vì sợ cô mắng']], ['Việc làm trong bài thể hiện đạo lí nào?', 'Uống nước nhớ nguồn', ['Học thầy không tày học bạn', 'Đi một ngày đàng, học một sàng khôn', 'Tốt gỗ hơn tốt nước sơn']], ['Dấu phẩy trong “mười tám, đôi mươi” dùng để:', 'ngăn cách các từ ngữ cùng loại', ['kết thúc câu', 'báo hiệu lời nói', 'đánh dấu tên tác phẩm']]])],
+      quetoi: [
+        R('Làng tôi nằm bên chân núi. Sáng sớm, mây trắng quấn quanh đỉnh như chiếc khăn lụa. Những nương chè xanh mướt xếp thành từng bậc. Các bà, các chị đeo gùi đi hái chè, tiếng cười nói râm ran cả sườn đồi. Đi đâu xa, tôi cũng nhớ mùi chè mới sao thơm ngào ngạt.', [
+          ['Làng của tác giả nằm ở đâu?', 'Bên chân núi', ['Ven biển', 'Giữa phố', 'Trên đảo']], ['Mây trắng được so sánh với gì?', 'Chiếc khăn lụa', ['Bông tuyết', 'Đàn cừu', 'Làn khói']], ['Các bà, các chị đi làm gì?', 'Hái chè', ['Gặt lúa', 'Kiếm củi', 'Bắt cá']], ['Đi xa, tác giả nhớ điều gì?', 'Mùi chè mới sao thơm ngào ngạt', ['Tiếng còi xe', 'Vị muối biển', 'Ánh đèn phố']], ['Từ nào tả màu sắc của nương chè?', 'xanh mướt', ['râm ran', 'ngào ngạt', 'trắng']]])],
+      binhyen: [
+        R('Hai bạn Gia và Bảo cùng muốn làm nhóm trưởng. Lúc đầu, hai bạn cãi nhau, không ai chịu nhường ai. Bạn Thư đề nghị mỗi người nói xem mình làm được việc gì rồi cả nhóm bỏ phiếu. Gia được chọn, còn Bảo nhận phần trình bày vì bạn nói rõ ràng. Cuối cùng, bài của nhóm được cô khen.', [
+          ['Gia và Bảo cãi nhau vì điều gì?', 'Cùng muốn làm nhóm trưởng', ['Tranh nhau quyển sách', 'Tranh chỗ ngồi', 'Chia quà không đều']], ['Ai đưa ra cách giải quyết?', 'Bạn Thư', ['Cô giáo', 'Bạn Gia', 'Bạn Bảo']], ['Bảo nhận phần việc gì?', 'Trình bày', ['Vẽ tranh', 'Ghi chép', 'Làm nhóm trưởng']], ['Bài học rút ra là gì?', 'Bình tĩnh bàn bạc thì mâu thuẫn được giải quyết', ['Ai nói to hơn thì thắng', 'Không nên làm việc nhóm', 'Phải luôn giành phần hơn']], ['“Cuối cùng” trong câu cuối là:', 'trạng ngữ chỉ thời gian', ['chủ ngữ', 'vị ngữ', 'danh từ riêng']]])],
+    },
     3: {
       traiNghiem: [
         R('Cuối tuần, lớp 3A đi cắm trại ở bãi cỏ ven hồ. Các bạn chia nhau dựng lều, nhặt cành khô và trải bạt. Minh được giao việc thổi bóng bay để trang trí. Chiều xuống, cô giáo tổ chức trò chơi kéo co, tiếng hò reo vang cả mặt hồ. Tối đến, cả lớp quây quần bên đống lửa trại, cùng hát những bài ca quen thuộc. Minh thầm nghĩ: “Đây là chuyến đi vui nhất của mình!”.', [
@@ -435,16 +529,35 @@
   const SKILL = {
     tuloai: g => tuloaiQ(g), tuloai_svhd: g => tuloaiQ(g, ['sv', 'hd']), tuloai_dd: g => tuloaiQ(g, ['dd', 'sv']), dongnghia: dongnghiaQ, trainghia: trainghiaQ,
     kieucau: kieucauQ, caunhom: caunhomQ, cauhoi: cauhoiQ, trangngu: cauhoiQ, sosanh: sosanhQ, nhanhoa: nhanhoaQ, daucau: daucauQ, thanhngu: thanhnguQ, viethoa: viethoaQ,
+    abc: abcQ, dau2: dau2Q, dtrieng: dtriengQ, cnvn: cnvnQ, danhtu: g => tuloaiQ(g, ['sv']), dongtu: g => tuloaiQ(g, ['hd']), tinhtu: g => tuloaiQ(g, ['dd']),
     daitu: daituQ, daituXH: daituXHQ, ketu: ketuQ, capketu: capketuQ, caughep: caughepQ, danghia: danghiaQ, lienket: lienketQ, diepngu: diepnguQ,
   };
   const runSkill = (k, g) => k.startsWith('mrvt:') ? mrvtQ(k.slice(5)) : k.startsWith('ct:') ? ctQ(k.slice(3)) : SKILL[k](g);
   // [tuần bắt đầu, chủ điểm đọc hiểu, tên chủ điểm]
   const THEME = {
+    2: [[1, 'lonlen', 'Em lớn lên từng ngày'], [5, 'dihoc', 'Đi học vui sao'], [10, 'tuoitho', 'Niềm vui tuổi thơ'], [14, 'giadinh', 'Mái ấm gia đình'], [19, 'vedep', 'Vẻ đẹp quanh em'], [23, 'hanhtinh', 'Hành tinh xanh của em'], [28, 'giaotiep', 'Giao tiếp và kết nối'], [30, 'connguoi', 'Con người Việt Nam'], [32, 'quehuong', 'Việt Nam quê hương em']],
+    4: [[1, 'moinguoi', 'Mỗi người một vẻ'], [5, 'trainghiem', 'Trải nghiệm và khám phá'], [10, 'sangtao', 'Niềm vui sáng tạo'], [14, 'uocmo', 'Chắp cánh ước mơ'], [19, 'yeuthuong', 'Sống để yêu thương'], [23, 'nhonguon', 'Uống nước nhớ nguồn'], [28, 'quetoi', 'Quê hương trong tôi'], [32, 'binhyen', 'Vì một thế giới bình yên']],
     3: [[1, 'traiNghiem', 'Những trải nghiệm thú vị'], [5, 'truong', 'Cổng trường rộng mở'], [10, 'giadinh', 'Mái nhà yêu thương'], [14, 'congdong', 'Cộng đồng gắn bó'], [19, 'thiennhien', 'Những sắc màu thiên nhiên'], [23, 'baihoc', 'Bài học từ cuộc sống'], [28, 'datnuoc', 'Đất nước ngàn năm'], [32, 'traidat', 'Trái Đất của chúng mình']],
     5: [[1, 'tuoitho', 'Thế giới tuổi thơ'], [5, 'thiennhien', 'Thiên nhiên kì thú'], [10, 'hoctap', 'Trên con đường học tập'], [14, 'nghethuat', 'Nghệ thuật muôn màu'], [19, 'cuocsong', 'Vẻ đẹp cuộc sống'], [23, 'trammien', 'Hương sắc trăm miền'], [28, 'chaong', 'Tiếp bước cha ông'], [32, 'thegioi', 'Thế giới của chúng ta']],
   };
   // mỗi tuần: [dạng bài 1, dạng bài 2, chính tả]
   const WEEK = {
+    2: { 1: ['tuloai_svhd', 'caunhom', 'ck'], 2: ['tuloai_svhd', 'abc', 'gh'], 3: ['caunhom', 'tuloai_svhd', 'ngh'], 4: ['tuloai_dd', 'dau2', 'chtr'],
+      5: ['tuloai_dd', 'caunhom', 'ck'], 6: ['mrvt:truonghoc', 'abc', 'sx'], 7: ['tuloai_svhd', 'dau2', 'ln'], 8: ['mrvt:truonghoc', 'tuloai_dd', 'van'],
+      10: ['tuloai_dd', 'dau2', 'gh'], 11: ['mrvt:tuoitho', 'kieucau', 'ngh'], 12: ['mrvt:tuoitho', 'caunhom', 'rdgi'], 13: ['tuloai_svhd', 'dau2', 'sx'],
+      14: ['mrvt:giadinh', 'dongnghia', 'chtr'], 15: ['mrvt:giadinh', 'caunhom', 'hoinga'], 16: ['caunhom', 'trainghia', 'van'], 17: ['tuloai_dd', 'kieucau', 'ln'],
+      19: ['mrvt:thiennhien', 'cauhoi', 'sx'], 20: ['tuloai_dd', 'dau2', 'chtr'], 21: ['mrvt:thiennhien', 'cauhoi', 'ck'], 22: ['trainghia', 'caunhom', 'hoinga'],
+      23: ['mrvt:thiennhien', 'cauhoi', 'ngh'], 24: ['mrvt:moitruong', 'dau2', 'rdgi'], 25: ['mrvt:moitruong', 'cauhoi', 'gh'], 26: ['tuloai_svhd', 'dau2', 'van'],
+      28: ['kieucau', 'mrvt:congdong', 'ln'], 29: ['kieucau', 'dau2', 'sx'], 30: ['mrvt:nghenghiep', 'caunhom', 'chtr'], 31: ['mrvt:nghenghiep', 'dongnghia', 'hoinga'],
+      32: ['mrvt:datnuoc', 'viethoa', 'rdgi'], 33: ['mrvt:datnuoc', 'trainghia', 'ngh'], 34: ['viethoa', 'kieucau', 'van'] },
+    4: { 1: ['danhtu', 'cnvn', 'ln'], 2: ['danhtu', 'dtrieng', 'chtr'], 3: ['dtrieng', 'viethoa', 'sx'], 4: ['danhtu', 'dtrieng', 'rdgi'],
+      5: ['dongtu', 'danhtu', 'hoinga'], 6: ['dongtu', 'daucau', 'van'], 7: ['dongtu', 'nhanhoa', 'ln'], 8: ['nhanhoa', 'mrvt:traiNghiem', 'chtr'],
+      10: ['tinhtu', 'nhanhoa', 'sx'], 11: ['tinhtu', 'sosanh', 'rdgi'], 12: ['tinhtu', 'mrvt:nghethuat', 'hoinga'], 13: ['tuloai', 'daucau', 'van'],
+      14: ['tinhtu', 'dongnghia', 'ln'], 15: ['cnvn', 'kieucau', 'chtr'], 16: ['cnvn', 'mrvt:nghenghiep', 'sx'], 17: ['cnvn', 'tuloai', 'rdgi'],
+      19: ['cnvn', 'caunhom', 'hoinga'], 20: ['cnvn', 'thanhngu', 'van'], 21: ['cnvn', 'mrvt:congdong', 'ln'], 22: ['caunhom', 'cnvn', 'chtr'],
+      23: ['daucau', 'thanhngu', 'sx'], 24: ['daucau', 'mrvt:datnuoc', 'rdgi'], 25: ['thanhngu', 'daucau', 'hoinga'], 26: ['daucau', 'dongnghia', 'van'],
+      28: ['trangngu', 'mrvt:quehuong', 'ln'], 29: ['trangngu', 'viethoa', 'chtr'], 30: ['trangngu', 'sosanh', 'sx'], 31: ['trangngu', 'cnvn', 'rdgi'],
+      32: ['trangngu', 'viethoa', 'hoinga'], 33: ['trangngu', 'trainghia', 'van'], 34: ['cnvn', 'trangngu', 'ln'] },
     3: { 1: ['tuloai_svhd', 'kieucau', 'ln'], 2: ['dongnghia', 'kieucau', 'chtr'], 3: ['tuloai_dd', 'daucau', 'sx'], 4: ['kieucau', 'mrvt:traiNghiem', 'rdgi'],
       5: ['mrvt:truonghoc', 'sosanh', 'hoinga'], 6: ['sosanh', 'daucau', 'ln'], 7: ['tuloai_svhd', 'kieucau', 'chtr'], 8: ['mrvt:truonghoc', 'daucau', 'van'],
       10: ['mrvt:giadinh', 'trainghia', 'sx'], 11: ['kieucau', 'dongnghia', 'rdgi'], 12: ['sosanh', 'mrvt:giadinh', 'hoinga'], 13: ['tuloai_dd', 'daucau', 'van'],
@@ -462,12 +575,8 @@
       28: ['lienket', 'thanhngu', 'sx'], 29: ['daucau', 'viethoa', 'hoinga'], 30: ['capketu', 'mrvt:datnuoc', 'van'], 31: ['diepngu', 'lienket', 'chtr'],
       32: ['caughep', 'mrvt:moitruong', 'rdgi'], 33: ['lienket', 'capketu', 'hoinga'], 34: ['daucau', 'trainghia', 'sx'] },
   };
-  // lớp 2 và 4: chưa xếp theo tuần, xoay vòng các dạng phù hợp
-  const CYCLE = { 2: [['tuloai', 'dongnghia', 'chtr'], ['caunhom', 'trainghia', 'sx'], ['tuloai_svhd', 'kieucau', 'ln'], ['caunhom', 'daucau', 'rdgi'], ['tuloai_dd', 'mrvt:giadinh', 'van'], ['dongnghia', 'mrvt:truonghoc', 'hoinga']],
-    4: [['tuloai', 'caunhom', 'chtr'], ['trangngu', 'nhanhoa', 'sx'], ['viethoa', 'thanhngu', 'rdgi'], ['caunhom', 'sosanh', 'ln'], ['tuloai', 'daucau', 'hoinga'], ['nhanhoa', 'dongnghia', 'van'], ['trangngu', 'trainghia', 'sx']] };
-
   const themeOf = (g, w) => { const T = THEME[g]; if (!T) return null; let r = T[0]; for (const t of T) if (w >= t[0]) r = t; return r; };
-  const specOf = (g, w) => (WEEK[g] && WEEK[g][w]) || (CYCLE[g] ? CYCLE[g][(w - 1) % CYCLE[g].length] : null);
+  const specOf = (g, w) => (WEEK[g] && WEEK[g][w]) || null;
   function weekGen(g, w, li) {
     const sp = specOf(g, w); if (!sp) return null;
     const main = li % 2 ? sp[1] : sp[0], other = li % 2 ? sp[0] : sp[1], ct = 'ct:' + sp[2], th = themeOf(g, w);
@@ -494,11 +603,18 @@
       if (/Học kì 1/i.test(title)) return rangeGen(g, 1, 17);
       if (/Học kì 2/i.test(title)) return rangeGen(g, 19, 34);
     }
-    return CYCLE[g] || WEEK[g] ? weekGen(g, ri(1, 30), 0) : null;
+    return WEEK[g] ? rangeGen(g, 1, 34) : null;
   };
 
   /* ================= THẺ TRỌNG TÂM ================= */
   const TIPS = {
+    abc: [['Thuộc thứ tự bảng chữ cái: a, ă, â, b, c, d, đ, e, ê, g, h, i, k…', 'Xếp tên theo chữ cái đầu tiên của tên.'], 'Quên rằng ă, â đứng ngay sau a; đ đứng sau d.'],
+    dau2: [['Câu kể: dấu chấm. Câu hỏi: dấu chấm hỏi. Câu bộc lộ cảm xúc: dấu chấm than.', 'Dấu phẩy ngăn cách các từ ngữ cùng loại.'], 'Đặt dấu phẩy vào giữa một từ (ví dụ: “hoa, hồng”).'],
+    danhtu: [['Danh từ là từ chỉ người, vật, hiện tượng tự nhiên, thời gian.'], 'Nhầm danh từ với tính từ đứng ngay sau nó.'],
+    dtrieng: [['Danh từ chung: tên chung của một loại (sông, thành phố).', 'Danh từ riêng: tên riêng của một người, một nơi (Cửu Long, Đà Nẵng) – luôn viết hoa.'], 'Quên viết hoa danh từ riêng.'],
+    dongtu: [['Động từ là từ chỉ hoạt động, trạng thái (chạy, đọc, ngủ, yêu).'], 'Bỏ sót động từ chỉ trạng thái.'],
+    tinhtu: [['Tính từ là từ chỉ đặc điểm của sự vật, hoạt động (xanh, cao, nhanh, hiền).'], 'Nhầm tính từ với động từ.'],
+    cnvn: [['Chủ ngữ trả lời: Ai? Cái gì? Con gì?', 'Vị ngữ trả lời: Làm gì? Thế nào? Là gì?'], 'Lấy thiếu từ của chủ ngữ (chỉ lấy “Đàn” thay vì “Đàn cò trắng”).'],
     tuloai: [['Từ chỉ sự vật: người, con vật, đồ vật, cây cối… (trả lời “Ai? Cái gì? Con gì?”).', 'Từ chỉ hoạt động: chạy, đọc, viết, nấu…', 'Từ chỉ đặc điểm: màu sắc, hình dáng, tính nết (xanh, tròn, hiền…).'], 'Nhầm từ chỉ đặc điểm với từ chỉ sự vật khi chúng đứng cạnh nhau (hoa hồng ↔ đỏ thắm).'],
     dongnghia: [['Từ có nghĩa giống nhau (đồng nghĩa) có thể thay thế cho nhau trong nhiều câu.', 'Thử thay từ vào câu xem nghĩa có đổi không.'], 'Chọn từ chỉ liên quan (cùng chủ đề) chứ không cùng nghĩa.'],
     trainghia: [['Từ trái nghĩa có nghĩa trái ngược nhau: cao – thấp, vui – buồn.', 'Mỗi cặp phải cùng nói về một mặt (cùng chỉ chiều cao, cùng chỉ tính nết…).'], 'Chọn nhầm từ cùng nghĩa thay vì trái nghĩa.'],
@@ -521,7 +637,7 @@
     diepngu: [['Điệp từ, điệp ngữ: lặp lại một từ ngữ để nhấn mạnh, gây ấn tượng.'], 'Nhầm với liệt kê.'],
     mrvt: [['Đọc kĩ tên chủ điểm, chọn từ có nghĩa gắn với chủ điểm đó.'], 'Chọn từ chỉ gặp trong chủ điểm khác.'],
   };
-  const CTTIP = { sx: 's / x', chtr: 'ch / tr', ln: 'l / n', rdgi: 'r / d / gi', hoinga: 'dấu hỏi / dấu ngã', van: 'các vần dễ lẫn' };
+  const CTTIP = { sx: 's / x', chtr: 'ch / tr', ln: 'l / n', rdgi: 'r / d / gi', hoinga: 'dấu hỏi / dấu ngã', van: 'các vần dễ lẫn', ck: 'c / k', gh: 'g / gh', ngh: 'ng / ngh' };
   window.tvTipsFor = (g, title) => {
     const sp = lessonSpec[g + '|' + title]; if (!sp) return null;
     const tipOf = k => { if (!k.startsWith('mrvt:')) return TIPS[k.replace(/_.*/, '')]; const [nm, ws] = MRVT[k.slice(5)]; return [[`Từ ngữ chủ điểm ${nm}: ${ws.slice(0, 4).join(', ')}…`], TIPS.mrvt[1]]; };

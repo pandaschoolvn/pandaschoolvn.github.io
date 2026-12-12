@@ -7,9 +7,9 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
       (s/x, ch/tr, l/n, r/d/gi, hỏi/ngã, vần), đọc hiểu đoạn văn tự viết theo 8 chủ điểm của mỗi lớp, thẻ Trọng tâm.
       Thứ tự dạng theo tuần mới xếp gần đúng với sách: nếu thấy tuần nào lệch thì sửa bảng `WEEK`.
 - [x] Lớp 2 và lớp 4: tạm dùng các dạng mới xoay vòng theo tuần (bảng `CYCLE`) + ngân hàng cũ.
-- [ ] Lớp 2, 4: xếp dạng theo đúng từng tuần như lớp 3, 5; thêm đoạn đọc hiểu riêng (hiện lớp 4 chưa có đọc hiểu mới).
+- [x] Lớp 2, 4 (12/12): đã xếp theo tuần như lớp 3, 5 (xếp gần đúng), mỗi chủ điểm 1 đoạn đọc hiểu; thêm chính tả c/k, g/gh, ng/ngh.
 - [ ] Lớp 1: vẫn dùng ngân hàng vần cũ, cần thêm dạng ghép vần, đọc câu.
-- [ ] Thêm đoạn đọc hiểu (hiện mỗi chủ điểm 1–2 đoạn) và thêm câu cho các kho từ.
+- [ ] Thêm đoạn đọc hiểu (lớp 2, 4 mới có 1 đoạn mỗi chủ điểm; lớp 3, 5 có 1–2 đoạn) và thêm câu cho các kho từ.
 - [ ] Ngữ văn 6–9: chưa soát.
 - [ ] Thêm khu Nâng cao cho Tiếng Việt (Trạng Nguyên Tiếng Việt, kiểu đề thi học sinh giỏi).
 
