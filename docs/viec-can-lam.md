@@ -3,14 +3,26 @@
 Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 
 ## 1. Tiếng Việt (lớp 1–5) và Ngữ văn (lớp 6–9): việc lớn nhất còn lại
-- [ ] Soát từng bài như đã làm với Toán (`node tools/audit.js . tv 3`). Hiện ngân hàng câu trong `lang.js` còn sơ sài: nhiều bài chỉ ra câu chung chung.
-- [ ] Viết dạng câu theo tuần KNTT: chính tả (s/x, ch/tr, r/d/gi, dấu hỏi/ngã), từ loại, câu, dấu câu, biện pháp tu từ, đọc hiểu đoạn văn ngắn tự viết.
-- [ ] Ưu tiên lớp 3 và lớp 5 trước.
+- [x] Lớp 3 và lớp 5: mỗi tuần có dạng bài riêng (`js/tiengviet.js`, bảng `WEEK`): luyện từ và câu, chính tả
+      (s/x, ch/tr, l/n, r/d/gi, hỏi/ngã, vần), đọc hiểu đoạn văn tự viết theo 8 chủ điểm của mỗi lớp, thẻ Trọng tâm.
+      Thứ tự dạng theo tuần mới xếp gần đúng với sách: nếu thấy tuần nào lệch thì sửa bảng `WEEK`.
+- [x] Lớp 2 và lớp 4: tạm dùng các dạng mới xoay vòng theo tuần (bảng `CYCLE`) + ngân hàng cũ.
+- [ ] Lớp 2, 4: xếp dạng theo đúng từng tuần như lớp 3, 5; thêm đoạn đọc hiểu riêng (hiện lớp 4 chưa có đọc hiểu mới).
+- [ ] Lớp 1: vẫn dùng ngân hàng vần cũ, cần thêm dạng ghép vần, đọc câu.
+- [ ] Thêm đoạn đọc hiểu (hiện mỗi chủ điểm 1–2 đoạn) và thêm câu cho các kho từ.
+- [ ] Ngữ văn 6–9: chưa soát.
 - [ ] Thêm khu Nâng cao cho Tiếng Việt (Trạng Nguyên Tiếng Việt, kiểu đề thi học sinh giỏi).
 
 ## 2. Toán: hoàn thiện thêm
+- [x] Soát lại (12/12): cả 448 bài Toán và mọi bài Tiếng Anh đều có câu hỏi, 0 lỗi.
+- [x] Tách bài chia số thập phân: "chia cho số tự nhiên" và "chia cho số thập phân" (mỗi dạng có cách làm riêng).
+- [x] Khu Nâng cao Toán: thêm 17 dạng tư duy (`js/advmath2.js`), nay có 34 dạng.
+- [ ] So với Cú Pi (lớp 5 có 196 dạng tư duy, chia 6 mảng: Tư duy logic, Lý thuyết số, Tổ hợp/Đếm, Số học, Hình học, Thống kê),
+      còn thiếu: Sudoku 6×6, nói thật – nói dối, quy luật bốn số ở bốn góc / ma phương, đếm đường đi trên lưới,
+      trường hợp xấu nhất nhiều màu, cân & hệ biểu tượng nhiều bước, số thập phân tuần hoàn, dãy phân số sai phân.
+      Mảng Hình học và Thống kê của Cú Pi chưa xem danh sách.
+- [ ] Chia khu Nâng cao thành các mảng như trên cho dễ tìm (hiện là một lưới thẻ).
 - [ ] Xem cách Cú Pi dạy lớp 3 (đổi lớp trong tài khoản của bé, **chỉ xem**), so với các dạng lớp 3 hiện có.
-- [ ] Tách các dạng con cho bài chia số thập phân: "chia cho số tự nhiên" và "chia cho số thập phân".
 - [ ] Đề giữa kì / cuối kì theo đúng ma trận đề thật: tỉ lệ trắc nghiệm / tự luận, mức độ nhận biết → vận dụng.
 
 ## 3. Tiếng Anh

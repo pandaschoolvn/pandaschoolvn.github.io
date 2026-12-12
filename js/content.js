@@ -18,7 +18,10 @@ function rawGen(g, s, ci, li) {
   const title = li < 0 ? T.t : T.l[li];
   if (s === 'toan') return mathGenFor(g, title);
   if (s === 'en') return enGenFor(g, T.t + ' ' + title, title);
-  const bank = tvBankFor(g, title); return bank.length ? deckGen(bank) : null;
+  const bank = tvBankFor(g, title), old = bank.length ? deckGen(bank) : null;
+  const nw = s === 'tv' && window.tvGenFor ? tvGenFor(g, T.t, title, li) : null;
+  if (nw && old && (g === 2 || g === 4)) return () => Math.random() < .25 ? old() : nw();
+  return nw || old;
 }
 /** rút lần lượt từ ngân hàng (xáo trộn, không lặp cho tới khi hết) */
 function deckGen(bank) { let deck = []; return () => { if (!deck.length) deck = shuf(bank); return bankQ(deck.pop()); }; }
@@ -62,12 +65,15 @@ function resolveLesson(g, s, ci, li) {
 }
 /** tạo n câu không trùng nhau */
 function buildQs(gen, n) {
-  const out = [], seen = new Set(); let guard = 0;
+  // ưu tiên câu khác hẳn nhau; nếu dạng bài ít biến thể thì cho phép trùng đề nhưng khác thứ tự đáp án
+  const out = [], strict = new Set(), loose = new Set(); let guard = 0;
   while (out.length < n && guard++ < n * 25) {
     let q; try { q = gen(); } catch (e) { console.warn(e); continue; }
     if (!q) continue;
-    const key = q.q + '|' + (q.ch ? q.ch.join() : q.ans) + (q.art || '').length;
-    if (seen.has(key)) continue; seen.add(key); out.push(q);
+    const tail = (q.art || '').length + '|' + (q.pass || '').length;
+    const k1 = q.q + '|' + (q.ch ? [...q.ch].sort().join() : q.ans) + tail, k2 = q.q + '|' + (q.ch ? q.ch.join() : q.ans) + tail;
+    if (guard < n * 15 ? strict.has(k1) : loose.has(k2)) continue;
+    strict.add(k1); loose.add(k2); out.push(q);
   }
   return out;
 }

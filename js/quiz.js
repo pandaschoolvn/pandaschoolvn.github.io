@@ -152,7 +152,7 @@ SCREENS.quiz = (v, A) => {
   render();
 };
 function tipsHTML(A) {
-  const t = A.tips || (A.s === 'toan' && A.kind === 'lesson' ? mathTipsFor(A.g, A.title) : null);
+  const t = A.tips || (A.kind === 'lesson' ? (A.s === 'toan' ? mathTipsFor(A.g, A.title) : A.s === 'tv' && window.tvTipsFor ? tvTipsFor(A.g, A.title) : null) : null);
   if (!t) return '';
   return `<div class="tips"><h4>🎯 Trọng tâm</h4><ul>${t[0].map(x => `<li>${x}</li>`).join('')}</ul>${t[1] ? `<div class="oops"><b>⚠️ Con hay nhầm:</b> ${t[1]}</div>` : ''}</div>`;
 }

@@ -428,7 +428,9 @@ SK.decOp = ({ op = '+' }) => {
   if (op === '-') { const a = dRand(20, 99, 2), b = dRand(1, 19, ri(1, 2)), r = +(a - b).toFixed(2); return NUM(`${fmt(a)} − ${fmt(b)} = ?`, r, 'Đặt tính thẳng dấu phẩy, trừ như số tự nhiên.', '', { inp: .4 }); }
   if (op === '*') { const a = dRand(1, 30, ri(1, 2)), b = Math.random() < .5 ? ri(2, 9) : dRand(1, 9, 1), r = +(a * b).toFixed(4); return NUM(`${fmt(a)} × ${fmt(b)} = ?`, r, 'Nhân như số tự nhiên, rồi đếm tổng số chữ số ở phần thập phân của hai thừa số để đặt dấu phẩy.', '', { inp: .4 }); }
   if (op === 'p10') { const p = pick([10, 100, 1000]), a = dRand(1, 99, 2), m = Math.random() < .5; const r = +(m ? a * p : a / p).toFixed(5); return NUM(`${fmt(a)} ${m ? '×' : ':'} ${fmt(p)} = ?`, r, `${m ? 'Nhân' : 'Chia'} với ${fmt(p)}: chuyển dấu phẩy sang ${m ? 'phải' : 'trái'} ${String(p).length - 1} chữ số.`, '', { inp: .4 }); }
-  const b = Math.random() < .5 ? ri(2, 9) : dRand(0.2, 4, 1), q = dRand(1, 30, 1), a = +(q * b).toFixed(3); return NUM(`${fmt(a)} : ${fmt(b)} = ?`, q, 'Chia số thập phân: nếu số chia là số thập phân, chuyển dấu phẩy ở cả số bị chia và số chia sang phải cùng số chữ số để số chia thành số tự nhiên.', '', { inp: .4 });
+  const nat = op === '/n' ? true : op === '/d' ? false : Math.random() < .5;
+  if (nat) { const b = ri(2, 9), q = dRand(1, 30, ri(1, 2)), a = +(q * b).toFixed(3); return NUM(`${fmt(a)} : ${b} = ?`, q, 'Chia số thập phân cho số tự nhiên: chia như chia số tự nhiên; khi chia đến chữ số đầu tiên của phần thập phân thì viết dấu phẩy vào thương rồi chia tiếp.', '', { inp: .4 }); }
+  const b = dRand(0.2, 4, ri(1, 2)), q = dRand(1, 30, 1), a = +(q * b).toFixed(3), k = (String(b).split('.')[1] || '').length; return NUM(`${fmt(a)} : ${fmt(b)} = ?`, q, `Chia cho số thập phân: số chia có ${k} chữ số ở phần thập phân, nên chuyển dấu phẩy của số bị chia và số chia cùng sang phải ${k} chữ số: ${fmt(+(a * 10 ** k).toFixed(3))} : ${fmt(+(b * 10 ** k).toFixed(0))}, rồi chia như chia cho số tự nhiên.`, '', { inp: .4 });
 };
 SK.decUnit = () => { const p = pick([['m', 'cm', 100], ['kg', 'g', 1000], ['km', 'm', 1000], ['tấn', 'kg', 1000], ['m', 'dm', 10]]), n = ri(1, 9), k = ri(1, p[2] - 1); return NUM(`${n} ${p[0]} ${k} ${p[1]} = ? ${p[0]}`, +(n + k / p[2]).toFixed(3), `${k} ${p[1]} = ${fmt(k / p[2])} ${p[0]} nên ${n} ${p[0]} ${k} ${p[1]} = ${fmt(+(n + k / p[2]).toFixed(3))} ${p[0]}`, '', { inp: .3 }); };
 
@@ -651,7 +653,7 @@ const MATH_RULES = [
   R(5, 5, /Phép cộng số thập phân/, ['decOp', { op: '+' }]),
   R(5, 5, /Phép trừ số thập phân/, ['decOp', { op: '-' }]),
   R(5, 5, /Phép nhân số thập phân/, ['decOp', { op: '*' }]),
-  R(5, 5, /Phép chia số thập phân/, ['decOp', { op: '/' }]),
+  R(5, 5, /Phép chia số thập phân/, ['decOp', { op: '/n' }], ['decOp', { op: '/d' }]),
   R(5, 5, /Nhân, chia số thập phân với 10/, ['decOp', { op: 'p10' }]),
   R(5, 5, /Diện tích hình tam giác/, ['area', { shapes: ['tg'] }]),
   R(5, 5, /Diện tích hình thang/, ['area', { shapes: ['thang'] }]),
