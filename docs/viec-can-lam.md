@@ -11,7 +11,9 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Lớp 1 (12/12): `js/tiengviet1.js` – âm, vần, dấu thanh, ghép tiếng theo tên bài; học kì 2 có đọc đoạn, sắp xếp câu, chính tả.
       Câu nghe chỉ hiện khi máy có giọng đọc tiếng Việt.
 - [ ] Thêm đoạn đọc hiểu (lớp 2, 4 mới có 1 đoạn mỗi chủ điểm; lớp 3, 5 có 1–2 đoạn) và thêm câu cho các kho từ.
-- [ ] Ngữ văn 6–9: chưa soát.
+- [x] Ngữ văn 6–9 (12/12, `js/nguvan.js`): câu hỏi theo từng bài (tác phẩm, tiếng Việt, viết – nói, đọc hiểu).
+      Còn: thứ tự bài "Thực hành tiếng Việt" xếp gần đúng; vài tác phẩm chưa có câu riêng (Con hổ nghĩa tình, Dấu ấn Hồ Khanh, dự án đọc sách);
+      đọc hiểu mới có 8 ngữ liệu; chưa đối chiếu sách giáo khoa. Chưa có khu Nâng cao Ngữ văn.
 - [x] Khu Nâng cao Tiếng Việt lớp 1–5 (12/12, `js/advtv.js`, 16 dạng). Muốn phong phú hơn: thêm câu cho từng kho.
 
 ## 2. Toán: hoàn thiện thêm

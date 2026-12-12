@@ -19,7 +19,7 @@ function rawGen(g, s, ci, li) {
   if (s === 'toan') return mathGenFor(g, title);
   if (s === 'en') return enGenFor(g, T.t + ' ' + title, title);
   const bank = tvBankFor(g, title), old = bank.length ? deckGen(bank) : null;
-  const nw = s === 'tv' && window.tvGenFor ? tvGenFor(g, T.t, title, li) : null;
+  const nw = s === 'tv' && window.tvGenFor ? tvGenFor(g, T.t, title, li) : s === 'van' && window.vanGenFor ? vanGenFor(g, T.t, title, li, ci) : null;
   return nw || old;
 }
 /** rút lần lượt từ ngân hàng (xáo trộn, không lặp cho tới khi hết) */
