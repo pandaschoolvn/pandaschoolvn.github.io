@@ -1,0 +1,36 @@
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const root = process.argv[2];
+const el = () => ({ innerHTML: '', className: '', classList: { add() { }, remove() { } }, style: {}, querySelector: () => el(), querySelectorAll: () => [], appendChild() { }, onclick: null });
+const ctx = { window: {}, console, Math, JSON, Date, Set, Map, String, Number, Array, Object, RegExp, parseFloat, parseInt, isNaN, setTimeout, clearTimeout, setInterval, clearInterval,
+  document: { querySelector: () => el(), querySelectorAll: () => [], addEventListener() { }, createElement: () => el(), body: el() }, localStorage: { getItem: () => null, setItem() { } } };
+ctx.window = ctx; vm.createContext(ctx);
+for (const f of ['data/curriculum.js', 'js/core.js', 'js/math.js', 'js/math2.js', 'js/lang.js', 'js/english.js', 'js/advanced.js', 'js/content.js', 'js/quiz.js', 'js/screens.js', 'js/games.js'])
+  vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
+const res = vm.runInContext(`(() => {
+  const errs = [], cov = {}; let total = 0;
+  for (let g = 1; g <= 9; g++) for (const s of ['toan', g <= 5 ? 'tv' : 'van', 'en']) {
+    const tops = topicsOf(g, s); let n = 0, ok = 0;
+    tops.forEach((T, ci) => (T.l.length ? T.l.map((t, li) => li) : [-1]).forEach(li => {
+      n++; const r = resolveLesson(g, s, ci, li); if (!r.gen) return; ok++;
+      for (let k = 0; k < 40; k++) {
+        let q; try { q = r.gen(); } catch (e) { errs.push([g, s, r.title, 'THROW ' + e.message]); return; }
+        total++;
+        const txt = q.q + ' ' + (q.ch || []).join(' ') + ' ' + (q.ans || '');
+        if (/NaN|undefined|Infinity|null/.test(txt)) { errs.push([g, s, r.title, 'BAD ' + txt.slice(0, 140)]); return; }
+        if (q.type === 'input') { if (!isFinite(+q.ans)) { errs.push([g, s, r.title, 'ANS ' + q.ans]); return; } }
+        else {
+          if (!q.ch || q.ch.length < 2) { errs.push([g, s, r.title, 'FEW ' + txt.slice(0, 100)]); return; }
+          if (new Set(q.ch.map(String)).size !== q.ch.length) { errs.push([g, s, r.title, 'DUP ' + q.ch.join(' | ')]); return; }
+          if (!(q.a >= 0 && q.a < q.ch.length)) { errs.push([g, s, r.title, 'IDX ' + q.a]); return; }
+        }
+      }
+    }));
+    cov[g + s] = ok + '/' + n;
+  }
+  return { errs, cov, total };
+})()`, ctx);
+console.log('questions generated:', res.total);
+console.log('coverage:', JSON.stringify(res.cov));
+const by = {}; res.errs.forEach(e => { const k = e[3].slice(0, 4) + ' ' + e[0] + e[1]; (by[k] = by[k] || []).push(e); });
+console.log('errors:', res.errs.length);
+res.errs.slice(0, 60).forEach(e => console.log(e.join(' :: ')));
