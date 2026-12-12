@@ -209,20 +209,22 @@ const ADV_EN = [
     gen: g => { const pool = [...new Set(Object.values(UNIT_GR[Math.max(3, g)] || {}).flat().concat(GRADE_GR[Math.min(9, g + 1)] || []))]; return GR[pick(pool)](); } },
 ];
 
-function advTopics(g, s) { return (s === 'en' ? ADV_EN : ADV_MATH).filter(t => g >= t.g1 && g <= t.g2); }
+const advList = s => s === 'en' ? ADV_EN : s === 'tv' ? (window.ADV_TV || []) : ADV_MATH;
+const ADV_NAME = { toan: 'Toán', tv: 'Tiếng Việt', en: 'Tiếng Anh' };
+function advTopics(g, s) { return advList(s).filter(t => g >= t.g1 && g <= t.g2); }
 function advGen(g, s, t) { return () => t.gen(g); }
 function startAdv(g, s, id) {
-  const t = (s === 'en' ? ADV_EN : ADV_MATH).find(x => x.id === id);
+  const t = advList(s).find(x => x.id === id);
   const qs = buildQs(advGen(g, s, t), 9), demo = qs.pop();
   go('quiz', { mode: 'lesson', kind: 'lesson', g, s, title: t.name, topic: `🚀 Nâng cao · Lớp ${g}`, qs, demo, key: `adv|${g}|${s}|${id}`, tips: t.tips, again: () => startAdv(g, s, id), backTo: ['advanced', { g, s }] });
 }
 function startAdvExam(g, s) {
   const ts = advTopics(g, s); if (!ts.length) return toast('Chưa có đề cho lớp này');
-  startExam({ g, s, title: `Đề thi thử học sinh giỏi ${s === 'en' ? 'Tiếng Anh' : 'Toán'} lớp ${g}`, gen: () => pick(ts).gen(g), n: s === 'en' ? 20 : 15, minutes: 30, key: `adv|${g}|${s}|exam` });
+  startExam({ g, s, title: `Đề thi thử học sinh giỏi ${ADV_NAME[s]} lớp ${g}`, gen: () => pick(ts).gen(g), n: s === 'toan' ? 15 : 20, minutes: 30, key: `adv|${g}|${s}|exam` });
 }
 
 SCREENS.advanced = (v, A) => {
-  const p = me(), g = A.g || p.grade, s = A.s === 'en' ? 'en' : 'toan', ts = advTopics(g, s);
+  const p = me(), g = A.g || p.grade, s = ADV_NAME[A.s] ? A.s : 'toan', ts = advTopics(g, s);
   const card = t => { const r = p.lessons[`adv|${g}|${s}|${t.id}`]; return `<button class="adv-card" data-id="${t.id}"><span class="ai">${t.icon}</span><b>${t.name}</b>${r ? starsHTML(r.best) : '<small>Chưa làm</small>'}</button>`; };
   const grid = list => `<div class="adv-grid">${list.map(card).join('')}</div>`;
   const done = list => list.filter(t => p.lessons[`adv|${g}|${s}|${t.id}`]).length;
@@ -230,10 +232,10 @@ SCREENS.advanced = (v, A) => {
     : s === 'toan' && window.ADV_MANG ? ADV_MANG.map(([k, name]) => { const list = ts.filter(t => t.mang === k); return list.length ? `<h3 class="adv-mang">${name} <small>${done(list)}/${list.length}</small></h3>${grid(list)}` : ''; }).join('')
     : grid(ts);
   v.innerHTML = `${topbar('🚀 Nâng cao · Luyện thi học sinh giỏi')}
-  <div class="seg"><button class="${s === 'toan' ? 'on' : ''}" data-s="toan">🔢 Toán nâng cao</button><button class="${s === 'en' ? 'on' : ''}" data-s="en">🔤 Tiếng Anh nâng cao</button></div>
+  <div class="seg"><button class="${s === 'toan' ? 'on' : ''}" data-s="toan">🔢 Toán nâng cao</button><button class="${s === 'tv' ? 'on' : ''}" data-s="tv">📖 Tiếng Việt nâng cao</button><button class="${s === 'en' ? 'on' : ''}" data-s="en">🔤 Tiếng Anh nâng cao</button></div>
   <div class="grade-row">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(x => `<button class="gchip ${x === g ? 'on' : ''}" data-g="${x}">Lớp ${x}</button>`).join('')}</div>
-  <p class="muted">${s === 'toan' ? 'Các dạng toán tư duy, toán thi học sinh giỏi và Violympic: tính nhanh, quy luật, tính tuổi, trồng cây, giả thiết tạm, chuyển động…' : 'Các dạng bài thi học sinh giỏi và IOE: từ khác loại, tìm lỗi sai, sắp xếp câu, dạng đúng của từ, viết lại câu, trọng âm…'} Câu hỏi mới mỗi lần làm.</p>
-  ${ts.length ? `<button class="adv-exam" id="advExam"><span>🏅</span><b>Đề thi thử học sinh giỏi lớp ${g}</b><small>${s === 'en' ? 20 : 15} câu · 30 phút · trộn các dạng bên dưới</small></button>` : ''}
+  <p class="muted">${s === 'tv' ? 'Các dạng kiểu Trạng Nguyên Tiếng Việt và thi học sinh giỏi (lớp 1–5): sắp xếp câu, ghép từ, câu đố chữ, tục ngữ, cảm thụ thơ, từ đồng âm…' : s === 'toan' ? 'Các dạng toán tư duy, toán thi học sinh giỏi và Violympic: tính nhanh, quy luật, tính tuổi, trồng cây, giả thiết tạm, chuyển động…' : 'Các dạng bài thi học sinh giỏi và IOE: từ khác loại, tìm lỗi sai, sắp xếp câu, dạng đúng của từ, viết lại câu, trọng âm…'} Câu hỏi mới mỗi lần làm.</p>
+  ${ts.length ? `<button class="adv-exam" id="advExam"><span>🏅</span><b>Đề thi thử học sinh giỏi lớp ${g}</b><small>${s === 'toan' ? 15 : 20} câu · 30 phút · trộn các dạng bên dưới</small></button>` : ''}
   ${body}`;
   v.querySelectorAll('.seg button').forEach(b => b.onclick = () => go('advanced', { g, s: b.dataset.s }));
   v.querySelectorAll('.gchip').forEach(b => b.onclick = () => go('advanced', { g: +b.dataset.g, s }));

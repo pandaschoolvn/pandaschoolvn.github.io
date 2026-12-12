@@ -8,10 +8,11 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
       Thứ tự dạng theo tuần mới xếp gần đúng với sách: nếu thấy tuần nào lệch thì sửa bảng `WEEK`.
 - [x] Lớp 2 và lớp 4: tạm dùng các dạng mới xoay vòng theo tuần (bảng `CYCLE`) + ngân hàng cũ.
 - [x] Lớp 2, 4 (12/12): đã xếp theo tuần như lớp 3, 5 (xếp gần đúng), mỗi chủ điểm 1 đoạn đọc hiểu; thêm chính tả c/k, g/gh, ng/ngh.
-- [ ] Lớp 1: vẫn dùng ngân hàng vần cũ, cần thêm dạng ghép vần, đọc câu.
+- [x] Lớp 1 (12/12): `js/tiengviet1.js` – âm, vần, dấu thanh, ghép tiếng theo tên bài; học kì 2 có đọc đoạn, sắp xếp câu, chính tả.
+      Câu nghe chỉ hiện khi máy có giọng đọc tiếng Việt.
 - [ ] Thêm đoạn đọc hiểu (lớp 2, 4 mới có 1 đoạn mỗi chủ điểm; lớp 3, 5 có 1–2 đoạn) và thêm câu cho các kho từ.
 - [ ] Ngữ văn 6–9: chưa soát.
-- [ ] Thêm khu Nâng cao cho Tiếng Việt (Trạng Nguyên Tiếng Việt, kiểu đề thi học sinh giỏi).
+- [x] Khu Nâng cao Tiếng Việt lớp 1–5 (12/12, `js/advtv.js`, 16 dạng). Muốn phong phú hơn: thêm câu cho từng kho.
 
 ## 2. Toán: hoàn thiện thêm
 - [x] Soát lại (12/12): cả 448 bài Toán và mọi bài Tiếng Anh đều có câu hỏi, 0 lỗi.

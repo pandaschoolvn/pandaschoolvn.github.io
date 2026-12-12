@@ -13,14 +13,14 @@ function sameAnswer(user, ans) {
 }
 function qBody(q) {
   return `${q.pass ? `<div class="passage">📖 ${q.pass}</div>` : ''}<div class="qt">${q.q}</div>
-  ${q.say ? `<button class="say" data-say="${esc(q.say)}">🔊 Nghe</button>` : ''}${q.art ? `<div class="art">${q.art}</div>` : ''}`;
+  ${q.say ? `<button class="say" data-say="${esc(q.say)}"${q.lang ? ` data-lang="${q.lang}"` : ''}>🔊 Nghe</button>` : ''}${q.art ? `<div class="art">${q.art}</div>` : ''}`;
 }
 function answerView(q) {
   if (q.type === 'input') return `<div class="inp-wrap"><div class="inp-box" id="inpBox"><span id="inpVal"></span><i class="caret"></i></div>${q.unit ? `<span class="unit">${q.unit}</span>` : ''}</div>
     <div class="keypad">${['7', '8', '9', '⌫', '4', '5', '6', '−', '1', '2', '3', ',', '0', '00'].map(k => `<button class="key" data-k="${k}">${k}</button>`).join('')}</div>`;
   return `<div class="choices ${q.ch.some(c => String(c).length > 28) ? 'one' : ''}">${q.ch.map((c, i) => `<button class="ch" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${c}</span></button>`).join('')}</div>`;
 }
-document.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) speak(s.dataset.say); });
+document.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) speak(s.dataset.say, s.dataset.lang); });
 
 /* ---------- Nháp (vẽ tay) ---------- */
 function openScratch() {
@@ -88,7 +88,7 @@ SCREENS.quiz = (v, A) => {
       ${isExamMode ? `<div class="exam-dots">${A.qs.map((_, i) => `<button class="dot ${i === Z.i ? 'cur' : ''} ${Z.answers[i] != null && Z.answers[i] !== '' ? 'done' : ''}" data-j="${i}">${i + 1}</button>`).join('')}</div>` : ''}`;
     if (isExamMode && Z.picked != null && q.type !== 'input') v.querySelector(`.ch[data-i="${Z.picked}"]`)?.classList.add('sel');
     if (q.type === 'input') $('#inpVal').textContent = Z.input;
-    if (q.say && !isExamMode) setTimeout(() => speak(q.say), 300);
+    if (q.say && !isExamMode) setTimeout(() => speak(q.say, q.lang), 300);
     bind(q);
   }
   function bind(q) {

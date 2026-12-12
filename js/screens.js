@@ -60,7 +60,7 @@ SCREENS.map = (v, A) => {
   const tops = topicsOf(g, subj.id);
   v.innerHTML = `${topbar(`${subj.icon} ${subj.name} · Lớp ${g}`)}
   <div class="grade-row">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(x => `<button class="gchip ${x === g ? 'on' : ''}" data-g="${x}">Lớp ${x}</button>`).join('')}</div>
-  ${subj.id === 'toan' || subj.id === 'en' ? `<button class="adv-btn" id="toAdvanced">🚀 <b>${subj.id === 'toan' ? 'Toán' : 'Tiếng Anh'} nâng cao</b><small>Luyện thi học sinh giỏi · ${advTopics(g, subj.id).length} dạng bài</small></button>` : ''}
+  ${subj.id !== 'van' && advTopics(g, subj.id).length ? `<button class="adv-btn" id="toAdvanced">🚀 <b>${subj.name} nâng cao</b><small>Luyện thi học sinh giỏi · ${advTopics(g, subj.id).length} dạng bài</small></button>` : ''}
   <div class="path">${tops.map((T, ci) => {
     const items = T.l.length ? T.l : [T.t]; let done = 0;
     items.forEach((t, li) => { const r = p.lessons[lessonKey(g, subj.id, ci, T.l.length ? li : -1)]; if (r && r.best >= 2) done++; });
