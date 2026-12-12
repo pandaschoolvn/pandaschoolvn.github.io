@@ -3,7 +3,7 @@
    Máy chủ: google/pandaschool.gs. Chưa điền CLOUD_URL thì web chạy như cũ (lưu trên máy). */
 'use strict';
 (() => {
-  const CLOUD_URL = '';   // dán URL ứng dụng web Apps Script (…/exec) vào đây
+  const CLOUD_URL = 'https://script.google.com/macros/s/AKfycbzIbHKaB_k_2dGyb3atnEZHKFBjhtgUTfWcDC_K5N6ffPOo1m5YjporaA1uNGeTmCA2-g/exec';   // dán URL ứng dụng web Apps Script (…/exec) vào đây
   const ACC_KEY = 'pandaschool_acc', DIRTY_KEY = 'pandaschool_dirty';
   const getAcc = () => { try { return JSON.parse(localStorage.getItem(ACC_KEY) || 'null'); } catch (e) { return null; } };
   const setAcc = a => { try { a ? localStorage.setItem(ACC_KEY, JSON.stringify(a)) : localStorage.removeItem(ACC_KEY); } catch (e) { } };
