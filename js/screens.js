@@ -28,7 +28,8 @@ SCREENS.home = v => {
     { go: 'map', a: { s: subs[1].id }, ic: '📖', t: 'Lớp ' + subs[1].name, c: '#4fc3f7', sub: progressText(p, subs[1].id) },
     { go: 'map', a: { s: 'en' }, ic: '🔤', t: 'Lớp Tiếng Anh', c: '#ba68c8', sub: progressText(p, 'en') },
     { go: 'games', ic: '🎮', t: 'Khu vui chơi', c: '#ffca28', sub: `11 trò · 🎟️ ${p.tickets} vé` },
-    { go: 'exams', ic: '📝', t: 'Phòng thi', c: '#ef5350', sub: 'Đề ôn giữa kì, cuối kì' },
+    { go: 'exams', ic: '📝', t: 'Phòng thi', c: '#ef5350', sub: 'Bộ đề giữa kì, cuối kì' },
+    { go: 'handbook', ic: '📒', t: 'Cẩm nang', c: '#5c6bc0', sub: 'Công thức, ngữ pháp' },
     { go: 'pandahome', ic: '🐼', t: 'Nhà Gấu Trúc', c: '#8d6e63', sub: `${lv.badge} ${lv.name}` },
     { go: 'stickers', ic: '🎒', t: 'Tủ sticker', c: '#26a69a', sub: `${p.stickers.length}/${STICKERS.length} bạn` },
     { go: 'worksheet', ic: '🖨️', t: 'Phiếu bài tập', c: '#78909c', sub: 'In ra giấy' },
@@ -88,21 +89,7 @@ SCREENS.map = (v, A) => {
   if (A.open != null && tops[A.open]) { setTimeout(() => { v.querySelector(`.island[data-ci="${A.open}"]`)?.scrollIntoView({ block: 'center' }); openTopic(A.open); }, 50); }
 };
 
-/* ---------- phòng thi ---------- */
-SCREENS.exams = v => {
-  const p = me(), g = p.grade, list = [];
-  SUBJECTS(g).forEach(sj => topicsOf(g, sj.id).forEach((T, ci) => {
-    const items = T.l.length ? T.l.map((t, li) => [t, li]) : [[T.t, -1]];
-    items.forEach(([t, li]) => { if (/Đề thi|Đề kiểm tra|kiểm tra (Giữa|Cuối)|^Test/i.test(t) && !/Sách/.test(t)) { const r = resolveLesson(g, sj.id, ci, li); if (r.gen) list.push({ sj, ci, li, t: t === 'Đề thi' || /^Test/.test(t) ? T.t + ' – ' + t : t }); } });
-  }));
-  v.innerHTML = `${topbar('📝 Phòng thi')}
-  <p class="muted">Đề mới mỗi lần làm, câu hỏi trộn từ các bài đã học, chấm thang điểm 10. Làm như thi thật: có đồng hồ, làm xong mới xem kết quả.</p>
-  <div class="exam-list">${list.map((x, i) => `<button class="exam-card" data-i="${i}" style="--c:${x.sj.color}"><span>${x.sj.icon}</span><b>${esc(x.t)}</b><small>${x.sj.name} · ${x.sj.id === 'toan' ? 12 : 14} câu · 40 phút</small></button>`).join('') || '<p>Chưa có đề cho lớp này.</p>'}
-  <button class="exam-card" id="quick" style="--c:#ffa726"><span>⚡</span><b>Đề tổng hợp nhanh</b><small>Toán · 10 câu · 15 phút</small></button></div>
-  ${p.exams.length ? `<h3>Kết quả gần đây</h3><table class="tbl"><tr><th>Ngày</th><th>Đề</th><th>Điểm</th></tr>${p.exams.slice(0, 8).map(e => `<tr><td>${e.date}</td><td>${esc(e.title)}</td><td><b>${fmt(e.score)}</b></td></tr>`).join('')}</table>` : ''}`;
-  v.querySelectorAll('.exam-card[data-i]').forEach(b => b.onclick = () => { const x = list[+b.dataset.i]; startLesson({ g, s: x.sj.id, ci: x.ci, li: x.li }); });
-  $('#quick').onclick = () => { const gens = gensInRange(g, 'toan', 0, topicsOf(g, 'toan').length); if (!gens.length) return toast('Chưa có nội dung'); startExam({ g, s: 'toan', title: 'Đề tổng hợp nhanh', gen: () => pick(gens)(), n: 10, minutes: 15 }); };
-};
+/* ---------- phòng thi: xem js/dethi.js ---------- */
 
 /* ---------- nhà gấu trúc (thú nuôi) ---------- */
 SCREENS.pandahome = v => {

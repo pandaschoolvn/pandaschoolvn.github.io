@@ -325,3 +325,31 @@ label.full select { width: 100%; }
 .adv-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 10px; background: #fff; border-radius: 20px; box-shadow: 0 4px 0 #d1c4e9; border: 2px solid #ede7f6; text-align: center; color: var(--ink); }
 .adv-mang { margin: 18px 0 10px; font-size: 1.1em; } .adv-mang small { color: var(--mut); font-weight: 600; }
 .adv-card .ai { font-size: 2.2em; } .adv-card small { color: var(--mut); } .adv-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #d1c4e9; }
+
+/* bộ đề ôn thi */
+.de-term { background: #fff; border-radius: 18px; padding: 12px 14px; box-shadow: var(--sh); margin: 12px 0; }
+.de-term h3 { margin: 0 0 8px; }
+.de-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.de-cell { display: flex; border-radius: 14px; border: 2px solid #e0e0e0; overflow: hidden; }
+.de-cell.done { border-color: #66bb6a; background: #f1f8e9; }
+.de-btn { flex: 1; padding: 8px; text-align: left; background: none; display: flex; flex-direction: column; }
+.de-btn small { color: var(--mut); font-size: .8em; }
+.de-print { background: #f5f5f5; padding: 0 10px; font-size: 1.1em; }
+.de-write { background: #fff8e1; border-radius: 14px; padding: 10px 14px; margin: 14px 0; text-align: left; }
+.de-write h3 { margin: 0 0 6px; } .de-write li { margin: 8px 0; }
+.ws-sec { margin: 16px 0 4px; }
+.adv-exam.hard { background: linear-gradient(135deg, #e53935, #ff7043); margin-top: -6px; box-shadow: 0 5px 0 #b71c1c; }
+
+/* cẩm nang */
+.hb-all { margin-left: auto; font-weight: 700; font-size: .9em; display: flex; align-items: center; gap: 4px; }
+.hb-item { background: #fff; border-radius: 16px; box-shadow: var(--sh); margin: 10px 0; padding: 0 14px; }
+.hb-item summary { cursor: pointer; padding: 12px 0; font-weight: 800; font-size: 1.05em; list-style: none; }
+.hb-item summary::-webkit-details-marker { display: none; }
+.hb-g { display: inline-block; background: #e8eaf6; color: #3949ab; border-radius: 99px; padding: 1px 10px; font-size: .75em; margin-right: 8px; vertical-align: 2px; }
+.hb-body { padding-bottom: 12px; line-height: 1.55; }
+.hb-t { border-collapse: collapse; width: 100%; margin: 6px 0; }
+.hb-t td, .hb-t th { border: 1px solid #e0e0e0; padding: 6px 8px; text-align: left; vertical-align: top; }
+.hb-t th { background: #f5f5f5; }
+.hb-f { background: #fff8e1; border-left: 5px solid #ffb300; padding: 8px 12px; border-radius: 8px; margin: 6px 0; font-weight: 700; }
+.hb-ex { color: #2e7d32; margin-top: 6px; }
+@media print { .hb-item { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; } .hb-item summary { padding: 6px 0; } }

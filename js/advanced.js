@@ -218,9 +218,11 @@ function startAdv(g, s, id) {
   const qs = buildQs(advGen(g, s, t), 9), demo = qs.pop();
   go('quiz', { mode: 'lesson', kind: 'lesson', g, s, title: t.name, topic: `🚀 Nâng cao · Lớp ${g}`, qs, demo, key: `adv|${g}|${s}|${id}`, tips: t.tips, again: () => startAdv(g, s, id), backTo: ['advanced', { g, s }] });
 }
-function startAdvExam(g, s) {
-  const ts = advTopics(g, s); if (!ts.length) return toast('Chưa có đề cho lớp này');
-  startExam({ g, s, title: `Đề thi thử học sinh giỏi ${ADV_NAME[s]} lớp ${g}`, gen: () => pick(ts).gen(g), n: s === 'toan' ? 15 : 20, minutes: 30, key: `adv|${g}|${s}|exam` });
+function startAdvExam(g, s, hard) {
+  let ts = advTopics(g, s); if (!ts.length) return toast('Chưa có đề cho lớp này');
+  let gen = () => pick(ts).gen(g);
+  if (hard) { const kho = ts.filter(t => t.mang === 'kho'); if (kho.length >= 4) gen = () => (Math.random() < .7 ? pick(kho) : pick(ts)).gen(g); else { const up = ts.filter(t => t.g2 > g); if (up.length) gen = () => pick(up).gen(g + 1); } }
+  startExam({ g, s, title: `Đề thi thử học sinh giỏi ${ADV_NAME[s]} lớp ${g}${hard ? ' – mức khó' : ''}`, gen, n: s === 'toan' ? 15 : 20, minutes: hard ? 45 : 30, key: `adv|${g}|${s}|exam${hard ? 'k' : ''}` });
 }
 
 SCREENS.advanced = (v, A) => {
@@ -235,10 +237,10 @@ SCREENS.advanced = (v, A) => {
   <div class="seg"><button class="${s === 'toan' ? 'on' : ''}" data-s="toan">🔢 Toán nâng cao</button><button class="${s === 'tv' ? 'on' : ''}" data-s="tv">📖 Tiếng Việt nâng cao</button><button class="${s === 'en' ? 'on' : ''}" data-s="en">🔤 Tiếng Anh nâng cao</button></div>
   <div class="grade-row">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(x => `<button class="gchip ${x === g ? 'on' : ''}" data-g="${x}">Lớp ${x}</button>`).join('')}</div>
   <p class="muted">${s === 'tv' ? 'Nâng cao theo từng bài Luyện từ và câu của sách Kết nối tri thức, cùng các dạng thi Trạng Nguyên Tiếng Việt, học sinh giỏi: chính tả, vốn từ, cảm thụ…' : s === 'toan' ? 'Các dạng toán tư duy, toán thi học sinh giỏi và Violympic: tính nhanh, quy luật, tính tuổi, trồng cây, giả thiết tạm, chuyển động…' : 'Các dạng bài thi học sinh giỏi và IOE: từ khác loại, tìm lỗi sai, sắp xếp câu, dạng đúng của từ, viết lại câu, trọng âm…'} Câu hỏi mới mỗi lần làm.</p>
-  ${ts.length ? `<button class="adv-exam" id="advExam"><span>🏅</span><b>Đề thi thử học sinh giỏi lớp ${g}</b><small>${s === 'toan' ? 15 : 20} câu · 30 phút · trộn các dạng bên dưới</small></button>` : ''}
+  ${ts.length ? `<button class="adv-exam" id="advExam"><span>🏅</span><b>Đề thi thử học sinh giỏi lớp ${g}</b><small>${s === 'toan' ? 15 : 20} câu · 30 phút · trộn các dạng bên dưới</small></button><button class="adv-exam hard" id="advExamK"><span>🔥</span><b>Đề thi thử mức khó lớp ${g}</b><small>${s === 'toan' ? 15 : 20} câu · 45 phút · ${s === 'toan' ? 'bài nhiều bước, kiểu đề cấp huyện, tỉnh' : 'lấy dữ liệu khó hơn một lớp'}</small></button>` : ''}
   ${body}`;
   v.querySelectorAll('.seg button').forEach(b => b.onclick = () => go('advanced', { g, s: b.dataset.s }));
   v.querySelectorAll('.gchip').forEach(b => b.onclick = () => go('advanced', { g: +b.dataset.g, s }));
   v.querySelectorAll('.adv-card').forEach(b => b.onclick = () => startAdv(g, s, b.dataset.id));
-  const ex = $('#advExam'); if (ex) ex.onclick = () => startAdvExam(g, s);
+  const ex = $('#advExam'); if (ex) ex.onclick = () => startAdvExam(g, s); const ek = $('#advExamK'); if (ek) ek.onclick = () => startAdvExam(g, s, true);
 };

@@ -43,3 +43,11 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [ ] Góc phụ huynh: biểu đồ theo tuần, những dạng bài bé hay sai.
 - [ ] Tên miền riêng (ví dụ pandaschool.io.vn): user mua, rồi gắn trong GitHub → Settings → Pages.
 - [ ] Xoá bản artifact claude.ai cũ, nếu user đồng ý.
+
+## 2026-12-12 (tối)
+- [x] Phòng thi: bộ đề Giữa kì 1, Cuối kì 1, Giữa kì 2, Cuối kì 2 cho mọi lớp, mọi môn (`js/dethi.js`), mỗi kì 8 đề cố định, in được kèm đáp án.
+      Toán: trắc nghiệm + tự luận ghi kết quả + 1 câu mức 3. Tiếng Việt 2–5: đọc hiểu một bài + kiến thức; chính tả, tập làm văn in giấy.
+- [x] Toán nâng cao mức khó: 16 dạng nhiều bước (`js/advhard.js`, mảng "kho"), nút "Đề thi thử mức khó" (TV/Anh: dữ liệu lớp trên).
+- [x] Cẩm nang (`js/handbook.js`): công thức Toán, kiến thức Tiếng Việt, ngữ pháp Tiếng Anh lớp 3–5.
+- [ ] Khu luyện thi Violympic / Trạng Nguyên / IOE riêng (dạng nối cột, kéo thả, xếp từ…) – để đợt sau.
+- [ ] Mức khó Tiếng Việt, Tiếng Anh chưa có dạng riêng.
