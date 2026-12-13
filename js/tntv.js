@@ -69,6 +69,37 @@ window.TNTV = (() => {
     [5, 'Đọc đoạn văn và cho biết đoạn văn tả cảnh gì?' + P('Sóng nhẹ nhàng vỗ vào bờ cát. Những con thuyền nối đuôi nhau trở về, khoang đầy cá bạc. Trên bãi, các bà, các mẹ tất bật chọn cá, tiếng nói cười rộn rã cả một vùng.'), 'Cảnh thuyền đánh cá trở về bến', ['Cảnh chợ phiên vùng cao', 'Cảnh mùa gặt trên đồng', 'Cảnh bão biển dữ dội'], ''],
     [5, 'Đoạn văn sau nói lên điều gì?' + P('Năm ấy, lũ về rất to. Cả xóm phải lên đồi tránh nước. Không ai bảo ai, mỗi nhà góp một ít gạo, một ít mắm muối. Đêm đến, mọi người quây quần bên đống lửa, chia nhau từng bát cháo nóng.'), 'Tình làng nghĩa xóm đùm bọc nhau lúc khó khăn', ['Cảnh đẹp của ngọn đồi', 'Món cháo ngon của quê hương', 'Sự đáng sợ của cơn lũ'], ''],
     [4, 'Trong đoạn văn sau, sự vật nào được nhân hóa?' + P('Bác chổi rơm chăm chỉ quét sân mỗi sáng. Cái nồi đất đặt trên bếp, còn chú mèo mướp nằm khoanh tròn ngủ say.'), 'bác chổi rơm', ['cái nồi đất', 'chú mèo mướp', 'cái sân'], 'Chổi được gọi là “bác” và “chăm chỉ quét sân” như người.'],
+    // --- bổ sung ---
+    [3, 'Từ nào chỉ đặc điểm?', 'ngoan ngoãn', ['cô giáo', 'tập đọc', 'lớp học'], 'Ngoan ngoãn nêu đặc điểm, tính nết.'],
+    [3, 'Câu nào được viết theo mẫu “Ai làm gì?”', 'Bạn Hoa đang tưới rau.', ['Bạn Hoa rất chăm chỉ.', 'Bạn Hoa là lớp trưởng.', 'Bạn Hoa ơi!'], ''],
+    [3, 'Từ nào viết đúng chính tả?', 'nghỉ ngơi', ['ngỉ ngơi', 'nghĩ ngơi', 'nghỉ nghơi'], ''],
+    [3, 'Từ nào trái nghĩa với “ngắn”?', 'dài', ['nhỏ', 'thấp', 'hẹp'], ''],
+    [3, 'Hình ảnh nào là hình ảnh so sánh?', 'Trăng tròn như quả bóng.', ['Trăng tròn vành vạnh.', 'Trăng sáng cả sân.', 'Trăng lên đỉnh núi.'], ''],
+    [3, 'Từ nào chỉ hoạt động?', 'gieo hạt', ['hạt giống', 'xanh mướt', 'cánh đồng'], ''],
+    [4, 'Từ nào là danh từ chỉ đơn vị?', 'chiếc', ['bàn', 'đẹp', 'chạy'], 'Chiếc, con, cái, quyển… là danh từ chỉ đơn vị.'],
+    [4, 'Câu nào có từ in nghiêng là động từ?', 'Chim <i>hót</i> trên cành.', ['Trời <i>xanh</i> thăm thẳm.', 'Chiếc <i>lá</i> rơi.', 'Con đường <i>dài</i> hun hút.'], ''],
+    [4, 'Dấu ngoặc kép trong câu sau dùng để làm gì?<br>Bé reo lên: “Mẹ về rồi!”', 'Đánh dấu lời nói trực tiếp', ['Đánh dấu tên riêng', 'Ngăn cách các vế câu', 'Đánh dấu phần chú thích'], ''],
+    [4, 'Thành ngữ “Thương người như thể thương thân” khuyên ta điều gì?', 'Yêu thương người khác như yêu thương chính mình', ['Chỉ nên thương bản thân', 'Cần ăn uống đủ chất', 'Phải luyện tập thể thao'], ''],
+    [4, 'Từ nào có tiếng “nhân” mang nghĩa là “người”?', 'nhân dân', ['nhân hậu', 'nhân ái', 'nhân từ'], 'Trong nhân hậu, nhân ái, nhân từ, “nhân” là lòng thương người.'],
+    [4, 'Vị ngữ trong câu “Mùa thu, bầu trời trong xanh và cao vời vợi.” là:', 'trong xanh và cao vời vợi', ['Mùa thu', 'bầu trời', 'bầu trời trong xanh'], ''],
+    [4, 'Câu nào có trạng ngữ chỉ nơi chốn?', 'Ngoài vườn, hoa hồng đã nở.', ['Sáng nay, hoa hồng đã nở.', 'Vì trời ấm, hoa hồng đã nở.', 'Hoa hồng đã nở rộ.'], ''],
+    [4, 'Từ nào là từ láy?', 'thoang thoảng', ['hoa lá', 'thơm ngát', 'nhà cửa'], ''],
+    [4, 'Câu “Chú ếch ngồi học bài trên lá sen.” dùng biện pháp gì?', 'Nhân hóa', ['So sánh', 'Điệp ngữ', 'Liệt kê'], 'Ếch được tả “ngồi học bài” như người.'],
+    [5, 'Từ nào đồng nghĩa với “hạnh phúc”?', 'sung sướng', ['bất hạnh', 'đau khổ', 'buồn rầu'], ''],
+    [5, 'Từ nào KHÔNG đồng nghĩa với các từ còn lại?', 'xinh xắn', ['to lớn', 'khổng lồ', 'vĩ đại'], 'To lớn, khổng lồ, vĩ đại cùng chỉ kích thước lớn.'],
+    [5, 'Câu nào dùng từ “mũi” với nghĩa chuyển?', 'Mũi thuyền rẽ sóng lao tới.', ['Em bé có cái mũi xinh xinh.', 'Chú chó hít hít cái mũi.', 'Mẹ lau mũi cho em.'], ''],
+    [5, 'Câu ghép nào có các vế nối với nhau bằng dấu phẩy?', 'Mặt trời lên, sương tan dần.', ['Mặt trời lên và sương tan dần.', 'Vì mặt trời lên nên sương tan dần.', 'Khi mặt trời lên, cây cối tươi tắn.'], ''],
+    [5, 'Hai câu sau liên kết với nhau bằng cách nào?<br>“Em rất yêu ngôi trường. Ngôi trường là ngôi nhà thứ hai của em.”', 'Lặp từ ngữ', ['Thay thế từ ngữ', 'Dùng từ nối', 'Dùng dấu câu'], 'Lặp lại từ “ngôi trường”.'],
+    [5, 'Từ nối nào thích hợp điền vào chỗ trống?<br>“Bạn Nam học rất giỏi. ___, bạn còn rất hay giúp đỡ mọi người.”', 'Ngoài ra', ['Tuy nhiên', 'Vì vậy', 'Nhưng'], ''],
+    [5, 'Câu nào có đại từ dùng để thay thế cho danh từ?', 'Con mèo nhà em rất lười, nó chỉ thích nằm sưởi nắng.', ['Con mèo nhà em rất lười.', 'Em yêu con mèo nhà em.', 'Con mèo nằm sưởi nắng.'], '“Nó” thay cho “con mèo”.'],
+    [5, 'Từ nào viết đúng chính tả?', 'chuyên cần', ['truyên cần', 'chuyên cầng', 'truyên cầng'], ''],
+    [5, 'Câu tục ngữ “Ăn quả nhớ kẻ trồng cây” nói về phẩm chất gì?', 'Lòng biết ơn', ['Tính cần cù', 'Lòng dũng cảm', 'Tính tiết kiệm'], ''],
+    [5, 'Thành ngữ nào có cặp từ trái nghĩa?', 'Lên thác xuống ghềnh', ['Chân cứng đá mềm', 'Mưa thuận gió hòa', 'Ăn ngay nói thẳng'], 'Lên – xuống là cặp từ trái nghĩa.'],
+    [5, 'Câu nào là câu ghép chỉ quan hệ tương phản?', 'Tuy trời mưa to nhưng các bạn vẫn đến lớp đúng giờ.', ['Vì trời mưa to nên đường trơn.', 'Nếu trời mưa thì em mang áo mưa.', 'Trời mưa to và gió thổi mạnh.'], ''],
+    [5, 'Dấu hai chấm trong câu sau có tác dụng gì?<br>“Vườn nhà em có nhiều loại cây: cam, bưởi, nhãn, xoài.”', 'Báo hiệu phần liệt kê', ['Báo hiệu lời nói trực tiếp', 'Kết thúc câu', 'Ngăn cách trạng ngữ'], ''],
+    [5, 'Đọc đoạn văn và cho biết đoạn văn tả cảnh gì?' + P('Hai bên đường, những hàng phượng nở đỏ rực như những đốm lửa. Tiếng ve kêu râm ran trên vòm lá. Nắng vàng như mật ong trải khắp sân trường vắng lặng.'), 'Cảnh sân trường vào mùa hè', ['Cảnh sân trường ngày khai giảng', 'Cảnh đường phố ngày Tết', 'Cảnh cánh đồng mùa gặt'], ''],
+    [5, 'Đọc đoạn văn và cho biết tác giả dùng biện pháp nghệ thuật gì?' + P('Cây bàng đầu ngõ như một người lính già đứng gác. Mùa đông, cây khoác lên mình tấm áo đỏ rực, rồi trút hết lá như người ta cởi áo khoác khi trời ấm.'), 'So sánh và nhân hóa', ['Chỉ dùng điệp ngữ', 'Chỉ dùng liệt kê', 'Không dùng biện pháp nào'], ''],
+    [4, 'Đọc đoạn văn và cho biết nhân vật “em” có đức tính gì?' + P('Trên đường đi học về, em nhặt được một chiếc ví. Trong ví có nhiều tiền. Em mang ngay chiếc ví đến đồn công an để trả lại người đánh rơi.'), 'Trung thực', ['Dũng cảm', 'Chăm chỉ', 'Khiêm tốn'], ''],
   ].map(([g, q, c, w, ex]) => ({ g, q, c, w, ex }));
 
   /* ---------- 2. Chọn đáp án trong ngoặc: [lớp từ, câu có [đúng|sai|sai]] ---------- */
@@ -97,6 +128,22 @@ window.TNTV = (() => {
     [5, 'Thầy giáo dạy em [chữ|chứ|trữ] và dạy em cách làm người.'],
     [5, 'Câu “Mùa xuân đến, cây cối đâm chồi nảy lộc.” có trạng ngữ chỉ [thời gian|nơi chốn|mục đích].'],
     [5, 'Hoa phượng nở đỏ rực, [báo hiệu|báo cáo|báo chí] mùa hè đã về.'],
+    [3, 'Buổi sáng, ông mặt trời [tỏa|rơi|bơi] những tia nắng ấm áp xuống sân.'],
+    [3, 'Lan [chăm chỉ|chăm sóc|chăm chú] học bài nên được cô khen.'],
+    [3, 'Chú mèo có bộ lông mềm [như|nhưng|vì] nhung.'],
+    [3, 'Câu “Bạn có thích đọc truyện không?” là câu [hỏi|kể|cảm].'],
+    [4, 'Trong câu “Cánh diều bay cao.”, từ “cánh diều” là [danh từ|động từ|tính từ].'],
+    [4, 'Bà kể chuyện rất hay, giọng bà [ấm áp|ấm ức|ấm ách] như dòng suối mát.'],
+    [4, '[Nhờ|Vì|Tuy] chăm tập thể dục, sức khỏe của ông ngày càng tốt.'],
+    [4, 'Trên bầu trời, những đám mây trắng [bồng bềnh|bập bềnh|bì bõm] trôi.'],
+    [4, 'Câu “Ồ, bạn vẽ đẹp quá!” là câu [cảm|khiến|hỏi].'],
+    [4, 'Con suối chảy [róc rách|ầm ầm|lộp độp] qua khe đá.'],
+    [5, 'Hai câu “Hoa phượng nở rồi. Nó báo hiệu mùa hè đã đến.” liên kết bằng cách [thay thế từ ngữ|lặp từ ngữ|dùng từ nối].'],
+    [5, 'Những ngôi nhà mới [mọc lên|mọc mầm|mọc rễ] san sát dọc bờ sông.'],
+    [5, '[Hễ|Tuy|Vì] gà gáy [thì|nhưng|nên] bà em thức dậy.'],
+    [5, 'Câu “Học, học nữa, học mãi.” dùng biện pháp [điệp từ|so sánh|nhân hóa].'],
+    [5, 'Người dân quê em [cần cù|cần thiết|cần kíp] lao động quanh năm.'],
+    [5, 'Từ “đường” trong “đường phèn” và “đường đi” là từ [đồng âm|nhiều nghĩa|đồng nghĩa].'],
   ].map(([g, s]) => ({ g, s }));
 
   /* ---------- 3. Xếp từ vào nhóm: [lớp từ, đề, [[tên nhóm, 'từ, từ, …'], …]] ---------- */
@@ -113,6 +160,9 @@ window.TNTV = (() => {
     [5, 'Xếp các từ vào nhóm: đại từ, kết từ', [['Đại từ', 'tôi, chúng ta, họ, nó, mình'], ['Kết từ', 'và, nhưng, của, vì, nên']]],
     [5, 'Xếp các thành ngữ, tục ngữ vào nhóm chủ đề', [['Quê hương', 'Quê cha đất tổ, Chôn rau cắt rốn, Lá rụng về cội'], ['Ý chí, nghị lực', 'Có chí thì nên, Nước chảy đá mòn, Thua keo này bày keo khác'], ['Đoàn kết', 'Đồng cam cộng khổ, Kề vai sát cánh, Chung lưng đấu cật']]],
     [5, 'Xếp các từ vào nhóm: từ chỉ mùi vị, từ chỉ hình dáng', [['Mùi vị', 'thơm phức, ngọt lịm, chua loét, đắng ngắt, mặn chát'], ['Hình dáng', 'tròn xoe, méo mó, thon thả, vuông vức, lênh khênh']]],
+    [3, 'Xếp các từ vào nhóm: chỉ người trong gia đình, chỉ người ở trường', [['Trong gia đình', 'ông bà, bố mẹ, anh chị, cô chú, em gái'], ['Ở trường', 'thầy giáo, cô giáo, bạn học, bác bảo vệ, hiệu trưởng']]],
+    [4, 'Xếp các từ vào nhóm: từ ghép có nghĩa tổng hợp, từ ghép có nghĩa phân loại', [['Ghép tổng hợp', 'bàn ghế, ông bà, cây cỏ, quần áo, sách vở'], ['Ghép phân loại', 'xe đạp, hoa hồng, cá chép, bánh chưng, áo len']]],
+    [5, 'Xếp các từ vào nhóm: từ chỉ thiên nhiên, từ chỉ con người', [['Thiên nhiên', 'núi non, sông ngòi, biển cả, rừng cây, bầu trời'], ['Con người', 'công nhân, nông dân, chiến sĩ, học sinh, bác sĩ']]],
   ].map(([g, t, gs]) => ({ g, t, gs: gs.map(([n, ws]) => [n, ws.split(',').map(x => x.trim())]) }));
 
   /* ---------- 4. Ghép câu với loại: [lớp từ, đề, {loại: [câu, …]}] ---------- */
@@ -123,6 +173,8 @@ window.TNTV = (() => {
     [5, 'Ghép câu ghép với quan hệ giữa các vế', { 'Nguyên nhân – kết quả': ['Vì trời rét đậm nên học sinh được nghỉ học.', 'Do mưa lớn nên nước sông dâng cao.', 'Nhờ chăm bón tốt nên vườn cây sai quả.'], 'Điều kiện – kết quả': ['Nếu ngày mai trời đẹp thì lớp em đi cắm trại.', 'Hễ gió nổi lên thì cánh diều bay cao.', 'Giá em chăm hơn thì em đã đạt điểm tốt.'], 'Tương phản': ['Tuy nhà xa nhưng bạn Lan chưa đi học muộn.', 'Mặc dù trời mưa nhưng mọi người vẫn đến dự.', 'Dù trời đã khuya nhưng bố vẫn miệt mài làm việc.'], 'Tăng tiến': ['Không những Minh học giỏi mà bạn còn chơi thể thao hay.', 'Chẳng những cây cho bóng mát mà cây còn cho quả ngọt.', 'Trời không chỉ mưa to mà gió còn thổi rất mạnh.'] }],
     [5, 'Ghép từ với từ trái nghĩa', { 'cẩu thả': ['cẩn thận'], 'thất bại': ['thành công'], 'hèn nhát': ['dũng cảm'], 'chia rẽ': ['đoàn kết'], 'vội vàng': ['thong thả'], 'thuận lợi': ['khó khăn'], 'hiện đại': ['cổ xưa'], 'giữ gìn': ['phá hoại'] }],
     [5, 'Ghép từ với từ đồng nghĩa', { 'siêng năng': ['cần cù'], 'tổ quốc': ['đất nước'], 'thông minh': ['sáng dạ'], 'mênh mông': ['bao la'], 'yên tĩnh': ['tĩnh lặng'], 'chăm sóc': ['săn sóc'], 'kiên trì': ['bền bỉ'], 'ngăn nắp': ['gọn gàng'] }],
+    [3, 'Ghép từ với từ có nghĩa giống nhau', { 'to': ['lớn'], 'chăm chỉ': ['siêng năng'], 'vui': ['mừng'], 'nhanh': ['mau'], 'xinh': ['đẹp'], 'hiền': ['lành'] }],
+    [4, 'Ghép thành ngữ với ý nghĩa', { 'Gan vàng dạ sắt': ['rất gan dạ, kiên cường'], 'Uống nước nhớ nguồn': ['biết ơn người đi trước'], 'Chịu thương chịu khó': ['cần cù, không ngại vất vả'], 'Thẳng như ruột ngựa': ['tính tình ngay thẳng'], 'Lá lành đùm lá rách': ['giúp đỡ người gặp khó khăn'] }],
   ].map(([g, t, m]) => ({ g, t, m }));
 
   return { QUIZ, CHOOSE, GROUP, MATCH };

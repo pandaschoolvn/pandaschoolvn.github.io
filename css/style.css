@@ -539,3 +539,21 @@ label.full select { width: 100%; }
 .lt-grp > div { display: flex; flex-wrap: wrap; gap: 6px; }
 .lt-tile.sel { background: #bbdefb; border-color: #1e88e5; box-shadow: 0 3px 0 #1565c0; }
 .tn-pass { background: #fffde7; border-left: 5px solid #ffca28; border-radius: 10px; padding: 8px 12px; margin: 8px 0; font-style: italic; line-height: 1.6; }
+
+/* Rung chuông vàng */
+.rcv-entry { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left; color: #fff; padding: 14px 18px 14px 74px; margin: 6px 0 10px; border-radius: var(--r); position: relative;
+  background: linear-gradient(135deg, #f9a825, #ffca28 55%, #fff176); box-shadow: 0 4px 0 #f57f17; color: #4e342e; }
+.rcv-entry span { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 2.4em; animation: ring 2.4s ease-in-out infinite; }
+.rcv-entry b { font-size: 1.15em; } .rcv-entry small { opacity: .85; }
+.rcv-top { display: flex; align-items: center; gap: 10px; }
+.rcv-ladder { flex: 1; display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; }
+.rcv-ladder i { font-style: normal; font-size: .62em; font-weight: 800; text-align: center; padding: 3px 0; border-radius: 6px; background: #eceff1; color: var(--mut); }
+.rcv-ladder i.ok { background: #ffd54f; color: #5d4037; } .rcv-ladder i.cur { background: #ff8f00; color: #fff; transform: scale(1.15); }
+.rcv-time { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 1.2em; background: #fff; box-shadow: var(--sh); color: var(--gd); flex: none; }
+.rcv-time.low { color: #fff; background: var(--red); animation: shake .5s; }
+.rcv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 4px; }
+.rcv-subj { background: #fff3e0; border-radius: 99px; padding: 3px 12px; font-weight: 800; font-size: .9em; }
+.rcv-life { display: flex; gap: 8px; align-items: center; } .rcv-buoy { font-size: 1.6em; } .rcv-buoy.used { filter: grayscale(1); opacity: .35; }
+.rcv-bell { font-size: 110px; animation: ring 1s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(255, 160, 0, .5)); }
+@keyframes ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(18deg); } 30% { transform: rotate(-16deg); } 45% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } }
+@media (max-width: 560px) { .rcv-ladder { grid-template-columns: repeat(10, 1fr); } }

@@ -63,4 +63,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Luyện thi Trạng Nguyên Tiếng Việt lớp 3–5 (`js/tntv.js`, kho tự soạn): học theo DẠNG BÀI của đề TNTV cấp trường mà user gửi
       (thư mục "in long" trên Desktop, tài liệu có bản quyền: chỉ xem dạng, không chép câu). Thêm dạng "Chọn đáp án trong ngoặc", "Xếp từ vào nhóm",
       ghép câu với kiểu câu / trạng ngữ / biện pháp tu từ / quan hệ vế câu ghép, trắc nghiệm có đoạn văn đọc. Vòng TV lớp 3–5 xoay vòng các dạng mới.
-- [ ] Thêm câu cho kho `js/tntv.js` (hiện khoảng 50 trắc nghiệm, 24 câu chọn trong ngoặc, 12 bộ xếp nhóm, 6 bộ ghép). Chưa có dạng "Rung chuông vàng".
+- [x] Kho `js/tntv.js` nay có 83 trắc nghiệm, 40 câu chọn trong ngoặc, 15 bộ xếp nhóm, 8 bộ ghép. Muốn phong phú hơn: thêm tiếp.
+- [x] Rung chuông vàng (`js/rcv.js`, nút vàng ở trang Luyện thi, lớp 1–9): 20 câu khó dần trộn Toán, TV/Văn, Anh và hiểu biết chung (`KC`, 62 câu tự soạn),
+      sai một câu là rời sàn thi, có 1 phao 50:50 và 1 lần Gấu cứu trợ. Kỉ lục ở `p.rcv[lớp]`.
+- [ ] Rung chuông vàng: thêm câu hiểu biết chung (lớp 1–2 còn ít), có thể thêm câu tự luận ghi bảng.
