@@ -10,7 +10,7 @@
     toan: { name: 'Violympic Toán', short: 'Violympic', icon: '🏅', g1: 1, g2: 9,
       desc: 'Luyện kiểu thi Violympic: tìm cặp bằng nhau, nối phép tính với kết quả, sắp xếp số, rồi vượt chướng ngại với các câu tính nhanh, toán tư duy.' },
     tv: { name: 'Trạng Nguyên Tiếng Việt', short: 'Trạng Nguyên', icon: '📜', g1: 1, g2: 5,
-      desc: 'Luyện kiểu thi Trạng Nguyên Tiếng Việt: ghép cặp từ đồng nghĩa, trái nghĩa, nối từ với nghĩa, xếp từ thành câu, điền từ vào thành ngữ, tục ngữ.' },
+      desc: 'Luyện kiểu thi Trạng Nguyên Tiếng Việt: ghép cặp từ đồng nghĩa, trái nghĩa, nối từ với nghĩa, ghép câu với kiểu câu, trạng ngữ, biện pháp tu từ, chọn đáp án trong ngoặc, xếp từ vào nhóm, xếp từ thành câu, điền từ vào thành ngữ, tục ngữ, đọc đoạn văn.' },
     en: { name: 'IOE Tiếng Anh', short: 'IOE', icon: '🌐', g1: 1, g2: 9,
       desc: 'Luyện kiểu thi IOE: ghép từ với nghĩa, điền chữ cái còn thiếu, xếp chữ thành từ, xếp từ thành câu, điền từ vào chỗ trống, trắc nghiệm ngữ pháp.' },
   };
@@ -203,6 +203,26 @@
   const tvBank = g => g <= 2 ? bankStage(TV_CLOZE1, 4, 'Chọn từ điền vào chỗ trống', 'Chạm chỗ trống rồi chạm từ thích hợp bên dưới (có 2 từ thừa).', 120)
     : bankStage(TV_CLOZE2, 5, 'Điền từ hoàn thành thành ngữ, tục ngữ', 'Chạm chỗ trống rồi chạm từ thích hợp bên dưới (có 2 từ thừa).', 150);
 
+  /* ---- dạng kiểu đề Trạng Nguyên Tiếng Việt (kho tự soạn ở js/tntv.js) ---- */
+  const TN = window.TNTV || { QUIZ: [], CHOOSE: [], GROUP: [], MATCH: [] };
+  const upTo = (L, g) => L.filter(x => x.g <= g);
+  function tvChoose(g) {
+    const L = upTo(TN.CHOOSE, g), pref = L.filter(x => x.g >= g - 1);
+    const items = sample(pref.length >= 4 ? pref : L, 4).map(x => ({ parts: x.s.split(/(\[[^\]]+\])/).filter(Boolean).map(t => t[0] === '[' ? (o => ({ a: o[0], opts: shuf(o) }))(t.slice(1, -1).split('|')) : t) }));
+    return { type: 'choose', icon: '🎯', title: 'Chọn đáp án thích hợp điền vào chỗ trống', guide: 'Ở mỗi chỗ trống, chạm vào từ đúng trong ngoặc. Xong hết thì bấm Kiểm tra.', items, sec: 150 };
+  }
+  function tvGroup(g) {
+    const L = upTo(TN.GROUP, g), pref = L.filter(y => y.g >= g - 1), x = pick(pref.length ? pref : L);
+    const words = shuf(x.gs.flatMap(([, ws], i) => sample(ws, Math.min(ws.length, x.gs.length > 2 ? 4 : 5)).map(w => ({ w, k: i }))));
+    return { type: 'group', icon: '🗂️', title: x.t, guide: 'Chạm một từ rồi chạm vào nhóm đúng của nó. Chạm từ trong nhóm để lấy ra.', groups: x.gs.map(y => y[0]), items: words, sec: 180 };
+  }
+  function tvMatch2(g) {
+    const x = pick(upTo(TN.MATCH, g)), ks = sample(Object.keys(x.m), Math.min(5, Object.keys(x.m).length));
+    const two = Object.values(x.m).every(v => v.length === 1);
+    return { type: 'match', icon: '🔗', title: x.t, guide: 'Chạm ô bên trái rồi chạm ô đúng bên phải.', items: ks.map(k => two ? [k, x.m[k][0]] : [pick(x.m[k]), k]), sec: 150 };
+  }
+  const tnQuiz = g => { const L = upTo(TN.QUIZ, g), pref = L.filter(x => x.g >= g - 1); return () => { const x = pick(pref.length && Math.random() < .7 ? pref : L); return Q(x.q, x.c, x.w, x.ex); }; };
+
   /* ====================== TIẾNG ANH ====================== */
   const EN_SENT_EASY = ['This is my school bag.', 'I like eating apples.', 'My mother is a nurse.', 'He has a big dog.', 'Can you swim?', 'We play football after school.', 'There is a cat under the table.',
     'What colour is your pen?', 'I get up at six o’clock.', 'She is wearing a red dress.', 'They are in the classroom.', 'How old is your brother?', 'I have two pencils.', 'Where is the library?', 'It is sunny today.'];
@@ -264,13 +284,15 @@
     let cur = gensInRange(g, s, 0, upto); if (!cur.length) cur = gensInRange(g, s, 0, tops.length);
     const adv = advTopics(g, s).filter(t => t.mang !== 'kho' || r >= 6).map(t => () => t.gen(g));
     const p = pAdv ?? (.25 + r * .04);
-    return () => (adv.length && (Math.random() < p || !cur.length) ? pick(adv) : pick(cur))();
+    const tn = s === 'tv' && g >= 3 && TN.QUIZ.length ? tnQuiz(g) : null;
+    return () => tn && Math.random() < .4 ? tn() : (adv.length && (Math.random() < p || !cur.length) ? pick(adv) : pick(cur))();
   }
   const quizStage = (s, g, r) => ({ type: 'quiz', icon: '🏁', title: 'Vượt chướng ngại', guide: 'Trả lời nhanh 10 câu. Chọn đáp án hoặc gõ số rồi bấm Trả lời.', qs: buildQs(quizGen(s, g, r), 10), sec: g <= 2 ? 360 : 300 });
 
   function stagesFor(s, g, r) {
     const odd = r % 2 === 1;
     if (s === 'toan') return [odd ? mathPairs(g, r) : mathMatch(g, r), mathSort(g, r), quizStage(s, g, r)];
+    if (s === 'tv' && g >= 3) return [[tvPairs, tvMatch, tvMatch2][(r - 1) % 3](g), [tvChoose, tvGroup, tvBank, tvOrder][(r - 1) % 4](g), quizStage(s, g, r)];
     if (s === 'tv') return [odd ? tvPairs(g) : tvMatch(g), ((r - 1) >> 1) % 2 ? tvBank(g) : tvOrder(g), quizStage(s, g, r)];
     const B = [g >= 3 ? enOrder : enLetters, enSpell, enLetters, g >= 3 ? enBank : enSpell][(r - 1) % 4];
     return [odd ? enPairs(g) : enMatch(g), B(g), quizStage(s, g, r)];
@@ -405,6 +427,54 @@
         box.querySelector('.lt-pool').innerHTML = '';
         ok === n ? SND.ok() : SND.no();
         nextBtn(box, `Đúng ${ok}/${n} · Tiếp tục →`, () => finish(ok / n, wr, why));
+      };
+      draw();
+      return () => check('Hết giờ!');
+    },
+
+    choose(box, st, finish) {
+      const blanks = st.items.flatMap(x => x.parts.filter(t => typeof t !== 'string')), pickd = Array(blanks.length).fill(-1); let over = false;
+      let bi = 0;
+      box.innerHTML = `<ol class="lt-cloze lt-choose">${st.items.map(x => `<li>${x.parts.map(t => typeof t === 'string' ? t : (j => `<span class="lt-opts" data-b="${j}">(${t.opts.map((o, k) => `<button class="lt-opt" data-k="${k}">${o}</button>`).join('<i>/</i>')})</span>`)(bi++)).join('')}</li>`).join('')}</ol>
+        <div class="nav-bottom"><button class="btn big" id="ltChk" disabled>Kiểm tra</button></div>`;
+      const spans = [...box.querySelectorAll('.lt-opts')];
+      spans.forEach((sp, j) => sp.querySelectorAll('.lt-opt').forEach(b => b.onclick = () => {
+        if (over) return; SND.tap(); pickd[j] = +b.dataset.k;
+        sp.querySelectorAll('.lt-opt').forEach(x => x.classList.toggle('on', x === b));
+        box.querySelector('#ltChk').disabled = pickd.includes(-1);
+      }));
+      const check = why => {
+        if (over) return; over = true; let ok = 0; const wr = [];
+        spans.forEach((sp, j) => {
+          const B = blanks[j], good = pickd[j] >= 0 && B.opts[pickd[j]] === B.a; if (good) ok++;
+          sp.querySelectorAll('.lt-opt').forEach((x, k) => { if (B.opts[k] === B.a) x.classList.add('ok'); else if (k === pickd[j]) x.classList.add('no'); else x.classList.add('dim'); });
+          if (!good) { const li = sp.closest('li'); wr.push({ q: li.textContent.replace(/\s+/g, ' '), ans: B.a }); }
+        });
+        ok === blanks.length ? SND.ok() : SND.no();
+        nextBtn(box, `Đúng ${ok}/${blanks.length} · Tiếp tục →`, () => finish(ok / blanks.length, wr, why));
+      };
+      box.querySelector('#ltChk').onclick = () => check();
+      return () => check('Hết giờ!');
+    },
+
+    group(box, st, finish) {
+      const n = st.items.length, at = Array(n).fill(-1); let sel = -1, over = false;
+      const draw = () => {
+        box.innerHTML = `<div class="lt-pool">${st.items.map((x, i) => at[i] < 0 ? `<button class="lt-tile ${sel === i ? 'sel' : ''}" data-i="${i}">${x.w}</button>` : '').join('') || '<span class="muted">Đã xếp hết, bấm Kiểm tra nhé!</span>'}</div>
+          <div class="lt-groups">${st.groups.map((gname, k) => `<div class="lt-grp" data-g="${k}"><b>${gname}</b><div>${st.items.map((x, i) => at[i] === k ? `<button class="lt-tile in" data-o="${i}">${x.w}</button>` : '').join('')}</div></div>`).join('')}</div>
+          <div class="nav-bottom"><button class="btn big" id="ltChk" ${at.includes(-1) ? 'disabled' : ''}>Kiểm tra</button></div>`;
+        box.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { if (over) return; SND.tap(); sel = sel === +b.dataset.i ? -1 : +b.dataset.i; draw(); });
+        box.querySelectorAll('[data-o]').forEach(b => b.onclick = e => { e.stopPropagation(); if (over) return; at[+b.dataset.o] = -1; draw(); });
+        box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { if (over || sel < 0) return; SND.tap(); at[sel] = +b.dataset.g; sel = -1; draw(); });
+        box.querySelector('#ltChk').onclick = () => check();
+      };
+      const check = why => {
+        if (over) return; over = true; let ok = 0; const wr = [];
+        st.items.forEach((x, i) => { if (at[i] === x.k) ok++; else wr.push({ q: `Xếp “${x.w}” vào nhóm nào?`, ans: st.groups[x.k] }); });
+        box.querySelectorAll('[data-o]').forEach(b => { const i = +b.dataset.o; b.classList.add(at[i] === st.items[i].k ? 'ok' : 'no'); if (at[i] !== st.items[i].k) b.insertAdjacentHTML('beforeend', `<small class="lt-fix"> → ${st.groups[st.items[i].k]}</small>`); });
+        box.querySelector('.lt-pool').innerHTML = '';
+        ok === n ? SND.ok() : SND.no();
+        nextBtn(box, `Đúng ${ok}/${n} từ · Tiếp tục →`, () => finish(ok / n, wr, why));
       };
       draw();
       return () => check('Hết giờ!');

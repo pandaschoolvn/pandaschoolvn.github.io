@@ -60,3 +60,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Hành trình của Gấu – gói cơ bản (`js/levels.js`): XP, level 1–100, 10 danh hiệu, 4 chỉ số sức mạnh, 27 huy hiệu, trang "Hành trình".
       Hai cột trái / phải trên màn hình rộng, tự ẩn khi bé làm bài hay chơi. Trò chơi tối đa 40 XP/ngày; sau 12 lượt học trong ngày XP còn một nửa.
 - [ ] Gói đầy đủ (để sau): bản đồ phiêu lưu đánh quái + Boss, trang bị, kỹ năng, bảng xếp hạng hai anh em.
+- [x] Luyện thi Trạng Nguyên Tiếng Việt lớp 3–5 (`js/tntv.js`, kho tự soạn): học theo DẠNG BÀI của đề TNTV cấp trường mà user gửi
+      (thư mục "in long" trên Desktop, tài liệu có bản quyền: chỉ xem dạng, không chép câu). Thêm dạng "Chọn đáp án trong ngoặc", "Xếp từ vào nhóm",
+      ghép câu với kiểu câu / trạng ngữ / biện pháp tu từ / quan hệ vế câu ghép, trắc nghiệm có đoạn văn đọc. Vòng TV lớp 3–5 xoay vòng các dạng mới.
+- [ ] Thêm câu cho kho `js/tntv.js` (hiện khoảng 50 trắc nghiệm, 24 câu chọn trong ngoặc, 12 bộ xếp nhóm, 6 bộ ghép). Chưa có dạng "Rung chuông vàng".

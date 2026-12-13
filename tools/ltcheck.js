@@ -1,7 +1,7 @@
 // Kiểm tra khu Luyện thi: node tools/ltcheck.js . [show]
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const root = process.argv[2] || '.', show = process.argv[3] === 'show';
-const el = () => ({ innerHTML: '', className: '', classList: { add() { }, remove() { } }, style: {}, querySelector: () => el(), querySelectorAll: () => [], appendChild() { }, insertAdjacentHTML() { }, onclick: null });
+const el = () => ({ innerHTML: '', className: '', classList: { add() { }, remove() { }, toggle() { }, contains() { } }, style: {}, querySelector: () => el(), querySelectorAll: () => [], appendChild() { }, insertAdjacentHTML() { }, onclick: null });
 const ctx = { window: {}, console, Math, JSON, Date, Set, Map, String, Number, Array, Object, RegExp, parseFloat, parseInt, isNaN, isFinite, setTimeout, clearTimeout, setInterval, clearInterval,
   document: { querySelector: () => el(), querySelectorAll: () => [], addEventListener() { }, createElement: () => el(), body: el() }, localStorage: { getItem: () => null, setItem() { } } };
 ctx.window = ctx; ctx.SHOW = show; vm.createContext(ctx);
@@ -19,7 +19,7 @@ const res = vm.runInContext(`(() => {
       if (rep === 0 && r <= 2 && SHOW) samples.push([s, g, r, x.type, x.title, JSON.stringify(x.items || x.qs.map(q => q.q)).slice(0, 400)]);
       if (bad(JSON.stringify(x.items || '')) ) E('BAD ' + JSON.stringify(x.items).slice(0, 200));
       if (x.type === 'pairs' || x.type === 'match') {
-        const need = x.type === 'match' ? 5 : (g <= 2 && s !== 'toan' ? 6 : 6);
+        const need = x.type === 'match' ? (s === 'tv' && g >= 3 ? 3 : 5) : (g <= 2 && s !== 'toan' ? 6 : 6);
         if (x.items.length < need) E('FEW ' + x.items.length + ' ' + x.title);
         const all = x.items.flat().map(strip);
         if (x.type === 'pairs' && new Set(all).size !== all.length) E('DUP ' + all.join(' ; '));
@@ -33,6 +33,8 @@ const res = vm.runInContext(`(() => {
       }
       if (x.type === 'order') x.items.forEach(i => { if (i.tiles.length < 2 || [...i.tiles].sort().join('|') !== [...i.ans].sort().join('|')) E('ORDER ' + JSON.stringify(i)); });
       if (x.type === 'bank') { if (x.items.length < 4 || x.bank.length !== x.items.length + 2 || new Set(x.bank).size !== x.bank.length || x.items.some(i => !x.bank.includes(i.a) || i.s.split('___').length !== 2)) E('BANK ' + JSON.stringify(x).slice(0, 200)); }
+      if (x.type === 'choose') x.items.forEach(i => { const bl = i.parts.filter(t => typeof t !== 'string'); if (!bl.length || bl.some(b => b.opts.length < 2 || !b.opts.includes(b.a) || new Set(b.opts).size !== b.opts.length)) E('CHOOSE ' + JSON.stringify(i)); });
+      if (x.type === 'group') { if (x.groups.length < 2 || x.items.length < 6 || new Set(x.items.map(i => i.w)).size !== x.items.length || x.items.some(i => !(i.k >= 0 && i.k < x.groups.length))) E('GROUP ' + JSON.stringify(x).slice(0, 200)); }
       if (x.type === 'spell') x.items.forEach(i => { if (!i.miss || !/gap/.test(i.mask)) E('SPELL ' + i.word); });
       if (x.type === 'quiz') {
         if (x.qs.length < 8) E('FEWQ ' + x.qs.length);
