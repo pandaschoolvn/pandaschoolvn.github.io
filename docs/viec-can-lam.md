@@ -55,3 +55,8 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
       Thêm đề thi thử cấp trường / huyện / tỉnh. Nút "Luyện thi" ở làng.
       Còn: thêm câu cho các kho (thành ngữ, câu xếp từ, câu tiếng Anh); dạng "Đập dế"/"Leo dốc" kiểu riêng; bảng xếp hạng giữa hai bé.
 - [ ] Mức khó Tiếng Việt, Tiếng Anh chưa có dạng riêng.
+
+## 2026-12-13
+- [x] Hành trình của Gấu – gói cơ bản (`js/levels.js`): XP, level 1–100, 10 danh hiệu, 4 chỉ số sức mạnh, 27 huy hiệu, trang "Hành trình".
+      Hai cột trái / phải trên màn hình rộng, tự ẩn khi bé làm bài hay chơi. Trò chơi tối đa 40 XP/ngày; sau 12 lượt học trong ngày XP còn một nửa.
+- [ ] Gói đầy đủ (để sau): bản đồ phiêu lưu đánh quái + Boss, trang bị, kỹ năng, bảng xếp hạng hai anh em.
