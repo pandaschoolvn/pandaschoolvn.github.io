@@ -49,5 +49,9 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
       Toán: trắc nghiệm + tự luận ghi kết quả + 1 câu mức 3. Tiếng Việt 2–5: đọc hiểu một bài + kiến thức; chính tả, tập làm văn in giấy.
 - [x] Toán nâng cao mức khó: 16 dạng nhiều bước (`js/advhard.js`, mảng "kho"), nút "Đề thi thử mức khó" (TV/Anh: dữ liệu lớp trên).
 - [x] Cẩm nang (`js/handbook.js`): công thức Toán, kiến thức Tiếng Việt, ngữ pháp Tiếng Anh lớp 3–5.
-- [ ] Khu luyện thi Violympic / Trạng Nguyên / IOE riêng (dạng nối cột, kéo thả, xếp từ…) – để đợt sau.
+- [x] Khu Luyện thi Violympic / Trạng Nguyên / IOE (13/12, `js/luyenthi.js`, kiểm tra bằng `node tools/ltcheck.js .`):
+      mỗi môn, mỗi lớp 10 vòng (đạt 150/300 điểm mở vòng sau), mỗi vòng 3 bài. Dạng tương tác: tìm cặp bằng nhau, nối cột,
+      sắp xếp tăng / giảm, xếp từ thành câu, xếp chữ thành từ, điền từ vào chỗ trống, điền chữ còn thiếu, Vượt chướng ngại (10 câu).
+      Thêm đề thi thử cấp trường / huyện / tỉnh. Nút "Luyện thi" ở làng.
+      Còn: thêm câu cho các kho (thành ngữ, câu xếp từ, câu tiếng Anh); dạng "Đập dế"/"Leo dốc" kiểu riêng; bảng xếp hạng giữa hai bé.
 - [ ] Mức khó Tiếng Việt, Tiếng Anh chưa có dạng riêng.

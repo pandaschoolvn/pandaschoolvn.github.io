@@ -143,7 +143,7 @@ SCREENS.quiz = (v, A) => {
       ${isExamMode ? `<div class="score10">${fmt(score10)}<small>/10 điểm</small></div>` : `<div class="bigstars">${[0, 1, 2].map(i => `<i class="${i < st ? 'on' : ''}">★</i>`).join('')}</div>`}
       <div class="score">Đúng <b>${Z.right}</b>/${n} câu · ${esc(A.title)}</div>
       <div class="rewards">${rewards.map(r => `<span class="rw">${r}</span>`).join('')}</div>
-      <div class="actions"><button class="btn" id="again">🔁 Làm lại</button>${A.back ? `<button class="btn ghost" id="toMap">🗺️ Về bản đồ</button>` : ''}${A.backTo ? `<button class="btn ghost" id="toAdv">${A.backTo[0] === 'exams' ? '📝 Về Phòng thi' : '🚀 Về Nâng cao'}</button>` : ''}<button class="btn ghost" data-go="home">🏡 Về làng</button></div>
+      <div class="actions"><button class="btn" id="again">🔁 Làm lại</button>${A.back ? `<button class="btn ghost" id="toMap">🗺️ Về bản đồ</button>` : ''}${A.backTo ? `<button class="btn ghost" id="toAdv">${A.backTo[0] === 'exams' ? '📝 Về Phòng thi' : A.backTo[0] === 'luyenthi' ? '🏅 Về Luyện thi' : '🚀 Về Nâng cao'}</button>` : ''}<button class="btn ghost" data-go="home">🏡 Về làng</button></div>
       ${A.after || ''}
       ${Z.wrong.length ? `<div class="review"><h3>📌 Xem lại câu sai</h3><ol>${Z.wrong.map(w => `<li><div>${w.q}</div>${w.mine ? `<div class="mine">Con chọn: ${w.mine}</div>` : ''}<div class="right">Đáp án: <b>${w.ans}</b></div>${w.ex ? `<div class="ex">${w.ex}</div>` : ''}</li>`).join('')}</ol></div>` : ''}</div>`;
     $('#again').onclick = () => { if (A.again) A.again(); else if (A.mode === 'lesson') { const [g, s, ci, li] = A.key.split('|'); startLesson({ g: +g, s, ci: +ci, li: +li }); } else go('exams'); };
