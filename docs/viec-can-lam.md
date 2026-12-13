@@ -33,7 +33,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [ ] Thêm bài nghe dài hơn (đọc cả đoạn bằng giọng máy) cho bài Listening.
 
 ## 4. Dùng trên nhiều máy
-- [ ] Tiến độ hiện chỉ lưu trong trình duyệt của từng máy. Muốn đồng bộ điện thoại ↔ máy tính phải có nơi lưu chung,
+- [x] (đã có đăng nhập tài khoản gia đình, `cloud.js`) Tiến độ hiện chỉ lưu trong trình duyệt của từng máy. Muốn đồng bộ điện thoại ↔ máy tính phải có nơi lưu chung,
       ví dụ Google Sheet + Apps Script như ksvtools, hoặc nút xuất / nhập mã tiến độ (đơn giản, không cần máy chủ).
 - [ ] Biến web thành app cài được (PWA): thêm manifest và service worker, có biểu tượng trên màn hình chính, mở được khi mất mạng.
 - [ ] Thử trên điện thoại / máy tính bảng thật: cỡ chữ, nút bấm, giọng đọc tiếng Anh (iPhone đôi khi chặn giọng đọc).
@@ -59,7 +59,12 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 ## 2026-12-13
 - [x] Hành trình của Gấu – gói cơ bản (`js/levels.js`): XP, level 1–100, 10 danh hiệu, 4 chỉ số sức mạnh, 27 huy hiệu, trang "Hành trình".
       Hai cột trái / phải trên màn hình rộng, tự ẩn khi bé làm bài hay chơi. Trò chơi tối đa 40 XP/ngày; sau 12 lượt học trong ngày XP còn một nửa.
-- [ ] Gói đầy đủ (để sau): bản đồ phiêu lưu đánh quái + Boss, trang bị, kỹ năng, bảng xếp hạng hai anh em.
+- [x] Phiêu lưu của Gấu (13/12, `js/adventure.js`, kiểm tra `node tools/advcheck2.js .`): bản đồ 8 vùng × (5 quái + 1 Boss), câu hỏi theo phần tương ứng
+      của chương trình lớp (Toán, TV/Văn, Anh), trả lời đúng để đánh. 26 trang bị (vũ khí, áo giáp, thú cưng) rơi khi thắng, 5 kỹ năng mở theo level,
+      bảng xếp hạng các bé trong nhà, 4 huy hiệu mới. Nút ở làng, ở bản đồ bài học và trang Hành trình.
+      Còn: cửa hàng đồ / nâng cấp đồ bằng lá tre, sự kiện Boss tuần.
+- [x] Giọng đọc trên điện thoại (13/12): mở khóa ở lần chạm đầu, chọn giọng theo ngôn ngữ, báo khi máy thiếu giọng.
+- [x] Dòng bản quyền cuối trang (`index.html`, class `copy`).
 - [x] Luyện thi Trạng Nguyên Tiếng Việt lớp 3–5 (`js/tntv.js`, kho tự soạn): học theo DẠNG BÀI của đề TNTV cấp trường mà user gửi
       (thư mục "in long" trên Desktop, tài liệu có bản quyền: chỉ xem dạng, không chép câu). Thêm dạng "Chọn đáp án trong ngoặc", "Xếp từ vào nhóm",
       ghép câu với kiểu câu / trạng ngữ / biện pháp tu từ / quan hệ vế câu ghép, trắc nghiệm có đoạn văn đọc. Vòng TV lớp 3–5 xoay vòng các dạng mới.

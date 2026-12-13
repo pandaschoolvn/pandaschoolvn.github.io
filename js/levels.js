@@ -143,7 +143,7 @@
   const badgeRow = ([b, c, n]) => `<div class="nb"><span>${b[1]}</span><div><b>${b[2]}</b><small>${b[3]}</small><div class="sbar"><i style="width:${Math.min(100, c / n * 100)}%"></i></div></div><em>${fmt(Math.min(c, n))}/${fmt(n)}</em></div>`;
 
   // màn hình có hai cột bên: chỉ các trang chọn bài; khi đang làm bài / chơi thì ẩn để bé tập trung
-  const SIDE_ON = ['home', 'map', 'advanced', 'luyenthi', 'exams', 'games', 'handbook', 'stickers', 'pandahome', 'arena'];
+  const SIDE_ON = ['home', 'map', 'advanced', 'luyenthi', 'exams', 'games', 'handbook', 'stickers', 'pandahome', 'arena', 'adventure'];
   function renderSides() {
     let L = $('#sideL'), R = $('#sideR');
     if (!L) { document.body.insertAdjacentHTML('beforeend', '<aside id="sideL" class="side"></aside><aside id="sideR" class="side"></aside>'); L = $('#sideL'); R = $('#sideR'); }
@@ -212,6 +212,6 @@
       <li>Sau ${TIRED_AFTER} lượt học trong một ngày, Gấu mệt nên XP còn một nửa. Học vừa đủ, nghỉ ngơi là giỏi nhất.</li></ul></section>`;
   };
 
-  window.HERO = { H, need, TITLES, BADGES, titleOf, renderSides };
+  window.HERO = { H, need, TITLES, BADGES, titleOf, renderSides, gain, TIRED_AFTER };
   renderSides();
 })();
