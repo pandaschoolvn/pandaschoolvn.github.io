@@ -70,8 +70,7 @@ uyên:thuyền buồm,con thuyền,kể chuyện,luyện tập|uyêt:trăng khuy
 
   const PIC = '🐟=cá|🐄=bò|🐔=gà|🐐=dê|🐯=hổ|🐒=khỉ|🐰=thỏ|🦀=cua|🐢=rùa|🐘=voi|🐝=ong|🐱=mèo|🐶=chó|🐷=lợn|⭐=sao|🍃=lá|🍇=nho|🍉=dưa|🍎=táo|🏠=nhà|🚗=xe|🪑=ghế|🚩=cờ|⚽=bóng|📚=sách|✏️=bút|✂️=kéo|🌙=trăng|🦐=tôm|🐸=ếch|🦆=vịt|🍌=chuối|🍊=cam|🌸=hoa|🔑=khóa|🐜=kiến'.split('|').map(x => x.split('='));
 
-  const hasVi = () => typeof speechSynthesis !== 'undefined' && speechSynthesis.getVoices().some(v => /^vi/i.test(v.lang));
-  if (typeof speechSynthesis !== 'undefined') speechSynthesis.getVoices();
+  const hasVi = () => typeof hasVoice === 'function' && hasVoice('vi-VN');
   const listenQ = (word, wrong) => Object.assign(mc('🔊 Nghe rồi chọn tiếng đúng:', word, wrong, `Tiếng vừa đọc là “${word}”.`), { say: word, lang: 'vi-VN' });
 
   function picQ() {

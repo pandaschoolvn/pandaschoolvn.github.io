@@ -104,8 +104,38 @@ const SND = {
   note: i => tone([262, 330, 392, 523, 587, 659][i % 6], 0, .3, 'sine', .2),
 };
 /** đọc to (tiếng Anh / tiếng Việt) bằng giọng của trình duyệt */
+/* Điện thoại hay chặn giọng đọc: iPhone chỉ cho đọc sau lần chạm đầu tiên, Android nạp giọng chậm,
+   gọi cancel() rồi speak() ngay thì câu mới bị nuốt. Nên: mở khóa ở lần chạm đầu, chọn giọng theo ngôn ngữ,
+   giữ tham chiếu câu đọc, và chờ một chút sau cancel(). */
+const TTS = window.speechSynthesis;
+let VOICES = [], UTT = null, SPEAK_WARNED = {};
+function loadVoices() { try { VOICES = TTS.getVoices() || []; } catch (e) { } }
+if (TTS) { loadVoices(); try { TTS.addEventListener('voiceschanged', loadVoices); } catch (e) { TTS.onvoiceschanged = loadVoices; } }
+function voiceFor(lang) {
+  if (!VOICES.length) loadVoices();
+  const L = lang.toLowerCase().replace('_', '-'), pre = L.split('-')[0];
+  const ok = VOICES.filter(v => v.lang.toLowerCase().replace('_', '-') === L);
+  const near = ok.length ? ok : VOICES.filter(v => v.lang.toLowerCase().startsWith(pre));
+  return near.find(v => v.localService) || near[0] || null;
+}
+function hasVoice(lang) { return !!voiceFor(lang); }
+function unlockAudio() {
+  try { if (AC && AC.state === 'suspended') AC.resume(); } catch (e) { }
+  if (!TTS || unlockAudio.done) return;
+  unlockAudio.done = true;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; TTS.speak(u); } catch (e) { }
+}
+['touchend', 'pointerup', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, { capture: true, passive: true }));
 function speak(text, lang = 'en-US') {
-  try { const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { }
+  if (!TTS || !text) { if (!SPEAK_WARNED.none) { SPEAK_WARNED.none = 1; toast('Trình duyệt này chưa hỗ trợ đọc to 😢'); } return; }
+  try {
+    const u = new SpeechSynthesisUtterance(text), v = voiceFor(lang);
+    u.lang = v ? v.lang : lang; if (v) u.voice = v; u.rate = .85; u.volume = 1;
+    if (!v && VOICES.length && !SPEAK_WARNED[lang]) { SPEAK_WARNED[lang] = 1; toast(lang.startsWith('vi') ? 'Máy chưa có giọng đọc tiếng Việt' : 'Máy chưa có giọng đọc tiếng Anh'); }
+    UTT = u; // giữ lại để Chrome không xóa câu đang đọc
+    const go = () => { if (UTT !== u) return; try { TTS.resume(); TTS.speak(u); } catch (e) { } };
+    if (TTS.speaking || TTS.pending) { TTS.cancel(); setTimeout(go, 80); } else go();
+  } catch (e) { }
 }
 
 /* ---------- hiệu ứng ---------- */
