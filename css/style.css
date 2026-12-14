@@ -444,6 +444,10 @@ label.full select { width: 100%; }
 .lt-row.word .lt-tile { min-width: 44px; text-align: center; font-size: 1.25em; }
 .lt-pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 8px; }
 .lt-tile { padding: 10px 14px; border-radius: 14px; background: #fff8e1; border: 2px solid #ffe082; box-shadow: 0 3px 0 #ffca28; font-weight: 800; font-size: 1.05em; }
+.lt-row.para, .lt-pool.para { flex-direction: column; align-items: stretch; }
+.lt-row.para .lt-tile, .lt-pool.para .lt-tile { text-align: left; font-weight: 600; font-size: 1em; line-height: 1.4; }
+.lt-trau { font-size: 1.35em; line-height: 1.5; } .lt-trau .gap { color: var(--red); font-style: normal; padding: 0 4px; } .lt-trau u { color: #2e7d32; }
+.vio-hard { display: inline-block; background: #fff3e0; color: #e65100; border: 1px solid #ffb74d; border-radius: 10px; padding: 1px 8px; font-size: .8em; font-weight: 800; margin-right: 6px; }
 .lt-tile.in { background: #e8f5e9; border-color: #a5d6a7; box-shadow: 0 3px 0 #81c784; }
 .lt-tile.used { visibility: hidden; }
 .lt-tile.ok { background: #c8e6c9; border-color: #43a047; } .lt-tile.no { background: #ffcdd2; border-color: var(--red); }

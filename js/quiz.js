@@ -45,7 +45,18 @@ function startLesson({ g, s, ci, li }) {
   if (r.kind === 'exam') return startExam({ g, s, title: r.title, gen: r.gen, n: s === 'toan' ? 12 : 14, minutes: 40, key: lessonKey(g, s, ci, li) });
   const n = r.kind === 'mixed' ? 10 : 8;
   const qs = buildQs(r.gen, n + 1), demo = qs.pop();
+  addHard(qs, g, s, r.kind === 'mixed' ? T.t + ' ' + r.title : r.title);
   go('quiz', { mode: 'lesson', g, s, title: r.title, topic: T.t, qs, demo, key: lessonKey(g, s, ci, li), kind: r.kind, back: { g, s, ci } });
+}
+/** thay 2 câu cuối bài học bằng câu nâng cao cùng mạch kiến thức (kho Violympic / Trạng Nguyên / IOE) */
+function addHard(qs, g, s, title) {
+  let L = s === 'toan' ? (window.VIO ? VIO.forLesson(g, title) : []) : window.THI ? THI.forLesson(s, g, title) : [];
+  if (!L.length && window.THI && s === 'tv' && g >= 2) L = THI.tvFor(g, 3);
+  if (!L.length && s === 'en') L = window.THI && g >= 2 && g <= 6 ? THI.enFor(g, 3) : [];
+  if (!L.length && s === 'en' && g >= 6) L = advTopics(g, 'en').filter(t => ['grammarmix', 'error', 'wordform', 'prep', 'resp'].includes(t.id));
+  if (!L.length || qs.length < 6) return;
+  const tag = '<span class="vio-hard">🔥 Câu nâng cao</span>';
+  for (let k = 1; k <= 2; k++) { let q; try { q = pick(L).gen(g); } catch (e) { continue; } if (q) qs[qs.length - k] = Object.assign(q, { q: tag + q.q }); }
 }
 function startExam({ g, s, title, gen, n = 12, minutes = 40, key = null }) {
   const qs = buildQs(gen, n);

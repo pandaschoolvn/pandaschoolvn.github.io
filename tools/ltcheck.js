@@ -35,6 +35,7 @@ const res = vm.runInContext(`(() => {
       if (x.type === 'bank') { if (x.items.length < 4 || x.bank.length !== x.items.length + 2 || new Set(x.bank).size !== x.bank.length || x.items.some(i => !x.bank.includes(i.a) || i.s.split('___').length !== 2)) E('BANK ' + JSON.stringify(x).slice(0, 200)); }
       if (x.type === 'choose') x.items.forEach(i => { const bl = i.parts.filter(t => typeof t !== 'string'); if (!bl.length || bl.some(b => b.opts.length < 2 || !b.opts.includes(b.a) || new Set(b.opts).size !== b.opts.length)) E('CHOOSE ' + JSON.stringify(i)); });
       if (x.type === 'group') { if (x.groups.length < 2 || x.items.length < 6 || new Set(x.items.map(i => i.w)).size !== x.items.length || x.items.some(i => !(i.k >= 0 && i.k < x.groups.length))) E('GROUP ' + JSON.stringify(x).slice(0, 200)); }
+      if (x.type === 'typein') { if (x.items.length < 6 || x.items.some(i => !i.a || (i.s.match(/…/g) || []).length !== 1)) E('TYPEIN ' + JSON.stringify(x.items).slice(0, 200)); }
       if (x.type === 'spell') x.items.forEach(i => { if (!i.miss || !/gap/.test(i.mask)) E('SPELL ' + i.word); });
       if (x.type === 'quiz') {
         if (x.qs.length < 8) E('FEWQ ' + x.qs.length);

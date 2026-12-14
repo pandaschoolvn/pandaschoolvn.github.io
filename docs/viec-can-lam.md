@@ -10,7 +10,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Lớp 2, 4 (12/12): đã xếp theo tuần như lớp 3, 5 (xếp gần đúng), mỗi chủ điểm 1 đoạn đọc hiểu; thêm chính tả c/k, g/gh, ng/ngh.
 - [x] Lớp 1 (12/12): `js/tiengviet1.js` – âm, vần, dấu thanh, ghép tiếng theo tên bài; học kì 2 có đọc đoạn, sắp xếp câu, chính tả.
       Câu nghe chỉ hiện khi máy có giọng đọc tiếng Việt.
-- [ ] Thêm đoạn đọc hiểu (lớp 2, 4 mới có 1 đoạn mỗi chủ điểm; lớp 3, 5 có 1–2 đoạn) và thêm câu cho các kho từ.
+- [x] (14/12) Lớp 2, 4 nay có 2 đoạn đọc hiểu mỗi chủ điểm (thêm 17 đoạn ở `js/thibank.js`); thêm kho từ sai chính tả, từ khác loại, Hán Việt, tượng thanh, câu đố, bộ phận câu.
 - [x] Ngữ văn 6–9 (12/12, `js/nguvan.js`): câu hỏi theo từng bài (tác phẩm, tiếng Việt, viết – nói, đọc hiểu).
       Còn: thứ tự bài "Thực hành tiếng Việt" xếp gần đúng; vài tác phẩm chưa có câu riêng (Con hổ nghĩa tình, Dấu ấn Hồ Khanh, dự án đọc sách);
       đọc hiểu mới có 8 ngữ liệu; chưa đối chiếu sách giáo khoa. Chưa có khu Nâng cao Ngữ văn.
@@ -54,7 +54,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
       sắp xếp tăng / giảm, xếp từ thành câu, xếp chữ thành từ, điền từ vào chỗ trống, điền chữ còn thiếu, Vượt chướng ngại (10 câu).
       Thêm đề thi thử cấp trường / huyện / tỉnh. Nút "Luyện thi" ở làng.
       Còn: thêm câu cho các kho (thành ngữ, câu xếp từ, câu tiếng Anh); dạng "Đập dế"/"Leo dốc" kiểu riêng; bảng xếp hạng giữa hai bé.
-- [ ] Mức khó Tiếng Việt, Tiếng Anh chưa có dạng riêng.
+- [x] (14/12) Mức khó Tiếng Việt (mảng "Dạng thi Trạng Nguyên"), Tiếng Anh (nghe, số, giờ, tháng, từ để hỏi kiểu IOE).
 
 ## 2026-12-13
 - [x] Hành trình của Gấu – gói cơ bản (`js/levels.js`): XP, level 1–100, 10 danh hiệu, 4 chỉ số sức mạnh, 27 huy hiệu, trang "Hành trình".
@@ -72,3 +72,14 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Rung chuông vàng (`js/rcv.js`, nút vàng ở trang Luyện thi, lớp 1–9): 20 câu khó dần trộn Toán, TV/Văn, Anh và hiểu biết chung (`KC`, 62 câu tự soạn),
       sai một câu là rời sàn thi, có 1 phao 50:50 và 1 lần Gấu cứu trợ. Kỉ lục ở `p.rcv[lớp]`.
 - [ ] Rung chuông vàng: thêm câu hiểu biết chung (lớp 1–2 còn ít), có thể thêm câu tự luận ghi bảng.
+
+## 2026-12-14
+- [x] Kho dạng toán kiểu Violympic (`js/vio.js`, 26 dạng lớp 1–6, 3 mức: cấp trường / huyện / tỉnh): cấu tạo số, lập số, đếm số, thêm bớt, tìm x nhiều bước,
+      dãy số, tính nhanh, lịch, đồng hồ, tổng – hiệu ẩn, tổng – tỉ, tuổi, trồng cây, hình ghép, đếm hình, đánh số trang, TBC, chia hết, phân số, phần trăm,
+      chuyển động, dời dấu phẩy, chu kì, hình tròn. Học theo dạng của đề luyện thi công khai, câu tự sinh. Có ở Nâng cao (mảng "Dạng thi Violympic").
+- [x] Luyện thi: độ khó tăng theo vòng (1–3 cấp trường, 4–7 huyện, 8–10 tỉnh); đề thi thử trường / huyện / tỉnh lấy mức tương ứng.
+      Toán thêm bài "Đi tìm kho báu" (10 bài toán có lời điền số). Tiếng Việt thêm "Trâu vàng uyên bác" (gõ chữ / tiếng còn thiếu, không dấu cũng được),
+      "Sắp xếp câu thành đoạn văn". Kho `js/thibank.js`.
+- [x] Bài học thường: 2 câu cuối là "🔥 Câu nâng cao" cùng mạch kiến thức (Toán theo tên bài; Tiếng Việt, Tiếng Anh theo lớp). Phòng thi giữ mức sách giáo khoa.
+- [ ] Thêm câu cho các kho mới (Trâu vàng ~95 câu, chính tả 60 cặp…). Dạng Violympic cho lớp 7–9 chưa có.
+- [ ] Ý tưởng phần thưởng kiểu thế giới khối vuông / đảo xây dựng (xem đề xuất trong phiên 14/12): chờ user chọn.

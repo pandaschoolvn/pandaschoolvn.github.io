@@ -8,11 +8,11 @@
   const ROUNDS = 10;
   const ARENA = {
     toan: { name: 'Violympic Toán', short: 'Violympic', icon: '🏅', g1: 1, g2: 9,
-      desc: 'Luyện kiểu thi Violympic: tìm cặp bằng nhau, nối phép tính với kết quả, sắp xếp số, rồi vượt chướng ngại với các câu tính nhanh, toán tư duy.' },
+      desc: 'Luyện kiểu thi Violympic: tìm cặp bằng nhau, nối phép tính với kết quả, sắp xếp số, Đi tìm kho báu (toán có lời điền số), rồi Vượt chướng ngại. Vòng 1–3 mức cấp trường, vòng 4–7 cấp huyện, vòng 8–10 cấp tỉnh.' },
     tv: { name: 'Trạng Nguyên Tiếng Việt', short: 'Trạng Nguyên', icon: '📜', g1: 1, g2: 5,
-      desc: 'Luyện kiểu thi Trạng Nguyên Tiếng Việt: ghép cặp từ đồng nghĩa, trái nghĩa, nối từ với nghĩa, ghép câu với kiểu câu, trạng ngữ, biện pháp tu từ, chọn đáp án trong ngoặc, xếp từ vào nhóm, xếp từ thành câu, điền từ vào thành ngữ, tục ngữ, đọc đoạn văn.' },
+      desc: 'Luyện kiểu thi Trạng Nguyên Tiếng Việt: ghép cặp từ đồng nghĩa, trái nghĩa, nối từ với nghĩa, ghép câu với kiểu câu, trạng ngữ, biện pháp tu từ, chọn đáp án trong ngoặc, xếp từ vào nhóm, Trâu vàng uyên bác (gõ chữ, tiếng còn thiếu), sắp xếp câu thành đoạn văn, tìm từ sai chính tả, từ khác loại, giải câu đố. Vòng càng cao càng khó.' },
     en: { name: 'IOE Tiếng Anh', short: 'IOE', icon: '🌐', g1: 1, g2: 9,
-      desc: 'Luyện kiểu thi IOE: ghép từ với nghĩa, điền chữ cái còn thiếu, xếp chữ thành từ, xếp từ thành câu, điền từ vào chỗ trống, trắc nghiệm ngữ pháp.' },
+      desc: 'Luyện kiểu thi IOE: ghép từ với nghĩa, điền chữ cái còn thiếu, xếp chữ thành từ, xếp từ thành câu, điền từ vào chỗ trống, nghe chọn từ, số đếm, đọc giờ, từ để hỏi, trắc nghiệm ngữ pháp. Vòng càng cao càng khó.' },
   };
   const LEVELS = [['truong', 'Cấp trường', 20, 20, .3, '🥉'], ['huyen', 'Cấp huyện', 25, 30, .5, '🥈'], ['tinh', 'Cấp tỉnh', 30, 40, .7, '🥇']];
 
@@ -279,21 +279,36 @@
     : bankStage(EN_CLOZE_HIGH, 5, 'Fill in the blanks', 'Chạm chỗ trống rồi chạm từ đúng bên dưới (có 2 từ thừa).', 150);
 
   /* ====================== bài "Vượt chướng ngại" và đề thi thử ====================== */
-  function quizGen(s, g, r, pAdv) {
-    const tops = topicsOf(g, s), upto = Math.max(1, Math.ceil(tops.length * r / ROUNDS));
-    let cur = gensInRange(g, s, 0, upto); if (!cur.length) cur = gensInRange(g, s, 0, tops.length);
-    const adv = advTopics(g, s).filter(t => t.mang !== 'kho' || r >= 6).map(t => () => t.gen(g));
-    const p = pAdv ?? (.25 + r * .04);
-    const tn = s === 'tv' && g >= 3 && TN.QUIZ.length ? tnQuiz(g) : null;
-    return () => tn && Math.random() < .4 ? tn() : (adv.length && (Math.random() < p || !cur.length) ? pick(adv) : pick(cur))();
+  /** mức khó theo vòng: vòng 1–3 cấp trường, 4–7 cấp huyện, 8–10 cấp tỉnh */
+  const lvOf = r => r <= 3 ? 1 : r <= 7 ? 2 : 3;
+  /** kho dạng thi (Violympic / Trạng Nguyên / IOE) đến mức lv; mức cao được ưu tiên ở vòng cao */
+  function contestGens(s, g, lv) {
+    const L = s === 'toan' ? (window.VIO ? VIO.forGrade(g, lv) : []) : s === 'tv' ? (window.THI ? THI.tvFor(g, lv) : []) : (window.THI ? THI.enFor(g, lv) : []);
+    return L.flatMap(t => Array(t.lv === lv ? 2 : 1).fill(() => t.gen(g)));
   }
+  function quizGen(s, g, r, pAdv, lvX) {
+    const tops = topicsOf(g, s), upto = Math.max(1, Math.ceil(tops.length * r / ROUNDS)), lv = lvX || lvOf(r);
+    let cur = gensInRange(g, s, 0, upto); if (!cur.length) cur = gensInRange(g, s, 0, tops.length);
+    const adv = advTopics(g, s).filter(t => (t.mang !== 'kho' || r >= 6) && t.mang !== 'vio' && t.mang !== 'tn' && !/^ioe_/.test(t.id)).map(t => () => t.gen(g));
+    const vio = contestGens(s, g, lv);
+    const p = pAdv ?? (.25 + r * .04), pv = s === 'toan' ? .2 + r * .06 : .15 + r * .04;
+    const tn = s === 'tv' && g >= 3 && TN.QUIZ.length ? tnQuiz(g) : null;
+    return () => {
+      const x = Math.random();
+      if (vio.length && x < pv) return pick(vio)();
+      if (tn && x < pv + .25) return tn();
+      return (adv.length && (Math.random() < p || !cur.length) ? pick(adv) : pick(cur))();
+    };
+  }
+  /** bài "Đi tìm kho báu": 10 câu toán có lời kiểu Violympic, chủ yếu điền số */
+  const khoBau = (g, r) => { const L = contestGens('toan', g, lvOf(r)); return { type: 'quiz', icon: '💎', title: 'Đi tìm kho báu', guide: 'Giải 10 bài toán kiểu Violympic. Đọc kĩ đề, có thể dùng giấy nháp. Gõ số rồi bấm Trả lời.', qs: buildQs(() => pick(L)(), 10), sec: g <= 2 ? 480 : 420 }; };
   const quizStage = (s, g, r) => ({ type: 'quiz', icon: '🏁', title: 'Vượt chướng ngại', guide: 'Trả lời nhanh 10 câu. Chọn đáp án hoặc gõ số rồi bấm Trả lời.', qs: buildQs(quizGen(s, g, r), 10), sec: g <= 2 ? 360 : 300 });
 
   function stagesFor(s, g, r) {
-    const odd = r % 2 === 1;
-    if (s === 'toan') return [odd ? mathPairs(g, r) : mathMatch(g, r), mathSort(g, r), quizStage(s, g, r)];
-    if (s === 'tv' && g >= 3) return [[tvPairs, tvMatch, tvMatch2][(r - 1) % 3](g), [tvChoose, tvGroup, tvBank, tvOrder][(r - 1) % 4](g), quizStage(s, g, r)];
-    if (s === 'tv') return [odd ? tvPairs(g) : tvMatch(g), ((r - 1) >> 1) % 2 ? tvBank(g) : tvOrder(g), quizStage(s, g, r)];
+    const odd = r % 2 === 1, T = window.THI;
+    if (s === 'toan') return [odd ? mathPairs(g, r) : mathMatch(g, r), g >= 2 && contestGens('toan', g, lvOf(r)).length >= 6 && (!odd || r >= 7) ? khoBau(g, r) : mathSort(g, r), quizStage(s, g, r)];
+    if (s === 'tv' && g >= 3) return [[tvPairs, tvGroup, tvMatch, tvMatch2][(r - 1) % 4](g), [T ? T.trauStage : tvChoose, tvChoose, T ? T.paraStage : tvOrder, tvBank, T ? T.trauStage : tvGroup][(r - 1) % 5](g), quizStage(s, g, r)];
+    if (s === 'tv') return [odd ? tvPairs(g) : tvMatch(g), T && r % 3 === 0 ? T.trauStage(g) : ((r - 1) >> 1) % 2 ? tvBank(g) : tvOrder(g), quizStage(s, g, r)];
     const B = [g >= 3 ? enOrder : enLetters, enSpell, enLetters, g >= 3 ? enBank : enSpell][(r - 1) % 4];
     return [odd ? enPairs(g) : enMatch(g), B(g), quizStage(s, g, r)];
   }
@@ -387,8 +402,8 @@
         const x = st.items[it], row = [];
         const draw = () => {
           box.innerHTML = `<div class="lt-stat">Câu ${it + 1}/${m} · Đúng ${ok}</div>${x.hint ? `<div class="lt-hint">${x.hint}</div>` : ''}
-            <div class="lt-row ${x.join ? '' : 'word'}">${row.map((j, k) => `<button class="lt-tile in" data-k="${k}">${x.tiles[j]}</button>`).join('') || '<span class="muted">Chạm các ô bên dưới…</span>'}${row.length && x.tail ? `<b class="lt-tail">${x.tail}</b>` : ''}</div>
-            <div class="lt-pool">${x.tiles.map((t, j) => `<button class="lt-tile ${row.includes(j) ? 'used' : ''}" data-i="${j}">${t}</button>`).join('')}</div>
+            <div class="lt-row ${x.join ? '' : 'word'} ${x.long ? 'para' : ''}">${row.map((j, k) => `<button class="lt-tile in" data-k="${k}">${x.tiles[j]}</button>`).join('') || '<span class="muted">Chạm các ô bên dưới…</span>'}${row.length && x.tail ? `<b class="lt-tail">${x.tail}</b>` : ''}</div>
+            <div class="lt-pool ${x.long ? 'para' : ''}">${x.tiles.map((t, j) => `<button class="lt-tile ${row.includes(j) ? 'used' : ''}" data-i="${j}">${t}</button>`).join('')}</div>
             <div class="nav-bottom"><button class="btn ghost" id="ltClr">Xóa hết</button><button class="btn big" id="ltChk" ${row.length === x.tiles.length ? '' : 'disabled'}>Kiểm tra</button></div>`;
           box.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { if (over || row.includes(+b.dataset.i)) return; SND.tap(); row.push(+b.dataset.i); draw(); });
           box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if (over) return; row.splice(+b.dataset.k, 1); draw(); });
@@ -504,6 +519,28 @@
       return () => { if (over) return; over = true; finish(ok / m, wr, 'Hết giờ!'); };
     },
 
+    typein(box, st, finish) {
+      const m = st.items.length; let it = 0, ok = 0, over = false; const wr = [], strip = (window.THI || {}).strip || norm;
+      const show = () => {
+        const x = st.items[it];
+        box.innerHTML = `<div class="lt-stat">Câu ${it + 1}/${m} · Đúng ${ok}</div><div class="card lt-spell"><div class="lt-mask lt-trau">${x.s.replace('…', '<i class="gap">…</i>')}</div><small class="muted">${x.kind === 'c' ? 'Điền chữ cái (âm đầu) còn thiếu' : 'Điền tiếng còn thiếu'}</small></div>
+          <input class="lt-input" id="ltIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${x.kind === 'c' ? 'Gõ chữ cái…' : 'Gõ tiếng…'}">
+          <div class="nav-bottom"><button class="btn big" id="ltChk">Kiểm tra</button></div>`;
+        const inp = box.querySelector('#ltIn'); setTimeout(() => inp.focus(), 50);
+        const go2 = () => {
+          const u = norm(inp.value).replace(/[.…]/g, '').trim(); if (!u) return;
+          const good = u === norm(x.a) || strip(u) === strip(x.a);
+          if (good) { ok++; SND.ok(); } else { SND.no(); wr.push({ q: `Trâu vàng: ${x.s}`, ans: x.a }); }
+          inp.disabled = true; inp.classList.add(good ? 'ok' : 'no');
+          box.querySelector('.lt-mask').innerHTML = `<b class="${good ? 'okc' : 'noc'}">${x.s.replace('…', `<u>${x.a}</u>`)}</b>`;
+          nextBtn(box, it < m - 1 ? 'Câu tiếp →' : 'Xong bài →', () => { if (over) return; it++; if (it < m) show(); else { over = true; finish(ok / m, wr); } });
+        };
+        box.querySelector('#ltChk').onclick = go2;
+        inp.onkeydown = e => { if (e.key === 'Enter' && !inp.disabled) go2(); };
+      };
+      show();
+      return () => { if (over) return; over = true; finish(ok / m, wr, 'Hết giờ!'); };
+    },
     quiz(box, st, finish) {
       const m = st.qs.length; let it = 0, ok = 0, over = false; const wr = [];
       const show = () => {
@@ -546,7 +583,7 @@
     go('ltround', { mode: 'lesson', s, g, r, stages: st });
   }
   function startLtExam(s, g, lv) {
-    const L = LEVELS.find(x => x[0] === lv), qs = buildQs(quizGen(s, g, ROUNDS, L[4]), L[2]);
+    const L = LEVELS.find(x => x[0] === lv), k = LEVELS.indexOf(L) + 1, qs = buildQs(quizGen(s, g, [4, 7, 10][k - 1], L[4], k), L[2]);
     if (!qs.length) { toast('🐼 Chưa tạo được đề, thử lại nhé!'); return; }
     go('quiz', { mode: 'exam', g, s, title: `${ARENA[s].short} · Thi thử ${L[1].toLowerCase()} · Lớp ${g}`, qs, minutes: L[3], key: `lt|${g}|${s}|${lv}`, backTo: ['luyenthi', { s, g }], again: () => startLtExam(s, g, lv) });
   }
@@ -634,5 +671,5 @@
     ex?.insertAdjacentHTML('afterend', `<button class="house" style="--c:#ff7043" data-go="luyenthi"><span class="roof"></span><span class="ic">🏅</span><b>Luyện thi</b><small>Violympic · Trạng Nguyên · IOE</small></button>`);
   };
 
-  window.LT_DEBUG = { stagesFor, quizGen, ROUNDS, ARENA, LEVELS };
+  window.LT_DEBUG = { stagesFor, quizGen, ROUNDS, ARENA, LEVELS, startLtExam };
 })();

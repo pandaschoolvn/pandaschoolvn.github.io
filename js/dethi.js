@@ -93,7 +93,7 @@
       const gens = gensFor(g, s, term); if (!gens.length) return null;
       const gen = () => pick(gens)(), seen = new Set(); let qs = [];
       if (s === 'toan') {
-        const adv = g >= 2 && window.advTopics ? advTopics(g, 'toan').filter(t => t.mang !== 'kho') : [];
+        const adv = g >= 2 && window.advTopics ? advTopics(g, 'toan').filter(t => t.mang !== 'kho' && t.mang !== 'vio') : [];
         const nTN = g === 1 ? 8 : 6, nTL = g === 1 ? 2 : 3;
         qs = take(gen, nTN, seen, toMC, 'Phần I. Trắc nghiệm').concat(take(gen, nTL, seen, toInput, 'Phần II. Tự luận – ghi kết quả'));
         if (adv.length) qs = qs.concat(take(() => pick(adv).gen(g), 1, seen, q => q, 'Phần II. Vận dụng (mức 3)'));
