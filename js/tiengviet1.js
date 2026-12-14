@@ -176,5 +176,5 @@ uyên:thuyền buồm,con thuyền,kể chuyện,luyện tập|uyêt:trăng khuy
     lines.push('Đánh vần: âm đầu → vần → dấu, rồi đọc trơn cả tiếng.');
     return [lines, 'Đọc nhầm dấu thanh hoặc các vần gần giống nhau.'];
   };
-  window.TV1 = { VAN, parse };
+  window.TV1 = { VAN, parse, RD };
 })();

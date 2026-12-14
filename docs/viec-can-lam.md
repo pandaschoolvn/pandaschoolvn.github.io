@@ -26,7 +26,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [ ] Cú Pi lớp 5 có 196 bài (nhiều dạng có 2 bài: cơ bản và khó). Muốn sát hơn: thêm mức khó cho từng dạng;
       xem danh sách mảng Hình học và Thống kê của Cú Pi (chưa xem) để bổ sung.
 - [ ] Xem cách Cú Pi dạy lớp 3 (đổi lớp trong tài khoản của bé, **chỉ xem**), so với các dạng lớp 3 hiện có.
-- [ ] Đề giữa kì / cuối kì theo đúng ma trận đề thật: tỉ lệ trắc nghiệm / tự luận, mức độ nhận biết → vận dụng.
+- [x] (15/12) Đề giữa kì / cuối kì lớp 1–5 theo đúng cấu trúc đề thật (`js/dethi2.js`): Toán, Tiếng Việt, Tiếng Anh; điểm từng câu; phần bố mẹ chấm. Lớp 6–9 vẫn dùng đề cũ.
 
 ## 3. Tiếng Anh
 - [ ] Lớp 1–2: thêm câu nghe (bấm 🔊), nối tranh với từ.
@@ -96,3 +96,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
       Muốn chơi phải học: Khu vui chơi khóa tới khi học xong 1 bài trong ngày; vé chỉ có khi học (1 vé, đạt từ 8/10 được 2 vé; Đấu trường không cho vé);
       trò chơi, mỗi trận Phiêu lưu, mỗi lượt Vượt chướng ngại tốn 1 vé (Boss tuần không tốn); Hầm mỏ bỏ 10 lượt cuốc cho sẵn, mỗi lượt học được 3 lượt.
 - [ ] Vui chơi có thể thêm sau: bảng thi đua Boss tuần giữa hai bé, thêm hóa thạch / đường chướng ngại, cột bên (Hành trình) hiện cả ở trang Hầm mỏ, Tủ đồ.
+
+## 2026-12-15
+- [x] Đề GK/CK lớp 1–5 theo cấu trúc đề thật; bài học có đồng hồ đếm ngược (tắt được ở Góc phụ huynh).
+- [ ] Đề lớp 6–9 theo cấu trúc đề thật. Phần trò chơi kiểu Roblox: chờ user chọn hướng.

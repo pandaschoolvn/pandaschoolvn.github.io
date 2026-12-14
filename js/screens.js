@@ -158,13 +158,15 @@ SCREENS.parent = (v, A) => {
   <div class="card"><h3>${esc(p.name)} · Lớp ${p.grade}</h3><p>Chuỗi ngày học: <b>${p.streak}</b> · Lá tre: <b>${p.bamboo}</b> · Sticker: <b>${p.stickers.length}</b> · Gấu: <b>${PANDA_LEVELS[p.level].name}</b></p>
   <table class="tbl"><tr><th>Môn</th><th>Bài đã học</th><th>Bài vững</th><th>Tỉ lệ đúng</th></tr>${stats.map(x => `<tr><td>${x.sj.icon} ${x.sj.name}</td><td>${x.played}</td><td>${x.done}/${x.tot}</td><td>${x.acc == null ? '–' : `<span class="pill ${x.acc >= 70 ? 'g' : 'r'}">${x.acc}%</span>`}</td></tr>`).join('')}</table>
   ${stats.some(x => x.weak.length) ? `<h4>💡 Nên ôn thêm</h4><div>${stats.flatMap(x => x.weak.slice(0, 6).map(w => `<span class="pill r">${x.sj.icon} ${esc(w)}</span>`)).join(' ')}</div>` : ''}
-  ${p.exams.length ? `<h4>📝 Điểm thi thử gần đây</h4><table class="tbl">${p.exams.slice(0, 6).map(e => `<tr><td>${e.date}</td><td>${esc(e.title)}</td><td><b>${fmt(e.score)}</b></td></tr>`).join('')}</table>` : ''}
+  ${p.exams.length ? `<h4>📝 Điểm thi thử gần đây</h4><table class="tbl">${p.exams.slice(0, 6).map(e => `<tr><td>${e.date}</td><td>${esc(e.title)}</td><td><b>${fmt(e.score)}</b>${e.pending ? ' <small>(chờ chấm)</small>' : ''}</td></tr>`).join('')}</table>` : ''}
   <h4>🎮 Điểm cao trò chơi</h4><div>${Object.entries(p.games).map(([k, s]) => `<span class="pill g">${(GAMES.find(x => x.id === k) || {}).name || k}: ${s}</span>`).join(' ') || '<span class="muted">Chưa chơi</span>'}</div></div>
   <div class="card"><h3>Cài đặt</h3>
     <label class="row"><input type="checkbox" id="free" ${DB.freePlay ? 'checked' : ''}> Cho chơi trò chơi tự do (không cần vé)</label>
+    <label class="row"><input type="checkbox" id="timer" ${DB.noTimer ? '' : 'checked'}> Bài học có giới hạn thời gian (đồng hồ đếm ngược)</label>
     <label class="row">Lớp của bé: <select id="grade">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(g => `<option ${g === p.grade ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
     <div class="actions" style="justify-content:flex-start"><button class="btn ghost sm" id="rename">✏️ Đổi tên</button><button class="btn ghost sm" id="export">💾 Sao lưu dữ liệu</button><button class="btn ghost sm" id="import">📂 Khôi phục</button><button class="btn red sm" id="del">🗑️ Xóa hồ sơ bé</button></div></div>`;
   $('#free').onchange = e => { DB.freePlay = e.target.checked; save(); };
+  $('#timer').onchange = e => { DB.noTimer = !e.target.checked; save(); };
   $('#grade').onchange = e => { p.grade = +e.target.value; save(); toast('Đã đổi sang lớp ' + p.grade); };
   $('#rename').onclick = () => { const n = prompt('Tên của bé:', p.name); if (n && n.trim()) { p.name = n.trim().slice(0, 16); save(); go('parent', { ok: 1 }); } };
   $('#export').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(DB)], { type: 'application/json' })); a.download = 'pandaschool-' + todayStr() + '.json'; a.click(); };

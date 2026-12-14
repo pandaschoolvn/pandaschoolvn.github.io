@@ -724,3 +724,21 @@ label.full select { width: 100%; }
 .house.locked { filter: grayscale(.8); opacity: .6; }
 .play-lock h2 { margin: 8px 0 4px; }
 @media (max-width: 560px) { .zones { gap: 8px; } .zone { padding: 10px 4px; } .zone .z-ic { font-size: 28px; } .zone b { font-size: .9em; } .zone small { font-size: .7em; } }
+
+/* ---------- Đề thi theo cấu trúc đề thật (dethi2.js) ---------- */
+.ins { background: #e3f2fd; border-radius: 10px; padding: 6px 10px; margin: 6px 0 10px; font-size: .92em; color: #0d47a1; }
+.ins .pt { color: #e65100; font-weight: 800; }
+.ds-list, .mp-list { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.ds-row, .mp-row { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 14px; padding: 8px 12px; box-shadow: 0 2px 0 #e0e0e0; }
+.ds-s, .mp-q { flex: 1; font-size: 1.15em; font-weight: 700; }
+.ds-b { width: 52px; height: 48px; border-radius: 12px; border: 2px solid #c8e6c9; background: #fff; font-size: 1.2em; font-weight: 900; cursor: pointer; }
+.ds-b.sel[data-v="1"] { background: #43a047; color: #fff; border-color: #2e7d32; } .ds-b.sel[data-v="0"] { background: #e53935; color: #fff; border-color: #b71c1c; }
+.mp-box { min-width: 130px; height: 50px; font-size: 1.3em; cursor: pointer; }
+.mp-box.act { border-color: #1e88e5; box-shadow: 0 0 0 3px #bbdefb; }
+.pp-task { margin: 6px 0; } .pp-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.pp { min-width: 44px; padding: 6px 8px; border-radius: 10px; border: 2px solid #ffe082; background: #fff; font-weight: 800; cursor: pointer; }
+.pp.sel { background: #ffb300; border-color: #ff8f00; color: #fff; }
+.timeup { background: #ffebee; color: #c62828; font-weight: 800; border-radius: 12px; padding: 8px 12px; margin: 8px auto; max-width: 420px; }
+.dict { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .say.sm { font-size: .85em; padding: 4px 10px; }
+.big-read { font-size: 1.25em; line-height: 1.7; }
+.ws-ins { color: #0d47a1; } .ws-ds div { margin: 2px 0; } .ws-ds .box { font-size: 1.2em; margin-left: 8px; }
