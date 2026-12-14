@@ -33,7 +33,7 @@
     const pct = right / total, out = [], A = ROUTE.args || {};
     bumpStreak(p); dayDone(p); p.day.done++;
     const leaves = right * (kind === 'exam' ? 2 : 1); p.bamboo += leaves; out.push(`🎋 +${leaves} lá tre`);
-    if (kind !== 'game') { p.tickets++; out.push('🎟️ +1 vé khu vui chơi'); }
+    if (kind !== 'game' && kind !== 'arena') { const t = pct >= .8 ? 2 : 1; p.tickets += t; out.push(`🎟️ +${t} vé khu vui chơi`); }
     if (pct >= .8) {
       p.meals++; out.push('🍙 Gấu được ăn 1 bữa');
       if (p.meals >= MEALS_PER_LEVEL && p.level < PANDA_LEVELS.length - 1) { p.meals = 0; p.level++; out.push(`🎉 Gấu lớn lên: ${PANDA_LEVELS[p.level].name}!`); }

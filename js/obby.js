@@ -27,13 +27,14 @@
   SCREENS.obby = (v) => {
     const p = me(), o = O(p);
     v.innerHTML = `${topbar('🏃 Vượt chướng ngại')}
-      <p class="muted">Mỗi bước là một câu hỏi có <b>giờ đếm ngược</b>. Đúng kịp giờ: Gấu nhảy qua. Sai hoặc hết giờ: Gấu rơi về cờ 🚩 gần nhất và mất 1 ❤️. Hết 3 tim là phải chạy lại.</p>
+      <p class="muted">Mỗi bước là một câu hỏi có <b>giờ đếm ngược</b>. Đúng kịp giờ: Gấu nhảy qua. Sai hoặc hết giờ: Gấu rơi về cờ 🚩 gần nhất và mất 1 ❤️. Hết 3 tim là phải chạy lại. Mỗi lượt chạy dùng 1 vé 🎟️ (đang có ${p.tickets} vé).</p>
       <div class="ob-list">${COURSES.map(([name, ic, bg, n, sec], i) => { const ok = open(p, i), b = o.best[i] || 0;
         return `<button class="ob-c ${ok ? '' : 'lock'}" data-i="${i}" style="background:${bg}" ${ok ? '' : 'disabled'}><span class="ob-ic">${ok ? ic : '🔒'}</span>
           <span class="ob-t"><b>${i + 1}. ${name}</b><small>${n} bước · ${sec} giây mỗi câu</small>${b ? starsHTML(b) : ok ? '<small>Chưa vượt qua</small>' : '<small>Vượt đường trước để mở</small>'}</span></button>`; }).join('')}</div>
       <p class="muted center">Đã chạy ${o.runs} lượt · ngã ${o.fall} lần · vượt ${Object.keys(o.best).length}/${COURSES.length} đường</p>`;
     v.querySelectorAll('.ob-c').forEach(b => b.onclick = () => {
       const i = +b.dataset.i, next = makeQ(p, i); if (!next) return toast('Lớp này chưa có câu hỏi');
+      if (!useTicket(p, 'chạy')) return;
       go('obrun', { ci: i, next });
     });
   };
@@ -84,7 +85,7 @@
       if (win) {
         o.best[A.ci] = Math.max(o.best[A.ci] || 0, stars);
         const leaf = first ? 40 + 20 * A.ci : 10 + 5 * A.ci; p.bamboo += leaf; out.push(`🎋 +${leaf} lá tre`);
-        if (first) { p.tickets++; out.push('🎟️ +1 vé chơi'); }
+        if (first) { p.bamboo += 20; out.push('🎋 Lần đầu vượt đường: +20 lá tre'); }
         if (first && A.ci < COURSES.length - 1) out.push(`🔓 Mở đường mới: ${COURSES[A.ci + 1][1]} ${COURSES[A.ci + 1][0]}`);
         if (window.ISLAND && stars === HEARTS) { const s = ISLAND.I(p); s.inv.vang = (s.inv.vang || 0) + 1; out.push('🧱 Không ngã lần nào: +1 khối Vàng cho Đảo Gấu'); }
       }
@@ -100,9 +101,9 @@
         ${win ? `<div class="bigstars">${[0, 1, 2].map(i => `<i class="${i < stars ? 'on' : ''}">★</i>`).join('')}</div>` : ''}
         <div class="score">Đúng <b>${R.right}</b> · Sai <b>${R.wrong}</b></div>
         <div class="rewards">${out.map(r => `<span class="rw">${r}</span>`).join('')}</div>
-        <div class="actions">${win && A.ci < COURSES.length - 1 ? '<button class="btn" id="nx">➡️ Đường tiếp theo</button>' : ''}<button class="btn ${win ? 'ghost' : ''}" id="again">🔁 Chạy lại</button><button class="btn ghost" data-go="obby">🗺️ Các đường</button></div></div>`;
-      $('#again').onclick = () => go('obrun', { ci: A.ci, next: makeQ(p, A.ci) });
-      if ($('#nx')) $('#nx').onclick = () => go('obrun', { ci: A.ci + 1, next: makeQ(p, A.ci + 1) });
+        <div class="actions">${win && A.ci < COURSES.length - 1 ? '<button class="btn" id="nx">➡️ Đường tiếp theo (1 🎟️)</button>' : ''}<button class="btn ${win ? 'ghost' : ''}" id="again">🔁 Chạy lại (1 🎟️)</button><button class="btn ghost" data-go="obby">🗺️ Các đường</button></div></div>`;
+      $('#again').onclick = () => { if (useTicket(p, 'chạy')) go('obrun', { ci: A.ci, next: makeQ(p, A.ci) }); };
+      if ($('#nx')) $('#nx').onclick = () => { if (useTicket(p, 'chạy')) go('obrun', { ci: A.ci + 1, next: makeQ(p, A.ci + 1) }); };
     }
     render();
   };

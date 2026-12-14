@@ -1,10 +1,10 @@
 /* PandaSchool – HẦM MỎ KIẾN THỨC: chạm vào một ô đá, trả lời đúng câu hỏi để đập vỡ, nhặt khoáng sản, hóa thạch, rương báu.
    Tìm cầu thang để xuống tầng sâu hơn (câu hỏi lấy phần sau của chương trình lớp). Mỗi ngày có một số lượt cuốc:
-   10 lượt + 3 lượt cho mỗi lượt học bài trong ngày (tối đa 40). Khoáng sản đổi thành lá tre và khối cho Đảo Gấu.
+   3 lượt cho mỗi lượt học bài trong ngày (tối đa 40), không có lượt cho sẵn. Khoáng sản đổi thành lá tre và khối cho Đảo Gấu.
    Dữ liệu: p.mine = { f: tầng đang ở, deep: tầng sâu nhất, cells: [...], day: {d, n}, ores: {}, fos: [mã hóa thạch] }. Nạp sau adventure.js, island.js. */
 'use strict';
 (() => {
-  const COLS = 5, ROWS = 4, BASE = 10, PER_LESSON = 3, MAXP = 40;
+  const COLS = 5, ROWS = 4, BASE = 0, PER_LESSON = 3, MAXP = 40;
   // [mã, hình, tên, thưởng lá tre, khối đảo, số khối]
   const ORE = {
     dat: ['🟫', 'Đất mềm', 1, null, 0], da: ['🪨', 'Đá cuội', 1, 'da', 1], than: ['⚫', 'Than đá', 3, null, 0], sat: ['🔩', 'Quặng sắt', 2, 'da', 2],
@@ -70,7 +70,7 @@
       return out;
     }
     if (c.t === 'ruong') {
-      const leaf = ri(20, 40) + m.f * 2; p.bamboo += leaf; p.tickets++; out.push(`🎁 Rương báu: +${leaf} lá tre, +1 vé chơi`);
+      const leaf = ri(20, 40) + m.f * 2; p.bamboo += leaf; out.push(`🎁 Rương báu: +${leaf} lá tre`);
       if (s && Math.random() < .5) { const b = pick(['vang', 'kc', 'hoa', 'den']); s.inv[b] = (s.inv[b] || 0) + 1; out.push(`🧱 +1 khối ${ISLAND.BL[b][0]}`); }
       return out;
     }

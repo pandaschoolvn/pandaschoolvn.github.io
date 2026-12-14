@@ -85,6 +85,13 @@ function giveRewards(p, right, total, kind) {
   save(); return out;
 }
 
+/** dùng 1 vé cho hoạt động vui chơi; vé chỉ có khi học bài. Trả về true nếu được chơi */
+function useTicket(p, what = 'chơi') {
+  if (DB.freePlay) return true;
+  if (p.tickets < 1) { toast(`Hết vé rồi! Học một bài để có vé ${what} nhé 🎟️`); return false; }
+  p.tickets--; save(); return true;
+}
+
 /* ---------- âm thanh ---------- */
 let AC;
 function tone(f, t = 0, d = .16, type = 'triangle', vol = .16) {

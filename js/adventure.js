@@ -139,7 +139,7 @@
     const land = LANDS[L], open0 = unlocked(p, L, 0);
     el.innerHTML = `<div class="lands">${LANDS.map((x, i) => { const ok = unlocked(p, i, 0); return `<button class="land ${i === L ? 'on' : ''} ${ok ? '' : 'lock'}" data-l="${i}"><span>${ok ? x.icon : '🔒'}</span><small>${i + 1}. ${x.name}</small>${cleared(p, i, NS - 1) ? '<i>✓</i>' : ''}</button>`; }).join('')}</div>
       <div class="card adv-map" style="background:${land.bg}"><h3>${land.icon} Vùng ${L + 1}: ${land.name}</h3>
-      <p class="muted">${open0 ? `Câu hỏi lấy từ phần ${L + 1}/${NL} chương trình lớp ${p.grade}: Toán, ${p.grade <= 5 ? 'Tiếng Việt' : 'Ngữ văn'}, Tiếng Anh. Thắng quái để mở chặng sau, hạ Boss để sang vùng mới.` : '🔒 Hạ Boss của vùng trước để mở vùng này nhé!'}</p>
+      <p class="muted">${open0 ? `Mỗi trận dùng 1 vé 🎟️ (đang có ${p.tickets} vé). Câu hỏi lấy từ phần ${L + 1}/${NL} chương trình lớp ${p.grade}: Toán, ${p.grade <= 5 ? 'Tiếng Việt' : 'Ngữ văn'}, Tiếng Anh. Thắng quái để mở chặng sau, hạ Boss để sang vùng mới.` : '🔒 Hạ Boss của vùng trước để mở vùng này nhé!'}</p>
       <div class="trail">${Array.from({ length: NS }, (_, k) => {
         const f = foe(L, k), ok = unlocked(p, L, k), s = prog(p)[sid(L, k)] || 0;
         return `<button class="stage ${k % 2 ? 'r' : 'l'} ${f.boss ? 'boss' : ''} ${ok ? '' : 'lock'} ${s ? 'done' : ''}" data-k="${k}" ${ok ? '' : 'disabled'}>
@@ -231,6 +231,7 @@
   function startBattle(L, k) {
     const p = me(); if (!unlocked(p, L, k)) return;
     const next = questionMaker(p.grade, L, k); if (!next) return toast('Lớp này chưa có câu hỏi cho vùng này');
+    if (!useTicket(p, 'đánh quái')) return;
     go('advfight', { L, k, next });
   }
   SCREENS.advfight = (v, A) => {
@@ -326,7 +327,7 @@
         <div class="score">Đúng <b>${F.right}</b> · Sai <b>${F.wrong}</b> · Máu còn ${F.me}/${st.hp}</div>
         <div class="rewards">${out.map(r => `<span class="rw">${r}</span>`).join('')}</div>
         ${!win ? '<p class="muted">Mẹo: ôn lại bài trong phần học, lên level để mở kỹ năng, mặc trang bị mạnh hơn ở mục 🎒 Trang bị.</p>' : ''}
-        <div class="actions">${win && nk && unlocked(p, ...nk) ? `<button class="btn" id="nextSt">⚔️ Đánh tiếp</button>` : `<button class="btn" id="retry">🔁 ${win ? 'Đánh lại' : 'Thử lại'}</button>`}
+        <div class="actions">${win && nk && unlocked(p, ...nk) ? `<button class="btn" id="nextSt">⚔️ Đánh tiếp (1 🎟️)</button>` : `<button class="btn" id="retry">🔁 ${win ? 'Đánh lại' : 'Thử lại'} (1 🎟️)</button>`}
           <button class="btn ghost" id="toMap">🗺️ Về bản đồ</button><button class="btn ghost" data-go="home">🏡 Về làng</button></div></div>`;
       $('#toMap').onclick = () => go('adventure', { land: nk && win && A.k === NS - 1 ? nk[0] : A.L });
       const n = $('#nextSt'); if (n) n.onclick = () => startBattle(...nk);

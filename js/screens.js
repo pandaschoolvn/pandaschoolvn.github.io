@@ -27,7 +27,7 @@ SCREENS.home = v => {
     { go: 'map', a: { s: 'toan' }, ic: '🔢', t: 'Lớp Toán', c: '#ff8a65', sub: progressText(p, 'toan') },
     { go: 'map', a: { s: subs[1].id }, ic: '📖', t: 'Lớp ' + subs[1].name, c: '#4fc3f7', sub: progressText(p, subs[1].id) },
     { go: 'map', a: { s: 'en' }, ic: '🔤', t: 'Lớp Tiếng Anh', c: '#ba68c8', sub: progressText(p, 'en') },
-    { go: 'games', ic: '🎮', t: 'Khu vui chơi', c: '#ffca28', sub: `11 trò · 🎟️ ${p.tickets} vé` },
+    { go: 'games', ic: '🎮', t: 'Trò chơi nhỏ', c: '#ffca28', sub: `11 trò · 🎟️ ${p.tickets} vé` },
     { go: 'exams', ic: '📝', t: 'Phòng thi', c: '#ef5350', sub: 'Bộ đề giữa kì, cuối kì' },
     { go: 'handbook', ic: '📒', t: 'Cẩm nang', c: '#5c6bc0', sub: 'Công thức, ngữ pháp' },
     { go: 'pandahome', ic: '🐼', t: 'Nhà Gấu Trúc', c: '#8d6e63', sub: `${lv.badge} ${lv.name}` },

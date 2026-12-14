@@ -710,3 +710,17 @@ label.full select { width: 100%; }
 @keyframes obJump { 0% { transform: translate(-60px, 0); } 50% { transform: translate(-30px, -40px); } 100% { transform: none; } }
 @keyframes obFall { 0% { transform: translateY(-50px) rotate(-20deg); opacity: .3; } 100% { transform: none; opacity: 1; } }
 .ob-win { font-size: 90px; animation: bob 2s ease-in-out infinite; }
+
+/* ---------- Trang chủ 3 khu (hub.js) ---------- */
+.zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 6px; }
+.zone { background: #fff; border-radius: 20px; padding: 12px 8px; box-shadow: var(--sh); display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+  border: 3px solid transparent; border-bottom: 6px solid var(--c); transition: transform .12s; }
+.zone .z-ic { font-size: 34px; line-height: 1.1; } .zone b { font-size: 1.05em; } .zone small { color: var(--mut); font-size: .78em; }
+.zone:hover { transform: translateY(-3px); }
+.zone.on { background: var(--c); color: #fff; border-color: var(--c); box-shadow: 0 6px 0 rgba(0,0,0,.12); } .zone.on small { color: #fff; opacity: .92; }
+.zone-note:empty { display: none; }
+.zone-note { border-radius: 14px; padding: 10px 14px; margin: 8px 0 0; font-size: .92em; }
+.zone-note.ok { background: #fff3e0; } .zone-note.lock { background: #ffebee; } .zone-note .btn.sm { margin-left: 6px; }
+.house.locked { filter: grayscale(.8); opacity: .6; }
+.play-lock h2 { margin: 8px 0 4px; }
+@media (max-width: 560px) { .zones { gap: 8px; } .zone { padding: 10px 4px; } .zone .z-ic { font-size: 28px; } .zone b { font-size: .9em; } .zone small { font-size: .7em; } }

@@ -92,4 +92,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
       Vượt chướng ngại (`js/obby.js`): 6 đường, câu hỏi có đếm giờ, rơi về cờ, 3 tim.
       Đảo Gấu: rộng 12/14/16 ô khi lên level 10/20/35, khối mùa lễ (Noel, Tết, Trung thu, hè) + 4 công trình mùa, nút 📸 chụp ảnh đảo (tải file PNG).
       Phiêu lưu: tab 🏪 Cửa hàng (mua đồ vùng đã tới, lò rèn nâng cấp +5), tab 🔥 Boss tuần (mỗi ngày 1 lượt 10 câu, máu Boss cộng dồn cả tuần).
+- [x] (14/12, tối) Trang chủ chia 3 khu (`js/hub.js`): 📚 Khu học tập · 🎪 Khu vui chơi · 🐼 Nhà của Gấu, mở web luôn vào Khu học tập.
+      Muốn chơi phải học: Khu vui chơi khóa tới khi học xong 1 bài trong ngày; vé chỉ có khi học (1 vé, đạt từ 8/10 được 2 vé; Đấu trường không cho vé);
+      trò chơi, mỗi trận Phiêu lưu, mỗi lượt Vượt chướng ngại tốn 1 vé (Boss tuần không tốn); Hầm mỏ bỏ 10 lượt cuốc cho sẵn, mỗi lượt học được 3 lượt.
 - [ ] Vui chơi có thể thêm sau: bảng thi đua Boss tuần giữa hai bé, thêm hóa thạch / đường chướng ngại, cột bên (Hành trình) hiện cả ở trang Hầm mỏ, Tủ đồ.
