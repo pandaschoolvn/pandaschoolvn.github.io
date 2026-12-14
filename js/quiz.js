@@ -103,7 +103,7 @@ SCREENS.quiz = (v, A) => {
     const intro = A.kind === 'mixed' ? 'Bài ôn tập: các câu hỏi trộn từ những bài con đã học trong chủ đề này.' : `Hôm nay mình học: <b>${A.title}</b>.`;
     v.innerHTML = `${quizTop(0, A.qs.length + 2, 'Thẻ 1')}
     <div class="card lesson-card"><div class="tag">${esc(A.topic)}</div><h2>${esc(A.title)}</h2>
-      <div class="owl-line">${panda(90, 'bob')}<div class="bubble">${intro}<br>Xem ví dụ mẫu trước, rồi luyện ${A.qs.length} câu nhé! Đúng từ 8/10 là gấu được ăn một bữa 🍙</div></div>${tipsHTML(A)}</div>
+      <div class="owl-line">${panda(90, 'bob')}<div class="bubble">${intro}<br>Xem ví dụ mẫu trước, rồi luyện ${A.qs.length} câu nhé! Đúng từ 8/10 là gấu được ăn một bữa 🍙<br><small>🎋 10/10: +15 lá · 8–9 điểm: +8 · 6–7 điểm: +3 · 5 điểm: 0 · dưới 5: bị trừ 5 lá</small></div></div>${tipsHTML(A)}</div>
     <div class="nav-bottom"><button class="btn big" id="toDemo">Xem ví dụ mẫu →</button></div>`;
     $('#toDemo').onclick = () => {
       const q = A.demo;
@@ -205,7 +205,7 @@ SCREENS.quiz = (v, A) => {
     const ent = isExamMode ? { date: todayStr(), g: A.g, s: A.s, title: A.title, score: Math.round(pct * 100) / 10 } : null;
     if (ent && paperMax) ent.pending = 1;
     if (ent) p.exams.unshift(ent);
-    const rewards = giveRewards(p, Z.right, n, isExamMode ? 'exam' : 'lesson');
+    const rewards = isExamMode ? giveRewards(p, Math.floor(got / max * 10 + 1e-9), 10, 'exam') : giveRewards(p, Z.right, n, 'lesson');
     if (st >= 2) { confetti(); SND.win(); } else SND.ok();
     const score10 = Math.round(pct * 100) / 10;
     const steps = m => { const st = m <= 2 ? .25 : .5, r = []; for (let x = 0; x <= m + 1e-9; x += st) r.push(+x.toFixed(2)); return r; };

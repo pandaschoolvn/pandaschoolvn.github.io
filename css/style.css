@@ -742,3 +742,26 @@ label.full select { width: 100%; }
 .dict { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .say.sm { font-size: .85em; padding: 4px 10px; }
 .big-read { font-size: 1.25em; line-height: 1.7; }
 .ws-ins { color: #0d47a1; } .ws-ds div { margin: 2px 0; } .ws-ds .box { font-size: 1.2em; margin-left: 8px; }
+
+/* ---------- Vượt chướng ngại 3D ---------- */
+.scr-obrun { max-width: 980px; }
+.o3 { position: relative; }
+.o3-load { text-align: center; padding: 60px 0; }
+.o3-hud { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; font-size: 1.05em; }
+.o3-hud b { flex: 1; }
+.o3-stage { width: 100%; height: min(62vh, 560px); border-radius: 18px; overflow: hidden; background: #b3e5fc; touch-action: none; }
+.o3-stage canvas { display: block; }
+.o3-pad { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; user-select: none; -webkit-user-select: none; touch-action: none; }
+.o3-dir { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 52px); gap: 6px; }
+.o3-dir button, .o3-jump { border: 0; border-radius: 14px; background: #ede7f6; box-shadow: 0 4px 0 #b39ddb; font-size: 1.4em; font-weight: 900; color: #4527a0; touch-action: none; }
+.o3-dir [data-k="up"] { grid-column: 2; grid-row: 1; } .o3-dir [data-k="left"] { grid-column: 1; grid-row: 2; } .o3-dir [data-k="down"] { grid-column: 2; grid-row: 2; } .o3-dir [data-k="right"] { grid-column: 3; grid-row: 2; }
+.o3-jump { width: 110px; height: 110px; border-radius: 50%; background: #ffe082; box-shadow: 0 5px 0 #ffb300; color: #e65100; font-size: 2em; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.o3-jump small { font-size: .45em; }
+.o3-pad .on { transform: translateY(3px); box-shadow: none; filter: brightness(.92); }
+.o3-q { position: absolute; inset: 40px 0 auto 0; display: flex; justify-content: center; z-index: 5; }
+.o3-q[hidden] { display: none; }
+.o3-qin { background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.25); padding: 12px; width: min(620px, 96%); max-height: 78vh; overflow: auto; }
+.o3-qh { font-weight: 900; color: #4527a0; margin-bottom: 6px; }
+.o3-fb { margin-top: 8px; } .o3-fb .good { color: #2e7d32; } .o3-fb .bad { color: #c62828; }
+@media (hover: hover) and (pointer: fine) { .o3-pad { opacity: .85; } }
+@media (pointer: coarse) { .o3-tip { display: none; } }

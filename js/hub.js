@@ -33,10 +33,10 @@
       v.querySelectorAll('.zone').forEach(b => b.classList.toggle('on', b.dataset.z === ZONE));
       houses.forEach(h => { const z = zoneOf(h.dataset.go); h.style.display = z === ZONE ? '' : 'none'; h.classList.toggle('locked', z === 'play' && !ok); });
       vil.dataset.zone = ZONE;
-      note.innerHTML = ZONE !== 'play' ? '' : ok
+      note.innerHTML = ZONE === 'learn' ? '🎋 <b>Lá tre theo điểm:</b> 10/10 được +15 lá · 8–9 điểm +8 · 6–7 điểm +3 · 5 điểm không được lá · dưới 5 điểm bị trừ 5 lá. Bài thi được gấp đôi (trừ cũng gấp đôi).' : ZONE !== 'play' ? '' : ok
         ? `🎟️ Con có <b>${p.tickets} vé</b>. Mỗi lượt chơi trò, đánh quái hay chạy vượt chướng ngại dùng 1 vé. Học 1 bài được 1 vé, đạt từ 8/10 được 2 vé. Hầm mỏ: mỗi lượt học được 3 lượt cuốc.`
         : `🔒 <b>Khu vui chơi đang khóa.</b> Học xong 1 bài hôm nay để mở nhé! <button class="btn sm" data-z="learn">📚 Đi học bài</button>`;
-      note.className = 'zone-note' + (ZONE === 'play' ? (ok ? ' ok' : ' lock') : '');
+      note.className = 'zone-note' + (ZONE === 'play' ? (ok ? ' ok' : ' lock') : ZONE === 'learn' ? ' ok' : '');
       note.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { ZONE = 'learn'; SND.tap(); show(); });
     };
     v.querySelectorAll('.zone').forEach(b => b.onclick = () => { ZONE = b.dataset.z; SND.tap(); show(); });

@@ -99,4 +99,6 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 
 ## 2026-12-15
 - [x] Đề GK/CK lớp 1–5 theo cấu trúc đề thật; bài học có đồng hồ đếm ngược (tắt được ở Góc phụ huynh).
-- [ ] Đề lớp 6–9 theo cấu trúc đề thật. Phần trò chơi kiểu Roblox: chờ user chọn hướng.
+- [ ] Đề lớp 6–9 theo cấu trúc đề thật.
+- [x] Vượt chướng ngại 3D (`js/obby3d.js`, Three.js). Luật lá tre theo điểm: dưới 5 điểm bị trừ, 10/10 được nhiều nhất.
+- [ ] Thử Vượt chướng ngại 3D trên điện thoại thật (độ mượt, nút bấm).

@@ -32,7 +32,11 @@
   giveRewards = function (p, right, total, kind) {
     const pct = right / total, out = [], A = ROUTE.args || {};
     bumpStreak(p); dayDone(p); p.day.done++;
-    const leaves = right * (kind === 'exam' ? 2 : 1); p.bamboo += leaves; out.push(`🎋 +${leaves} lá tre`);
+    if ((kind === 'lesson' || kind === 'exam') && ROUTE.name !== 'rcv') { // luật lá tre theo điểm: dưới 5 bị trừ, 10/10 được nhiều nhất
+      const [lv, why] = leafRule(pct), k = kind === 'exam' ? 2 : 1, d = lv * k;
+      if (d < 0) { const lost = Math.min(p.bamboo, -d); p.bamboo -= lost; out.push(`🥀 −${lost} lá tre (${why})`); }
+      else { p.bamboo += d; out.push(`🎋 +${d} lá tre (${why})`); }
+    } else { const leaves = right; p.bamboo += leaves; out.push(`🎋 +${leaves} lá tre`); }
     if (kind !== 'game' && kind !== 'arena') { const t = pct >= .8 ? 2 : 1; p.tickets += t; out.push(`🎟️ +${t} vé khu vui chơi`); }
     if (pct >= .8) {
       p.meals++; out.push('🍙 Gấu được ăn 1 bữa');
@@ -47,6 +51,15 @@
     done.filter(Boolean).forEach(q => out.push(`✅ Nhiệm vụ: ${q[2]}`));
     save(); return out;
   };
+  /** [số lá, lí do] theo tỉ lệ đúng; bài thi được gấp đôi */
+  function leafRule(pct) {
+    if (pct >= 1) return [15, '10/10 điểm tuyệt đối'];
+    if (pct >= .8) return [8, 'từ 8 điểm'];
+    if (pct >= .6) return [3, '6–7 điểm'];
+    if (pct >= .5) return [0, '5 điểm, chưa được lá'];
+    return [-5, 'dưới 5 điểm bị trừ'];
+  }
+  window.LEAF_RULE = leafRule;
   function newSticker(p) {
     const have = new Set(p.stickers), se = curSeason();
     const baseLeft = STICKERS.map((s, i) => i).filter(i => i < BASE_N && !have.has(i));

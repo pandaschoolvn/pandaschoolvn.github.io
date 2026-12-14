@@ -27,10 +27,10 @@
   SCREENS.obby = (v) => {
     const p = me(), o = O(p);
     v.innerHTML = `${topbar('🏃 Vượt chướng ngại')}
-      <p class="muted">Mỗi bước là một câu hỏi có <b>giờ đếm ngược</b>. Đúng kịp giờ: Gấu nhảy qua. Sai hoặc hết giờ: Gấu rơi về cờ 🚩 gần nhất và mất 1 ❤️. Hết 3 tim là phải chạy lại. Mỗi lượt chạy dùng 1 vé 🎟️ (đang có ${p.tickets} vé).</p>
+      <p class="muted">🎮 <b>Đường 3D:</b> con điều khiển Gấu chạy, nhảy qua các bục trên không (bục di chuyển, bục sụp, dung nham, bệ bật nhảy). Rơi xuống thì quay về cờ 🚩 gần nhất. Tới mỗi <b>cổng ❓</b> phải trả lời đúng câu hỏi (có giờ đếm ngược) mới mở cổng; sai hoặc hết giờ mất 1 ❤️, hết 3 tim là phải chạy lại. Mỗi lượt chạy dùng 1 vé 🎟️ (đang có ${p.tickets} vé).</p>
       <div class="ob-list">${COURSES.map(([name, ic, bg, n, sec], i) => { const ok = open(p, i), b = o.best[i] || 0;
         return `<button class="ob-c ${ok ? '' : 'lock'}" data-i="${i}" style="background:${bg}" ${ok ? '' : 'disabled'}><span class="ob-ic">${ok ? ic : '🔒'}</span>
-          <span class="ob-t"><b>${i + 1}. ${name}</b><small>${n} bước · ${sec} giây mỗi câu</small>${b ? starsHTML(b) : ok ? '<small>Chưa vượt qua</small>' : '<small>Vượt đường trước để mở</small>'}</span></button>`; }).join('')}</div>
+          <span class="ob-t"><b>${i + 1}. ${name}</b><small>${window.OBBY3D ? OBBY3D.buildCourse(i).gates.length + ' cổng câu hỏi' : n + ' bước'} · ${sec + (window.OBBY3D ? 6 : 0)} giây mỗi câu</small>${b ? starsHTML(b) : ok ? '<small>Chưa vượt qua</small>' : '<small>Vượt đường trước để mở</small>'}</span></button>`; }).join('')}</div>
       <p class="muted center">Đã chạy ${o.runs} lượt · ngã ${o.fall} lần · vượt ${Object.keys(o.best).length}/${COURSES.length} đường</p>`;
     v.querySelectorAll('.ob-c').forEach(b => b.onclick = () => {
       const i = +b.dataset.i, next = makeQ(p, i); if (!next) return toast('Lớp này chưa có câu hỏi');
