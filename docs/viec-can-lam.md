@@ -84,5 +84,12 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [ ] Thêm câu cho các kho mới (Trâu vàng ~95 câu, chính tả 60 cặp…). Dạng Violympic cho lớp 7–9 chưa có.
 - [x] Đảo Gấu (`js/island.js`): thế giới khối vuông 10 × 10, chồng 6 tầng, xem nổi 3D, xoay, đào khối, lưới phẳng; học bài nhận khối theo môn
       (tối đa 30 khối/ngày, trò chơi không cho khối), khối hiếm khi làm tốt; 11 công trình mẫu có thưởng lá tre; xem đảo anh chị em. Nút ở làng.
-- [ ] Phần thưởng tiếp theo (đã đề xuất): Gấu đổi trang phục, Hầm mỏ kiến thức, bản đồ vượt chướng ngại, huy hiệu pixel.
-      Đảo Gấu có thể thêm: đảo lớn hơn khi lên level, khối mùa lễ, chụp ảnh đảo.
+- [x] (14/12, chiều) Xong các mục vui chơi đã đề xuất:
+      Tủ đồ của Gấu (`js/wardrobe.js`): 46 món ở 6 chỗ (mũ, kính, cổ, tay cầm, bạn đồng hành, hiệu ứng), mua bằng lá tre hoặc mở theo thành tích, đồ mùa lễ;
+      Gấu mặc đồ ở mọi trang. Xưởng huy hiệu pixel 12 × 12 (màu mở theo số huy hiệu), đeo cạnh tên ở làng hoặc trên cổ Gấu.
+      Hầm mỏ kiến thức (`js/mine.js`): trả lời đúng để đập đá, khoáng sản → lá tre + khối Đảo Gấu, 12 hóa thạch kèm điều thú vị, tầng sâu dần;
+      10 lượt cuốc/ngày + 3 lượt mỗi lượt học (tối đa 40).
+      Vượt chướng ngại (`js/obby.js`): 6 đường, câu hỏi có đếm giờ, rơi về cờ, 3 tim.
+      Đảo Gấu: rộng 12/14/16 ô khi lên level 10/20/35, khối mùa lễ (Noel, Tết, Trung thu, hè) + 4 công trình mùa, nút 📸 chụp ảnh đảo (tải file PNG).
+      Phiêu lưu: tab 🏪 Cửa hàng (mua đồ vùng đã tới, lò rèn nâng cấp +5), tab 🔥 Boss tuần (mỗi ngày 1 lượt 10 câu, máu Boss cộng dồn cả tuần).
+- [ ] Vui chơi có thể thêm sau: bảng thi đua Boss tuần giữa hai bé, thêm hóa thạch / đường chướng ngại, cột bên (Hành trình) hiện cả ở trang Hầm mỏ, Tủ đồ.

@@ -28,7 +28,25 @@
   const gear = id => GEAR.find(x => x[0] === id);
   const PET_TXT = { crit10: '10% đánh chí mạng (x2)', crit20: '20% đánh chí mạng (x2)', crit25: '25% đánh chí mạng (x2)', heal4: 'Mỗi câu đúng hồi 4 máu', heal6: 'Mỗi câu đúng hồi 6 máu', def20: 'Đỡ 20% sát thương', def30: 'Đỡ 30% sát thương', all: '20% chí mạng, hồi 5 máu, đỡ 20%' };
   const petFx = id => { const g = id && gear(id); if (!g) return { crit: 0, heal: 0, def: 0 }; const k = g[4]; return k === 'all' ? { crit: .2, heal: 5, def: .2 } : { crit: /crit/.test(k) ? +k.slice(4) / 100 : 0, heal: /heal/.test(k) ? +k.slice(4) : 0, def: /def/.test(k) ? +k.slice(3) / 100 : 0 }; };
-  const gearTxt = g => g[1] === 'w' ? `+${g[4]} sức đánh` : g[1] === 'a' ? `+${g[4]} máu` : PET_TXT[g[4]];
+  /* nâng cấp vũ khí / áo giáp bằng lá tre (tối đa +5), mua đồ của vùng đã tới */
+  const UP_MAX = 5, UP_ATK = 2, UP_HP = 6;
+  const upOf = (j, id) => (j.up || {})[id] || 0;
+  const upCost = (g, n) => (30 + 20 * Math.max(0, g[5])) * (n + 1);
+  const buyCost = g => (g[1] === 'p' ? 120 : 70) + 55 * g[5];
+  const gearTxt = (g, n = 0) => g[1] === 'w' ? `+${g[4] + UP_ATK * n} sức đánh` : g[1] === 'a' ? `+${g[4] + UP_HP * n} máu` : PET_TXT[g[4]];
+  const gearName = (g, n = 0) => g[3] + (n ? ` +${n}` : '');
+
+  /* Boss tuần: mỗi tuần một Boss lớn, mỗi ngày đánh 1 lượt (10 câu), sát thương cộng dồn cả tuần */
+  const WEEK_BOSS = [['🐙', 'Bạch Tuộc Bóng Tối', 'linear-gradient(#b39ddb,#e1f5fe)'], ['🦖', 'Bạo Chúa Khủng Long', 'linear-gradient(#ffcc80,#f1f8e9)'], ['🐉', 'Hắc Long', 'linear-gradient(#9fa8da,#fce4ec)'],
+    ['🦅', 'Phượng Hoàng Lửa', 'linear-gradient(#ffab91,#fff8e1)'], ['🤖', 'Siêu Robot Z', 'linear-gradient(#b0bec5,#e3f2fd)'], ['👾', 'Quái Vương Ngân Hà', 'linear-gradient(#7986cb,#e8eaf6)'],
+    ['🦈', 'Cá Mập Bạc', 'linear-gradient(#81d4fa,#e0f7fa)'], ['🗿', 'Khổng Lồ Đá', 'linear-gradient(#bcaaa4,#efebe9)']];
+  const WB_Q = 10, WB_LEAF = 150;
+  const weekNo = () => { const d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 + 3) / 7); };
+  function wb(p) {
+    const j = J(p), w = weekNo();
+    if (!j.wk || j.wk.w !== w) { const st = stats(p), B = WEEK_BOSS[w % WEEK_BOSS.length]; j.wk = { w, hp: st.atk * 26, dmg: 0, day: '', tries: 0, won: false, ic: B[0], name: B[1], bg: B[2] }; }
+    return j.wk;
+  }
 
   /* kỹ năng: mở theo level của Hành trình; mỗi trận dùng mỗi kỹ năng 1 lần */
   const SKILLS = [
@@ -51,8 +69,8 @@
   const landsDone = p => LANDS.filter((_, L) => cleared(p, L, NS - 1)).length;
   const heroLv = p => window.HERO ? HERO.H(p).lv : 1;
   function stats(p) {
-    const j = J(p), lv = heroLv(p), w = gear(j.eq.w), a = gear(j.eq.a);
-    return { atk: 18 + Math.floor(lv / 3) + (w ? w[4] : 0), hp: 100 + lv + (a ? a[4] : 0), pet: petFx(j.eq.p), lv };
+    const j = J(p), lv = heroLv(p), w = gear(j.eq.w), a = gear(j.eq.a), up = j.up || {};
+    return { atk: 18 + Math.floor(lv / 3) + (w ? w[4] + UP_ATK * (up[w[0]] || 0) : 0), hp: 100 + lv + (a ? a[4] + UP_HP * (up[a[0]] || 0) : 0), pet: petFx(j.eq.p), lv };
   }
   const power = p => { const s = stats(p); return s.atk * 5 + s.hp; };
   function foe(L, k) {
@@ -100,7 +118,7 @@
   SCREENS.adventure = (v, A = {}) => {
     const p = me(), j = J(p), st = stats(p), tab = A.tab || 'map';
     const L = A.land != null ? A.land : Math.min(NL - 1, landsDone(p));
-    const tabs = [['map', '🗺️ Bản đồ'], ['bag', '🎒 Trang bị'], ['skill', '✨ Kỹ năng'], ['rank', '🏆 Xếp hạng']];
+    const tabs = [['map', '🗺️ Bản đồ'], ['boss', '🔥 Boss tuần'], ['bag', '🎒 Trang bị'], ['shop', '🏪 Cửa hàng'], ['skill', '✨ Kỹ năng'], ['rank', '🏆 Xếp hạng']];
     v.innerHTML = `${topbar('⚔️ Phiêu lưu của Gấu')}
       <div class="card adv-hero"><div class="ah-pic">${panda(84)}<span class="ah-gear">${gear(j.eq.w)[2]}${gear(j.eq.a)[2]}${j.eq.p ? gear(j.eq.p)[2] : ''}</span></div>
         <div class="ah-txt"><b>${esc(p.name)} · Level ${st.lv}</b><div class="ah-st"><span>⚔️ Sức đánh <b>${st.atk}</b></span><span>❤️ Máu <b>${st.hp}</b></span><span>💪 Lực chiến <b>${fmt(power(p))}</b></span></div>
@@ -111,6 +129,8 @@
     const body = $('#advBody');
     if (tab === 'map') mapView(body, p, L);
     if (tab === 'bag') bagView(body, p);
+    if (tab === 'shop') shopView(body, p);
+    if (tab === 'boss') bossView(body, p);
     if (tab === 'skill') skillView(body, p);
     if (tab === 'rank') rankView(body, p);
   };
@@ -133,12 +153,59 @@
   function bagView(el, p) {
     const j = J(p), slots = [['w', '⚔️ Vũ khí'], ['a', '🛡️ Áo giáp'], ['p', '🐾 Thú cưng']];
     el.innerHTML = slots.map(([s, name]) => `<div class="card"><h3>${name}</h3><div class="gear-grid">${GEAR.filter(g => g[1] === s && g[5] >= 0 || g[1] === s && j.bag.includes(g[0])).map(g => {
-      const have = j.bag.includes(g[0]), on = j.eq[s] === g[0];
-      return `<button class="gear ${have ? '' : 'lock'} ${on ? 'on' : ''}" data-id="${g[0]}" ${have ? '' : 'disabled'}><span>${have ? g[2] : '❔'}</span><b>${have ? g[3] : '???'}</b><small>${have ? gearTxt(g) : `Rơi ở vùng ${g[5] + 1}`}</small>${on ? '<em>Đang dùng</em>' : ''}</button>`;
-    }).join('')}</div></div>`).join('') + `<p class="muted center-col">Trang bị rơi ra khi đánh quái (Boss chắc chắn rơi đồ). Vùng càng xa, đồ càng mạnh.</p>`;
+      const have = j.bag.includes(g[0]), on = j.eq[s] === g[0], n = upOf(j, g[0]);
+      return `<button class="gear ${have ? '' : 'lock'} ${on ? 'on' : ''}" data-id="${g[0]}" ${have ? '' : 'disabled'}><span>${have ? g[2] : '❔'}</span><b>${have ? gearName(g, n) : '???'}</b><small>${have ? gearTxt(g, n) : `Rơi ở vùng ${g[5] + 1}`}</small>${on ? '<em>Đang dùng</em>' : ''}</button>`;
+    }).join('')}</div></div>`).join('') + `<p class="muted center-col">Trang bị rơi ra khi đánh quái (Boss chắc chắn rơi đồ). Vùng càng xa, đồ càng mạnh. Ghé 🏪 Cửa hàng để mua đồ hoặc nâng cấp bằng lá tre.</p>`;
     el.querySelectorAll('.gear:not(.lock)').forEach(b => b.onclick = () => {
       const g = gear(b.dataset.id); j.eq[g[1]] = j.eq[g[1]] === g[0] && g[1] === 'p' ? '' : g[0]; save(); SND.tap(); go('adventure', { tab: 'bag' });
     });
+  }
+
+  function shopView(el, p) {
+    const j = J(p), reach = Math.min(NL - 1, landsDone(p));
+    const mine = GEAR.filter(g => g[1] !== 'p' && j.bag.includes(g[0])).sort((a, b) => (j.eq[b[1]] === b[0]) - (j.eq[a[1]] === a[0]) || b[5] - a[5]);
+    const sell = GEAR.filter(g => g[5] >= 0 && g[5] <= reach && !j.bag.includes(g[0]));
+    el.innerHTML = `<div class="card"><h3>🔨 Lò rèn: nâng cấp đồ <small class="muted">🎋 ${p.bamboo}</small></h3>
+      <p class="muted">Mỗi lần nâng: vũ khí +${UP_ATK} sức đánh, áo giáp +${UP_HP} máu. Tối đa +${UP_MAX}.</p>
+      <div class="gear-grid">${mine.map(g => { const n = upOf(j, g[0]), on = j.eq[g[1]] === g[0];
+        return `<div class="gear ${on ? 'on' : ''}"><span>${g[2]}</span><b>${gearName(g, n)}</b><small>${gearTxt(g, n)}</small>${on ? '<em>Đang dùng</em>' : ''}
+          ${n < UP_MAX ? `<button class="btn sm" data-up="${g[0]}">⬆️ 🎋 ${upCost(g, n)}</button>` : '<small><b>⭐ Tối đa</b></small>'}</div>`; }).join('')}</div></div>
+      <div class="card"><h3>🏪 Cửa hàng trang bị</h3><p class="muted">Bán đồ của những vùng con đã tới (vùng 1 đến ${reach + 1}). Qua thêm vùng để cửa hàng có đồ mạnh hơn.</p>
+      <div class="gear-grid">${sell.length ? sell.map(g => `<div class="gear"><span>${g[2]}</span><b>${g[3]}</b><small>${gearTxt(g)}</small><button class="btn sm" data-buy="${g[0]}">Mua 🎋 ${buyCost(g)}</button></div>`).join('') : '<p class="muted">Con đã có hết đồ ở đây rồi!</p>'}</div></div>`;
+    el.querySelectorAll('[data-up]').forEach(b => b.onclick = () => {
+      const g = gear(b.dataset.up), n = upOf(j, g[0]), c = upCost(g, n);
+      if (p.bamboo < c) return toast(`Còn thiếu ${c - p.bamboo} lá tre. Học thêm bài nhé! 🎋`);
+      p.bamboo -= c; j.up = j.up || {}; j.up[g[0]] = n + 1; save(); SND.win(); toast(`🔨 ${gearName(g, n + 1)}!`); go('adventure', { tab: 'shop' });
+    });
+    el.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
+      const g = gear(b.dataset.buy), c = buyCost(g);
+      if (p.bamboo < c) return toast(`Còn thiếu ${c - p.bamboo} lá tre. Học thêm bài nhé! 🎋`);
+      p.bamboo -= c; j.bag.push(g[0]); const cur = gear(j.eq[g[1]]);
+      if (g[1] === 'p' ? !j.eq.p : !cur || g[4] > cur[4]) j.eq[g[1]] = g[0];
+      save(); confetti(40); SND.win(); toast(`Đã mua ${g[2]} ${g[3]}!`); go('adventure', { tab: 'shop' });
+    });
+  }
+
+  function bossView(el, p) {
+    const j = J(p), W = wb(p), left = Math.max(0, W.hp - W.dmg), today = todayStr(), can = !W.won && (W.day !== today || DB.freePlay);
+    const dow = (new Date().getDay() + 6) % 7, daysLeft = 7 - dow;
+    el.innerHTML = `<div class="card wb-card" style="background:${W.bg}"><h3>🔥 Boss tuần: ${W.name}</h3>
+      <div class="wb-boss ${W.won ? 'dead' : ''}">${W.ic}</div>
+      <div class="hp wb-hp"><i style="width:${left / W.hp * 100}%"></i></div><p class="center"><b>❤️ ${fmt(left)}/${fmt(W.hp)}</b> · đã đánh ${W.tries} lượt · còn ${daysLeft} ngày</p>
+      ${W.won ? `<p class="center"><b>🏆 Con đã hạ ${W.name}! Tuần sau sẽ có Boss mới.</b></p>`
+        : can ? `<div class="center"><button class="btn big" id="wbGo">⚔️ Đánh Boss (${WB_Q} câu)</button></div>`
+        : '<p class="center">✅ Hôm nay đánh rồi. Mai quay lại đánh tiếp nhé!</p>'}
+      </div>
+      <div class="card"><h3>📜 Luật Boss tuần</h3><ul class="rules"><li>Mỗi tuần (thứ Hai đến Chủ nhật) có một Boss rất to. Mỗi ngày đánh <b>1 lượt, ${WB_Q} câu</b>.</li>
+        <li>Câu đúng thì Boss mất máu. Máu Boss <b>không hồi lại</b>: cộng dồn sát thương cả tuần.</li>
+        <li>Hạ Boss trong tuần: <b>+${WB_LEAF} lá tre</b>, 2 khối kim cương cho Đảo Gấu và 1 huy chương Boss (mở mũ Sừng Boss ở Tủ đồ).</li>
+        <li>Nâng cấp đồ ở 🏪 Cửa hàng để đánh mạnh hơn.</li></ul>
+        <p class="muted">Đã hạ ${j.wkWins || 0} Boss tuần.</p></div>`;
+    const b = $('#wbGo'); if (b) b.onclick = () => {
+      const next = questionMaker(p.grade, Math.min(NL - 1, landsDone(p)), NS - 1); if (!next) return toast('Lớp này chưa có câu hỏi');
+      const st = stats(p);
+      go('advfight', { wb: { ic: W.ic, name: W.name, hp: W.hp, left, atk: Math.max(8, Math.round(st.hp / 6)), boss: true, hue: 0, land: { icon: '', bg: W.bg } }, next });
+    };
   }
 
   function skillView(el, p) {
@@ -167,21 +234,22 @@
     go('advfight', { L, k, next });
   }
   SCREENS.advfight = (v, A) => {
-    const p = me(), j = J(p), st = stats(p), f = foe(A.L, A.k), lv = st.lv, land = LANDS[A.L];
-    const F = { me: st.hp, foe: f.hp, right: 0, wrong: 0, used: {}, bolt: false, shield: false, q: null, lock: false, sub: {} };
+    const p = me(), j = J(p), st = stats(p), f = A.wb || foe(A.L, A.k), lv = st.lv, land = A.wb ? A.wb.land : LANDS[A.L];
+    const F = { me: st.hp, foe: A.wb ? A.wb.left : f.hp, right: 0, wrong: 0, used: {}, bolt: false, shield: false, q: null, lock: false, sub: {} };
     const skillBtns = () => SKILLS.filter(s => lv >= s[3]).map(([id, ic, name]) => `<button class="btn sm ${F.used[id] ? 'ghost' : ''} ${(id === 'bolt' && F.bolt) || (id === 'shield' && F.shield) ? 'glow' : ''}" data-sk="${id}" ${F.used[id] ? 'disabled' : ''} title="${name}">${ic} ${name}</button>`).join('');
     const bar = (n, m) => `<div class="hp"><i style="width:${Math.max(0, n / m * 100)}%"></i></div>`;
     function render() {
+      if (A.wb && F.right + F.wrong >= WB_Q) return finish();
       const q = F.q = A.next(); F.lock = false;
       if (!q) return finish();
-      v.innerHTML = `<div class="qtop"><button class="round" id="flee" aria-label="Rút lui">✕</button><div class="cnt">${land.icon} ${f.boss ? '👑 BOSS' : `Chặng ${A.k + 1}`} · ${f.name}</div></div>
+      v.innerHTML = `<div class="qtop"><button class="round" id="flee" aria-label="Rút lui">✕</button><div class="cnt">${land.icon} ${A.wb ? `🔥 BOSS TUẦN · Câu ${F.right + F.wrong + 1}/${WB_Q}` : f.boss ? '👑 BOSS' : `Chặng ${A.k + 1}`} · ${f.name}</div></div>
         <div class="arena-field adv-field" style="background:${land.bg}">
           <div class="fighter mine">${bar(F.me, st.hp)}${panda(96, 'f-me')}<b>${esc(p.name)}</b><small>❤️ ${F.me}/${st.hp}</small></div>
           <div class="vs">VS</div>
           <div class="fighter bot">${bar(F.foe, f.hp)}<span class="foe-ic f-bot ${f.boss ? 'big' : ''}" ${f.hue ? `style="filter:hue-rotate(${f.hue}deg)"` : ''}>${f.ic}</span><b>${f.name}</b><small>❤️ ${F.foe}/${f.hp}</small></div></div>
         <div class="tools adv-skills">${skillBtns()}</div>
         <div class="card">${qBody(q)}</div>${answerView(q)}`;
-      $('#flee').onclick = () => { if (confirm('Rút lui khỏi trận này?')) go('adventure', { land: A.L }); };
+      $('#flee').onclick = () => { if (A.wb) { if (confirm('Dừng lượt đánh Boss? Sát thương đã gây vẫn được tính.')) finish(); return; } if (confirm('Rút lui khỏi trận này?')) go('adventure', { land: A.L }); };
       v.querySelectorAll('.ch').forEach(b => b.onclick = () => answer(+b.dataset.i));
       v.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => skill(b.dataset.sk));
     }
@@ -225,13 +293,14 @@
         SND.no();
       }
       refresh();
-      const end = F.me <= 0 || F.foe <= 0, fb = $('#fb');
+      const end = F.me <= 0 || F.foe <= 0 || A.wb && F.right + F.wrong >= WB_Q, fb = $('#fb');
       fb.className = 'feedback show ' + (ok ? 'good' : 'bad');
       fb.innerHTML = `<div class="in"><div class="msg"><b>${msg}</b><span>${ok ? '' : `Đáp án đúng: <u>${q.ch[q.a]}</u>. `}${q.ex || ''}</span></div><button class="btn ${ok ? '' : 'red'}" id="goOn">${end ? 'Xem kết quả' : 'Đánh tiếp ⚔️'}</button></div>`;
       $('#goOn').onclick = () => { fb.className = 'feedback'; if (end) finish(); else render(); };
     }
     function finish() {
       if (F.done) return; F.done = true; $('#fb').className = 'feedback';
+      if (A.wb) return finishWeek();
       const win = F.foe <= 0 && F.me > 0, key = sid(A.L, A.k), first = !(prog(p)[key] > 0);
       const stars = win ? (F.wrong === 0 ? 3 : F.wrong <= 2 ? 2 : 1) : 0, out = [];
       if (win) {
@@ -262,6 +331,30 @@
       $('#toMap').onclick = () => go('adventure', { land: nk && win && A.k === NS - 1 ? nk[0] : A.L });
       const n = $('#nextSt'); if (n) n.onclick = () => startBattle(...nk);
       const r = $('#retry'); if (r) r.onclick = () => startBattle(A.L, A.k);
+    }
+    function finishWeek() {
+      const W = wb(p), dealt = A.wb.left - F.foe, out = [];
+      W.dmg += dealt; W.tries++; W.day = todayStr();
+      const kill = W.dmg >= W.hp && !W.won;
+      const leaf = 10 + F.right * 2; p.bamboo += leaf; out.push(`🎋 +${leaf} lá tre`);
+      if (kill) {
+        W.won = true; j.wkWins = (j.wkWins || 0) + 1; p.bamboo += WB_LEAF; out.push(`👑 Hạ Boss tuần! +${WB_LEAF} lá tre`);
+        if (window.ISLAND) { const s = ISLAND.I(p); s.inv.kc = (s.inv.kc || 0) + 2; out.push('💎 +2 khối kim cương cho Đảo Gấu'); }
+      }
+      if (window.HERO) {
+        const h = HERO.H(p); h.day.runs++; let xp = F.right * 8 + (kill ? 80 : 10); if (h.day.runs > HERO.TIRED_AFTER) xp /= 2;
+        const map = { toan: 'tt', tv: 'nt', van: 'nt', en: 'nn' }, subs = Object.entries(F.sub);
+        subs.slice(1).forEach(([s, n]) => h.st[map[s]] += n);
+        out.unshift(...HERO.gain(p, xp, subs.length ? map[subs[0][0]] : null, subs.length ? subs[0][1] : 0, n => { n.n.adv = (n.n.adv || 0) + 1; }));
+      }
+      save(); if (kill) { confetti(140); SND.win(); } else SND.ok();
+      const left = Math.max(0, W.hp - W.dmg);
+      v.innerHTML = `<div class="result adv-result"><div class="foe-ic big ${kill ? 'dead' : ''}">${f.ic}</div>
+        <h2>${kill ? `👑 Hạ gục Boss tuần ${f.name}!` : `Gây ${fmt(dealt)} sát thương cho ${f.name}!`}</h2>
+        <div class="score">Đúng <b>${F.right}</b> · Sai <b>${F.wrong}</b> · Boss còn ❤️ ${fmt(left)}/${fmt(W.hp)}</div>
+        <div class="rewards">${out.map(r => `<span class="rw">${r}</span>`).join('')}</div>
+        ${kill ? '' : '<p class="muted">Mai quay lại đánh tiếp nhé. Máu Boss không hồi lại đâu!</p>'}
+        <div class="actions"><button class="btn" data-go="adventure" data-args='{"tab":"boss"}'>🔥 Về Boss tuần</button><button class="btn ghost" data-go="home">🏡 Về làng</button></div></div>`;
     }
     render();
   };
@@ -303,5 +396,6 @@
     v.querySelector('.hero-main')?.insertAdjacentHTML('afterend', `<button class="adv-btn quest-btn" data-go="adventure">⚔️ <b>Phiêu lưu đánh quái</b><small>Bản đồ 8 vùng, Boss, trang bị, kỹ năng, bảng xếp hạng</small></button>`);
   };
 
-  window.ADVENTURE = { LANDS, GEAR, SKILLS, foe, stats, questionMaker, landGens, J };
+  if (window.HERO) HERO.BADGES.push(['wboss', '🔥', 'Săn Boss tuần', 'Hạ 1 Boss tuần', p => [J(p).wkWins || 0, 1]]);
+  window.ADVENTURE = { LANDS, GEAR, SKILLS, foe, stats, questionMaker, landGens, J, wb, landsDone, mcOnly };
 })();
