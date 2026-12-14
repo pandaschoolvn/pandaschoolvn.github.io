@@ -607,3 +607,30 @@ label.full select { width: 100%; }
 
 /* dòng bản quyền cuối trang */
 .copy { text-align: center; color: var(--mut); font-size: 13px; margin: -96px auto 0; padding: 0 16px 28px; max-width: 920px; }
+
+/* ---------- Đảo Gấu ---------- */
+.isl-intro { margin: 6px 0 10px; }
+.isl-view { padding: 6px; background: linear-gradient(#e1f5fe, #b3e5fc); overflow: hidden; }
+.isl-svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.isl-view .isl-svg polygon[data-i] { cursor: pointer; }
+.isl-view .isl-svg polygon[data-i]:hover { filter: brightness(1.15); }
+.isl-tools { display: flex; gap: 8px; justify-content: center; margin: 10px 0 4px; }
+.isl-hint { margin: 2px 0 8px; font-size: .9em; }
+.center { text-align: center; }
+.isl-inv { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.isl-blk { background: #fff; border: 3px solid #e0e0e0; border-radius: 14px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .85em; }
+.isl-blk .isl-svg { width: 38px; }
+.isl-blk.on { border-color: #26a69a; background: #e0f2f1; transform: translateY(-2px); box-shadow: 0 4px 0 #26a69a; }
+.isl-blk.rare { border-style: dashed; border-color: #ffb300; }
+.isl-blk.rare.on { border-style: solid; }
+.isl-blk small { color: #546e7a; font-weight: 800; }
+.isl-grid-box summary { cursor: pointer; font-weight: 800; }
+.isl-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 8px; }
+.isl-grid button { aspect-ratio: 1; border-radius: 6px; border: 1px solid rgba(0,0,0,.15); background: #aed581; font-weight: 800; font-size: .8em; color: #263238; text-shadow: 0 0 3px #fff; }
+.isl-bp { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 8px; }
+.isl-bpc { background: #fff; border-radius: 14px; padding: 8px; box-shadow: var(--sh); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.isl-bpc .isl-svg { width: 90px; height: 70px; }
+.isl-bpc small { color: #607d8b; font-size: .78em; }
+.isl-bpc span { font-weight: 800; color: #00897b; font-size: .85em; }
+.isl-bpc.done { background: #e8f5e9; outline: 2px solid #66bb6a; }
+.isl-others { display: flex; flex-wrap: wrap; gap: 8px; }

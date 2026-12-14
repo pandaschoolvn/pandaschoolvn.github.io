@@ -82,4 +82,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
       "Sắp xếp câu thành đoạn văn". Kho `js/thibank.js`.
 - [x] Bài học thường: 2 câu cuối là "🔥 Câu nâng cao" cùng mạch kiến thức (Toán theo tên bài; Tiếng Việt, Tiếng Anh theo lớp). Phòng thi giữ mức sách giáo khoa.
 - [ ] Thêm câu cho các kho mới (Trâu vàng ~95 câu, chính tả 60 cặp…). Dạng Violympic cho lớp 7–9 chưa có.
-- [ ] Ý tưởng phần thưởng kiểu thế giới khối vuông / đảo xây dựng (xem đề xuất trong phiên 14/12): chờ user chọn.
+- [x] Đảo Gấu (`js/island.js`): thế giới khối vuông 10 × 10, chồng 6 tầng, xem nổi 3D, xoay, đào khối, lưới phẳng; học bài nhận khối theo môn
+      (tối đa 30 khối/ngày, trò chơi không cho khối), khối hiếm khi làm tốt; 11 công trình mẫu có thưởng lá tre; xem đảo anh chị em. Nút ở làng.
+- [ ] Phần thưởng tiếp theo (đã đề xuất): Gấu đổi trang phục, Hầm mỏ kiến thức, bản đồ vượt chướng ngại, huy hiệu pixel.
+      Đảo Gấu có thể thêm: đảo lớn hơn khi lên level, khối mùa lễ, chụp ảnh đảo.
