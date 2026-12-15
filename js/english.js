@@ -30,7 +30,7 @@ Object.assign(THEMES, {
   local: W('artisan=nghệ nhân=🧑‍🎨|handicraft=đồ thủ công=🧺|pottery=đồ gốm=🏺|craft village=làng nghề=🏘️|community helper=người phục vụ cộng đồng=🧑‍🚒|delivery person=người giao hàng=🛵|electrician=thợ điện=💡|firefighter=lính cứu hỏa=🧑‍🚒|weave=dệt=🧶|facility=cơ sở vật chất=🏢'),
   citylife: W('skyscraper=nhà chọc trời=🏙️|traffic jam=tắc đường=🚗|public transport=giao thông công cộng=🚇|urban=thuộc đô thị=🏢|metro=tàu điện ngầm=🚇|crowded=đông đúc=👥|liveable=đáng sống=😊|noise=tiếng ồn=📢|convenient=tiện lợi=👍|downtown=trung tâm thành phố=🏙️'),
   teenhealth: W('balanced diet=chế độ ăn cân bằng=🥗|stressed=căng thẳng=😫|well-being=sức khỏe toàn diện=💚|mental health=sức khỏe tinh thần=🧠|priority=ưu tiên=⭐|deadline=hạn chót=⏰|routine=thói quen hằng ngày=🔁|sleep=ngủ=😴|counsellor=người tư vấn=🧑‍⚕️|optimistic=lạc quan=😃'),
-  past: W('generation=thế hệ=👪|memory=kỉ niệm=📷|historical=thuộc lịch sử=🏛️|monument=đài tưởng niệm=🗿|ancient=cổ xưa=🏯|preserve=bảo tồn=🛡️|tradition=truyền thống=🏮|used to=đã từng=⏳|structure=công trình=🏗️|emperor=hoàng đế=👑'),
+  pastG9: W('generation=thế hệ=👪|memory=kỉ niệm=📷|historical=thuộc lịch sử=🏛️|monument=đài tưởng niệm=🗿|ancient=cổ xưa=🏯|preserve=bảo tồn=🛡️|tradition=truyền thống=🏮|used to=đã từng=⏳|structure=công trình=🏗️|emperor=hoàng đế=👑'),
   experiences: W('experience=trải nghiệm=🌟|unforgettable=khó quên=💫|embarrassing=ngượng ngùng=😳|exciting=hào hứng=🎉|explore=khám phá=🧭|volunteer=tình nguyện=🙋|abroad=ở nước ngoài=✈️|imagine=tưởng tượng=💭|scary=đáng sợ=😱|achievement=thành tựu=🏅'),
   thennow: W('tram=tàu điện=🚋|extended family=gia đình nhiều thế hệ=👨‍👩‍👧‍👦|nuclear family=gia đình hạt nhân=👪|technology=công nghệ=💻|lifestyle=lối sống=🌱|street vendor=người bán hàng rong=🛒|thatched house=nhà tranh=🛖|change=thay đổi=🔄|modern=hiện đại=🏙️|cooperative=hợp tác xã=🤝'),
   worldwonders: W('wonder=kì quan=🌟|valley=thung lũng=🏞️|canyon=hẻm núi=🏜️|glacier=sông băng=🧊|rainforest=rừng mưa nhiệt đới=🌴|landscape=phong cảnh=🖼️|breathtaking=đẹp ngoạn mục=😍|majestic=hùng vĩ=⛰️|cave=hang động=🕳️|coral reef=rạn san hô=🐠'),
@@ -46,7 +46,7 @@ EN_KEYS.unshift(
   [/greener world/i, ['greener']], [/Robots/i, ['robots']], [/Leisure time/i, ['leisure']], [/Life in the countryside/i, ['countryside']], [/Teenagers/i, ['teens']], [/Ethnic groups/i, ['ethnic']],
   [/customs and traditions/i, ['customs']], [/Lifestyles/i, ['lifestyle']], [/Environmental protection/i, ['environment']], [/Unit \d+: Shopping/i, ['shopping8']], [/Natural disasters/i, ['disasters']],
   [/Communication in the future/i, ['communication']], [/Science and technology/i, ['science']], [/other planets/i, ['planets']], [/Local community/i, ['local']], [/City life/i, ['citylife']],
-  [/Healthy living for teens/i, ['teenhealth']], [/Remembering the past/i, ['past']], [/Our experiences/i, ['experiences']], [/then and now/i, ['thennow']], [/Natural wonders of the world/i, ['worldwonders']],
+  [/Healthy living for teens/i, ['teenhealth']], [/Remembering the past/i, ['pastG9']], [/Our experiences/i, ['experiences']], [/then and now/i, ['thennow']], [/Natural wonders of the world/i, ['worldwonders']],
   [/Tourism/i, ['tourism']], [/World Englishes/i, ['englishes']], [/Planet Earth/i, ['earth']], [/Electronic devices/i, ['devices']], [/Career choices/i, ['career']],
   [/A visit to a school/i, ['school', 'subjects']], [/Food and drink/i, ['food', 'fruit']],
 );
@@ -217,6 +217,6 @@ enGenFor = function (grade, title, lessonTitle) {
 /* ngân hàng từ cho trò chơi theo lớp (thêm chủ đề lớp 6–9) */
 const _wordsForGrade = wordsForGrade;
 wordsForGrade = function (g) {
-  const k = { 6: ['newschool', 'house6', 'friend6', 'neighbour', 'wonders', 'tv', 'cities', 'greener'], 7: ['hobby', 'health7', 'community', 'music', 'traffic', 'films', 'festival', 'energy'], 8: ['leisure', 'countryside', 'teens', 'ethnic', 'environment', 'disasters', 'science', 'planets'], 9: ['local', 'citylife', 'teenhealth', 'past', 'tourism', 'earth', 'devices', 'career'] }[g];
+  const k = { 6: ['newschool', 'house6', 'friend6', 'neighbour', 'wonders', 'tv', 'cities', 'greener'], 7: ['hobby', 'health7', 'community', 'music', 'traffic', 'films', 'festival', 'energy'], 8: ['leisure', 'countryside', 'teens', 'ethnic', 'environment', 'disasters', 'science', 'planets'], 9: ['local', 'citylife', 'teenhealth', 'pastG9', 'tourism', 'earth', 'devices', 'career'] }[g];
   return k ? k.flatMap(x => THEMES[x] || []) : _wordsForGrade(g);
 };

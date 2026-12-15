@@ -32,7 +32,7 @@
   giveRewards = function (p, right, total, kind) {
     const pct = right / total, out = [], A = ROUTE.args || {};
     bumpStreak(p); dayDone(p); p.day.done++;
-    if ((kind === 'lesson' || kind === 'exam') && ROUTE.name !== 'rcv') { // luật lá tre theo điểm: dưới 5 bị trừ, 10/10 được nhiều nhất
+    if ((kind === 'lesson' || kind === 'exam') && ROUTE.name !== 'rcv') { // luật lá tre theo điểm: dưới 5 không có lá (không bị trừ), 10/10 được nhiều nhất
       const [lv, why] = leafRule(pct), k = kind === 'exam' ? 2 : 1, d = lv * k;
       if (d < 0) { const lost = Math.min(p.bamboo, -d); p.bamboo -= lost; out.push(`🥀 −${lost} lá tre (${why})`); }
       else { p.bamboo += d; out.push(`🎋 +${d} lá tre (${why})`); }
@@ -57,7 +57,7 @@
     if (pct >= .8) return [8, 'từ 8 điểm'];
     if (pct >= .6) return [3, '6–7 điểm'];
     if (pct >= .5) return [0, '5 điểm, chưa được lá'];
-    return [-5, 'dưới 5 điểm bị trừ'];
+    return [0, 'dưới 5 điểm, không được lá'];
   }
   window.LEAF_RULE = leafRule;
   function newSticker(p) {

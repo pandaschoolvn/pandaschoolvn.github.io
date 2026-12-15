@@ -82,19 +82,16 @@
       WP({ q: `Một bể nước hình hộp chữ nhật dài ${h * 2} m, rộng ${h} m, cao 1 m. Hỏi bể chứa được bao nhiêu mét khối nước?`, ans: String(h * 2 * h), unit: 'm³', ex: `${fmt(h * 2)} × ${fmt(h)} × 1 = ${fmt(h * 2 * h)} (m³)` })]); }
 
   function toan(g, term, ctx) {
-    const { gen, seen, take, toMC, toInput } = ctx, out = [];
+    const { gen, seen, take, toMC, toInput } = ctx, out = [], t = T4.indexOf(term), D = window.DETOAN;
     const S1 = 'PHẦN I. TRẮC NGHIỆM', S2 = 'PHẦN II. TỰ LUẬN';
-    take(gen, 6, seen, toMC).forEach(q => out.push(Object.assign(q, { sec: S1, ins: 'Khoanh vào chữ đặt trước câu trả lời đúng.', pt: .5 })));
-    out.push(Object.assign(dsCalc(g, term), { sec: S1, ins: 'Đúng ghi Đ, sai ghi S.', pt: 1 }));
-    const ps = []; const sn = new Set(); while (ps.length < 4) { const c = calcFor(g, term); if (!sn.has(c.s)) { sn.add(c.s); ps.push(c); } }
+    take(gen, 6, seen, q => D.ok(g, t, q) ? toMC(q) : null).forEach(q => out.push(Object.assign(q, { sec: S1, ins: 'Khoanh vào chữ đặt trước câu trả lời đúng.', pt: .5 })));
+    out.push(Object.assign(D.ds(g, t), { sec: S1, ins: 'Đúng ghi Đ, sai ghi S.', pt: 1 }));
+    const ps = [], sn = new Set(); while (ps.length < 4) { const c = D.calc(g, t); if (!sn.has(c.s)) { sn.add(c.s); ps.push(c); } }
     out.push(Object.assign(multiQ(g === 1 ? 'Tính:' : 'Đặt tính rồi tính (đặt tính ra giấy nháp, ghi kết quả vào ô):', ps), { sec: S2, ins: g === 1 ? 'Tính.' : 'Đặt tính rồi tính.', pt: 2 }));
-    if (g >= 3) out.push(Object.assign(multiQ('Tính giá trị của biểu thức:', [expr(g, term), expr(g, term)]), { sec: S2, ins: 'Tính giá trị của biểu thức.', pt: 1 }));
-    else take(gen, 2, seen, toInput).forEach(q => out.push(Object.assign(q, { sec: S2, ins: 'Số?', pt: .5 })));
-    [wordProb(g, term)].forEach(q => out.push(Object.assign(q, { sec: S2, ins: 'Giải bài toán (viết bài giải ra giấy, ghi đáp số vào ô).', pt: 2 })));
-    let m3 = []; const adv = g >= 2 && window.advTopics ? advTopics(g, 'toan').filter(t => t.mang !== 'kho' && t.mang !== 'vio') : (window.VIO ? VIO.forGrade(g, 2) : []);
-    if (adv.length) m3 = take(() => pick(adv).gen(g), 1, seen, q => q);
-    if (!m3.length) m3 = take(gen, 1, seen, toInput);
-    m3.forEach(q => out.push(Object.assign(q, { sec: S2, ins: 'Vận dụng (mức 3).', pt: 1 })));
+    if (g >= 3) { const e = D.exprs(g, t); out.push(Object.assign(multiQ(e.q, e.parts), { sec: S2, ins: e.ins, pt: 1 })); }
+    else take(gen, 2, seen, q => D.ok(g, t, q) ? toInput(q) : null).forEach(q => out.push(Object.assign(q, { sec: S2, ins: 'Số?', pt: .5 })));
+    out.push(Object.assign(D.word(g, t), { sec: S2, ins: 'Giải bài toán (viết bài giải ra giấy, ghi đáp số vào ô).', pt: 2 }));
+    out.push(Object.assign(D.hard(g, t), { sec: S2, ins: 'Vận dụng (mức 3).', pt: 1 }));
     return { qs: out, minutes: 40 };
   }
 
@@ -117,6 +114,16 @@
   function TLVx(g) { return g === 4
     ? [['Viết bài văn kể lại một câu chuyện em đã đọc hoặc đã nghe.', 'Viết bài văn miêu tả một con vật em yêu thích.', 'Viết đoạn văn nêu ý kiến của em về một câu chuyện đã đọc.', 'Viết đoạn văn tưởng tượng dựa vào một câu chuyện em đã đọc.'], ['Viết bài văn miêu tả một cây hoa hoặc cây ăn quả em yêu thích.', 'Viết bài văn miêu tả một con vật nuôi trong nhà.', 'Viết đoạn văn nêu tình cảm, cảm xúc về một nhân vật trong truyện.', 'Viết bài văn miêu tả cây bóng mát ở trường em.']]
     : [['Viết bài văn tả phong cảnh một nơi em yêu thích.', 'Viết đoạn văn thể hiện tình cảm, cảm xúc về một câu chuyện em đã đọc, đã nghe.', 'Viết bài văn tả ngôi trường của em.', 'Viết bài văn tả một người thân trong gia đình em.'], ['Viết bài văn tả một người em yêu quý.', 'Viết đoạn văn nêu ý kiến tán thành hoặc phản đối một hiện tượng trong đời sống.', 'Viết bài văn tả một cảnh đẹp của quê hương, đất nước.', 'Viết đoạn văn giới thiệu một nhân vật trong cuốn sách em đã đọc.']]; }
+  /* đề tập làm văn lớp 3, 5 theo đúng bài Viết của sách KNTT trong từng kì */
+  const TLVT = {
+    3: { gk1: ['Viết đoạn văn kể lại một hoạt động em đã cùng làm với người thân trong gia đình.', 'Viết đoạn văn về cách làm một món ăn.', 'Viết đoạn văn nêu cảm nghĩ về một người bạn.', 'Viết đoạn văn nêu tình cảm, cảm xúc với người mà em yêu quý.', 'Viết đoạn văn giới thiệu về bản thân.', 'Viết đơn xin phép nghỉ học (hoặc viết thông báo về một buổi sinh hoạt của lớp).'],
+      ck1: ['Viết đoạn văn tả một đồ vật trong nhà hoặc ở lớp.', 'Viết đoạn văn tả ngôi nhà của em.', 'Viết đoạn văn thể hiện tình cảm của em với người thân.', 'Viết đoạn văn tả đồ vật em yêu thích.', 'Viết 3–4 câu nêu lí do em thích hoặc không thích một câu chuyện đã nghe, đã đọc.', 'Viết thư cho một người bạn.'],
+      gk2: ['Viết đoạn văn kể lại diễn biến một hoạt động ngoài trời.', 'Viết đoạn văn về hoạt động trồng cây.', 'Viết đoạn văn nêu tình cảm, cảm xúc của em về một cảnh vật.', 'Viết đoạn văn nêu lí do em thích hoặc không thích một nhân vật trong câu chuyện đã nghe, đã đọc.', 'Viết đoạn văn giới thiệu ước mơ của em.'],
+      ck2: ['Viết đoạn văn nêu tình cảm, cảm xúc của em với quê hương.', 'Viết đoạn văn nêu cảm xúc của em về một cảnh đẹp của quê hương, đất nước.', 'Viết đoạn văn về nhân vật yêu thích trong câu chuyện em đã nghe, đã đọc.', 'Viết một bản tin ngắn về một hoạt động của lớp em.', 'Viết đoạn văn kể lại một việc làm góp phần bảo vệ môi trường.', 'Viết đoạn văn tả bức tranh về Trái Đất.'] },
+    5: { gk1: ['Viết bài văn kể chuyện sáng tạo: kể lại một câu chuyện đã đọc, thêm chi tiết hoặc thay đổi phần kết.', 'Viết báo cáo công việc (ví dụ: báo cáo kết quả hoạt động của tổ, của lớp).', 'Viết bài văn tả phong cảnh một nơi em yêu thích.'],
+      ck1: ['Viết bài văn tả phong cảnh một nơi em yêu thích.', 'Viết đoạn văn giới thiệu nhân vật trong một cuốn sách em đã đọc.', 'Viết đoạn văn thể hiện tình cảm, cảm xúc về một câu chuyện em đã đọc, đã nghe.', 'Viết đoạn văn thể hiện tình cảm, cảm xúc về một bài thơ.', 'Viết đoạn văn giới thiệu nhân vật trong một bộ phim hoạt hình.'],
+      gk2: ['Viết bài văn tả một người em yêu quý.', 'Viết đoạn văn thể hiện tình cảm, cảm xúc về một sự việc.', 'Viết chương trình hoạt động (ví dụ: chương trình hoạt động của lớp, của chi đội).'],
+      ck2: ['Viết đoạn văn nêu ý kiến tán thành một sự việc, hiện tượng trong đời sống.', 'Viết đoạn văn nêu ý kiến phản đối một sự việc, hiện tượng trong đời sống.', 'Viết bài văn tả phong cảnh một nơi em yêu thích.', 'Viết bài văn tả một người em yêu quý.'] } };
   const CT_LEN = { 1: 30, 2: 50, 3: 65, 4: 85, 5: 100 };
   function cutWords(t, n) { const ss = plain(t).match(/[^.!?…]+[.!?…]+["”]?/g) || [plain(t)]; let out = [], w = 0; for (const s of ss) { out.push(s.trim()); w += s.trim().split(/\s+/).length; if (w >= n) break; } return out; }
   const sayBtns = sents => `<div class="dict">${sents.map((s, i) => `<button class="say sm" data-say="${esc(s)}" data-lang="vi-VN">🔊 Câu ${i + 1}</button>`).join('')}</div>`;
@@ -162,7 +169,7 @@
     take(gen, 4, seen, q => q.pass ? null : q).forEach(q => out.push(Object.assign(q, { sec: SL, ins: 'Làm bài tập luyện từ và câu.', pt: 1 })));
     // B. Viết
     if (g <= 3) { const ss = cutWords(P3.t, CT_LEN[g]); paper.push({ name: 'Chính tả – nghe viết', max: 4, html: `Bố mẹ đọc (hoặc bấm nút cho máy đọc) từng câu cho con viết vào giấy:<div class="passage">${ss.join(' ')}</div>${sayBtns(ss)}` }); }
-    paper.push({ name: g <= 3 ? 'Viết đoạn văn' : 'Tập làm văn', max: g <= 3 ? 6 : 10, html: pick(TLV2[g][hk]) });
+    paper.push({ name: g <= 3 ? 'Viết đoạn văn' : 'Tập làm văn', max: g <= 3 ? 6 : 10, html: pick((TLVT[g] && TLVT[g][term]) || TLV2[g][hk]) });
     return { qs: out, paper, minutes: 35, half: true };
   }
 
@@ -170,6 +177,8 @@
   function enThemes(g, term) {
     const [a, b] = DETHI.cuts(g, 'en')[term], th = new Set();
     topicsOf(g, 'en').slice(a, b).forEach(T => [T.t, ...T.l].forEach(t => { const h = EN_KEYS.find(([re]) => re.test(t)); if (h) h[1].forEach(x => THEMES[x] && th.add(x)); }));
+    if (g <= 3) ['country', 'places'].forEach(x => th.delete(x)); // Quốc tịch, địa chỉ chưa học ở lớp 3
+    if (g >= 4 && th.size > 2) ['greet', 'numbers', 'colour', 'body', 'things', 'instr'].forEach(x => th.delete(x));
     if (!th.size) (g <= 2 ? ['colour', 'fruit', 'pets', 'numbers'] : ['things', 'family', 'colour']).forEach(x => th.add(x));
     return [...th];
   }
@@ -179,31 +188,40 @@
     const okEmo = w => w[2] && !/[\u{1F1E6}-\u{1F1FF}]|\u20E3|[⬆⬇⬅➡🔙🔜]/u.test(w[2]);
     let words = th.flatMap(x => THEMES[x]).filter(okEmo); if (words.length < 8) words = words.concat(wordsForGrade(g).filter(okEmo));
     let nouns = th.filter(x => NOUN.includes(x)).flatMap(x => THEMES[x]).filter(okEmo); if (nouns.length < 6) nouns = nouns.concat((g <= 2 ? ['fruit', 'pets', 'toys', 'body'] : g === 3 ? ['things', 'family', 'pets', 'toys'] : ['jobs', 'transport', 'clothes', 'food']).flatMap(x => THEMES[x]).filter(okEmo));
-    nouns = [...new Map(nouns.map(w => [w[0], w])).values()]; words = [...new Map(words.map(w => [w[0], w])).values()];
-    const sents = th.flatMap(x => SENT[x] || []).filter(x => !/=/.test(x[0])); const allS = sents.length >= 3 ? sents : Object.values(SENT).flat().filter(x => !/=/.test(x[0]));
+    nouns = [...new Map(nouns.map(w => [w[0], w])).values()];
+    const MW = ['school bag', 'pencil case', 'living room', 'teddy bear', 'police officer', 'art room', 'computer room', 'music room', 'post office', 'bus stop', 'traffic light', 'table tennis'];
+    const NOPIC = ['head', 'face', 'hair', 'yard', 'gate', 'house', 'desk', 'eraser', 'countryside', 'chicken', 'rice', 'bread', 'milk', 'water', 'juice', 'meat', 'fish', 'name', 'friend', 'family', 'address', 'underground', 'camp'];
+    // danh từ đếm được, số ít, có hình đúng nghĩa: dùng được với “This is a/an …”
+    const picN = w => { const e = w[0]; return !NOPIC.includes(e) && !/ing$/.test(e) && (/^[A-Za-z-]+$/.test(e) ? !/[^su]s$/.test(e) : MW.includes(e)); };
+    const nounsP = nouns.filter(picN).length >= 6 ? nouns.filter(picN) : nouns.concat((g <= 2 ? ['fruit', 'pets', 'toys', 'body'] : g === 3 ? ['things', 'family', 'pets', 'toys', 'zoo'] : ['jobs', 'transport', 'house', 'food']).flatMap(k => THEMES[k]).filter(okEmo)).filter(picN);
+    const art = e => /^(hour|honest)/i.test(e) || (/^[aeiou]/i.test(e) && !/^(uni|use|eu|one)/i.test(e)) ? 'an' : 'a';
+    words = [...new Map(words.map(w => [w[0], w])).values()];
+    const sents = th.flatMap(x => SENT[x] || []).filter(x => !/=/.test(x[0])); const wide = () => enThemes(g, term.endsWith('1') ? 'ck1' : 'ck2').flatMap(x => SENT[x] || []).filter(x => !/=/.test(x[0]));
+    const allS = sents.length >= 8 ? sents : [...new Set(sents.concat(wide()))];
     const uniq = (mk, n) => { const r = []; let k = 0; while (r.length < n && k++ < n * 30) { const q = mk(); const key = q && q.q + (q.say || '') + (q.full || ''); if (q && !seen.has(key)) { seen.add(key); r.push(q); } } return r; };
+    const usedS = new Set(), nextS = (pool = allS, ok = () => true) => { let x; for (let i = 0; i < 40; i++) { x = pick(pool); if (!usedS.has(x[0]) && ok(x)) break; } usedS.add(x[0]); return x; }; // tránh lặp câu giữa các phần
     const otherW = (w, f = x => x[0], L = words) => sample([...new Map(L.filter(x => x[0] !== w[0] && f(x) !== f(w)).map(x => [f(x), x])).values()], 3).map(f);
     const P = g <= 2 ? .5 : .25;
     const add = (list, sec, ins, pt) => list.forEach(q => out.push(Object.assign(q, { sec, ins, pt })));
     const nL = g <= 2 ? 4 : 4;
     // LISTENING
-    add(uniq(() => { const w = pick(nouns); return Object.assign(Q('🎧 Listen and tick the correct picture.', `<span class="big-emo">${w[2]}</span>`, otherW(w, x => x[2], nouns).map(e => `<span class="big-emo">${e}</span>`), `${w[0]} ${w[2]}`), { say: w[0], lang: 'en-US' }); }, nL), 'LISTENING', 'Listen and tick ✓. (Bấm 🔊 Nghe)', P);
+    add(uniq(() => { const w = pick(nounsP); return Object.assign(Q('🎧 Listen and tick the correct picture.', `<span class="big-emo">${w[2]}</span>`, otherW(w, x => x[2], nounsP).map(e => `<span class="big-emo">${e}</span>`), `${w[0]} ${w[2]}`), { say: w[0], lang: 'en-US' }); }, nL), 'LISTENING', 'Listen and tick ✓. (Bấm 🔊 Nghe)', P);
     add(uniq(() => { const w = pick(words); return Object.assign(Q('🎧 Listen and circle the word you hear.', w[0], otherW(w), `${w[0]} = ${w[1]}`), { say: w[0], lang: 'en-US' }); }, nL), 'LISTENING', 'Listen and circle.', P);
     if (g >= 3) {
-      add(uniq(() => { const [q, c, w] = pick(allS); if (/___/.test(q)) return null; return Object.assign(Q('🎧 Listen to the question and choose the correct answer.', c, w, `${q} – ${c}`), { say: q.replace(/\(.*?\)/g, ''), lang: 'en-US' }); }, 4), 'LISTENING', 'Listen and choose the answer.', P);
-      if (g === 3) add(uniq(() => { const [q, c, w] = pick(allS); if (/___/.test(q) || c.split(' ').length < 2) return null; return Object.assign(Q('🎧 Listen and choose the sentence you hear.', c, w, c), { say: c, lang: 'en-US' }); }, 4), 'LISTENING', 'Listen and choose.', P);
+      add(uniq(() => { const [q, c, w] = nextS(allS, x => !/___/.test(x[0])); if (/___/.test(q)) return null; return Object.assign(Q('🎧 Listen to the question and choose the correct answer.', c, w, `${q} – ${c}`), { say: q.replace(/\(.*?\)/g, ''), lang: 'en-US' }); }, 4), 'LISTENING', 'Listen and choose the answer.', P);
+      if (g === 3) add(uniq(() => { const [q, c, w] = nextS(allS, x => !/___/.test(x[0]) && x[1].split(' ').length > 1); if (/___/.test(q) || c.split(' ').length < 2) return null; return Object.assign(Q('🎧 Listen and choose the sentence you hear.', c, w, c), { say: c, lang: 'en-US' }); }, 4), 'LISTENING', 'Listen and choose.', P);
     }
     // READING
-    add(uniq(() => { const w = pick(nouns), ok = Math.random() < .5, o = ok ? w : pick(nouns.filter(x => x[0] !== w[0] && x[2] !== w[2])); return Q(`<span class="big-emo">${w[2]}</span><br>Look and read: “This is ${/^[aeiou]/i.test(o[0]) ? 'an' : 'a'} ${o[0]}.”`, ok ? '✓ (đúng)' : '✗ (sai)', [ok ? '✗ (sai)' : '✓ (đúng)'], `${w[2]} = ${w[0]}`); }, 4), 'READING', 'Look, read and tick ✓ or cross ✗.', P);
-    add(uniq(() => { const [q, c, w] = pick(allS); return /___/.test(q) ? Q(`Read and complete: ${q}`, c, w, `${q.replace('___', c)}`) : Q(`Read and choose the correct answer:<br><b>${q}</b>`, c, w, `${q} – ${c}`); }, 4), 'READING', 'Read and choose the correct answer.', P);
+    add(uniq(() => { const w = pick(nounsP), ok = Math.random() < .5, o = ok ? w : pick(nounsP.filter(x => x[0] !== w[0] && x[2] !== w[2])); return Q(`<span class="big-emo">${w[2]}</span><br>Look and read: “This is ${art(o[0])} ${o[0]}.”`, ok ? '✓ (đúng)' : '✗ (sai)', [ok ? '✗ (sai)' : '✓ (đúng)'], `${w[2]} = ${w[0]}`); }, 4), 'READING', 'Look, read and tick ✓ or cross ✗.', P);
+    add(uniq(() => { const [q, c, w] = nextS(); return /___/.test(q) ? Q(`Read and complete: ${q}`, c, w, `${q.replace('___', c)}`) : Q(`Read and choose the correct answer:<br><b>${q}</b>`, c, w, `${q} – ${c}`); }, 4), 'READING', 'Read and choose the correct answer.', P);
     if (g >= 4) { let rd = take(gen, 4, seen, q => q.pass ? q : null); if (rd.length < 2) rd = take(gen, 4, seen); add(rd, 'READING', 'Read the passage and choose the correct answer.', P); }
     // WRITING
-    add(uniq(() => { const w = pick(nouns.filter(x => /^[a-z]{3,9}$/i.test(x[0]))); if (!w) return null; const s = w[0].toLowerCase(), i = ri(0, s.length - 1), L = 'aeioubcdfghklmnprstw'.split('').filter(l => l !== s[i]); return Q(`<span class="big-emo">${w[2]}</span><br>Look and write the missing letter: <b>${s.slice(0, i)}_${s.slice(i + 1)}</b>`, s[i], sample(L, 3), s); }, 4), 'WRITING', 'Look and write.', .25);
+    add(uniq(() => { const w = pick(nounsP.filter(x => /^[a-z]{3,9}$/i.test(x[0]))); if (!w) return null; const s = w[0].toLowerCase(), i = ri(0, s.length - 1), L = 'aeioubcdfghklmnprstw'.split('').filter(l => l !== s[i]); return Q(`<span class="big-emo">${w[2]}</span><br>Look and write the missing letter: <b>${s.slice(0, i)}_${s.slice(i + 1)}</b>`, s[i], sample(L, 3), s); }, 4), 'WRITING', 'Look and write.', .25);
     if (g >= 3) {
       const toSen = ([q, c]) => /___/.test(q) ? q.replace(/\(.*?\)/, '').replace('___', c).replace(/\s+/g, ' ').trim() : c;
       const okS = x => { const n = toSen(x).split(/\s+/).length; return n >= 3 && n <= 9; };
-      let pool = allS.filter(okS); if (pool.length < 6) pool = pool.concat(Object.values(SENT).flat().filter(x => !/=|–/.test(x[0]) && okS(x)));
-      add(uniq(() => { const sen = toSen(pick(pool)), ws = sen.replace(/([.?!])$/, ' $1').split(/\s+/).filter(Boolean); return { type: 'order', q: 'Order the words to make a sentence.', tiles: shuf(ws), ans: ws.join(' '), full: sen }; }, 4), 'WRITING', 'Order the words.', .25);
+      let pool = allS.filter(okS); if (pool.length < 6) pool = [...new Set(pool.concat(wide().filter(okS)))];
+      add(uniq(() => { const sen = toSen(nextS(pool)), ws = sen.replace(/([.?!])$/, ' $1').split(/\s+/).filter(Boolean); return { type: 'order', q: 'Order the words to make a sentence.', tiles: shuf(ws), ans: ws.join(' '), full: sen }; }, 4), 'WRITING', 'Order the words.', .25);
     }
     // SPEAKING (bố mẹ chấm)
     const sp = sample(allS.filter(x => !/___/.test(x[0])), 3);
