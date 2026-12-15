@@ -102,3 +102,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [ ] Đề lớp 6–9 theo cấu trúc đề thật.
 - [x] Vượt chướng ngại 3D (`js/obby3d.js`, Three.js). Luật lá tre theo điểm: dưới 5 điểm bị trừ, 10/10 được nhiều nhất.
 - [ ] Thử Vượt chướng ngại 3D trên điện thoại thật (độ mượt, nút bấm).
+- [ ] Soát phạm vi đề GK/CK lớp 1–5 theo mục lục: bài toán lời văn, đặt tính, biểu thức mới chia theo học kì, chưa tách giữa kì / cuối kì; câu mức 3 có câu ngoài chương trình.
+- [ ] Đề Tiếng Anh: sửa câu "This is a/an …" với danh từ không đếm được, số nhiều.
+- [ ] Thang điểm đề: phần lớn tự đặt, cần thêm đề thật có ghi điểm (chưa có đề Toán 1).
+- [ ] Vượt chướng ngại 3D: chạy hết đường 4 và 6.
