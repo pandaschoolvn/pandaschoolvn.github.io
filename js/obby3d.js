@@ -302,5 +302,5 @@
       if ($('#nx')) $('#nx').onclick = () => { if (useTicket(p, 'chạy')) go('obrun', { ci: A.ci + 1, next: makeQ(p, A.ci + 1) }); };
     }
   }
-  window.OBBY3D = { buildCourse };
+  window.OBBY3D = { buildCourse, makePanda, loadThree, webgl };
 })();

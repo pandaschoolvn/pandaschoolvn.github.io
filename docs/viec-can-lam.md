@@ -106,3 +106,9 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [ ] Đề Tiếng Anh: sửa câu "This is a/an …" với danh từ không đếm được, số nhiều.
 - [ ] Thang điểm đề: phần lớn tự đặt, cần thêm đề thật có ghi điểm (chưa có đề Toán 1).
 - [ ] Vượt chướng ngại 3D: chạy hết đường 4 và 6.
+
+## 2026-12-19
+- [x] Đảo Gấu 3D (`js/island3d.js`): đi, nhảy, đặt / đào khối ngay trên đảo, ngày đêm, biển, đảo nhỏ, chụp ảnh. Chưa thử trên điện thoại thật.
+- [ ] Ý tiếp cho Đảo Gấu (đã đề xuất với user, làm theo thứ tự): dân làng (thú khối) giao nhiệm vụ có cốt truyện → đảo phụ + hang động có rương, cổng câu hỏi
+      → chế tạo (gỗ, đá, quặng từ Hầm mỏ ghép thành cuốc, thuyền, đuốc) → nông trại + thú nuôi (cây lớn khi học bài) → chơi cùng anh chị em (thăm đảo, để quà, xây chung).
+      Giữ luật: muốn chơi nhiều phải học nhiều (khối, vé, quà đều đến từ việc học).

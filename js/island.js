@@ -226,5 +226,5 @@
     const p = me(); if (!p) return; const s = I(p), total = Object.values(s.inv).reduce((a, b) => a + b, 0);
     v.querySelector('.village')?.insertAdjacentHTML('afterbegin', `<button class="house" style="--c:#26a69a" data-go="island"><span class="roof"></span><span class="ic">🏝️</span><b>Đảo Gấu</b><small>Xây bằng khối · ${total} khối trong túi</small></button>`);
   };
-  window.ISLAND = { BL, BP, I, earn, checkBP, bpFound, isoSVG, N, cubeIcon, season };
+  window.ISLAND = { BL, BP, BP_SEASON, I, earn, checkBP, bpFound, bpCols, bpNeed, isoSVG, N, cubeIcon, season, ISL_DAY, HMAX, nextSize };
 })();

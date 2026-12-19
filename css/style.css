@@ -765,3 +765,11 @@ label.full select { width: 100%; }
 .o3-fb { margin-top: 8px; } .o3-fb .good { color: #2e7d32; } .o3-fb .bad { color: #c62828; }
 @media (hover: hover) and (pointer: fine) { .o3-pad { opacity: .85; } }
 @media (pointer: coarse) { .o3-tip { display: none; } }
+
+/* Đảo Gấu 3D */
+.i3-stage { position: relative; background: #8fd3ff; cursor: grab; }
+.i3-hud { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; pointer-events: none; z-index: 2; }
+.i3-hud span { background: rgba(255,255,255,.82); border-radius: 12px; padding: 3px 10px; font-weight: 800; font-size: .9em; }
+.i3-hud span:empty { display: none; }
+.i3-tools { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
+.i3-bar { max-height: 190px; overflow-y: auto; }
