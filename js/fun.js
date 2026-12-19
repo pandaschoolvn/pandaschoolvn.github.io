@@ -21,7 +21,7 @@
 
   /* ================= NHIỆM VỤ HẰNG NGÀY ================= */
   const QUESTS = [
-    ['toan', '🔢', 'Học 1 bài Toán'], ['tv', '📖', 'Học 1 bài Tiếng Việt / Ngữ văn'], ['en', '🔤', 'Học 1 bài Tiếng Anh'],
+    ['toan', '🔢', 'Làm 1 đề kiểm tra Toán (đạt từ 5/10)'], ['tv', '📖', 'Làm 1 đề kiểm tra Tiếng Việt / Ngữ văn (đạt từ 5/10)'], ['en', '🔤', 'Làm 1 đề kiểm tra Tiếng Anh (đạt từ 5/10)'],
     ['good', '⭐', 'Đạt từ 8/10 trong một lượt'], ['big', '🏆', 'Làm 1 đề thi hoặc 1 trận Đấu trường'],
   ];
   const qday = p => { const t = todayStr(); if (!p.quest || p.quest.date !== t) p.quest = { date: t, done: {}, chest: {} }; return p.quest; };
@@ -45,7 +45,7 @@
     if (pct >= .7) { const i = newSticker(p); if (i != null) out.push(`${STICKERS[i][0]} Sticker mới: ${STICKERS[i][1]}`); }
     // nhiệm vụ
     const s = A.s === 'van' ? 'tv' : A.s, done = [];
-    if (kind === 'lesson' && A.mode === 'lesson' && ['toan', 'tv', 'en'].includes(s)) done.push(markQuest(p, s));
+    if (kind === 'exam' && pct >= .5 && ['toan', 'tv', 'en'].includes(s)) done.push(markQuest(p, s)); // 19/12 user dặn: phải là đề kiểm tra, không phải 1 bài học
     if (pct >= .8 && kind !== 'game') done.push(markQuest(p, 'good'));
     if (kind === 'exam' || kind === 'arena') done.push(markQuest(p, 'big'));
     done.filter(Boolean).forEach(q => out.push(`✅ Nhiệm vụ: ${q[2]}`));
