@@ -68,7 +68,7 @@
     if (!view && s.grew) { const g = s.grew; after(() => { confetti(); SND.win(); toast(`🏝️ Gấu lên level, đảo rộng ra ${g} × ${g} ô!`); }, 300); delete s.grew; save(); }
 
     v.innerHTML = `${topbar(view ? '🏝️ Đảo của ' + esc(p.name) : '🏝️ Đảo Gấu 3D')}
-      <div class="o3"><div class="o3-stage i3-stage" id="i3s"><div class="i3-hud"><span id="i3t">☀️ 12:00</span><span id="i3q"></span></div><div class="i3-cross" id="i3c"></div></div>
+      <div class="o3"><div class="o3-q" id="i3dlg" hidden></div><div class="o3-stage i3-stage" id="i3s"><div class="i3-hud"><span id="i3t">☀️ 12:00</span><span id="i3q"></span></div><div class="i3-cross" id="i3c"></div></div>
       <div class="i3-tools">${view ? '' : `<button class="btn sm" id="i3m">🧱 Đang đặt khối</button>`}<button class="btn sm ghost" id="i3l" aria-label="Xoay trái">↺</button><button class="btn sm ghost" id="i3r" aria-label="Xoay phải">↻</button><button class="btn sm ghost" id="i3z1">🔍＋</button><button class="btn sm ghost" id="i3z2">🔍－</button><button class="btn sm ghost" id="i3tm">🕒 Đổi giờ</button><button class="btn sm ghost" id="i3p">📸 Chụp ảnh</button><button class="btn sm ghost" id="i3f">🗺️ Bản 2D</button></div>
       ${view ? `<p class="muted center">Đang ngắm đảo của ${esc(p.name)}: đi dạo thoải mái nhưng không đặt hay đào được nhé.</p>` : `<div class="isl-inv i3-bar" id="i3bar"></div>`}
       <div class="o3-pad"><div class="o3-dir"><button data-k="up">▲</button><button data-k="left">◀</button><button data-k="down">▼</button><button data-k="right">▶</button></div><button class="o3-jump" data-k="jump">⤒<small>Nhảy</small></button></div>
@@ -105,11 +105,11 @@
     const clouds = [], cm = new T.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: .88 });
     for (let i = 0; i < 16; i++) { const c = new T.Mesh(new T.BoxGeometry(4 + Math.random() * 5, 1.2, 2.5 + Math.random() * 3), cm); c.position.set(cx0 + (Math.random() - .5) * 220, 16 + Math.random() * 12, cz0 + (Math.random() - .5) * 220); scene.add(c); clouds.push(c); }
     // đảo nhỏ trang trí
-    const deco = new T.Group(); scene.add(deco);
+    const deco = new T.Group(); scene.add(deco); const islets = [];
     [[-1, -.6, 7], [1.1, -.9, 9], [-.7, 1.2, 8], [.9, 1, 6], [0, -1.6, 10], [-1.7, .1, 9]].forEach(([dx, dz, sz], i) => {
       const d = n / 2 + 12 + i * 3, X = cx0 + dx * d, Z = cz0 + dz * d;
       const top = new T.Mesh(new T.BoxGeometry(sz, 1, sz), new T.MeshLambertMaterial({ color: i % 3 === 2 ? 0xf3dd9b : 0x7cb342 })), bot = new T.Mesh(new T.BoxGeometry(sz - 1, 2, sz - 1), new T.MeshLambertMaterial({ color: 0x8d6e63 }));
-      top.position.set(X, SEA + .1, Z); bot.position.set(X, SEA - 1.4, Z); top.receiveShadow = true; deco.add(top, bot);
+      top.position.set(X, SEA + .1, Z); bot.position.set(X, SEA - 1.4, Z); top.receiveShadow = true; deco.add(top, bot); islets.push({ x: X, z: Z, sz, top, y: SEA + .6, i });
       if (i % 3 !== 2) tree(T, deco, X, Z, SEA + .6, .9 + i % 2 * .3);
     });
     // đom đóm
@@ -139,9 +139,10 @@
     }
     rebuild();
     const colTop = (x, z) => {
-      if (x < 0 || z < 0 || x >= n || z >= n) return x >= -1 && z >= -1 && x <= n && z <= n ? 0 : -Infinity;
+      if (x < 0 || z < 0 || x >= n || z >= n) { if (x >= -1 && z >= -1 && x <= n && z <= n) return 0; for (const f of extraGround) { const h = f(x + .5, z + .5); if (h != null) return h; } return -Infinity; }
       const c = cols[z * n + x]; let h = c.length; while (h > 0 && c[h - 1] === 'nuoc') h--; return h; // nước không chặn đường
     };
+    const extraGround = []; // các móc ngoài (đảo phụ) trả về độ cao mặt đất hoặc null
     const groundAt = (x, z) => Math.max(colTop(Math.floor(x - R), Math.floor(z - R)), colTop(Math.floor(x + R), Math.floor(z - R)), colTop(Math.floor(x - R), Math.floor(z + R)), colTop(Math.floor(x + R), Math.floor(z + R)));
     const inWater = () => { const x = Math.floor(pos.x), z = Math.floor(pos.z); if (x < 0 || z < 0 || x >= n || z >= n) return false; const c = cols[z * n + x]; return c.length > 0 && c[c.length - 1] === 'nuoc'; };
 
@@ -208,7 +209,12 @@
       return null;
     }
     const sel = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1.02, 1.02, 1.02)), new T.LineBasicMaterial({ color: 0xffffff })); sel.visible = false; scene.add(sel);
+    const interact = [], frames = [];
     const point = (ev, right) => {
+      if (interact.length && !right) { const r0 = ren.domElement.getBoundingClientRect(); ndc.set((ev.clientX - r0.left) / r0.width * 2 - 1, -((ev.clientY - r0.top) / r0.height) * 2 + 1); ray.setFromCamera(ndc, cam); ray.far = 60;
+        const ih = ray.intersectObjects(interact.map(i => i.obj), true)[0];
+        if (ih) { let o = ih.object; while (o && !o.userData.ix) o = o.parent; const it = o && o.userData.ix; const bh = aim(ev);
+          if (it && (!bh || bh.distance > ih.distance)) { if (Math.hypot(ih.point.x - pos.x, ih.point.z - pos.z) > it.reach) return toast('Xa quá! Đi lại gần rồi bấm nhé 🚶'); return it.tap(); } } }
       const h = aim(ev);
       if (!h) { if (ev.pointerType !== 'mouse') toast('Xa quá! Đi lại gần rồi bấm nhé 🚶'); return; }
       act(h, right || S.dig);
@@ -262,7 +268,8 @@
     function step(dt) {
       S.t += dt; S.tod = (S.tod + dt * 24 / DAY_SECS) % 24;
       const wet = inWater(), sy = Math.sin(S.yaw), cy = Math.cos(S.yaw);
-      const f = K.up - K.down, r = K.right - K.left, dx = -sy * f + cy * r, dz = -cy * f - sy * r, len = Math.hypot(dx, dz) || 1, sp = SPEED * (wet ? .55 : 1);
+      if (S.paused) { K.jump = 0; jumpBuf = 0; }
+      const f = S.paused ? 0 : K.up - K.down, r = S.paused ? 0 : K.right - K.left, dx = -sy * f + cy * r, dz = -cy * f - sy * r, len = Math.hypot(dx, dz) || 1, sp = SPEED * (wet ? .55 : 1);
       const vx = dx / len * sp * (f || r ? 1 : 0), vz = dz / len * sp * (f || r ? 1 : 0);
       let q = pos.x + vx * dt; if (groundAt(q, pos.z) <= pos.y + .02) pos.x = q;
       q = pos.z + vz * dt; if (groundAt(pos.x, q) <= pos.y + .02) pos.z = q;
@@ -305,9 +312,14 @@
       wt.offset.x = S.t * .004; wt.offset.y = S.t * .002;
       clouds.forEach(c => { c.position.x += dt * .8; if (c.position.x > cx0 + 120) c.position.x = cx0 - 120; });
       for (let i = debris.length - 1; i >= 0; i--) { const o = debris[i]; o.life -= dt; o.vy -= 14 * dt; o.m.position.x += o.vx * dt; o.m.position.y += o.vy * dt; o.m.position.z += o.vz * dt; if (o.life <= 0) { scene.remove(o.m); o.m.geometry.dispose(); o.m.material.dispose(); debris.splice(i, 1); } }
+      frames.forEach(fn => fn(dt));
       const hh = Math.floor(S.tod), mm = Math.floor((S.tod - hh) * 60 / 10) * 10, lab = `${dayK > .6 ? '☀️' : dayK > .2 ? '🌇' : '🌙'} ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
       if (lab !== S.lab) { S.lab = lab; $('#i3t').textContent = lab; }
     }
+    const ctx = { T, scene, S, pos, p, p0, s, view, v, stage, cam, K, n, islets, SEA, extraGround, interact, frames, bar, bpList, groundAt, cols,
+      pause: b => { S.paused = b; if (b) { Object.keys(K).forEach(k => K[k] = 0); v.querySelectorAll('.o3-pad .on').forEach(x => x.classList.remove('on')); } },
+      teleport: (x, y, z) => { pos.x = x; pos.y = y + .05; pos.z = z; vel.y = 0; }, tools: v.querySelector('.i3-tools'), dlg: v.querySelector('#i3dlg') };
+    (window.ISL3X || []).forEach(f => { try { f(ctx); } catch (e) { console.warn(e); } });
     raf = requestAnimationFrame(frame);
     window.ISL3 = { dbg: { ren, scene, cam, pos, vel, K, S, cols, step, rebuild, act, aim, groundAt }, state: () => ({ pos: { ...pos }, ground, tod: S.tod }) };
     function cleanup() {

@@ -773,3 +773,10 @@ label.full select { width: 100%; }
 .i3-hud span:empty { display: none; }
 .i3-tools { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
 .i3-bar { max-height: 190px; overflow-y: auto; }
+.play-need { list-style: none; padding: 0; margin: 8px 0; text-align: left; display: inline-block; }
+.play-need li { padding: 3px 0; } .play-need li.ok { color: #2e7d32; font-weight: 700; }
+.i3-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.i3d-body h3 { margin: 0 0 6px; } .i3d-req { background: #fff8e1; border-radius: 12px; padding: 6px 10px; }
+.i3-rec { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; align-items: center; padding: 6px 8px; border-radius: 12px; background: #f5f5f5; margin: 4px 0; }
+.i3-rec.can { background: #e8f5e9; } .i3-rec small { grid-column: 1; } .i3-rec button { grid-row: 1 / span 2; grid-column: 2; }
+.i3-steps { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; } .i3-steps span { background: #eee; border-radius: 10px; padding: 2px 8px; } .i3-steps .cur { background: #ffe082; } .i3-steps .ok { background: #c8e6c9; }
