@@ -791,3 +791,4 @@ label.full select { width: 100%; }
 .ch.dap::before { content: '🦗'; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 26px; animation: ltPop 1.4s ease-in-out infinite; }
 .ch.dap.hit::before { content: '💥'; animation: none; } .ch.dap.miss::before { content: '😵'; animation: none; }
 @keyframes ltPop { 0%,100% { transform: translateY(-40%); } 50% { transform: translateY(-65%); } }
+.play-need ul { list-style: none; padding-left: 18px; font-weight: 400; color: #555; font-size: .92em; } .play-need ul li { font-weight: 400; }
