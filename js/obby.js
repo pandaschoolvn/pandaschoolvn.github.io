@@ -12,6 +12,8 @@
     ['Núi lửa phun', '🌋', 'linear-gradient(#ffab91,#ffe0b2)', 14, 18, ['🔥', '🌋', '🪨', '💨']],
     ['Sông băng trơn', '🧊', 'linear-gradient(#e1f5fe,#b3e5fc)', 14, 16, ['🧊', '❄️', '⛄', '🐧']],
     ['Cầu vồng trên mây', '🌈', 'linear-gradient(#f8bbd0,#e1bee7,#bbdefb)', 16, 14, ['☁️', '⚡', '🌪️', '🦅']],
+    ['Đảo bay đêm sao', '🌌', 'linear-gradient(#5c6bc0,#b39ddb,#fff9c4)', 18, 13, ['⭐', '🌙', '🛸', '☄️']],
+    ['Lâu đài rồng lửa', '🏰', 'linear-gradient(#ffcc80,#ef9a9a,#b0bec5)', 20, 12, ['🐉', '🔥', '🏰', '🗡️']],
   ];
   const CP = 4, HEARTS = 3;
   const O = p => { if (!p.obby) p.obby = { best: {}, runs: 0, fall: 0 }; return p.obby; };

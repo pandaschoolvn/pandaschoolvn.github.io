@@ -33,6 +33,7 @@
     [5, 'Cáo chết ba năm quay đầu về …', 'núi', 't'], [5, 'Chim có tổ, người có …', 'tông', 't'], [5, 'Thất bại là mẹ của thành …', 'công', 't'], [5, 'Một chữ cũng là thầy, nửa chữ cũng là …', 'thầy', 't'],
     [5, 'Ăn vóc học …', 'hay', 't'], [5, 'Dĩ hòa vi …', 'quý', 't'], [5, 'Tôn sư trọng …', 'đạo', 't'], [5, 'Có làm thì mới có …', 'ăn', 't'], [5, 'Nói lời phải giữ lấy …', 'lời', 't'],
   ];
+  if (window.KHO) TRAU.push(...KHO.TRAU);
   const strip = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC').toLowerCase().trim();
   function trauStage(g) {
     const L = TRAU.filter(x => x[0] <= g), pref = L.filter(x => x[0] >= g - 1);
@@ -50,6 +51,7 @@
     rì rào=gì rào|vẽ tranh=vẻ tranh|mãi mãi=mải mãi|kĩ lưỡng=kỉ lưỡng|dỗ dành=dổ dành|bão táp=bảo táp|ngẫm nghĩ=ngẩm nghĩ|khuyên bảo=khiên bảo|loay hoay=loai hoai|quả xoài=quả xài|
     ngoan ngoãn=ngoan ngoản|tiến bộ=tiếng bộ|mênh mông=mêng mông|bâng khuâng=bân khuâng|ngoằn ngoèo=ngoằn ngèo|cái kéo=cái céo|con kiến=con ciến|gọn gàng=gọn ghàng|nghề nghiệp=nghề ngiệp|
     trái đất=chái đất|xum xuê=sum suê|lung linh=nung ninh|nặng nề=lặng nề|chú ý=trú ý|giúp đỡ=dúp đỡ|xôn xao=sôn sao|nghênh ngang=ngênh ngang|kiên nhẫn=kiên nhẩn|sừng sững=xừng xững`);
+  if (window.KHO && KHO.rows.CT) CT.push(...rows(KHO.rows.CT));
   function ctQ(g) {
     const [r, w] = pick(CT), others = sample(CT.filter(x => x[0] !== r), 3).map(x => x[0]);
     if (Math.random() < .6) return Q('Từ nào viết <b>sai</b> chính tả?', w, others, `Viết đúng là “${r}”.`);

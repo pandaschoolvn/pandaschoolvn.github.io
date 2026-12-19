@@ -1,5 +1,5 @@
 /* PandaSchool – ĐẢO GẤU 3D: PHIÊU LƯU. Gắn vào island3d.js qua móc ISL3X (mỗi lần mở đảo gọi một lần).
-   · Dân làng (thỏ, cáo, rùa) giao 9 nhiệm vụ nối tiếp thành một câu chuyện: xây công trình, đưa khối, trả lời câu đố, mở rương, thu hoạch.
+   · Dân làng (thỏ, cáo, rùa) giao 19 nhiệm vụ nối tiếp (2 chương) thành một câu chuyện: xây công trình, đưa khối, trả lời câu đố, mở rương, thu hoạch.
    · Đi thuyền tới 3 đảo phụ (rừng, tuyết, lửa); mỗi đảo có rương khóa, mở bằng câu hỏi, mỗi ngày 1 lần.
    · Xưởng chế tạo: đổi khối này thành khối khác (cát → kính, đá → gạch…).
    · Vườn tre: trồng cây, mỗi ngày có học bài thì cây lớn thêm một bậc, đủ 3 bậc thì thu hoạch.
@@ -14,7 +14,7 @@
   const nm = b => (BL[b] || [b])[0];
   const needTxt = o => Object.entries(o).map(([b, k]) => `${nm(b)} × ${k}`).join(', ');
 
-  /* ====== 9 nhiệm vụ nối tiếp: [dân làng, lời thoại, loại, tham số, thưởng {lá, khối}] ====== */
+  /* ====== 19 nhiệm vụ nối tiếp: [dân làng, lời thoại, loại, tham số, thưởng {lá, khối}] ====== */
   const VIL = { tho: ['🐰', 'Thỏ Bông', 0xf8bbd0, 0xffffff], cao: ['🦊', 'Cáo Lửa', 0xff8f00, 0xffe0b2], rua: ['🐢', 'Cụ Rùa', 0x66bb6a, 0xc5e1a5] };
   const STORY = [
     ['tho', 'Chào Gấu! Đảo mình còn trống trải quá. Gấu xây giúp tớ một Vườn hoa nhé? Cần 4 ô hoa xếp thành hình vuông.', 'bp', { id: 'vuonhoa' }, { leaf: 20, inv: { hoa: 2 } }],
@@ -25,7 +25,18 @@
     ['rua', 'Nghe nói trên Đảo Rừng có chiếc rương cổ. Gấu đi thuyền ⛵ tới đó, mở rương giúp ta nhé!', 'chest', { idx: 0 }, { leaf: 40, inv: { kc: 1 } }],
     ['tho', 'Gấu ơi, tớ chưa có nhà! Xây cho tớ một Nhà gỗ nhỏ nhé?', 'bp', { id: 'nha' }, { leaf: 50, inv: { qua: 0, hoa: 3 } }],
     ['cao', 'Dân làng cần ăn nhiều rau tre! Gấu trồng và thu hoạch 3 cây ở Vườn tre (ô đất phía bắc đảo) giúp tớ.', 'harv', { n: 3 }, { leaf: 40, inv: { vang: 2 } }],
-    ['rua', 'Cuối cùng, hãy dựng Tháp vàng kim cương để cả làng cùng tự hào. Gấu là Trưởng đảo của chúng ta!', 'bp', { id: 'thapvang' }, { leaf: 100, inv: { kc: 2 } }],
+    ['rua', 'Giờ thì hãy dựng Tháp vàng kim cương để cả làng cùng tự hào. Gấu sắp thành Trưởng đảo của chúng ta rồi!', 'bp', { id: 'thapvang' }, { leaf: 100, inv: { kc: 2 } }],
+    /* chương 2 (19/12): đảo thêm tiếng cười */
+    ['tho', 'Gấu ơi, làng mình cần một Ao cá để các bạn nhỏ ra ngắm cá! Gấu xây ao 3 × 2 ô nước giúp tớ nhé?', 'bp', { id: 'ao' }, { leaf: 40, inv: { nuoc: 2, hoa: 1 } }],
+    ['cao', 'Tớ muốn xây bức tường đá quanh vườn. Cho tớ mượn 6 khối Đá nhé, tớ sẽ gửi quà cảm ơn!', 'give', { da: 6 }, { leaf: 35, inv: { gach: 2 } }],
+    ['rua', 'Câu đố của ta lần này khó hơn đấy. Trả lời đúng 3 trong 4 câu nhé!', 'quiz', { need: 3, of: 4 }, { leaf: 45, inv: { vang: 1 } }],
+    ['tho', 'Tối đến phải có đèn cho đẹp! Gấu dựng Phố đèn lồng (ba cột gỗ, mỗi cột có đèn lồng) cho làng nhé?', 'bp', { id: 'pho' }, { leaf: 45, inv: { den: 3 } }],
+    ['cao', 'Nghe nói Đảo Tuyết có chiếc rương lạnh toát. Gấu đi thuyền ⛵ mở rương giúp tớ nhé!', 'chest', { idx: 1 }, { leaf: 45, inv: { kc: 1 } }],
+    ['rua', 'Ta nhớ quê hương nhiều tuyết. Gấu dựng một Núi tuyết nhỏ cho ta ngắm mỗi sáng nhé!', 'bp', { id: 'nuitruyet' }, { leaf: 55, inv: { tuyet: 3 } }],
+    ['cao', 'Mùa thu hoạch rồi! Gấu thu hoạch 5 cây ở Vườn tre giúp tớ nhé.', 'harv', { n: 5 }, { leaf: 50, inv: { vang: 2 } }],
+    ['tho', 'Tớ muốn làm tủ kính để khoe hoa. Gấu cho tớ 4 Kính và 2 Hoa nhé. Thiếu thì ra Xưởng chế tạo làm thêm!', 'give', { kinh: 4, hoa: 2 }, { leaf: 50, inv: { kc: 1 } }],
+    ['rua', 'Đảo Lửa còn một chiếc rương nóng hổi. Gấu đi thuyền tới mở giúp ta nhé!', 'chest', { idx: 2 }, { leaf: 55, inv: { kc: 1 } }],
+    ['tho', 'Việc cuối cùng: xây Kho báu của làng để cất mọi thứ quý giá. Cả làng sẽ biết ơn Gấu mãi mãi!', 'bp', { id: 'khobau' }, { leaf: 120, inv: { kc: 2 } }],
   ];
   const BPN = id => (ISLAND.BP.find(b => b[0] === id) || [0, id, ''])[1];
 
@@ -171,7 +182,7 @@
     };
     $("#i3qs").onclick = () => {
       const st = STORY[iq.q];
-      open(`<h3>📜 Nhiệm vụ của dân làng</h3>${st ? `<p>${VIL[st[0]][0]} <b>${VIL[st[0]][1]}</b> đang nhờ: ${progOf(st)[2]} <b>(${progOf(st)[0]}/${progOf(st)[1]})</b></p><p class="muted">Đến gặp bạn ấy trên đảo (chạm vào nhân vật) để nhận và nộp việc.</p>` : '<p>🎉 Con đã hoàn thành cả 9 nhiệm vụ, là Trưởng đảo rồi!</p>'}
+      open(`<h3>📜 Nhiệm vụ của dân làng</h3>${st ? `<p>${VIL[st[0]][0]} <b>${VIL[st[0]][1]}</b> đang nhờ: ${progOf(st)[2]} <b>(${progOf(st)[0]}/${progOf(st)[1]})</b></p><p class="muted">Đến gặp bạn ấy trên đảo (chạm vào nhân vật) để nhận và nộp việc.</p>` : '<p>🎉 Con đã hoàn thành cả ${STORY.length} nhiệm vụ, là Trưởng đảo rồi!</p>'}
         <div class="i3-steps">${STORY.map((x, i) => `<span class="${i < iq.q ? 'ok' : i === iq.q ? 'cur' : ''}">${i < iq.q ? '✅' : VIL[x[0]][0]}</span>`).join('')}</div>`);
     };
 

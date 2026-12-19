@@ -68,7 +68,7 @@
     [5, 'Nước muối (muối hòa tan trong nước) được gọi là gì?', 'Dung dịch', ['Chất rắn', 'Chất khí', 'Kim loại']],
     [5, 'Lãnh thổ phần đất liền nước ta có hình dạng giống chữ cái nào?', 'Chữ S', ['Chữ C', 'Chữ U', 'Chữ L']],
     [5, 'Muỗi thường đẻ trứng ở đâu?', 'Ở nơi có nước đọng', ['Trên cành cây cao', 'Trong cát khô', 'Trong lòng đất sâu']],
-  ].map(([g, q, c, w]) => ({ g, q, c, w }));
+  ].concat(window.KHO ? KHO.KC : []).map(([g, q, c, w]) => ({ g, q, c, w }));
 
   const kcGen = (g, tier) => () => {
     const L = KC.filter(x => x.g <= g), hard = L.filter(x => x.g >= g - (tier ? 0 : 1));

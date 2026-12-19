@@ -24,6 +24,18 @@
     ['f10', '🥚', 'Trứng khủng long', 'Khủng long đẻ trứng, giống như chim và rùa ngày nay.'],
     ['f11', '🦣', 'Voi ma mút', 'Voi ma mút có bộ lông dày và cặp ngà cong, sống ở vùng rất lạnh.'],
     ['f12', '🐟', 'Cá vây tay', 'Cá vây tay từng bị tưởng đã tuyệt chủng, rồi người ta lại bắt gặp chúng còn sống ở biển sâu.'],
+    ['f13', '🦈', 'Cá mập tiền sử', 'Cá mập có mặt trên Trái Đất từ trước cả khủng long, và bộ xương của chúng làm bằng sụn nên rất khó hóa đá.'],
+    ['f14', '🦎', 'Thằn lằn bay', 'Thằn lằn bay không phải khủng long mà là họ hàng gần, chúng bay bằng đôi cánh làm từ lớp da mỏng.'],
+    ['f15', '🐜', 'Kiến cổ đại', 'Kiến sống trên Trái Đất từ hơn một trăm triệu năm trước và vẫn sống thành đàn như bây giờ.'],
+    ['f16', '🌴', 'Rừng cọ hóa đá', 'Gỗ hóa đá là cây cổ bị đất đá thấm vào, biến dần thành đá nhưng vẫn giữ vân gỗ.'],
+    ['f17', '🦅', 'Chim thủy tổ', 'Nhiều nhà khoa học cho rằng chim ngày nay là hậu duệ của một nhóm khủng long nhỏ có lông vũ.'],
+    ['f18', '🐙', 'Mực ống cổ', 'Mực và ốc anh vũ cùng họ hàng với cúc đá; chúng bơi bằng cách phun nước thành tia.'],
+    ['f19', '🐘', 'Voi răng mấu', 'Voi ngày xưa có nhiều loài, có loài mang cặp ngà dài cong xuống như xẻng.'],
+    ['f20', '🦏', 'Tê giác lông mịn', 'Tê giác lông mịn sống ở thảo nguyên lạnh giá, có bộ lông dày để giữ ấm.'],
+    ['f21', '🪨', 'Dấu chân khủng long', 'Dấu chân khủng long hóa đá cho ta biết chúng đi nhanh hay chậm, đi một mình hay theo đàn.'],
+    ['f22', '🦞', 'Bọ ba thùy', 'Bọ ba thùy là họ hàng xa của cua và tôm, sống ở biển hơn 250 triệu năm trước rồi tuyệt chủng.'],
+    ['f23', '🐊', 'Cá sấu cổ', 'Cá sấu là loài vật rất lâu đời, gần như không đổi hình dáng suốt hàng chục triệu năm.'],
+    ['f24', '🌱', 'Hạt giống cổ', 'Có những hạt giống cổ được tìm thấy và vẫn nảy mầm được sau hàng trăm, thậm chí hàng nghìn năm.'],
   ];
   const LAYERS = [[1, 'Tầng đất mềm', '#a1887f', '#8d6e63'], [4, 'Tầng đá xám', '#90a4ae', '#78909c'], [7, 'Hang pha lê', '#9575cd', '#7e57c2'], [11, 'Lõi dung nham', '#ff7043', '#d84315']];
   const layer = f => LAYERS.filter(x => f >= x[0]).pop();

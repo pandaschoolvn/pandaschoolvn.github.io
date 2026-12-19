@@ -17,6 +17,8 @@
     { sky: 0xffccbc, floor: 0xff5722, a: 0x5d4037, b: 0x8d6e63, fog: 0xffe0b2 },
     { sky: 0xe1f5fe, floor: 0x81d4fa, a: 0xe3f2fd, b: 0x90caf9, fog: 0xf1f8ff },
     { sky: 0xf8bbd0, floor: 0xffffff, a: 0xff8a80, b: 0x80d8ff, fog: 0xfce4ec, rainbow: [0xff8a80, 0xffd180, 0xffff8d, 0xb9f6ca, 0x80d8ff, 0xb388ff] },
+    { sky: 0x1a1446, floor: 0x0d0a2a, a: 0x7e57c2, b: 0xffd54f, fog: 0x2a2060 },
+    { sky: 0x6d4c41, floor: 0xbf360c, a: 0x78909c, b: 0xb71c1c, fog: 0x8d6e63 },
   ];
 
   /* ---------- tải Three.js một lần ---------- */
@@ -35,7 +37,7 @@
     const add = o => { const q = Object.assign({ h: .6, type: 'n' }, o); P.push(q); return q; };
     add({ x: 0, y: 0, z: 0, w: 6, d: 6, type: 'start' });
     let x = 0, y = 0, z = -3;
-    const nGate = 3 + Math.floor(ci / 2), per = 4 + ci, gates = [];
+    const nGate = Math.min(6, 3 + Math.floor(ci / 2)), per = Math.min(8, 4 + ci), gates = [];
     const pool = ['n', 'n', 'n'].concat(ci >= 1 ? ['m', 'n'] : [], ci >= 2 ? ['f', 'l'] : [], ci >= 3 ? ['p', 'm', 'f'] : [], ci >= 4 ? ['l', 'm'] : []);
     for (let gi = 0; gi < nGate; gi++) {
       for (let k = 0; k < per; k++) {
@@ -47,7 +49,7 @@
         else if (t === 'm') add({ x, y, z, w, d, type: 'm', ax: r() < .6 ? 'x' : 'y', amp: R(1, 1.8), spd: R(.7, 1.2), ph: R(0, 6) });
         else if (t === 'f') add({ x, y, z, w, d, type: 'f' });
         else if (t === 'l') { const L = 7; z -= (L - d) / 2; add({ x, y, z, w: 3.4, d: L }); add({ x, y: y + .36, z, w: 3.4, d: 1.1, h: .12, type: 'lava' }); z -= (L - d) / 2; }
-        else if (t === 'p') { add({ x, y, z, w: 2.4, d: 2.4, type: 'pad' }); z -= 1.2; y += 2.6; z -= R(3.2, 4); add({ x, y, z, w: 3, d: 3 }); z -= .3; }
+        else if (t === 'p') { add({ x, y, z, w: 2.4, d: 2.4, type: 'pad' }); z -= 1.2; y += 2.6; z -= R(5.2, 5.6); add({ x, y, z, w: 4.4, d: 5 }); z -= .3; }
         z -= d / 2;
       }
       z -= 2 + 2.6;

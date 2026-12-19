@@ -23,14 +23,14 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Thêm Sudoku 6×6, nói thật – nói dối, bốn số ở bốn góc / ma phương, đường đi trên lưới, trường hợp xấu nhất, hệ biểu tượng,
       số thập phân tuần hoàn, dãy phân số, đếm hình vuông / chữ nhật, khối sơn màu, biểu đồ (`js/advmath3.js`).
 - [x] Khu Nâng cao chia 6 mảng như Cú Pi; lớp 5 có 44 dạng.
-- [ ] Cú Pi lớp 5 có 196 bài (nhiều dạng có 2 bài: cơ bản và khó). Muốn sát hơn: thêm mức khó cho từng dạng;
-      xem danh sách mảng Hình học và Thống kê của Cú Pi (chưa xem) để bổ sung.
-- [ ] Xem cách Cú Pi dạy lớp 3 (đổi lớp trong tài khoản của bé, **chỉ xem**), so với các dạng lớp 3 hiện có.
+- [x] (19/12) Thêm 8 dạng Hình học + Thống kê mức khó cho lớp 3–5 (`js/advmath4.js`): chu vi–diện tích nhiều bước, khả năng xảy ra, bảng số liệu, hình thang, hình tròn, thể tích, tam giác, biểu đồ hình quạt. Tự soạn, chưa đối chiếu Cú Pi.
+- [ ] Còn muốn sát Cú Pi hơn: user tự đăng nhập, m chỉ xem danh sách mảng Hình học / Thống kê rồi so.
+- [ ] Xem cách Cú Pi dạy lớp 3 (đổi lớp trong tài khoản của bé, **chỉ xem**), so với các dạng lớp 3 hiện có. (Cần user đăng nhập; chưa làm.)
 - [x] (15/12) Đề giữa kì / cuối kì lớp 1–5 theo đúng cấu trúc đề thật (`js/dethi2.js`): Toán, Tiếng Việt, Tiếng Anh; điểm từng câu; phần bố mẹ chấm. Lớp 6–9 vẫn dùng đề cũ.
 
 ## 3. Tiếng Anh
 - [ ] Lớp 1–2: thêm câu nghe (bấm 🔊), nối tranh với từ.
-- [ ] Thêm bài nghe dài hơn (đọc cả đoạn bằng giọng máy) cho bài Listening.
+- [x] (19/12) Bài nghe cả đoạn cho lớp 3–5 (`js/nghe.js`, `node tools/nghecheck.js .`): máy đọc đoạn, bé không thấy chữ, trả lời câu hỏi; chèn vào bài Listening / Skills 2 (60%), Lesson 3 / Looking back (25%).
 
 ## 4. Dùng trên nhiều máy
 - [x] (đã có đăng nhập tài khoản gia đình, `cloud.js`) Tiến độ hiện chỉ lưu trong trình duyệt của từng máy. Muốn đồng bộ điện thoại ↔ máy tính phải có nơi lưu chung,
@@ -71,7 +71,8 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Kho `js/tntv.js` nay có 83 trắc nghiệm, 40 câu chọn trong ngoặc, 15 bộ xếp nhóm, 8 bộ ghép. Muốn phong phú hơn: thêm tiếp.
 - [x] Rung chuông vàng (`js/rcv.js`, nút vàng ở trang Luyện thi, lớp 1–9): 20 câu khó dần trộn Toán, TV/Văn, Anh và hiểu biết chung (`KC`, 62 câu tự soạn),
       sai một câu là rời sàn thi, có 1 phao 50:50 và 1 lần Gấu cứu trợ. Kỉ lục ở `p.rcv[lớp]`.
-- [ ] Rung chuông vàng: thêm câu hiểu biết chung (lớp 1–2 còn ít), có thể thêm câu tự luận ghi bảng.
+- [x] (19/12) Rung chuông vàng: thêm 83 câu hiểu biết chung (`js/khothem.js`, `KHO.KC`); lớp 1–2 mỗi lớp ~10 câu.
+- [ ] Rung chuông vàng: câu tự luận ghi bảng.
 
 ## 2026-12-14
 - [x] Kho dạng toán kiểu Violympic (`js/vio.js`, 26 dạng lớp 1–6, 3 mức: cấp trường / huyện / tỉnh): cấu tạo số, lập số, đếm số, thêm bớt, tìm x nhiều bước,
@@ -81,7 +82,8 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
       Toán thêm bài "Đi tìm kho báu" (10 bài toán có lời điền số). Tiếng Việt thêm "Trâu vàng uyên bác" (gõ chữ / tiếng còn thiếu, không dấu cũng được),
       "Sắp xếp câu thành đoạn văn". Kho `js/thibank.js`.
 - [x] Bài học thường: 2 câu cuối là "🔥 Câu nâng cao" cùng mạch kiến thức (Toán theo tên bài; Tiếng Việt, Tiếng Anh theo lớp). Phòng thi giữ mức sách giáo khoa.
-- [ ] Thêm câu cho các kho mới (Trâu vàng ~95 câu, chính tả 60 cặp…). Dạng Violympic cho lớp 7–9 chưa có.
+- [x] (19/12) Thêm câu cho kho: Trâu vàng +52, chính tả +35 cặp, đồng nghĩa +22, trái nghĩa +26, thành ngữ +15, điền tục ngữ +15, xếp câu, câu tiếng Anh (`js/khothem.js`).
+- [ ] Dạng Violympic cho lớp 7–9 chưa có.
 - [x] Đảo Gấu (`js/island.js`): thế giới khối vuông 10 × 10, chồng 6 tầng, xem nổi 3D, xoay, đào khối, lưới phẳng; học bài nhận khối theo môn
       (tối đa 30 khối/ngày, trò chơi không cho khối), khối hiếm khi làm tốt; 11 công trình mẫu có thưởng lá tre; xem đảo anh chị em. Nút ở làng.
 - [x] (14/12, chiều) Xong các mục vui chơi đã đề xuất:
@@ -95,17 +97,17 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] (14/12, tối) Trang chủ chia 3 khu (`js/hub.js`): 📚 Khu học tập · 🎪 Khu vui chơi · 🐼 Nhà của Gấu, mở web luôn vào Khu học tập.
       Muốn chơi phải học: Khu vui chơi khóa tới khi học xong 1 bài trong ngày; vé chỉ có khi học (1 vé, đạt từ 8/10 được 2 vé; Đấu trường không cho vé);
       trò chơi, mỗi trận Phiêu lưu, mỗi lượt Vượt chướng ngại tốn 1 vé (Boss tuần không tốn); Hầm mỏ bỏ 10 lượt cuốc cho sẵn, mỗi lượt học được 3 lượt.
-- [ ] Vui chơi có thể thêm sau: bảng thi đua Boss tuần giữa hai bé, thêm hóa thạch / đường chướng ngại, cột bên (Hành trình) hiện cả ở trang Hầm mỏ, Tủ đồ.
+- [x] (19/12) Thi đua Boss tuần giữa các bé (`raceCard` trong adventure.js), hóa thạch 12 → 24, đường chướng ngại 6 → 8, cột bên hiện ở Hầm mỏ / Tủ đồ / Vượt chướng ngại, Luyện thi có bảng thi đua nhà mình, dạng "Leo dốc" và "Đập dế" (vòng chia hết cho 3 và chia 3 dư 2, bài cuối mỗi vòng).
 
 ## 2026-12-15
 - [x] Đề GK/CK lớp 1–5 theo cấu trúc đề thật; bài học có đồng hồ đếm ngược (tắt được ở Góc phụ huynh).
 - [ ] Đề lớp 6–9 theo cấu trúc đề thật.
 - [x] Vượt chướng ngại 3D (`js/obby3d.js`, Three.js). Luật lá tre theo điểm: dưới 5 điểm bị trừ, 10/10 được nhiều nhất.
 - [ ] Thử Vượt chướng ngại 3D trên điện thoại thật (độ mượt, nút bấm).
-- [ ] Soát phạm vi đề GK/CK lớp 1–5 theo mục lục: bài toán lời văn, đặt tính, biểu thức mới chia theo học kì, chưa tách giữa kì / cuối kì; câu mức 3 có câu ngoài chương trình.
-- [ ] Đề Tiếng Anh: sửa câu "This is a/an …" với danh từ không đếm được, số nhiều.
+- [x] (16/12 đã làm, xem docs/phien-2026-12-16.md) Soát phạm vi đề GK/CK lớp 1–5 theo mục lục: bài toán lời văn, đặt tính, biểu thức mới chia theo học kì, chưa tách giữa kì / cuối kì; câu mức 3 có câu ngoài chương trình.
+- [x] (16/12) Đề Tiếng Anh: sửa câu "This is a/an …" với danh từ không đếm được, số nhiều.
 - [ ] Thang điểm đề: phần lớn tự đặt, cần thêm đề thật có ghi điểm (chưa có đề Toán 1).
-- [ ] Vượt chướng ngại 3D: chạy hết đường 4 và 6.
+- [x] (19/12) Vượt chướng ngại 3D, đường 4 và 6: nguyên nhân là bệ bật bay xa 6,6 đơn vị mà bục đáp chỉ rộng ~3. Đã nới bục đáp (và đặt cách bệ ~5,4), `node tools/obbycheck.js .` kiểm tra mọi bục đều nhảy qua được (0 lỗi). Chưa ai chơi thật bằng tay.
 
 ## 2026-12-19
 - [x] Đảo Gấu 3D (`js/island3d.js`): đi, nhảy, đặt / đào khối ngay trên đảo, ngày đêm, biển, đảo nhỏ, chụp ảnh. Chưa thử trên điện thoại thật.
@@ -113,3 +115,10 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] (đã làm gần hết, xem dòng trên) Ý cho Đảo Gấu (đã đề xuất với user, làm theo thứ tự): dân làng (thú khối) giao nhiệm vụ có cốt truyện → đảo phụ + hang động có rương, cổng câu hỏi
       → chế tạo (gỗ, đá, quặng từ Hầm mỏ ghép thành cuốc, thuyền, đuốc) → nông trại + thú nuôi (cây lớn khi học bài) → chơi cùng anh chị em (thăm đảo, để quà, xây chung).
       Giữ luật: muốn chơi nhiều phải học nhiều (khối, vé, quà đều đến từ việc học).
+
+## 2026-12-19 (tối)
+- [x] Lớp 3, 5: bài nghe Tiếng Anh cả đoạn, 8 dạng Toán Hình học / Thống kê mức khó.
+- [x] Kho câu hỏi: `js/khothem.js` (nạp trước thibank.js), cắm vào `rcv.js`, `thibank.js`, `luyenthi.js`.
+- [x] Khu vui chơi: thi đua Boss tuần, hóa thạch, đường chướng ngại 7–8, cột bên, Leo dốc / Đập dế, chương 2 Đảo 3D (19 nhiệm vụ).
+- [ ] Chưa thử trên điện thoại thật: bài nghe (giọng đọc), Leo dốc / Đập dế, đường 7–8, chương 2 Đảo 3D.
+- [ ] Chưa làm: Violympic lớp 7–9, Rung chuông vàng tự luận, đề GK/CK lớp 6–9, PWA, nút Góp ý, biểu đồ Góc phụ huynh, tên miền riêng.

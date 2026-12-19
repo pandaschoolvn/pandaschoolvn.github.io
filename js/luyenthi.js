@@ -238,6 +238,12 @@
     ['Please turn ___ the lights before you leave.', 'off'], ['We should take care ___ our grandparents.', 'of'], ['I am looking forward ___ seeing you.', 'to'], ['He has lived here ___ 2015.', 'since'],
     ['They have studied English ___ five years.', 'for'], ['The meeting starts ___ 8 a.m.', 'at'], ['My birthday is ___ May.', 'in'], ['We often go swimming ___ Sundays.', 'on'],
     ['This book is different ___ that one.', 'from'], ['Can you look ___ my cat while I am away?', 'after'], ['She is proud ___ her son.', 'of'], ['It depends ___ the weather.', 'on']];
+  if (window.KHO) { // kho bổ sung (js/khothem.js)
+    const K = KHO, adds = { TV_SYN, TV_ANT, TV_TN, EN_IRR, EN_ANT };
+    Object.keys(adds).forEach(k => K.rows[k] && adds[k].push(...rows(K.rows[k])));
+    const arrs = { TV_CLOZE2, TV_SENT2, TV_SENT1, EN_SENT_EASY, EN_CLOZE_LOW, EN_CLOZE_HIGH };
+    Object.keys(arrs).forEach(k => K.arr[k] && arrs[k].push(...K.arr[k]));
+  }
   const enWords = (g, re) => { const seen = new Set(); return wordsForGrade(g).filter(w => re.test(w[0]) && !seen.has(w[0]) && seen.add(w[0])); };
   function enPairs(g) {
     const kind = g <= 2 ? 'pic' : g <= 5 ? pick(['vi', 'vi', 'pic']) : pick(['vi', 'irr', 'ant']);
@@ -302,7 +308,12 @@
   }
   /** bài "Đi tìm kho báu": 10 câu toán có lời kiểu Violympic, chủ yếu điền số */
   const khoBau = (g, r) => { const L = contestGens('toan', g, lvOf(r)); return { type: 'quiz', icon: '💎', title: 'Đi tìm kho báu', guide: 'Giải 10 bài toán kiểu Violympic. Đọc kĩ đề, có thể dùng giấy nháp. Gõ số rồi bấm Trả lời.', qs: buildQs(() => pick(L)(), 10), sec: g <= 2 ? 480 : 420 }; };
-  const quizStage = (s, g, r) => ({ type: 'quiz', icon: '🏁', title: 'Vượt chướng ngại', guide: 'Trả lời nhanh 10 câu. Chọn đáp án hoặc gõ số rồi bấm Trả lời.', qs: buildQs(quizGen(s, g, r), 10), sec: g <= 2 ? 360 : 300 });
+  const quizStage = (s, g, r) => {
+    const base = { type: 'quiz', icon: '🏁', title: 'Vượt chướng ngại', guide: 'Trả lời nhanh 10 câu. Chọn đáp án hoặc gõ số rồi bấm Trả lời.', qs: buildQs(quizGen(s, g, r), 10), sec: g <= 2 ? 360 : 300 };
+    if (r % 3 === 0) return Object.assign(base, { skin: 'leo', icon: '⛰️', title: 'Leo dốc', guide: 'Trả lời đúng để Gấu leo lên cờ trên đỉnh núi. Sai thì Gấu tụt xuống một bậc. 10 câu, nhanh tay nhé!' });
+    if (r % 3 === 2) return Object.assign(base, { skin: 'dap', icon: '🔨', title: 'Đập dế', guide: 'Mỗi câu có 4 chú dế mang đáp án. Đập đúng chú dế mang đáp án đúng nhé! (Câu điền số thì gõ số rồi bấm Trả lời.)' });
+    return base;
+  };
 
   function stagesFor(s, g, r) {
     const odd = r % 2 === 1, T = window.THI;
@@ -542,21 +553,24 @@
       return () => { if (over) return; over = true; finish(ok / m, wr, 'Hết giờ!'); };
     },
     quiz(box, st, finish) {
-      const m = st.qs.length; let it = 0, ok = 0, over = false; const wr = [];
+      const m = st.qs.length; let it = 0, ok = 0, over = false, pos = 0; const wr = [], sk = st.skin;
+      const hill = () => `<div class="lt-hill"><span class="lt-hp" style="left:${Math.min(100, pos / m * 100)}%">🐼</span><span class="lt-flag">🚩</span></div>`;
       const show = () => {
         const q = st.qs[it]; let input = '', done = false;
-        box.innerHTML = `<div class="lt-stat">Câu ${it + 1}/${m} · Đúng ${ok}</div><div class="card">${qBody(q)}</div>${answerView(q)}
+        box.innerHTML = `<div class="lt-stat">Câu ${it + 1}/${m} · Đúng ${ok}${sk === 'leo' ? ` · Độ cao ${pos}/${m}` : ''}</div>${sk === 'leo' ? hill() : ''}<div class="card">${qBody(q)}</div>${answerView(q)}
           ${q.type === 'input' ? '<div class="nav-bottom"><button class="btn big" id="ltOk" disabled>Trả lời</button></div>' : ''}<div id="ltRes"></div>`;
         const ans = q.type === 'input' ? fmt(+q.ans) + (q.unit ? ' ' + q.unit : '') : q.ch[q.a];
         const judge = good => {
           if (done || over) return; done = true;
-          if (good) { ok++; SND.ok(); } else { SND.no(); wr.push({ q: q.q, ans, ex: q.ex }); }
+          if (good) { ok++; pos++; SND.ok(); } else { pos = Math.max(0, pos - 1); SND.no(); wr.push({ q: q.q, ans, ex: q.ex }); }
+          if (sk === 'leo') { const h = box.querySelector('.lt-hp'); if (h) { h.style.left = Math.min(100, pos / m * 100) + '%'; h.classList.add(good ? 'up' : 'down'); } }
           box.querySelector('#ltRes').innerHTML = `<div class="lt-ans ${good ? 'good' : ''}">${good ? '✅ Đúng rồi!' : `Đáp án đúng: <b>${ans}</b>`}</div>`;
           after(() => { if (over) return; it++; if (it < m) show(); else { over = true; finish(ok / m, wr); } }, good ? 800 : 2000);
         };
+        if (sk === 'dap') box.querySelectorAll('.ch').forEach(b => b.classList.add('dap'));
         box.querySelectorAll('.ch').forEach(b => b.onclick = () => {
           if (done) return; const k = +b.dataset.i;
-          box.querySelectorAll('.ch').forEach((x, j) => { x.disabled = true; x.classList.add(j === q.a ? 'ok' : j === k ? 'no' : 'dim'); });
+          box.querySelectorAll('.ch').forEach((x, j) => { x.disabled = true; x.classList.add(j === q.a ? 'ok' : j === k ? 'no' : 'dim'); if (sk === 'dap' && j === k) x.classList.add(k === q.a ? 'hit' : 'miss'); });
           judge(k === q.a);
         });
         box.querySelectorAll('.key').forEach(b => b.onclick = () => {
@@ -589,6 +603,17 @@
   }
 
   /* ====================== màn hình chọn vòng ====================== */
+  /* bảng thi đua giữa các bé trong nhà (theo môn): tổng điểm các vòng, số vòng đã vượt */
+  function race(s, me0) {
+    if (DB.profiles.length < 2) return '';
+    const medal = ['🥇', '🥈', '🥉'];
+    const rows = DB.profiles.map(x => {
+      let pts = 0, rounds = 0;
+      Object.entries(x.lt || {}).forEach(([k, r]) => { if (k.split('|')[0] === s) { Object.values(r.best || {}).forEach(b => { pts += b; rounds++; }); } });
+      return { x, pts, rounds };
+    }).sort((a, b) => b.pts - a.pts);
+    return `<div class="card"><h3>🏆 Thi đua nhà mình · ${ARENA[s].name}</h3><div class="rank-tbl">${rows.map((r, i) => `<div class="rk ${r.x.id === me0.id ? 'me' : ''}"><span class="rk-n">${medal[i] || i + 1}</span><div class="rk-who"><b>${esc(r.x.name)}</b><small>Lớp ${r.x.grade}</small></div><div class="rk-st"><span>🎯 <b>${fmt(r.pts)}</b> điểm</span><span>🏁 <b>${r.rounds}</b> vòng đã thi</span></div></div>`).join('')}</div></div>`;
+  }
   SCREENS.luyenthi = (v, A) => {
     const p = me(), s = ARENA[A.s] ? A.s : 'toan', g = clampG(s, A.g || p.grade), Ar = ARENA[s], rec = ltRec(p, s, g);
     const open = DB.freePlay ? ROUNDS : rec.open;
@@ -604,6 +629,7 @@
       }).join('')}</div>
       <h3 class="adv-mang">📝 Thi thử</h3>
       ${LEVELS.map(([k, name, n, mins, , ic]) => { const r = p.lessons[`lt|${g}|${s}|${k}`]; return `<button class="adv-exam lt-ex" data-ex="${k}"><span>${ic}</span><b>Đề thi thử ${name.toLowerCase()} · ${Ar.short} lớp ${g}</b><small>${n} câu · ${mins} phút${r ? ` · điểm cao nhất ${fmt(Math.round(r.pct * 100) / 10)}/10` : ''}</small></button>`; }).join('')}
+      ${race(s, p)}
       <p class="muted lt-note">Câu hỏi do PandaSchool tự soạn theo dạng bài của các kì thi, không phải đề thi chính thức.</p>`;
     v.querySelectorAll('.lt-seg button').forEach(b => b.onclick = () => go('luyenthi', { s: b.dataset.s, g }));
     v.querySelectorAll('.gchip').forEach(b => b.onclick = () => go('luyenthi', { s, g: +b.dataset.g }));

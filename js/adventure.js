@@ -186,6 +186,17 @@
     });
   }
 
+  /* thi đua Boss tuần giữa các bé trong nhà: ai gây được nhiều phần trăm máu Boss hơn */
+  function raceCard(p) {
+    if (DB.profiles.length < 2) return '<div class="card"><h3>🏁 Thi đua Boss tuần</h3><p class="muted">Thêm hồ sơ của anh chị em để cùng thi đua hạ Boss nhé!</p></div>';
+    const medal = ['🥇', '🥈', '🥉'];
+    const rows = DB.profiles.map(x => { const W = wb(x); return { x, W, pc: Math.min(100, Math.round(W.dmg / W.hp * 100)) }; })
+      .sort((a, b) => (b.W.won - a.W.won) || b.pc - a.pc || a.W.tries - b.W.tries);
+    return `<div class="card"><h3>🏁 Thi đua Boss tuần</h3><p class="muted">Ai gây được nhiều phần trăm máu Boss nhất tuần này? (Mỗi bé có Boss riêng theo sức đánh.)</p>
+      <div class="rank-tbl">${rows.map((r, i) => `<div class="rk ${r.x.id === p.id ? 'me' : ''}"><span class="rk-n">${medal[i] || i + 1}</span><div class="rk-who"><b>${esc(r.x.name)}</b><small>Lớp ${r.x.grade} · ${r.W.tries} lượt</small></div>
+        <div class="rk-st" style="flex:1"><div class="hp wb-hp" style="margin:0"><i style="width:${r.pc}%"></i></div><span>${r.W.won ? '🏆 Đã hạ Boss' : r.pc + '% máu Boss'}</span></div></div>`).join('')}</div></div>`;
+  }
+
   function bossView(el, p) {
     const j = J(p), W = wb(p), left = Math.max(0, W.hp - W.dmg), today = todayStr(), can = !W.won && (W.day !== today || DB.freePlay);
     const dow = (new Date().getDay() + 6) % 7, daysLeft = 7 - dow;
@@ -200,7 +211,7 @@
         <li>Câu đúng thì Boss mất máu. Máu Boss <b>không hồi lại</b>: cộng dồn sát thương cả tuần.</li>
         <li>Hạ Boss trong tuần: <b>+${WB_LEAF} lá tre</b>, 2 khối kim cương cho Đảo Gấu và 1 huy chương Boss (mở mũ Sừng Boss ở Tủ đồ).</li>
         <li>Nâng cấp đồ ở 🏪 Cửa hàng để đánh mạnh hơn.</li></ul>
-        <p class="muted">Đã hạ ${j.wkWins || 0} Boss tuần.</p></div>`;
+        <p class="muted">Đã hạ ${j.wkWins || 0} Boss tuần.</p></div>${raceCard(p)}`;
     const b = $('#wbGo'); if (b) b.onclick = () => {
       const next = questionMaker(p.grade, Math.min(NL - 1, landsDone(p)), NS - 1); if (!next) return toast('Lớp này chưa có câu hỏi');
       const st = stats(p);

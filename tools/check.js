@@ -4,7 +4,7 @@ const el = () => ({ innerHTML: '', className: '', classList: { add() { }, remove
 const ctx = { window: {}, console, Math, JSON, Date, Set, Map, String, Number, Array, Object, RegExp, parseFloat, parseInt, isNaN, setTimeout, clearTimeout, setInterval, clearInterval,
   document: { querySelector: () => el(), querySelectorAll: () => [], addEventListener() { }, createElement: () => el(), body: el() }, localStorage: { getItem: () => null, setItem() { } } };
 ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['data/curriculum.js', 'js/core.js', 'js/math.js', 'js/math2.js', 'js/lang.js', 'js/english.js', 'js/tiengviet.js', 'js/tiengviet1.js', 'js/nguvan.js', 'js/advanced.js', 'js/advmath2.js', 'js/advmath3.js', 'js/advhard.js', 'js/vio.js', 'js/advtv.js', 'js/advtv2.js', 'js/content.js', 'js/quiz.js', 'js/screens.js', 'js/dethi.js', 'js/games.js', 'js/tntv.js', 'js/thibank.js'])
+for (const f of ['data/curriculum.js', 'js/core.js', 'js/math.js', 'js/math2.js', 'js/lang.js', 'js/english.js', 'js/nghe.js', 'js/tiengviet.js', 'js/tiengviet1.js', 'js/nguvan.js', 'js/advanced.js', 'js/advmath2.js', 'js/advmath3.js', 'js/advmath4.js', 'js/advhard.js', 'js/vio.js', 'js/advtv.js', 'js/advtv2.js', 'js/content.js', 'js/quiz.js', 'js/screens.js', 'js/dethi.js', 'js/games.js', 'js/tntv.js', 'js/khothem.js', 'js/thibank.js'])
   vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
 const res = vm.runInContext(`(() => {
   const errs = [], cov = {}; let total = 0;
