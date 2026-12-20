@@ -156,6 +156,13 @@ button:disabled { cursor: default; opacity: .5; }
 .nav-bottom { display: flex; justify-content: center; gap: 10px; margin: 14px 0; }
 .demo-ans { background: #e8f5e9; padding: 10px 14px; border-radius: 12px; margin-top: 10px; }
 .explain { background: #fff8e1; padding: 10px 14px; border-radius: 12px; margin-top: 10px; }
+/* Bài giải toán có lời văn theo mẫu vở (BG trong math.js) */
+.bg { display: block; width: fit-content; max-width: 100%; text-align: left; background: #fffdf4; border: 1.5px dashed #e3c56b; border-radius: 10px; padding: 8px 18px 8px 14px; margin: 6px 0; line-height: 1.65; color: #2d3a2e; font-weight: 600; font-size: 1rem; }
+.bg-h { display: block; text-align: center; text-decoration: underline; margin-bottom: 2px; }
+.bg-pt { padding-left: 2em; font-weight: 800; }
+.bg-ds { padding-left: 4.5em; margin-top: 2px; font-weight: 800; }
+.bg-nb { margin-top: 6px; font-size: .88em; font-weight: 600; color: #7a6420; }
+.explain .bg, .review .bg, .lt-ans .bg { margin: 6px 0 2px; }
 .exam-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .dot { width: 36px; height: 36px; border-radius: 10px; background: #fff; box-shadow: var(--sh); font-weight: 800; }
 .dot.done { background: #c8e6c9; } .dot.cur { outline: 3px solid var(--blue); }

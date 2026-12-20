@@ -31,20 +31,20 @@ SK.longer = () => {
   return Q(`Bút chì của ${n1} dài ${a} cm, bút chì của ${n2} dài ${b} cm. Bút chì của ai dài hơn?`, a > b ? n1 : n2, [n1, n2, 'Dài bằng nhau'], `${Math.max(a, b)} cm > ${Math.min(a, b)} cm.`);
 };
 SK.measureWord = ({ kind = 'kg' }) => {
-  const U = { kg: ['bao gạo', 'kg', 'nặng'], l: ['can nước', 'l', 'chứa'], cm: ['sợi dây', 'cm', 'dài'], g: ['gói kẹo', 'g', 'nặng'], ml: ['chai sữa', 'ml', 'chứa'] }[kind] || ['bao gạo', 'kg', 'nặng'];
+  const U = { kg: ['bao gạo', 'kg', 'nặng', 'ki-lô-gam'], l: ['can nước', 'l', 'chứa', 'lít'], cm: ['sợi dây', 'cm', 'dài', 'xăng-ti-mét'], g: ['gói kẹo', 'g', 'nặng', 'gam'], ml: ['chai sữa', 'ml', 'chứa', 'mi-li-lít'] }[kind] || ['bao gạo', 'kg', 'nặng', 'ki-lô-gam'];
   const a = ri(5, 60), b = ri(2, a - 1), t = ri(0, 2);
-  if (t === 0) return NUM(`${U[0][0].toUpperCase() + U[0].slice(1)} thứ nhất ${U[2]} ${a} ${U[1]}, ${U[0]} thứ hai ${U[2]} ${b} ${U[1]}. Cả hai ${U[2]} bao nhiêu ${U[1]}?`, a + b, `${a} + ${b} = ${a + b} (${U[1]})`, '', { u: U[1] });
-  if (t === 1) return NUM(`Có ${a} ${U[1]}, đã dùng hết ${b} ${U[1]}. Hỏi còn lại bao nhiêu ${U[1]}?`, a - b, `${a} − ${b} = ${a - b} (${U[1]})`, '', { u: U[1] });
+  if (t === 0) return NUM(`${U[0][0].toUpperCase() + U[0].slice(1)} thứ nhất ${U[2]} ${a} ${U[1]}, ${U[0]} thứ hai ${U[2]} ${b} ${U[1]}. Cả hai ${U[2]} bao nhiêu ${U[1]}?`, a + b, BG([[`Cả hai ${U[0]} ${U[2]} số ${U[3]} là:`, `${a} + ${b} = ${a + b} (${U[1]})`]], `${a + b} ${U[1]}`), '', { u: U[1] });
+  if (t === 1) return NUM(`Có ${a} ${U[1]}, đã dùng hết ${b} ${U[1]}. Hỏi còn lại bao nhiêu ${U[1]}?`, a - b, BG([[`Số ${U[3]} còn lại là:`, `${a} − ${b} = ${a - b} (${U[1]})`]], `${a - b} ${U[1]}`), '', { u: U[1] });
   return NUM(`${a} ${U[1]} + ${b} ${U[1]} = ?`, a + b, `Cộng các số đo rồi viết đơn vị: ${a + b} ${U[1]}`, '', { u: U[1] });
 };
 SK.wordAdd = ({ max = 100, mode = 'any' }) => {
   const n1 = pick(NAMES), n2 = pick(NAMES.filter(x => x !== n1)), o = pick(ITEMS), hi = Math.max(10, max / 2 | 0);
   const t = mode === 'join' ? ri(0, 1) : mode === 'cmp' ? ri(2, 3) : ri(0, 3);
   const a = ri(Math.min(5, hi - 1), hi), b = ri(2, Math.min(a - 1, hi));
-  if (t === 0) return NUM(`${n1} có ${a} ${o}, mẹ cho thêm ${b} ${o}. Hỏi ${n1} có tất cả bao nhiêu ${o}?`, a + b, `Thêm vào thì cộng: ${a} + ${b} = ${a + b} (${o})`);
-  if (t === 1) return NUM(`${n1} có ${a} ${o}, ${n1} cho bạn ${b} ${o}. Hỏi ${n1} còn lại bao nhiêu ${o}?`, a - b, `Bớt đi thì trừ: ${a} − ${b} = ${a - b} (${o})`);
-  if (t === 2) return NUM(`${n1} có ${a} ${o}. ${n2} có nhiều hơn ${n1} ${b} ${o}. Hỏi ${n2} có bao nhiêu ${o}?`, a + b, `"Nhiều hơn" thì cộng: ${a} + ${b} = ${a + b}`);
-  return NUM(`${n1} có ${a} ${o}. ${n2} có ít hơn ${n1} ${b} ${o}. Hỏi ${n2} có bao nhiêu ${o}?`, a - b, `"Ít hơn" thì trừ: ${a} − ${b} = ${a - b}`);
+  if (t === 0) return NUM(`${n1} có ${a} ${o}, mẹ cho thêm ${b} ${o}. Hỏi ${n1} có tất cả bao nhiêu ${o}?`, a + b, BG([[`${n1} có tất cả số ${o} là:`, `${a} + ${b} = ${a + b} (${o})`]], `${a + b} ${o}`, 'Thêm vào thì làm phép cộng.'));
+  if (t === 1) return NUM(`${n1} có ${a} ${o}, ${n1} cho bạn ${b} ${o}. Hỏi ${n1} còn lại bao nhiêu ${o}?`, a - b, BG([[`${n1} còn lại số ${o} là:`, `${a} − ${b} = ${a - b} (${o})`]], `${a - b} ${o}`, 'Bớt đi thì làm phép trừ.'));
+  if (t === 2) return NUM(`${n1} có ${a} ${o}. ${n2} có nhiều hơn ${n1} ${b} ${o}. Hỏi ${n2} có bao nhiêu ${o}?`, a + b, BG([[`${n2} có số ${o} là:`, `${a} + ${b} = ${a + b} (${o})`]], `${a + b} ${o}`, '“Nhiều hơn” thì làm phép cộng.'));
+  return NUM(`${n1} có ${a} ${o}. ${n2} có ít hơn ${n1} ${b} ${o}. Hỏi ${n2} có bao nhiêu ${o}?`, a - b, BG([[`${n2} có số ${o} là:`, `${a} − ${b} = ${a - b} (${o})`]], `${a - b} ${o}`, '“Ít hơn” thì làm phép trừ.'));
 };
 SK.mulTerms = ({ op }) => {
   const mul = op === 'mul' || (op !== 'div' && Math.random() < .5);
@@ -57,10 +57,10 @@ SK.timesUp = ({ op = 'any' }) => {
   const a = ri(2, 12), k = ri(2, 9), n1 = pick(NAMES);
   const t = op === 'up' ? ri(0, 1) : op === 'down' ? ri(2, 3) : op === 'cmp' ? 4 : ri(0, 4);
   if (t === 0) return NUM(`Gấp <b>${a}</b> lên <b>${k}</b> lần được bao nhiêu?`, a * k, `Gấp lên ${k} lần thì nhân với ${k}: ${a} × ${k} = ${a * k}`, '', { min: 1, w: [a + k] });
-  if (t === 1) return NUM(`${n1} có ${a} viên bi, anh của ${n1} có số bi gấp ${k} lần. Hỏi anh có bao nhiêu viên bi?`, a * k, `${a} × ${k} = ${a * k} (viên bi)`, '', { min: 1, w: [a + k] });
+  if (t === 1) return NUM(`${n1} có ${a} viên bi, anh của ${n1} có số bi gấp ${k} lần. Hỏi anh có bao nhiêu viên bi?`, a * k, BG([['Anh có số viên bi là:', `${a} × ${k} = ${a * k} (viên bi)`]], `${a * k} viên bi`, `Gấp một số lên ${k} lần thì nhân số đó với ${k}.`), '', { min: 1, w: [a + k] });
   if (t === 2) return NUM(`Giảm <b>${a * k}</b> đi <b>${k}</b> lần được bao nhiêu?`, a, `Giảm đi ${k} lần thì chia cho ${k}: ${a * k} : ${k} = ${a}`, '', { min: 1, w: [a * k - k] });
-  if (t === 3) return NUM(`Một cửa hàng có ${a * k} kg đường, sau một tuần số đường giảm đi ${k} lần. Hỏi cửa hàng còn bao nhiêu ki-lô-gam đường?`, a, `${a * k} : ${k} = ${a} (kg)`, '', { min: 1, w: [a * k - k] });
-  return NUM(`Có ${a * k} quả cam và ${a} quả táo. Số cam gấp mấy lần số táo?`, k, `Muốn biết số lớn gấp mấy lần số bé, lấy số lớn chia số bé: ${a * k} : ${a} = ${k} (lần)`, '', { min: 1 });
+  if (t === 3) return NUM(`Một cửa hàng có ${a * k} kg đường, sau một tuần số đường giảm đi ${k} lần. Hỏi cửa hàng còn bao nhiêu ki-lô-gam đường?`, a, BG([['Cửa hàng còn lại số ki-lô-gam đường là:', `${a * k} : ${k} = ${a} (kg)`]], `${a} kg đường`, `Giảm một số đi ${k} lần thì chia số đó cho ${k}.`), '', { min: 1, w: [a * k - k] });
+  return NUM(`Có ${a * k} quả cam và ${a} quả táo. Số cam gấp mấy lần số táo?`, k, BG([['Số cam gấp số táo số lần là:', `${a * k} : ${a} = ${k} (lần)`]], `${k} lần`, 'Muốn biết số lớn gấp mấy lần số bé, lấy số lớn chia cho số bé.'), '', { min: 1 });
 };
 SK.perpPar = () => {
   const t = ri(0, 3), art = svgWrap(220, 130, `<rect x="40" y="25" width="140" height="80" fill="#e8f5e9" stroke="#2e7d32" stroke-width="4"/>${T(30, 22, 'A')}${T(192, 22, 'B')}${T(192, 122, 'C')}${T(30, 122, 'D')}`);
@@ -83,7 +83,7 @@ SK.percentOf = ({ mode = 'any' }) => {
   const t = mode === 'ratio' ? 0 : mode === 'val' ? ri(1, 2) : ri(0, 2);
   if (t === 0) { const b = pick([20, 25, 40, 50, 80]), a = ri(1, b); const p = +(a / b * 100).toFixed(2); return NUM(`Tìm tỉ số phần trăm của ${a} và ${b}.`, p, `${a} : ${b} = ${fmt(a / b)} = ${fmt(p)}%`, '', { u: '%' }); }
   if (t === 1) { const p = pick([10, 20, 25, 30, 40, 50, 75]), n = ri(2, 30) * 4 * (p % 25 ? 5 : 1); return NUM(`Tìm ${p}% của ${n}.`, n * p / 100, `${n} × ${p} : 100 = ${fmt(n * p / 100)}`, '', { inp: .4 }); }
-  const tot = ri(2, 9) * 10, p = pick([10, 20, 30, 40, 50, 60]); return NUM(`Lớp có ${tot} học sinh, trong đó ${p}% là học sinh giỏi. Hỏi lớp có bao nhiêu học sinh giỏi?`, tot * p / 100, `${tot} × ${p} : 100 = ${tot * p / 100} (học sinh)`, '', { u: 'học sinh' });
+  const tot = ri(2, 9) * 10, p = pick([10, 20, 30, 40, 50, 60]); return NUM(`Lớp có ${tot} học sinh, trong đó ${p}% là học sinh giỏi. Hỏi lớp có bao nhiêu học sinh giỏi?`, tot * p / 100, BG([['Lớp có số học sinh giỏi là:', `${tot} × ${p} : 100 = ${tot * p / 100} (học sinh)`]], `${tot * p / 100} học sinh giỏi`, 'Tìm p% của một số: lấy số đó nhân với p rồi chia cho 100.'), '', { u: 'học sinh' });
 };
 function pieSVG(labels, pcts) {
   const cols = ['#66bb6a', '#ffca28', '#42a5f5', '#ef5350', '#ab47bc']; let a0 = -Math.PI / 2, s = '';
@@ -102,7 +102,7 @@ SK.chart = ({ kind = 'bar' }) => {
     const labels = sample(['Bóng đá', 'Cầu lông', 'Bơi', 'Cờ vua', 'Đá cầu'], 4), pcts = pick([[40, 25, 20, 15], [35, 30, 25, 10], [50, 20, 20, 10], [30, 30, 25, 15], [45, 25, 15, 15]]), tot = pick([40, 60, 80, 120, 200]), t = ri(0, 2);
     const art = pieSVG(labels, pcts);
     if (t === 0) { const mx = Math.max(...pcts), i = pcts.indexOf(mx); return Q('Theo biểu đồ, môn thể thao nào được yêu thích nhất?', labels[i], labels, `${labels[i]} chiếm ${mx}% – lớn nhất.`, art); }
-    if (t === 1) { const i = ri(0, 3); return NUM(`Lớp khảo sát ${tot} bạn. Theo biểu đồ, có bao nhiêu bạn thích ${labels[i]}?`, tot * pcts[i] / 100, `${tot} × ${pcts[i]} : 100 = ${tot * pcts[i] / 100} (bạn)`, art, { u: 'bạn' }); }
+    if (t === 1) { const i = ri(0, 3); return NUM(`Lớp khảo sát ${tot} bạn. Theo biểu đồ, có bao nhiêu bạn thích ${labels[i]}?`, tot * pcts[i] / 100, BG([[`Số bạn thích ${labels[i]} là:`, `${tot} × ${pcts[i]} : 100 = ${tot * pcts[i] / 100} (bạn)`]], `${tot * pcts[i] / 100} bạn`, `${labels[i]} chiếm ${pcts[i]}% số bạn được khảo sát.`), art, { u: 'bạn' }); }
     const i = ri(0, 3); return NUM(`Theo biểu đồ, ${labels[i]} chiếm bao nhiêu phần trăm?`, pcts[i], `Đọc trên phần hình quạt của ${labels[i]}.`, art, { u: '%', inp: 0 });
   }
   if (kind === 'line') {
