@@ -211,7 +211,7 @@ const ADV_EN = [
 
 const advList = s => s === 'en' ? ADV_EN : s === 'tv' ? (window.ADV_TV || []) : ADV_MATH;
 const ADV_NAME = { toan: 'Toán', tv: 'Tiếng Việt', en: 'Tiếng Anh' };
-function advTopics(g, s) { return advList(s).filter(t => g >= t.g1 && g <= t.g2); }
+function advTopics(g, s) { if (window.MK && MK.has(g, s)) return []; return advList(s).filter(t => g >= t.g1 && g <= t.g2); }
 function advGen(g, s, t) { return () => t.gen(g); }
 function startAdv(g, s, id) {
   const t = advList(s).find(x => x.id === id);

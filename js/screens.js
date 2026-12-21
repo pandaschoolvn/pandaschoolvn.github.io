@@ -27,6 +27,7 @@ SCREENS.home = v => {
     { go: 'map', a: { s: 'toan' }, ic: '🔢', t: 'Lớp Toán', c: '#ff8a65', sub: progressText(p, 'toan') },
     { go: 'map', a: { s: subs[1].id }, ic: '📖', t: 'Lớp ' + subs[1].name, c: '#4fc3f7', sub: progressText(p, subs[1].id) },
     { go: 'map', a: { s: 'en' }, ic: '🔤', t: 'Lớp Tiếng Anh', c: '#ba68c8', sub: progressText(p, 'en') },
+    ...subs.filter(x => x.extra).map(x => ({ go: 'map', a: { s: x.id }, ic: x.icon, t: x.name, c: x.color, sub: progressText(p, x.id) })),
     { go: 'games', ic: '🎮', t: 'Trò chơi nhỏ', c: '#ffca28', sub: `11 trò · 🎟️ ${p.tickets} vé` },
     { go: 'exams', ic: '📝', t: 'Phòng thi', c: '#ef5350', sub: 'Bộ đề giữa kì, cuối kì' },
     { go: 'handbook', ic: '📒', t: 'Cẩm nang', c: '#5c6bc0', sub: 'Công thức, ngữ pháp' },
@@ -119,7 +120,7 @@ SCREENS.stickers = v => {
 
 /* ---------- phiếu bài tập in ra giấy ---------- */
 SCREENS.worksheet = (v, A) => {
-  const p = me(), g = A.g || p.grade, s = A.s || 'toan', tops = topicsOf(g, s);
+  const p = me(), g = A.g || p.grade, s = SUBJECTS(g).some(x => x.id === A.s) ? A.s : 'toan', tops = topicsOf(g, s);
   v.innerHTML = `${topbar('🖨️ Phiếu bài tập')}<div class="card no-print">
     <p class="muted">Chọn bài, Gấu tạo phiếu mới để in ra cho bé làm trên giấy. Có đáp án ở trang cuối.</p>
     <div class="form-row"><label>Lớp <select id="wg">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(x => `<option ${x === g ? 'selected' : ''}>${x}</option>`).join('')}</select></label>

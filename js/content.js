@@ -4,6 +4,7 @@ const SUBJECTS = g => [
   { id: 'toan', name: 'Toán', icon: '🔢', color: '#ff8a65' },
   { id: g <= 5 ? 'tv' : 'van', name: g <= 5 ? 'Tiếng Việt' : 'Ngữ văn', icon: '📖', color: '#4fc3f7' },
   { id: 'en', name: 'Tiếng Anh', icon: '🔤', color: '#ba68c8' },
+  ...(window.MK ? MK.subjects(g) : []), // lớp 3, 5: các môn khác (monkhac.js), có cờ extra
 ];
 const subjName = (g, s) => (SUBJECTS(g).find(x => x.id === s) || {}).name || s;
 const topicsOf = (g, s) => ((window.CURRICULUM[g] || {})[s] || []);
@@ -16,6 +17,7 @@ const lessonKey = (g, s, ci, li) => `${g}|${s}|${ci}|${li}`;
 function rawGen(g, s, ci, li) {
   const T = topicsOf(g, s)[ci]; if (!T) return null;
   const title = li < 0 ? T.t : T.l[li];
+  if (window.MK && MK.has(g, s)) return MK.gen(g, s, ci, li);
   if (s === 'toan') return mathGenFor(g, title);
   if (s === 'en') return enGenFor(g, T.t + ' ' + title, title);
   const bank = tvBankFor(g, title), old = bank.length ? deckGen(bank) : null;

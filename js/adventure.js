@@ -84,7 +84,7 @@
   function landGens(g, L) {
     const key = g + '|' + L; if (GEN_CACHE[key]) return GEN_CACHE[key];
     const out = {};
-    SUBJECTS(g).forEach(({ id }) => {
+    SUBJECTS(g).filter(x => !x.extra).forEach(({ id }) => { // phiêu lưu chỉ dùng Toán, Tiếng Việt, Tiếng Anh
       const n = topicsOf(g, id).length; if (!n) return;
       const a = Math.floor(L * n / NL), b = Math.max(a + 1, Math.floor((L + 1) * n / NL));
       let gens = gensInRange(g, id, a, b);
@@ -400,7 +400,7 @@
   SCREENS.map = (v, A) => {
     oldMap(v, A);
     const p = me(), d = landsDone(p), L = LANDS[Math.min(NL - 1, d)];
-    v.querySelector('.grade-row')?.insertAdjacentHTML('afterend', `<button class="adv-btn quest-btn" data-go="adventure">⚔️ <b>Phiêu lưu đánh quái</b><small>${L.icon} Vùng ${Math.min(NL, d + 1)}: ${L.name} · trả lời đúng để đánh quái, hạ Boss</small></button>`);
+    if (!(window.MK && MK.has(A.g || p.grade, A.s))) v.querySelector('.grade-row')?.insertAdjacentHTML('afterend', `<button class="adv-btn quest-btn" data-go="adventure">⚔️ <b>Phiêu lưu đánh quái</b><small>${L.icon} Vùng ${Math.min(NL, d + 1)}: ${L.name} · trả lời đúng để đánh quái, hạ Boss</small></button>`);
   };
   const oldHero = SCREENS.hero;
   SCREENS.hero = (v, A) => {

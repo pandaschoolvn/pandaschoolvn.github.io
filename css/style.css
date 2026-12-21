@@ -799,3 +799,11 @@ label.full select { width: 100%; }
 .ch.dap.hit::before { content: '💥'; animation: none; } .ch.dap.miss::before { content: '😵'; animation: none; }
 @keyframes ltPop { 0%,100% { transform: translateY(-40%); } 50% { transform: translateY(-65%); } }
 .play-need ul { list-style: none; padding-left: 18px; font-weight: 400; color: #555; font-size: .92em; } .play-need ul li { font-weight: 400; }
+/* môn khác lớp 3, 5: nhiều nút môn, câu nối cột, gợi ý chấm */
+.seg { flex-wrap: wrap; } .seg button { min-width: 130px; }
+.mt-list { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+.mt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #fff; border-radius: 14px; padding: 8px 12px; box-shadow: 0 2px 0 #e0e0e0; }
+.mt-l { flex: 1 1 200px; font-weight: 700; }
+.mt-sel { flex: 1 1 200px; max-width: 100%; padding: 10px; border-radius: 12px; border: 2px solid #c5cae9; background: #fff; font: inherit; font-weight: 700; }
+.pp-key { margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: #fffde7; font-size: .92em; }
+.ws-match { display: flex; gap: 32px; margin: 4px 0; }

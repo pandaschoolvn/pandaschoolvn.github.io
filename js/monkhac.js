@@ -1,0 +1,166 @@
+/* PandaSchool – CÁC MÔN KHÁC lớp 3, 5 (Kết nối tri thức): Tự nhiên và Xã hội (lớp 3), Khoa học, Lịch sử và Địa lí (lớp 5), Tin học, Công nghệ.
+   Ngân hàng câu hỏi tự soạn nằm ở mk3.js, mk5.js, mk5b.js. File này đọc ngân hàng, ghép mục lục vào CURRICULUM,
+   sinh câu ôn theo bài và dựng đề giữa kì / cuối kì theo cấu trúc đề kiểm tra (Thông tư 27).
+   Cú pháp mỗi dòng trong một bài:
+     câu hỏi = đáp án đúng | sai | sai | sai
+     + câu khẳng định đúng            - câu khẳng định sai
+     ~ vế trái = vế phải              (nối cột)
+     > câu dẫn : bước 1 > bước 2 > …  (sắp thứ tự)
+     T câu tự luận = gợi ý chấm */
+'use strict';
+(() => {
+  const META = {
+    tnxh: { name: 'Tự nhiên và Xã hội', icon: '🌱', color: '#66bb6a' },
+    kh: { name: 'Khoa học', icon: '🔬', color: '#26c6da' },
+    lsdl: { name: 'Lịch sử và Địa lí', icon: '🗺️', color: '#d4a056' },
+    tin: { name: 'Tin học', icon: '💻', color: '#7986cb' },
+    cn: { name: 'Công nghệ', icon: '🛠️', color: '#f06292' },
+  };
+  const ORDER = ['tnxh', 'kh', 'lsdl', 'tin', 'cn'];
+  const BANK = {}; // 'g|s' -> { les: {số bài: {…}}, topics: [[tên chủ đề, [số bài]]], terms: {gk1: [a, b]…} }
+
+  function parse(text) {
+    const d = { mc: [], ds: [], pairs: [], ord: [], tl: [] };
+    text.split('\n').map(x => x.trim()).filter(Boolean).forEach(ln => {
+      const head = ln.slice(0, 2), body = ln.slice(2).trim();
+      const cut = (s, sep) => { const i = s.indexOf(sep); return [s.slice(0, i).trim(), s.slice(i + sep.length).trim()]; };
+      if (head === '+ ' || head === '- ') d.ds.push({ s: body, ok: head === '+ ' });
+      else if (head === '~ ') d.pairs.push(cut(body, ' = '));
+      else if (head === '> ') { const [q, rest] = cut(body, ' : '); d.ord.push({ q, steps: rest.split(' > ').map(x => x.trim()) }); }
+      else if (head === 'T ') d.tl.push(cut(body, ' = '));
+      else { const [q, rest] = cut(ln, ' = '), [c, ...w] = rest.split('|').map(x => x.trim()); d.mc.push({ q, c, w }); }
+    });
+    return d;
+  }
+  /** topics: [[tên chủ đề, [[số bài, tên bài, [trọng tâm], hay nhầm, ngân hàng]]]]; terms: {gk1: [bài đầu, bài cuối], …} (theo thứ tự bài) */
+  function add(g, s, terms, topics) {
+    const B = BANK[g + '|' + s] = { les: {}, list: [], terms, topics: [] };
+    const cur = (window.CURRICULUM[g] = window.CURRICULUM[g] || {})[s] = [];
+    topics.forEach(([t, lessons]) => {
+      const names = [], nos = [];
+      lessons.forEach(([no, title, tips, trap, text]) => {
+        const name = `Bài ${no}. ${title}`;
+        B.les[name] = Object.assign(parse(text || ''), { no: String(no), title, tips, trap, topic: B.topics.length });
+        B.list.push(name); names.push(name); nos.push(name);
+      });
+      B.topics.push(nos); cur.push({ t, l: names });
+    });
+  }
+  const has = (g, s) => !!BANK[g + '|' + s];
+  const subjects = g => ORDER.filter(s => has(g, s)).map(s => Object.assign({ id: s, extra: true }, META[s]));
+  const empty = l => !l.mc.length && !l.ds.length;
+
+  /* ---------- sinh câu hỏi từ một bài ---------- */
+  const ex = (l, s) => `${s || ''}${l.tips && l.tips[0] ? `<br><small>💡 ${l.tips[0]}</small>` : ''}`;
+  function pool(l) { // mọi câu trắc nghiệm có thể sinh từ một bài
+    const out = l.mc.map(m => () => Q(m.q, m.c, m.w, ex(l, `Đáp án: ${m.c}.`)));
+    const T = l.ds.filter(x => x.ok), F = l.ds.filter(x => !x.ok);
+    l.ds.forEach(it => out.push(() => Q(`Đúng hay sai?<br><b>${it.s}</b>`, it.ok ? 'Đúng' : 'Sai', [it.ok ? 'Sai' : 'Đúng'], ex(l, it.ok ? 'Câu này đúng.' : 'Câu này sai.'))));
+    if (F.length >= 3) T.forEach(t => out.push(() => Q('Câu nào dưới đây <b>đúng</b>?', t.s, sample(F, 3).map(x => x.s), ex(l, t.s))));
+    if (T.length >= 3) F.forEach(f => out.push(() => Q('Câu nào dưới đây <b>không đúng</b>?', f.s, sample(T, 3).map(x => x.s), ex(l, `Câu sai là: ${f.s}`))));
+    const rights = [...new Set(l.pairs.map(p => p[1]))];
+    if (rights.length >= 3) l.pairs.forEach(([a, b]) => out.push(() => Q(`Chọn ý ghép đúng với: <b>${a}</b>`, b, sample(rights.filter(x => x !== b), 3), ex(l, `${a} – ${b}`))));
+    return out;
+  }
+  function deckOf(lessons) { // rút xáo trộn, hết lượt mới lặp
+    const all = lessons.flatMap(pool); if (!all.length) return null;
+    let deck = [];
+    return () => { if (!deck.length) deck = shuf(all); return deck.pop()(); };
+  }
+  function gen(g, s, ci, li) {
+    const B = BANK[g + '|' + s], T = B && B.topics[ci]; if (!T) return null;
+    const l = B.les[T[li]];
+    if (l && !empty(l)) return deckOf([l]);
+    return deckOf(T.map(n => B.les[n])) || deckOf(B.list.map(n => B.les[n])); // bài ôn tập: trộn cả chủ đề
+  }
+  const byTitle = (g, s, title) => BANK[g + '|' + s] && BANK[g + '|' + s].les[title];
+  const tipsFor = (g, s, title) => { const l = byTitle(g, s, title); return l && l.tips && l.tips.length ? [l.tips, l.trap] : null; };
+
+  /* ---------- đề giữa kì / cuối kì ---------- */
+  const TERM_ORDER = ['gk1', 'ck1', 'gk2', 'ck2'];
+  function lessonsOf(g, s, term) {
+    const B = BANK[g + '|' + s], [a, b] = B.terms[term];
+    const num = n => parseInt(B.les[n].no, 10);
+    return B.list.filter(n => num(n) >= a && num(n) <= b && !empty(B.les[n])).map(n => B.les[n]);
+  }
+  function exam(g, s, term) {
+    const L = lessonsOf(g, s, term), seen = new Set(), out = [], paper = [];
+    if (!L.length) return null;
+    let order = shuf(L), at = 0;
+    function mcq(n, sec, pt) { // lần lượt qua các bài để đề trải đều; không lấy 2 câu trùng ý
+      let got = 0, guard = 0;
+      while (got < n && guard++ < n * 60) {
+        const l = order[at++ % order.length], all = pool(l); if (!all.length) continue;
+        const q = pick(all)(); if (q.ch.length < 3) continue; // trong đề chỉ lấy câu khoanh A, B, C, D (Đúng/Sai có câu riêng)
+        const keys = [q.q + (q.q.length < 45 ? q.ch[q.a] : ''), q.ch[q.a].length > 6 ? q.ch[q.a] : null].filter(Boolean);
+        if (keys.some(k => seen.has(k))) continue;
+        keys.forEach(k => seen.add(k)); out.push(Object.assign(q, { sec, ins: 'Khoanh vào chữ đặt trước câu trả lời đúng.', pt })); got++;
+      }
+    }
+    function dsQ(sec, pt) {
+      const all = shuf(shuf(L).flatMap(l => shuf(l.ds).slice(0, 2))).filter(x => !seen.has(x.s));
+      const T = all.filter(x => x.ok), F = all.filter(x => !x.ok); if (all.length < 4 || !T.length || !F.length) return false;
+      const items = shuf([T[0], F[0], ...shuf(T.slice(1).concat(F.slice(1))).slice(0, 2)]);
+      items.forEach(x => seen.add(x.s));
+      out.push({ type: 'ds', q: 'Đúng ghi Đ, sai ghi S:', items: items.map(x => ({ s: x.s, ok: x.ok })), sec, ins: 'Đúng ghi Đ, sai ghi S.', pt }); return true;
+    }
+    function matchQ(sec, pt) {
+      const cands = shuf(L).map(l => { const m = new Map(); shuf(l.pairs).forEach(([a, b]) => { if (![...m.values()].includes(b)) m.set(a, b); }); return [...m]; }).filter(p => p.length >= 3);
+      if (!cands.length) return false;
+      const ps = cands[0].slice(0, 4), right = shuf(ps.map(p => p[1]));
+      out.push({ type: 'match', q: 'Nối mỗi ý ở cột trái với một ý phù hợp ở cột phải:', left: ps.map(p => p[0]), right, ans: ps.map(p => right.indexOf(p[1])), sec, ins: 'Nối cột.', pt }); return true;
+    }
+    function orderQ(sec, pt) {
+      const all = L.flatMap(l => l.ord); if (!all.length) return false;
+      const o = pick(all); let tiles = shuf(o.steps); if (tiles.join() === o.steps.join()) tiles = tiles.reverse();
+      out.push({ type: 'order', q: o.q, tiles, ans: o.steps.join(' '), full: o.steps.join(' → '), sec, ins: 'Sắp xếp theo đúng thứ tự.', pt }); return true;
+    }
+    const essays = shuf(L.flatMap(l => l.tl));
+    function essay(n, max, name = 'Tự luận') {
+      essays.splice(0, n).forEach(([q, a], i) => paper.push({ name: n > 1 ? `${name} – câu ${i + 1}` : name, max: Array.isArray(max) ? max[i] : max, html: `${q}<div class="muted">Con viết câu trả lời ra giấy.</div>`, key: a }));
+    }
+    const S1 = 'PHẦN I. TRẮC NGHIỆM';
+    const end = term.startsWith('ck');
+    let minutes = 40;
+    if (s === 'tin') {
+      minutes = 35; const sec = 'A. LÝ THUYẾT';
+      const extra = [dsQ, matchQ].filter(f => !f(sec, 1)).length;
+      const main = out.splice(0); mcq(8 + extra * 2, sec, .5); out.push(...main);
+      const tasks = PRACTICE[g][term];
+      tasks.forEach((t, i) => paper.push({ name: `B. Thực hành trên máy – bài ${i + 1}`, max: 2, html: t + '<div class="muted">Con làm trên máy tính, bố mẹ xem và chấm.</div>' }));
+    } else if (s === 'cn') {
+      minutes = 35;
+      const extra = [matchQ, dsQ, orderQ].filter(f => !f(S1, 1)).length;
+      const main = out.splice(0); mcq(6 + extra, S1, 1); out.push(...main);
+      essay(1, 1);
+    } else { // tự nhiên và xã hội, khoa học, lịch sử và địa lí
+      if (!end) {
+        const extra = [dsQ, matchQ].filter(f => !f(S1, 1)).length;
+        const main = out.splice(0); mcq(5 + extra, S1, 1); out.push(...main);
+        essay(3, 1);
+      } else {
+        const extra = dsQ(S1, 1) ? 0 : 2;
+        const main = out.splice(0); mcq(12 + extra, S1, .5); out.push(...main);
+        essay(2, [2, 1]);
+      }
+    }
+    return { qs: out, paper, minutes };
+  }
+
+  /* phần thực hành Tin học (làm trên máy thật) */
+  const PRACTICE = {
+    3: {
+      gk1: ['Khởi động máy tính đúng cách, mở một phần mềm em thích, rồi đóng phần mềm và tắt máy đúng cách.', 'Ngồi đúng tư thế, đặt tay đúng ở hàng phím cơ sở (hai ngón trỏ đặt lên phím F và J) và chỉ cho bố mẹ xem.'],
+      ck1: ['Đặt tay ở hàng phím cơ sở, mở phần mềm soạn thảo và gõ: tên, lớp và trường của em (gõ không dấu).', 'Mở trình duyệt, vào một trang web thiếu nhi an toàn do bố mẹ chọn và kể lại một thông tin em đọc được.'],
+      gk2: ['Tạo một thư mục mang tên em, bên trong tạo hai thư mục con: HocTap và VuiChoi.', 'Đổi tên thư mục VuiChoi thành GiaiTri, rồi xóa thư mục đó.'],
+      ck2: ['Tạo bài trình chiếu 2 trang giới thiệu về bản thân (có tiêu đề, vài dòng chữ), lưu vào thư mục mang tên em.', 'Luyện chuột: di chuyển, nháy, nháy đúp, kéo thả để sắp xếp lại các biểu tượng hoặc làm bài trong một phần mềm luyện chuột.'],
+    },
+    5: {
+      gk1: ['Tìm trên website (địa chỉ bố mẹ cho phép) thông tin về một loài vật em thích, dùng từ khoá phù hợp, ghi lại 3 ý chính.', 'Tạo cây thư mục: HocTap có 3 thư mục con Toan, TiengViet, KhoaHoc. Di chuyển một tệp vào đúng thư mục.'],
+      ck1: ['Soạn một đoạn văn 4–5 dòng giới thiệu trường em; định dạng tiêu đề chữ đậm, cỡ to, căn giữa.', 'Chèn một hình ảnh vào văn bản vừa soạn, chỉnh cho gọn gàng rồi lưu vào đúng thư mục.'],
+      gk2: ['Vẽ một bức tranh đơn giản bằng phần mềm đồ hoạ (hoặc làm một đồ thủ công theo video hướng dẫn do bố mẹ chọn).', 'Trong Scratch: viết chương trình cho nhân vật đi theo hình vuông bằng lệnh lặp.'],
+      ck2: ['Trong Scratch: cho nhân vật hỏi một số, nếu số đó chẵn thì nói “Số chẵn”, ngược lại nói “Số lẻ”.', 'Trong Scratch: tạo biến “Điểm”, mỗi lần bấm vào nhân vật thì điểm tăng thêm 1.'],
+    },
+  };
+  window.MK = { add, has, subjects, gen, tipsFor, exam, lessonsOf, BANK, TERM_ORDER };
+})();

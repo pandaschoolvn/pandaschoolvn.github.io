@@ -4,11 +4,11 @@ const el = () => ({ innerHTML: '', className: '', classList: { add() { }, remove
 const ctx = { window: {}, console, Math, JSON, Date, Set, Map, String, Number, Array, Object, RegExp, parseFloat, parseInt, isNaN, setTimeout, clearTimeout, setInterval, clearInterval,
   document: { querySelector: () => el(), querySelectorAll: () => [], addEventListener() { }, createElement: () => el(), body: el() }, localStorage: { getItem: () => null, setItem() { } } };
 ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['data/curriculum.js', 'js/core.js', 'js/math.js', 'js/math2.js', 'js/lang.js', 'js/english.js', 'js/nghe.js', 'js/tiengviet.js', 'js/tiengviet1.js', 'js/nguvan.js', 'js/advanced.js', 'js/advmath2.js', 'js/advmath3.js', 'js/advmath4.js', 'js/advhard.js', 'js/vio.js', 'js/advtv.js', 'js/advtv2.js', 'js/content.js', 'js/quiz.js', 'js/screens.js', 'js/dethi.js', 'js/games.js', 'js/tntv.js', 'js/khothem.js', 'js/thibank.js'])
+for (const f of ['data/curriculum.js', 'js/core.js', 'js/math.js', 'js/math2.js', 'js/lang.js', 'js/english.js', 'js/nghe.js', 'js/tiengviet.js', 'js/tiengviet1.js', 'js/nguvan.js', 'js/advanced.js', 'js/advmath2.js', 'js/advmath3.js', 'js/advmath4.js', 'js/advhard.js', 'js/vio.js', 'js/advtv.js', 'js/advtv2.js', 'js/content.js', 'js/monkhac.js', 'js/mk3.js', 'js/mk5.js', 'js/mk5b.js', 'js/quiz.js', 'js/screens.js', 'js/dethi.js', 'js/games.js', 'js/tntv.js', 'js/khothem.js', 'js/thibank.js'])
   vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
 const res = vm.runInContext(`(() => {
   const errs = [], cov = {}; let total = 0;
-  for (let g = 1; g <= 9; g++) for (const s of ['toan', g <= 5 ? 'tv' : 'van', 'en']) {
+  for (let g = 1; g <= 9; g++) for (const s of SUBJECTS(g).map(x => x.id)) {
     const tops = topicsOf(g, s); let n = 0, ok = 0;
     tops.forEach((T, ci) => (T.l.length ? T.l.map((t, li) => li) : [-1]).forEach(li => {
       n++; const r = resolveLesson(g, s, ci, li); if (!r.gen) return; ok++;

@@ -89,6 +89,7 @@
 
   /* ---------- dựng một đề ---------- */
   function buildDe(g, s, term, k) {
+    if (window.MK && MK.has(g, s)) return seeded(hash(`${g}|${s}|${term}|${k}`), () => MK.exam(g, s, term));
     return seeded(hash(`${g}|${s}|${term}|${k}`), () => {
       const gens = gensFor(g, s, term); if (!gens.length) return null;
       const gen = () => pick(gens)(), seen = new Set(); let qs = [];
@@ -125,7 +126,7 @@
     const d = buildDe(g, s, term, k); if (!d || !d.qs.length) return toast('Chưa đủ nội dung cho đề này');
     go('quiz', { mode: 'exam', g, s, title: deTitle(g, s, term, k), qs: d.qs, paper: d.paper, half: d.half, minutes: d.minutes || MIN[s] || 40, key: deKey(g, s, term, k), after: writeHTML(d.write), again: () => startDe(g, s, term, k), backTo: ['exams', { g, s }] });
   }
-  const ansText = q => q.type === 'input' ? fmt(+q.ans) + ' ' + (q.unit || '') : q.type === 'multi' ? q.parts.map((p, i) => `${'abcd'[i]}) ${fmt(+p.ans)}`).join('; ') : q.type === 'ds' ? q.items.map((it, i) => `${'abcd'[i]}) ${it.ok ? 'Đ' : 'S'}`).join('; ') : q.type === 'order' ? q.full : 'ABCD'[q.a] + '. ' + q.ch[q.a];
+  const ansText = q => q.type === 'input' ? fmt(+q.ans) + ' ' + (q.unit || '') : q.type === 'multi' ? q.parts.map((p, i) => `${'abcd'[i]}) ${fmt(+p.ans)}`).join('; ') : q.type === 'ds' ? q.items.map((it, i) => `${'abcd'[i]}) ${it.ok ? 'Đ' : 'S'}`).join('; ') : q.type === 'order' ? q.full : q.type === 'match' ? q.left.map((l, i) => `${'abcd'[i]} → ${q.ans[i] + 1}`).join('; ') : 'ABCD'[q.a] + '. ' + q.ch[q.a];
   const ptTxt = x => fmt(Math.round(x * 100) / 100) + ' điểm';
   function printDe(g, s, term, k) {
     const d = buildDe(g, s, term, k); if (!d) return;
@@ -138,6 +139,7 @@
       if (q.type === 'input') a = `<div class="ws-line">Trả lời: ……………………… ${q.unit || ''}</div>`;
       else if (q.type === 'multi') a = `<div class="ws-ch">${q.parts.map((p, i) => `<span>${'abcd'[i]}) ${p.q}</span>`).join('')}</div><div class="ws-line">………………………………………………………………</div>`;
       else if (q.type === 'ds') a = `<div class="ws-ds">${q.items.map((it, i) => `<div>${'abcd'[i]}) ${it.s} <span class="box">☐</span></div>`).join('')}</div>`;
+      else if (q.type === 'match') a = `<div class="ws-match"><div>${q.left.map((l, i) => `<div>${'abcd'[i]}) ${l}</div>`).join('')}</div><div>${q.right.map((r, i) => `<div>${i + 1}. ${r}</div>`).join('')}</div></div><div class="ws-line">Nối: …………………………………</div>`;
       else if (q.type === 'order') a = `<div>${q.tiles.join(' / ')}</div><div class="ws-line">→ ………………………………………………</div>`;
       else a = `<div class="ws-ch">${q.ch.map((c, i) => `<span>${L[i]}. ${c}</span>`).join('')}</div>`;
       return h + `<li><div>${ins}${q.pt ? `<small>(${ptTxt(q.pt)})</small> ` : ''}${q.q.replace(/🔊[^<]*/, '')}${q.say ? ` <small class="muted">[Bố mẹ đọc: “${q.say}”]</small>` : ''}</div>${q.art ? `<div class="art">${q.art}</div>` : ''}${a}</li>`; }).join('');
@@ -145,7 +147,7 @@
     const mins = d.minutes || MIN[s] || 40;
     go('printde', { html: `<div class="ws"><div class="ws-head"><img src="assets/panda-t.png" width="60"><div><b>PandaSchool – Đề ôn tập</b><br>${esc(deTitle(g, s, term, k))}<br><small>Thời gian: ${mins} phút</small></div><div class="ws-name">Họ tên: ……………………<br>Điểm: ………………</div></div>
       <ol class="ws-q">${body}</ol>${paper}
-      <div class="ws-ans"><h3>Đáp án</h3><ol>${d.qs.map(q => `<li>${ansText(q)}</li>`).join('')}</ol>${d.half ? '<p>Điểm môn Tiếng Việt = (điểm Đọc + điểm Viết) : 2.</p>' : ''}</div></div>`, back: { g, s } });
+      <div class="ws-ans"><h3>Đáp án</h3><ol>${d.qs.map(q => `<li>${ansText(q)}</li>`).join('')}</ol>${(d.paper || []).some(x => x.key) ? `<h4>Gợi ý chấm phần tự luận</h4><ul>${d.paper.filter(x => x.key).map(x => `<li><b>${x.name}:</b> ${x.key}</li>`).join('')}</ul>` : ''}${d.half ? '<p>Điểm môn Tiếng Việt = (điểm Đọc + điểm Viết) : 2.</p>' : ''}</div></div>`, back: { g, s } });
   }
   SCREENS.printde = (v, A) => {
     v.innerHTML = `<div class="no-print">${topbar('🖨️ In đề')}</div>${A.html}<div class="actions no-print"><button class="btn" onclick="window.print()">🖨️ In đề</button><button class="btn ghost" id="bk">← Về Phòng thi</button></div>`;
@@ -157,6 +159,11 @@
     tv: 'A. Kiểm tra đọc (đọc thành tiếng, đọc hiểu, luyện từ và câu) và B. Kiểm tra viết (chính tả, tập làm văn). Phần đọc to, câu trả lời viết, chính tả, tập làm văn do bố mẹ chấm sau khi con nộp bài. Điểm = (Đọc + Viết) : 2',
     en: 'Listening (máy đọc), Reading, Writing (có xếp từ thành câu) và Speaking (bố mẹ hỏi, chấm)',
   };
+  const DESC_MK = {
+    tin: 'A. Lý thuyết (trắc nghiệm, Đúng/Sai, nối cột – 6 điểm) và B. Thực hành trên máy tính (4 điểm, bố mẹ chấm)',
+    cn: 'trắc nghiệm, nối cột, Đúng/Sai, sắp xếp các bước và 1 câu tự luận (bố mẹ chấm)',
+    other: 'trắc nghiệm, Đúng/Sai, nối cột (giữa kì) và phần tự luận con viết ra giấy, bố mẹ chấm theo gợi ý',
+  };
   /* ---------- màn hình Phòng thi ---------- */
   SCREENS.exams = (v, A = {}) => {
     const p = me(), g = A.g || p.grade, subs = SUBJECTS(g), s = subs.some(x => x.id === A.s) ? A.s : 'toan';
@@ -165,7 +172,7 @@
     v.innerHTML = `${topbar('📝 Phòng thi')}
     <div class="seg">${subs.map(x => `<button class="${x.id === s ? 'on' : ''}" data-s="${x.id}">${x.icon} ${x.name}</button>`).join('')}</div>
     <div class="grade-row">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(x => `<button class="gchip ${x === g ? 'on' : ''}" data-g="${x}">Lớp ${x}</button>`).join('')}</div>
-    <p class="muted">Bộ đề ôn tập theo cấu trúc đề kiểm tra sách <b>Kết nối tri thức</b>: ${g <= 5 ? DESC5[s] : s === 'toan' ? 'phần trắc nghiệm, phần tự luận ghi kết quả và một câu vận dụng (mức 3)' : s === 'tv' ? 'đọc hiểu một bài đọc, kiến thức tiếng Việt; phần chính tả và tập làm văn in ra để con viết trên giấy' : s === 'van' ? 'đọc hiểu, tiếng Việt; phần viết in ra giấy' : 'từ vựng, ngữ pháp, đọc hiểu theo các Unit đã học'}. Mỗi kì ${N_DE} đề, ${g <= 5 ? (s === 'toan' ? 40 : s === 'tv' ? (g === 1 ? 30 : 35) : g <= 2 ? 30 : 35) : MIN[s]} phút, chấm thang điểm 10. Bấm 🖨️ để in đề kèm đáp án.</p>
+    <p class="muted">Bộ đề ôn tập theo cấu trúc đề kiểm tra sách <b>Kết nối tri thức</b>: ${subs.find(x => x.id === s).extra ? DESC_MK[s] || DESC_MK.other : g <= 5 ? DESC5[s] : s === 'toan' ? 'phần trắc nghiệm, phần tự luận ghi kết quả và một câu vận dụng (mức 3)' : s === 'tv' ? 'đọc hiểu một bài đọc, kiến thức tiếng Việt; phần chính tả và tập làm văn in ra để con viết trên giấy' : s === 'van' ? 'đọc hiểu, tiếng Việt; phần viết in ra giấy' : 'từ vựng, ngữ pháp, đọc hiểu theo các Unit đã học'}. Mỗi kì ${N_DE} đề, ${subs.find(x => x.id === s).extra ? (s === 'tin' || s === 'cn' ? 35 : 40) : g <= 5 ? (s === 'toan' ? 40 : s === 'tv' ? (g === 1 ? 30 : 35) : g <= 2 ? 30 : 35) : MIN[s]} phút, chấm thang điểm 10. Bấm 🖨️ để in đề kèm đáp án.</p>
     ${blocks}
     <button class="exam-card" id="quick" style="--c:#ffa726"><span>⚡</span><b>Đề tổng hợp nhanh</b><small>${subjName(g, s)} · 10 câu · 15 phút · trộn cả năm</small></button>
     ${p.exams.length ? `<h3>Kết quả gần đây</h3><table class="tbl"><tr><th>Ngày</th><th>Đề</th><th>Điểm</th></tr>${p.exams.slice(0, 8).map(e => `<tr><td>${e.date}</td><td>${esc(e.title)}</td><td><b>${fmt(e.score)}</b>${e.pending ? ' <small>(chờ chấm)</small>' : ''}</td></tr>`).join('')}</table>` : ''}`;
