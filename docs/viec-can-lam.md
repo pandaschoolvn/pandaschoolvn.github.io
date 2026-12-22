@@ -136,8 +136,8 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 ## 2026-12-22 (sửa phần học tập theo 7 nhóm)
 - [x] Nhóm 1: câu sai, câu có hai đáp án đúng, số liệu vô lí.
 - [x] Nhóm 2: bài lệch nội dung, vượt lớp – Toán lớp 3, 5 (`js/math35.js`), đề và khu Nâng cao Tiếng Anh lớp 5 (`js/en5.js`).
-- [ ] Nhóm 3: thêm bài đọc Tiếng Việt lớp 3, 5; lời giải đọc hiểu có giải thích.
-- [ ] Nhóm 4: thêm dạng câu, bài toán có lời văn cho Toán lớp 3, 5.
-- [ ] Nhóm 5: thêm câu cho các môn mới lớp 3, 5.
-- [ ] Nhóm 6: luyện viết đoạn, viết bài văn trong bài học Tiếng Việt.
-- [ ] Nhóm 7: thêm câu Ngữ văn 6–9.
+- [x] (23/12) Nhóm 3: thêm bài đọc Tiếng Việt lớp 3, 5; lời giải đọc hiểu có giải thích.
+- [x] (23/12) Nhóm 4: thêm dạng câu, bài toán có lời văn cho Toán lớp 3, 5.
+- [x] (23/12) Nhóm 5: thêm câu cho các môn mới lớp 3, 5.
+- [x] (23/12) Nhóm 6: luyện viết đoạn, viết bài văn trong bài học Tiếng Việt.
+- [x] (23/12) Nhóm 7: thêm câu Ngữ văn 6–9.
