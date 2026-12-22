@@ -68,7 +68,7 @@
     Biện pháp nổi bật khi viết “Tre giữ làng, giữ nước” là gì?|Nhân hóa và điệp ngữ|Nói giảm|Chơi chữ|Đảo ngữ`);
   work(6, 'Cô Tô', `
     Tác giả bài kí “Cô Tô” là ai?|Nguyễn Tuân|Thép Mới|Tô Hoài|Hà My
-    Cô Tô là quần đảo thuộc tỉnh nào?|Quảng Ninh|Khánh Hòa|Kiên Giang|Thanh Hóa
+    Cô Tô là quần đảo thuộc tỉnh, thành phố nào?|Quảng Ninh|Khánh Hòa|An Giang|Thanh Hóa
     Đoạn trích thuộc thể loại nào?|Kí|Truyện cổ tích|Truyện ngụ ngôn|Thơ
     Cảnh nào được miêu tả đặc biệt rực rỡ?|Mặt trời mọc trên biển|Đêm trăng trên núi|Mưa trong rừng|Chợ phiên`);
   work(6, 'Hang Én', `
@@ -464,7 +464,7 @@
     Tác giả “Bài ca chúc tết thanh niên” là ai?|Phan Bội Châu|Phan Châu Trinh|Tản Đà|Nguyễn Khuyến
     Bài thơ kêu gọi thanh niên điều gì?|Thức tỉnh, gánh vác việc nước|Vui chơi ngày Tết|Đi buôn|Ẩn cư`);
   work(9, 'Yên Tử', `
-    Yên Tử thuộc tỉnh nào?|Quảng Ninh|Hà Giang|Nghệ An|Tiền Giang
+    Yên Tử thuộc tỉnh, thành phố nào?|Quảng Ninh|Tuyên Quang|Nghệ An|Đồng Tháp
     Yên Tử gắn với vị vua nào đến tu hành?|Trần Nhân Tông|Lý Thái Tổ|Lê Thánh Tông|Quang Trung
     Văn bản ghi lại chuyến đi và cảm nghĩ thuộc thể loại nào?|Kí|Truyện ngụ ngôn|Kịch|Truyện thơ`);
   work(9, 'cây cảnh', `

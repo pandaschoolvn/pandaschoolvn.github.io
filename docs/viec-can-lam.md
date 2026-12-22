@@ -24,12 +24,12 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
       số thập phân tuần hoàn, dãy phân số, đếm hình vuông / chữ nhật, khối sơn màu, biểu đồ (`js/advmath3.js`).
 - [x] Khu Nâng cao chia 6 mảng như Cú Pi; lớp 5 có 44 dạng.
 - [x] (19/12) Thêm 8 dạng Hình học + Thống kê mức khó cho lớp 3–5 (`js/advmath4.js`): chu vi–diện tích nhiều bước, khả năng xảy ra, bảng số liệu, hình thang, hình tròn, thể tích, tam giác, biểu đồ hình quạt. Tự soạn, chưa đối chiếu Cú Pi.
-- [ ] Còn muốn sát Cú Pi hơn: user tự đăng nhập, m chỉ xem danh sách mảng Hình học / Thống kê rồi so.
-- [ ] Xem cách Cú Pi dạy lớp 3 (đổi lớp trong tài khoản của bé, **chỉ xem**), so với các dạng lớp 3 hiện có. (Cần user đăng nhập; chưa làm.)
-- [x] (15/12) Đề giữa kì / cuối kì lớp 1–5 theo đúng cấu trúc đề thật (`js/dethi2.js`): Toán, Tiếng Việt, Tiếng Anh; điểm từng câu; phần bố mẹ chấm. Lớp 6–9 vẫn dùng đề cũ.
+- [x] (22/12) Đã xem danh mục Hình học / Thống kê của Cú Pi (chỉ xem tên dạng), thêm 17 dạng tự soạn lớp 3–5 (`js/advmath5.js`).
+- [x] (22/12) Xem danh mục lớp 3 của Cú Pi, so với các dạng lớp 3 hiện có.
+- [x] (15/12) Đề giữa kì / cuối kì lớp 1–5 theo đúng cấu trúc đề thật (`js/dethi2.js`): Toán, Tiếng Việt, Tiếng Anh; điểm từng câu; phần bố mẹ chấm. Lớp 6–9: xem mục 2026-12-22.
 
 ## 3. Tiếng Anh
-- [ ] Lớp 1–2: thêm câu nghe (bấm 🔊), nối tranh với từ.
+- [x] (22/12) Lớp 1–2: từ vựng theo từng Unit, câu nghe, nối tranh với từ (`js/en12.js`).
 - [x] (19/12) Bài nghe cả đoạn cho lớp 3–5 (`js/nghe.js`, `node tools/nghecheck.js .`): máy đọc đoạn, bé không thấy chữ, trả lời câu hỏi; chèn vào bài Listening / Skills 2 (60%), Lesson 3 / Looking back (25%).
 
 ## 4. Dùng trên nhiều máy
@@ -72,7 +72,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Rung chuông vàng (`js/rcv.js`, nút vàng ở trang Luyện thi, lớp 1–9): 20 câu khó dần trộn Toán, TV/Văn, Anh và hiểu biết chung (`KC`, 62 câu tự soạn),
       sai một câu là rời sàn thi, có 1 phao 50:50 và 1 lần Gấu cứu trợ. Kỉ lục ở `p.rcv[lớp]`.
 - [x] (19/12) Rung chuông vàng: thêm 83 câu hiểu biết chung (`js/khothem.js`, `KHO.KC`); lớp 1–2 mỗi lớp ~10 câu.
-- [ ] Rung chuông vàng: câu tự luận ghi bảng.
+- [x] (22/12) Rung chuông vàng: câu ghi bảng (câu 5, 10, 15, 20).
 
 ## 2026-12-14
 - [x] Kho dạng toán kiểu Violympic (`js/vio.js`, 26 dạng lớp 1–6, 3 mức: cấp trường / huyện / tỉnh): cấu tạo số, lập số, đếm số, thêm bớt, tìm x nhiều bước,
@@ -83,7 +83,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
       "Sắp xếp câu thành đoạn văn". Kho `js/thibank.js`.
 - [x] Bài học thường: 2 câu cuối là "🔥 Câu nâng cao" cùng mạch kiến thức (Toán theo tên bài; Tiếng Việt, Tiếng Anh theo lớp). Phòng thi giữ mức sách giáo khoa.
 - [x] (19/12) Thêm câu cho kho: Trâu vàng +52, chính tả +35 cặp, đồng nghĩa +22, trái nghĩa +26, thành ngữ +15, điền tục ngữ +15, xếp câu, câu tiếng Anh (`js/khothem.js`).
-- [ ] Dạng Violympic cho lớp 7–9 chưa có.
+- [x] (22/12) Dạng Violympic lớp 7–9: 17 dạng (`js/vio2.js`).
 - [x] Đảo Gấu (`js/island.js`): thế giới khối vuông 10 × 10, chồng 6 tầng, xem nổi 3D, xoay, đào khối, lưới phẳng; học bài nhận khối theo môn
       (tối đa 30 khối/ngày, trò chơi không cho khối), khối hiếm khi làm tốt; 11 công trình mẫu có thưởng lá tre; xem đảo anh chị em. Nút ở làng.
 - [x] (14/12, chiều) Xong các mục vui chơi đã đề xuất:
@@ -101,12 +101,12 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 
 ## 2026-12-15
 - [x] Đề GK/CK lớp 1–5 theo cấu trúc đề thật; bài học có đồng hồ đếm ngược (tắt được ở Góc phụ huynh).
-- [ ] Đề lớp 6–9 theo cấu trúc đề thật.
+- [x] (22/12) Đề lớp 6–9 theo cấu trúc đề thật (`js/dethi3.js`, `js/dethi3v.js`).
 - [x] Vượt chướng ngại 3D (`js/obby3d.js`, Three.js). Luật lá tre theo điểm: dưới 5 điểm bị trừ, 10/10 được nhiều nhất.
 - [ ] Thử Vượt chướng ngại 3D trên điện thoại thật (độ mượt, nút bấm).
 - [x] (16/12 đã làm, xem docs/phien-2026-12-16.md) Soát phạm vi đề GK/CK lớp 1–5 theo mục lục: bài toán lời văn, đặt tính, biểu thức mới chia theo học kì, chưa tách giữa kì / cuối kì; câu mức 3 có câu ngoài chương trình.
 - [x] (16/12) Đề Tiếng Anh: sửa câu "This is a/an …" với danh từ không đếm được, số nhiều.
-- [ ] Thang điểm đề: phần lớn tự đặt, cần thêm đề thật có ghi điểm (chưa có đề Toán 1).
+- [x] (22/12) Thang điểm: đã đối chiếu đề Toán 1 (35 phút), Toán 7 và Văn 7 thật. Thang điểm Tiếng Anh 6–9 vẫn tự ước lượng.
 - [x] (19/12) Vượt chướng ngại 3D, đường 4 và 6: nguyên nhân là bệ bật bay xa 6,6 đơn vị mà bục đáp chỉ rộng ~3. Đã nới bục đáp (và đặt cách bệ ~5,4), `node tools/obbycheck.js .` kiểm tra mọi bục đều nhảy qua được (0 lỗi). Chưa ai chơi thật bằng tay.
 
 ## 2026-12-19
@@ -121,4 +121,14 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Kho câu hỏi: `js/khothem.js` (nạp trước thibank.js), cắm vào `rcv.js`, `thibank.js`, `luyenthi.js`.
 - [x] Khu vui chơi: thi đua Boss tuần, hóa thạch, đường chướng ngại 7–8, cột bên, Leo dốc / Đập dế, chương 2 Đảo 3D (19 nhiệm vụ).
 - [ ] Chưa thử trên điện thoại thật: bài nghe (giọng đọc), Leo dốc / Đập dế, đường 7–8, chương 2 Đảo 3D.
-- [ ] Chưa làm: Violympic lớp 7–9, Rung chuông vàng tự luận, đề GK/CK lớp 6–9, PWA, nút Góp ý, biểu đồ Góc phụ huynh, tên miền riêng.
+- [ ] Chưa làm: PWA, nút Góp ý, biểu đồ Góc phụ huynh, tên miền riêng.
+
+## 2026-12-21
+- [x] Môn mới: Tự nhiên và Xã hội, Tin học, Công nghệ lớp 3; Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ lớp 5 (ôn theo bài + đề GK/CK).
+
+## 2026-12-22
+- [x] Xong các mục học tập còn dang dở (xem các dòng ghi 22/12 ở trên).
+- [x] Đọc soát toàn bộ câu hỏi các môn mới. Sửa bộ đọc ngân hàng (`monkhac.js`): 3 câu Tin học lớp 5 có dấu "=" trong đề từng hiện sai. Quảng Ninh là thành phố trực thuộc Trung ương từ 1/9/2026.
+- [x] Toán 7: "Tìm x, biết …" thay cho "Giải phương trình" (khái niệm lớp 8).
+- [ ] Số khẩn cấp 113 / 114 / 115 đang được gộp dần về 113. Khi 114, 115 ngừng hẳn thì sửa ở mk3.js, mk5b.js, rcv.js.
+- [ ] Đề lớp 6–9: phạm vi chương của từng kì và thang điểm Tiếng Anh là ước lượng; Ngữ văn mới có 3 đề mỗi kì, giữa kì và cuối kì dùng chung ngữ liệu. Nên nhờ giáo viên xem.

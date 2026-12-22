@@ -32,7 +32,7 @@ window.KHO = {
     [3, 'Con vật nào nặng nhất trong các loài vật trên cạn?', 'Con voi', ['Con hổ', 'Con trâu', 'Con ngựa']],
     [3, 'Con vật nào sống ở vùng Bắc Cực?', 'Gấu trắng', ['Con voi', 'Con hươu cao cổ', 'Con cá sấu']],
     [3, 'Loài chim nào KHÔNG biết bay?', 'Đà điểu', ['Chim én', 'Chim bồ câu', 'Chim sẻ']],
-    [3, 'Vịnh Hạ Long thuộc tỉnh nào?', 'Quảng Ninh', ['Hải Phòng', 'Thanh Hóa', 'Nghệ An']],
+    [3, 'Vịnh Hạ Long thuộc tỉnh, thành phố nào?', 'Quảng Ninh', ['Hải Phòng', 'Thanh Hóa', 'Nghệ An']],
     [3, 'Nước ở thể nào khi đóng băng?', 'Thể rắn', ['Thể lỏng', 'Thể khí', 'Không đổi thể']],
     [3, 'Số La Mã XII bằng số nào?', '12', ['11', '7', '21']],
     [3, 'Lít là đơn vị đo gì?', 'Dung tích', ['Độ dài', 'Khối lượng', 'Thời gian']],

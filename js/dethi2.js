@@ -92,7 +92,7 @@
     else take(gen, 2, seen, q => D.ok(g, t, q) ? toInput(q) : null).forEach(q => out.push(Object.assign(q, { sec: S2, ins: 'Số?', pt: .5 })));
     out.push(Object.assign(D.word(g, t), { sec: S2, ins: 'Giải bài toán (viết bài giải ra giấy, ghi đáp số vào ô).', pt: 2 }));
     out.push(Object.assign(D.hard(g, t), { sec: S2, ins: 'Vận dụng (mức 3).', pt: 1 }));
-    return { qs: out, minutes: 40 };
+    return { qs: out, minutes: g === 1 ? 35 : 40 };
   }
 
   /* ================= TIẾNG VIỆT ================= */
@@ -186,8 +186,9 @@
     const { gen, seen, take } = ctx, th = enThemes(g, term), out = [], paper = [];
     const NOUN = ['things', 'fruit', 'pets', 'toys', 'zoo', 'farm', 'food', 'body', 'family', 'jobs', 'clothes', 'transport', 'house', 'room', 'school', 'camp', 'city', 'trip', 'interest', 'holiday', 'sports'];
     const okEmo = w => w[2] && !/[\u{1F1E6}-\u{1F1FF}]|\u20E3|[⬆⬇⬅➡🔙🔜]/u.test(w[2]);
-    let words = th.flatMap(x => THEMES[x]).filter(okEmo); if (words.length < 8) words = words.concat(wordsForGrade(g).filter(okEmo));
-    let nouns = th.filter(x => NOUN.includes(x)).flatMap(x => THEMES[x]).filter(okEmo); if (nouns.length < 6) nouns = nouns.concat((g <= 2 ? ['fruit', 'pets', 'toys', 'body'] : g === 3 ? ['things', 'family', 'pets', 'toys'] : ['jobs', 'transport', 'clothes', 'food']).flatMap(x => THEMES[x]).filter(okEmo));
+    // lớp 1–2: từ đúng theo các Unit của kì (en12.js)
+    let words = (g <= 2 && window.EN12 ? EN12.bankOf(g, term === 'gk1' ? [1, 2, 3, 4] : term === 'ck1' ? [1, 2, 3, 4, 5, 6, 7, 8] : term === 'gk2' ? [9, 10, 11, 12] : [9, 10, 11, 12, 13, 14, 15, 16]) : th.flatMap(x => THEMES[x])).filter(okEmo); if (words.length < 8) words = words.concat(wordsForGrade(g).filter(okEmo));
+    let nouns = g <= 2 && window.EN12 ? words.filter(w => !/^(sun|moon|sea|jam|milk|water|juice|red|mother|father|pasta|popcorn|yogurt|hair|football|volleyball)$/.test(w[0])) : th.filter(x => NOUN.includes(x)).flatMap(x => THEMES[x]).filter(okEmo); if (nouns.length < 6) nouns = nouns.concat((g <= 2 ? ['fruit', 'pets', 'toys', 'body'] : g === 3 ? ['things', 'family', 'pets', 'toys'] : ['jobs', 'transport', 'clothes', 'food']).flatMap(x => THEMES[x]).filter(okEmo));
     nouns = [...new Map(nouns.map(w => [w[0], w])).values()];
     const MW = ['school bag', 'pencil case', 'living room', 'teddy bear', 'police officer', 'art room', 'computer room', 'music room', 'post office', 'bus stop', 'traffic light', 'table tennis'];
     const NOPIC = ['head', 'face', 'hair', 'yard', 'gate', 'house', 'desk', 'eraser', 'countryside', 'chicken', 'rice', 'bread', 'milk', 'water', 'juice', 'meat', 'fish', 'name', 'friend', 'family', 'address', 'underground', 'camp'];

@@ -128,7 +128,7 @@ MK.add(3, 'tnxh', { gk1: [1, 7], ck1: [1, 16], gk2: [17, 23], ck2: [17, 30] }, [
       - Thác Bản Giốc là một công trình do con người xây.
       ~ Đền Hùng = tỉnh Phú Thọ
       ~ Cố đô với Đại Nội = thành phố Huế
-      ~ Vịnh Hạ Long = tỉnh Quảng Ninh
+      ~ Vịnh Hạ Long = Quảng Ninh
       ~ Hồ Gươm = Hà Nội
       T Giới thiệu một di tích hoặc cảnh đẹp em biết và hai việc em làm khi đến đó. = Nêu đúng tên, đặc điểm và 2 việc nên làm.`],
     [12, 'Ôn tập chủ đề Cộng đồng địa phương', [], '', ''],

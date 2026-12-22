@@ -807,3 +807,16 @@ label.full select { width: 100%; }
 .mt-sel { flex: 1 1 200px; max-width: 100%; padding: 10px; border-radius: 12px; border: 2px solid #c5cae9; background: #fff; font: inherit; font-weight: 700; }
 .pp-key { margin-top: 6px; padding: 8px 10px; border-radius: 10px; background: #fffde7; font-size: .92em; }
 .ws-match { display: flex; gap: 32px; margin: 4px 0; }
+
+/* nối tranh với từ (Tiếng Anh lớp 1–2) */
+.pr-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 12px auto; max-width: 560px; }
+.pr-col { display: flex; flex-direction: column; gap: 10px; }
+.pr-b { min-height: 72px; border-radius: 16px; border: 3px solid #c5cae9; background: #fff; font: inherit; font-size: 1.3em; font-weight: 800; cursor: pointer; color: inherit; }
+.pr-b.pic { font-size: 2.3em; line-height: 1.1; }
+.pr-b.sel { border-color: #1e88e5; background: #e3f2fd; }
+.pr-b.c0 { border-color: #ef6c00; background: #fff3e0; } .pr-b.c1 { border-color: #2e7d32; background: #e8f5e9; }
+.pr-b.c2 { border-color: #8e24aa; background: #f3e5f5; } .pr-b.c3 { border-color: #0277bd; background: #e1f5fe; }
+.cnt-emo { font-size: 1.7em; letter-spacing: 2px; }
+/* Rung chuông vàng: câu ghi bảng */
+.rcv-board{display:block;width:min(440px,100%);margin:14px auto 4px;padding:16px;font:700 1.4rem inherit;font-family:inherit;text-align:center;color:#fff;background:#2e5d3a;border:6px solid #a1744a;border-radius:14px;outline:none}
+.rcv-board::placeholder{color:#c8dccd;font-weight:400;font-size:1rem}.rcv-board:focus{border-color:#ffb74d}.rcv-board.ok{background:#388e3c}.rcv-board.no{background:#b23b3b}.rcv-note{text-align:center;margin:0 0 8px}

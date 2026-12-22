@@ -4,8 +4,8 @@
 'use strict';
 (() => {
   const TERMS = [['gk1', 'Giữa học kì 1'], ['ck1', 'Cuối học kì 1'], ['gk2', 'Giữa học kì 2'], ['ck2', 'Cuối học kì 2']];
-  const N_DE = 8;
-  const MIN = { toan: 40, tv: 40, van: 60, en: 35 };
+  const N_DE = 8, nDe = (g, s) => s === 'van' && window.DETHI3 ? DETHI3.N_VAN : N_DE;
+  const MIN = { toan: 90, tv: 40, van: 90, en: 60 }; // lớp 6–9; lớp 1–5 lấy từ dethi2.js
 
   /* ---------- sinh ngẫu nhiên có hạt giống ---------- */
   const hash = s => [...s].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
@@ -94,6 +94,7 @@
       const gens = gensFor(g, s, term); if (!gens.length) return null;
       const gen = () => pick(gens)(), seen = new Set(); let qs = [];
       if (g <= 5 && window.DETHI2 && DETHI2[s]) return DETHI2[s](g, term, { gen, seen, take, toMC, toInput });
+      if (g >= 6 && window.DETHI3) { if (s === 'toan') return DETHI3.toan(g, term, { gen, seen, take, toMC, toInput }); if (s === 'van') return DETHI3.van(g, term, k); if (s === 'en') return DETHI3.en(g, term, k, { gen, seen, take }); }
       if (s === 'toan') {
         const adv = g >= 2 && window.advTopics ? advTopics(g, 'toan').filter(t => t.mang !== 'kho' && t.mang !== 'vio') : [];
         const nTN = g === 1 ? 8 : 6, nTL = g === 1 ? 2 : 3;
@@ -159,6 +160,11 @@
     tv: 'A. Kiểm tra đọc (đọc thành tiếng, đọc hiểu, luyện từ và câu) và B. Kiểm tra viết (chính tả, tập làm văn). Phần đọc to, câu trả lời viết, chính tả, tập làm văn do bố mẹ chấm sau khi con nộp bài. Điểm = (Đọc + Viết) : 2',
     en: 'Listening (máy đọc), Reading, Writing (có xếp từ thành câu) và Speaking (bố mẹ hỏi, chấm)',
   };
+  const DESC9 = {
+    toan: '12 câu chọn đáp án (3 điểm), 2 câu Đúng/Sai (2 điểm), 4 câu trả lời ngắn (2 điểm) và 3 bài tự luận (3 điểm, bố mẹ chấm theo gợi ý)',
+    van: 'Đọc hiểu một văn bản ngoài sách (4 điểm) và Viết: một đoạn văn, một bài văn (6 điểm). Phần viết làm trên giấy, bố mẹ chấm theo gợi ý',
+    en: 'Listening (máy đọc), Language, Reading, Writing (xếp từ, viết lại câu) và Speaking, mỗi phần 2 điểm; viết lại câu và nói do bố mẹ chấm',
+  };
   const DESC_MK = {
     tin: 'A. Lý thuyết (trắc nghiệm, Đúng/Sai, nối cột – 6 điểm) và B. Thực hành trên máy tính (4 điểm, bố mẹ chấm)',
     cn: 'trắc nghiệm, nối cột, Đúng/Sai, sắp xếp các bước và 1 câu tự luận (bố mẹ chấm)',
@@ -168,11 +174,11 @@
   SCREENS.exams = (v, A = {}) => {
     const p = me(), g = A.g || p.grade, subs = SUBJECTS(g), s = subs.some(x => x.id === A.s) ? A.s : 'toan';
     const score = k => { const r = p.lessons[k]; return r ? fmt(Math.round(r.pct * 100) / 10) : ''; };
-    const blocks = TERMS.map(([term, name]) => `<div class="de-term"><h3>${name}</h3><div class="de-grid">${Array.from({ length: N_DE }, (_, i) => i + 1).map(k => { const sc = score(deKey(g, s, term, k)); return `<div class="de-cell ${sc ? 'done' : ''}"><button class="de-btn" data-t="${term}" data-k="${k}"><b>Đề ${k}</b><small>${sc ? sc + ' điểm' : 'Chưa làm'}</small></button><button class="de-print" title="In đề" data-t="${term}" data-k="${k}">🖨️</button></div>`; }).join('')}</div></div>`).join('');
+    const blocks = TERMS.map(([term, name]) => `<div class="de-term"><h3>${name}</h3><div class="de-grid">${Array.from({ length: nDe(g, s) }, (_, i) => i + 1).map(k => { const sc = score(deKey(g, s, term, k)); return `<div class="de-cell ${sc ? 'done' : ''}"><button class="de-btn" data-t="${term}" data-k="${k}"><b>Đề ${k}</b><small>${sc ? sc + ' điểm' : 'Chưa làm'}</small></button><button class="de-print" title="In đề" data-t="${term}" data-k="${k}">🖨️</button></div>`; }).join('')}</div></div>`).join('');
     v.innerHTML = `${topbar('📝 Phòng thi')}
     <div class="seg">${subs.map(x => `<button class="${x.id === s ? 'on' : ''}" data-s="${x.id}">${x.icon} ${x.name}</button>`).join('')}</div>
     <div class="grade-row">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(x => `<button class="gchip ${x === g ? 'on' : ''}" data-g="${x}">Lớp ${x}</button>`).join('')}</div>
-    <p class="muted">Bộ đề ôn tập theo cấu trúc đề kiểm tra sách <b>Kết nối tri thức</b>: ${subs.find(x => x.id === s).extra ? DESC_MK[s] || DESC_MK.other : g <= 5 ? DESC5[s] : s === 'toan' ? 'phần trắc nghiệm, phần tự luận ghi kết quả và một câu vận dụng (mức 3)' : s === 'tv' ? 'đọc hiểu một bài đọc, kiến thức tiếng Việt; phần chính tả và tập làm văn in ra để con viết trên giấy' : s === 'van' ? 'đọc hiểu, tiếng Việt; phần viết in ra giấy' : 'từ vựng, ngữ pháp, đọc hiểu theo các Unit đã học'}. Mỗi kì ${N_DE} đề, ${subs.find(x => x.id === s).extra ? (s === 'tin' || s === 'cn' ? 35 : 40) : g <= 5 ? (s === 'toan' ? 40 : s === 'tv' ? (g === 1 ? 30 : 35) : g <= 2 ? 30 : 35) : MIN[s]} phút, chấm thang điểm 10. Bấm 🖨️ để in đề kèm đáp án.</p>
+    <p class="muted">Bộ đề ôn tập theo cấu trúc đề kiểm tra sách <b>Kết nối tri thức</b>: ${subs.find(x => x.id === s).extra ? DESC_MK[s] || DESC_MK.other : g <= 5 ? DESC5[s] : DESC9[s]}. Mỗi kì ${nDe(g, s)} đề, ${subs.find(x => x.id === s).extra ? (s === 'tin' || s === 'cn' ? 35 : 40) : g <= 5 ? (s === 'toan' ? (g === 1 ? 35 : 40) : s === 'tv' ? (g === 1 ? 30 : 35) : g <= 2 ? 30 : 35) : MIN[s]} phút, chấm thang điểm 10. Bấm 🖨️ để in đề kèm đáp án.</p>
     ${blocks}
     <button class="exam-card" id="quick" style="--c:#ffa726"><span>⚡</span><b>Đề tổng hợp nhanh</b><small>${subjName(g, s)} · 10 câu · 15 phút · trộn cả năm</small></button>
     ${p.exams.length ? `<h3>Kết quả gần đây</h3><table class="tbl"><tr><th>Ngày</th><th>Đề</th><th>Điểm</th></tr>${p.exams.slice(0, 8).map(e => `<tr><td>${e.date}</td><td>${esc(e.title)}</td><td><b>${fmt(e.score)}</b>${e.pending ? ' <small>(chờ chấm)</small>' : ''}</td></tr>`).join('')}</table>` : ''}`;
@@ -182,5 +188,5 @@
     v.querySelectorAll('.de-print').forEach(b => b.onclick = () => printDe(g, s, b.dataset.t, +b.dataset.k));
     $('#quick').onclick = () => { const gens = gensInRange(g, s, 0, topicsOf(g, s).length); if (!gens.length) return toast('Chưa có nội dung'); startExam({ g, s, title: `Đề tổng hợp nhanh ${subjName(g, s)} ${g}`, gen: () => pick(gens)(), n: 10, minutes: 15 }); };
   };
-  window.DETHI = { buildDe, gensFor, cuts, TERMS, N_DE };
+  window.DETHI = { buildDe, gensFor, cuts, TERMS, N_DE, nDe };
 })();

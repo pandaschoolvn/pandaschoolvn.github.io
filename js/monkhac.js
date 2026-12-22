@@ -28,7 +28,10 @@
       else if (head === '~ ') d.pairs.push(cut(body, ' = '));
       else if (head === '> ') { const [q, rest] = cut(body, ' : '); d.ord.push({ q, steps: rest.split(' > ').map(x => x.trim()) }); }
       else if (head === 'T ') d.tl.push(cut(body, ' = '));
-      else { const [q, rest] = cut(ln, ' = '), [c, ...w] = rest.split('|').map(x => x.trim()); d.mc.push({ q, c, w }); }
+      else { // câu hỏi có thể chứa dấu “=” (Điểm = 9…): cắt ở dấu “=” cuối cùng trước đáp án sai đầu tiên
+        const [first, ...w] = ln.split('|').map(x => x.trim()), i = first.lastIndexOf(' = ');
+        d.mc.push({ q: first.slice(0, i).trim(), c: first.slice(i + 3).trim(), w });
+      }
     });
     return d;
   }

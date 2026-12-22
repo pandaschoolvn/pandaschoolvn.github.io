@@ -89,8 +89,8 @@
     const subs = ['toan', g <= 5 ? 'tv' : 'van', 'en', 'kc'], out = [], seen = new Set();
     for (let i = 0; i < N_Q; i++) {
       const tier = i < 7 ? 0 : i < 14 ? 1 : 2, s = subs[i % 4], gen = genFor(g, s, tier);
-      let q = null;
-      for (let k = 0; k < 30; k++) {
+      let q = i % 5 === 4 ? boardQ(g, s, seen) : null;             // câu 5, 10, 15, 20: ghi bảng
+      for (let k = 0; k < 30 && !q; k++) {
         let t; try { t = gen(); } catch (e) { continue; }
         if (!t || seen.has(t.q)) continue;
         if (t.type !== 'mc' && k < 20) continue;            // ưu tiên câu chọn đáp án
@@ -102,23 +102,88 @@
     }
     return out;
   }
+  /* ---------- câu GHI BẢNG: gõ đáp án, không có lựa chọn (câu 5, 10, 15, 20) ----------
+     [lớp từ, môn, câu hỏi, 'đáp án|cách viết khác', giải thích]; gõ không dấu, không phân biệt hoa thường vẫn tính đúng */
+  const BANG = [
+    [1, 'tv', 'Điền tiếng còn thiếu: “Ăn quả nhớ kẻ trồng …”', 'cây', 'Nhắc ta nhớ ơn người đã làm ra thành quả.'],
+    [1, 'tv', 'Từ trái nghĩa với “cao” là từ nào? (gợi ý: bắt đầu bằng chữ th)', 'thấp', ''],
+    [1, 'tv', 'Điền tiếng còn thiếu: “Con hơn cha là nhà có …”', 'phúc', ''],
+    [1, 'tv', 'Điền tiếng còn thiếu: “Chị ngã em …”', 'nâng', 'Anh chị em yêu thương, giúp đỡ nhau.'],
+    [1, 'kc', 'Đèn giao thông màu gì thì phải dừng lại?', 'đỏ|màu đỏ|đèn đỏ', ''],
+    [1, 'kc', 'Con vật nào kêu “ò ó o” gọi mọi người dậy?', 'gà|gà trống|con gà|con gà trống', ''],
+    [1, 'kc', 'Tết Trung thu trẻ em rước đèn, ăn bánh gì? (bánh …)', 'trung thu|bánh trung thu|nướng|dẻo|bánh nướng|bánh dẻo', ''],
+    [2, 'tv', 'Điền tiếng còn thiếu: “Có công mài sắt, có ngày nên …”', 'kim', 'Kiên trì thì việc khó cũng thành công.'],
+    [2, 'tv', 'Điền tiếng còn thiếu: “Gần mực thì đen, gần đèn thì …”', 'sáng|rạng', 'Cả hai cách nói “sáng” và “rạng” đều quen dùng.'],
+    [2, 'tv', 'Điền tiếng còn thiếu: “Một con ngựa đau, cả tàu bỏ …”', 'cỏ', 'Nói về tình đồng loại, biết chia sẻ với nhau.'],
+    [2, 'kc', 'Mùa nào trong năm lạnh nhất ở miền Bắc nước ta?', 'đông|mùa đông', ''],
+    [2, 'kc', 'Một năm có bao nhiêu tháng? (ghi số)', '12|mười hai|12 tháng|mười hai tháng', ''],
+    [3, 'tv', 'Điền tiếng còn thiếu: “Lá lành đùm lá …”', 'rách', 'Người đủ đầy giúp đỡ người khó khăn.'],
+    [3, 'tv', 'Trong câu “Mặt trăng tròn như cái đĩa.”, từ nào là từ dùng để so sánh?', 'như', ''],
+    [3, 'tv', 'Điền tiếng còn thiếu: “Học thầy không tày học …”', 'bạn', 'Khuyên ta biết học hỏi bạn bè.'],
+    [3, 'tv', 'Dấu câu nào đặt ở cuối câu hỏi?', 'chấm hỏi|dấu chấm hỏi|dấu hỏi chấm|hỏi chấm|?', ''],
+    [3, 'kc', 'Thủ đô của nước ta là thành phố nào?', 'hà nội|thành phố hà nội|thủ đô hà nội', ''],
+    [3, 'kc', 'Cơ quan nào bơm máu đi khắp cơ thể?', 'tim|quả tim|trái tim', ''],
+    [3, 'kc', 'Trái Đất quay quanh thiên thể nào?', 'mặt trời', ''],
+    [3, 'kc', 'Ở Việt Nam, gọi cứu hỏa thì bấm số nào?', '114|số 114', '113: công an; 114: chữa cháy, cứu nạn; 115: cấp cứu.'],
+    [4, 'tv', 'Những từ chỉ sự vật (người, vật, cây cối, hiện tượng…) gọi là gì?', 'danh từ', ''],
+    [4, 'tv', 'Trong câu “Đàn chim bay về tổ.”, từ nào là động từ?', 'bay|bay về', ''],
+    [4, 'tv', 'Điền tiếng còn thiếu: “Đi một ngày đàng, học một sàng …”', 'khôn', 'Đi nhiều, trải nghiệm nhiều thì hiểu biết nhiều.'],
+    [4, 'tv', 'Biện pháp gọi, tả đồ vật, con vật như con người tên là gì?', 'nhân hóa|nhân hoá|biện pháp nhân hóa', ''],
+    [4, 'kc', 'Đại dương lớn nhất thế giới là đại dương nào?', 'thái bình dương', ''],
+    [4, 'kc', 'Dãy núi nào có đỉnh Phan Xi Păng?', 'hoàng liên sơn|dãy hoàng liên sơn|dãy núi hoàng liên sơn', ''],
+    [4, 'kc', 'Kinh thành Huế nằm bên dòng sông nào?', 'sông hương|hương|hương giang', ''],
+    [4, 'kc', 'Nước ở thể rắn gọi là nước gì? (nước …)', 'đá|nước đá|băng', ''],
+    [5, 'tv', 'Hai từ “to” và “lớn” có quan hệ gì với nhau: đồng nghĩa hay trái nghĩa?', 'đồng nghĩa|từ đồng nghĩa', ''],
+    [5, 'tv', 'Lặp lại một từ ngữ nhiều lần để nhấn mạnh là biện pháp gì?', 'điệp từ|điệp ngữ|điệp từ điệp ngữ|điệp từ, điệp ngữ|biện pháp điệp từ|biện pháp điệp ngữ', ''],
+    [5, 'tv', 'Câu có từ hai cụm chủ ngữ – vị ngữ trở lên ghép lại gọi là câu gì?', 'câu ghép|ghép', ''],
+    [5, 'tv', 'Từ có nhiều nghĩa, các nghĩa có liên hệ với nhau, gọi là từ gì?', 'từ đa nghĩa|đa nghĩa|từ nhiều nghĩa|nhiều nghĩa', ''],
+    [5, 'kc', 'Năm 938, ai lãnh đạo quân dân ta đánh tan quân Nam Hán trên sông Bạch Đằng?', 'ngô quyền', ''],
+    [5, 'kc', 'Chiến thắng Điện Biên Phủ diễn ra vào năm nào?', '1954|năm 1954', ''],
+    [5, 'kc', 'Vua Lý Thái Tổ dời đô về đâu vào năm 1010? (tên kinh thành)', 'thăng long|đại la|thành đại la|thành thăng long', 'Dời từ Hoa Lư về thành Đại La, đổi tên là Thăng Long, nay là Hà Nội.'],
+    [5, 'kc', 'Thủ đô của nước Lào là thành phố nào?', 'viêng chăn|viên chăn|vientiane', ''],
+    [6, 'van', 'Thể thơ gồm các cặp một dòng sáu tiếng, một dòng tám tiếng tên là gì?', 'lục bát|thơ lục bát|thể lục bát', ''],
+    [6, 'van', 'Người anh hùng nào nhổ tre đánh giặc Ân rồi bay về trời?', 'thánh gióng|gióng|phù đổng thiên vương', ''],
+    [6, 'kc', 'Hành tinh nào gần Mặt Trời nhất?', 'sao thủy|sao thuỷ|thủy tinh', ''],
+    [7, 'van', 'Truyện ngắn gọn, mượn chuyện loài vật, đồ vật để nêu bài học gọi là truyện gì?', 'ngụ ngôn|truyện ngụ ngôn', ''],
+    [7, 'van', 'Tả sự vật quá mức độ thật để nhấn mạnh là biện pháp tu từ gì?', 'nói quá|phóng đại|khoa trương', ''],
+    [7, 'kc', 'Khí nào chiếm tỉ lệ lớn nhất trong không khí?', 'ni-tơ|nitơ|nitrogen|khí nitơ|khí nitrogen|n2', 'Nitrogen (ni-tơ) chiếm khoảng 78% thể tích không khí.'],
+    [8, 'van', 'Bài thơ bốn dòng, mỗi dòng bảy tiếng theo luật Đường gọi là thơ thất ngôn gì?', 'tứ tuyệt|thất ngôn tứ tuyệt', ''],
+    [8, 'kc', 'Quần đảo Hoàng Sa của nước ta thuộc thành phố nào quản lí?', 'đà nẵng|thành phố đà nẵng', ''],
+    [9, 'van', 'Ai là tác giả của “Truyện Kiều”?', 'nguyễn du', ''],
+    [9, 'kc', 'Đồng bằng lớn nhất nước ta là đồng bằng sông nào?', 'cửu long|sông cửu long|đồng bằng sông cửu long|mê kông|sông mê kông', ''],
+  ].map(([g, s, q, a, ex]) => ({ g, s, q, a: a.split('|'), ex }));
+  const bare = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[\s.,!“”"'–-]+/g, '');
+  const sameWord = (u, list) => !!bare(u) && list.some(a => bare(a) === bare(u));
+  function boardQ(g, s, seen) {
+    if (s === 'toan') {
+      const gens = gensInRange(g, 'toan', 0, topicsOf(g, 'toan').length);
+      for (let k = 0; k < 120 && gens.length; k++) { let q; try { q = pick(gens)(); } catch (e) { continue; } if (q && q.type === 'input' && !seen.has(q.q)) return Object.assign(q, { board: 1 }); }
+      return null;
+    }
+    if (s === 'en') {
+      const L = wordsForGrade(g).filter(w => /^[a-z]{3,8}$/.test(w[0])); if (!L.length) return null;
+      const w = pick(L); return { type: 'board', board: 1, q: `Viết từ tiếng Anh có nghĩa là <b>“${w[1]}”</b> ${w[2] || ''}<br><small>Từ có ${w[0].length} chữ cái: <b>${w[0][0]}${' _'.repeat(w[0].length - 1)}</b></small>`, ans: L.filter(x => x[1] === w[1]).map(x => x[0]).sort((a, b) => (b === w[0]) - (a === w[0])), ex: '' };
+    }
+    const all = BANG.filter(x => x.s === s && x.g <= g && !seen.has(x.q)), near = all.filter(x => x.g >= g - 1), x = pick(near.length ? near : all.length ? all : BANG.filter(x => x.s === 'kc' && x.g <= g));
+    return { type: 'board', board: 1, q: x.q, ans: x.a, ex: x.ex };
+  }
   const SUBJ_IC = { toan: '🔢 Toán', tv: '📖 Tiếng Việt', van: '📖 Ngữ văn', en: '🔤 Tiếng Anh', kc: '🌏 Hiểu biết chung' };
 
   function startRCV(g) { go('rcv', { g, qs: makeQs(g) }); }
 
   SCREENS.rcv = (v, A) => {
     const g = A.g, qs = A.qs, Z = { i: 0, fifty: true, rescue: true, over: false };
-    const secFor = q => (g <= 2 ? 30 : 20) + (q.type === 'input' ? 20 : 0) + (q.q.length > 160 ? 10 : 0);
+    const secFor = q => (g <= 2 ? 30 : 20) + (q.type === 'input' ? 20 : q.type === 'board' ? 25 : 0) + (q.q.length > 160 ? 10 : 0);
     const show = () => {
       const q = qs[Z.i]; let done = false, input = '', left = secFor(q);
       v.innerHTML = `<div class="rcv-top"><button class="round" onclick="if(confirm('Rời sàn thi?'))go('luyenthi',{s:'tv'})">✕</button>
         <div class="rcv-ladder">${qs.map((_, k) => `<i class="${k < Z.i ? 'ok' : k === Z.i ? 'cur' : ''}">${k + 1}</i>`).join('')}</div>
         <div class="rcv-time" id="rcvT">${left}</div></div>
-        <div class="rcv-head"><span>🔔 Câu <b>${Z.i + 1}</b>/${N_Q}</span><span class="rcv-subj">${SUBJ_IC[q.subj]}</span>
+        <div class="rcv-head"><span>🔔 Câu <b>${Z.i + 1}</b>/${N_Q}</span><span class="rcv-subj">${SUBJ_IC[q.subj]}${q.board ? ' · ✍️ Ghi bảng' : ''}</span>
           <span class="rcv-life"><button class="btn sm ghost" id="r50" ${Z.fifty && q.type === 'mc' && q.ch.length > 2 ? '' : 'disabled'}>✂️ 50:50</button><span class="rcv-buoy ${Z.rescue ? '' : 'used'}" title="Gấu cứu trợ">🛟</span></span></div>
-        <div class="card">${qBody(q)}</div>${answerView(q)}
-        ${q.type === 'input' ? '<div class="nav-bottom"><button class="btn big" id="rOk" disabled>Chốt đáp án</button></div>' : ''}<div id="rRes"></div>`;
-      const ans = q.type === 'input' ? fmt(+q.ans) + (q.unit ? ' ' + q.unit : '') : q.ch[q.a];
+        <div class="card">${qBody(q)}</div>${q.type === 'board' ? '<input class="rcv-board" id="rBd" maxlength="40" placeholder="Ghi đáp án vào bảng" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="muted rcv-note">Gõ không dấu cũng được.</p>' : answerView(q)}
+        ${q.type === 'input' || q.type === 'board' ? '<div class="nav-bottom"><button class="btn big" id="rOk" disabled>Chốt đáp án</button></div>' : ''}<div id="rRes"></div>`;
+      const ans = q.type === 'input' ? fmt(+q.ans) + (q.unit ? ' ' + q.unit : '') : q.type === 'board' ? q.ans[0] : q.ch[q.a];
       const tick = every(() => { if (done) return; left--; const t = $('#rcvT'); if (t) { t.textContent = left; t.classList.toggle('low', left <= 5); } if (left <= 0) judge(false, true); }, 1000);
       const judge = (good, timeout) => {
         if (done) return; done = true; clearInterval(tick);
@@ -143,7 +208,8 @@
         if (k === '⌫') input = input.slice(0, -1); else if (k === '−') input = input.startsWith('−') ? input.slice(1) : '−' + input; else if (input.length < 12) input += k;
         $('#inpVal').textContent = input; $('#rOk').disabled = !input;
       });
-      const ok = $('#rOk'); if (ok) ok.onclick = () => { const good = sameAnswer(input, q.ans); $('#inpBox').classList.add(good ? 'ok' : 'no'); ok.disabled = true; judge(good); };
+      const bd = $('#rBd'); if (bd) { bd.oninput = () => { $('#rOk').disabled = !bd.value.trim(); }; bd.onkeydown = e => { if (e.key === 'Enter' && bd.value.trim()) $('#rOk').click(); }; bd.focus(); }
+      const ok = $('#rOk'); if (ok) ok.onclick = () => { if (done) return; if (bd) { const good = sameWord(bd.value, q.ans); bd.disabled = ok.disabled = true; bd.classList.add(good ? 'ok' : 'no'); judge(good); return; } const good = sameAnswer(input, q.ans); $('#inpBox').classList.add(good ? 'ok' : 'no'); ok.disabled = true; judge(good); };
       const f = $('#r50'); if (f) f.onclick = () => {
         if (done || !Z.fifty) return; Z.fifty = false; f.disabled = true; SND.tap();
         const wrong = shuf(q.ch.map((_, j) => j).filter(j => j !== q.a)).slice(0, q.ch.length - 2);
@@ -173,8 +239,8 @@
   SCREENS.luyenthi = (v, A) => {
     oldLT(v, A);
     const p = me(), g = Math.min(9, Math.max(1, (A && A.g) || p.grade)), best = (p.rcv || {})[g];
-    v.querySelector('.lt-sum')?.insertAdjacentHTML('beforebegin', `<button class="rcv-entry" id="rcvGo"><span>🔔</span><b>Rung chuông vàng · Lớp ${g}</b><small>20 câu khó dần: Toán, ${g <= 5 ? 'Tiếng Việt' : 'Ngữ văn'}, Tiếng Anh, hiểu biết chung. Sai một câu là rời sàn thi!${best ? ` · Kỉ lục ${best}/20` : ''}</small></button>`);
+    v.querySelector('.lt-sum')?.insertAdjacentHTML('beforebegin', `<button class="rcv-entry" id="rcvGo"><span>🔔</span><b>Rung chuông vàng · Lớp ${g}</b><small>20 câu khó dần (câu 5, 10, 15, 20 ghi bảng): Toán, ${g <= 5 ? 'Tiếng Việt' : 'Ngữ văn'}, Tiếng Anh, hiểu biết chung. Sai một câu là rời sàn thi!${best ? ` · Kỉ lục ${best}/20` : ''}</small></button>`);
     $('#rcvGo').onclick = () => startRCV(g);
   };
-  window.RCV = { makeQs, KC };
+  window.RCV = { makeQs, KC, BANG, sameWord };
 })();

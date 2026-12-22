@@ -1,4 +1,4 @@
-// Kiểm tra bộ đề lớp 1–5 (dethi2.js): node tools/decheck.js . [show]
+// Kiểm tra bộ đề lớp 1–9 (dethi2.js, dethi3.js, dethi3v.js): node tools/decheck.js . [show]
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const root = process.argv[2] || '.', show = process.argv[3] === 'show';
 const el = () => ({ innerHTML: '', className: '', classList: { add() { }, remove() { } }, style: {}, querySelector: () => el(), querySelectorAll: () => [], appendChild() { }, onclick: null });
@@ -6,14 +6,14 @@ const ctx = { window: {}, console, Math, JSON, Date, Set, Map, String, Number, A
   document: { querySelector: () => el(), querySelectorAll: () => [], addEventListener() { }, createElement: () => el(), body: el() }, localStorage: { getItem: () => null, setItem() { } } };
 ctx.window = ctx; vm.createContext(ctx);
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const ALL = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]), STOP = ALL.indexOf('js/dethi2.js');
-for (const f of ALL.slice(0, STOP + 1).concat(ALL.slice(STOP + 1).filter(f => /tntv|thibank|vio/.test(f))))
+const ALL = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]), STOP = ALL.indexOf('js/dethi3v.js');
+for (const f of ALL.slice(0, STOP + 1).concat(ALL.slice(STOP + 1).filter(f => /tntv|thibank|vio|advmath/.test(f))))
   vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
 ctx.SHOW = show;
 const r = vm.runInContext(`(() => {
   const errs = [], cnt = {}; let n = 0;
   const bad = t => /NaN|undefined|Infinity|null|\\[object/.test(t);
-  for (let g = 1; g <= 5; g++) for (const s of SUBJECTS(g).map(x => x.id)) for (const term of ['gk1', 'ck1', 'gk2', 'ck2']) for (let k = 1; k <= 8; k++) {
+  for (let g = 1; g <= 9; g++) for (const s of SUBJECTS(g).map(x => x.id)) for (const term of ['gk1', 'ck1', 'gk2', 'ck2']) for (let k = 1; k <= DETHI.nDe(g, s); k++) {
     let d; try { d = DETHI.buildDe(g, s, term, k); } catch (e) { errs.push([g, s, term, k, 'THROW ' + e.stack.split('\\n').slice(0, 2).join(' ')]); continue; }
     if (!d || !d.qs.length) { errs.push([g, s, term, k, 'EMPTY']); continue; }
     n++; const pts = d.qs.reduce((a, q) => a + (q.pt || 0), 0) + (d.paper || []).reduce((a, x) => a + x.max, 0);

@@ -1,4 +1,4 @@
-/* PandaSchool – kho dạng toán KIỂU ĐỀ VIOLYMPIC (lớp 1–6), DO PANDASCHOOL TỰ SOẠN.
+/* PandaSchool – kho dạng toán KIỂU ĐỀ VIOLYMPIC (lớp 1–6; lớp 7–9 ở vio2.js), DO PANDASCHOOL TỰ SOẠN.
    Học theo DẠNG BÀI của các đề luyện thi công khai (cấu tạo số, đếm số, thêm bớt, tìm x nhiều bước, dãy số,
    tổng – hiệu – tỉ, tuổi, trồng cây, lịch, đồng hồ, hình ghép, đếm hình, phân số, phần trăm, chuyển động…).
    Không chép câu nào: mọi số liệu sinh ngẫu nhiên. Mỗi dạng có mức lv: 1 = cấp trường, 2 = cấp huyện, 3 = cấp tỉnh.

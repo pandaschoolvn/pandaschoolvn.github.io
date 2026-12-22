@@ -388,7 +388,7 @@ MK.add(5, 'lsdl', { gk1: [1, 6], ck1: [1, 12], gk2: [13, 20], ck2: [13, 28] }, [
       T Nêu 1 thuận lợi và 1 khó khăn của khí hậu nước ta đối với sản xuất. = Thuận lợi: cây cối xanh tốt quanh năm, nhiều vụ. Khó khăn: bão, lũ, hạn hán, sâu bệnh.`],
     [3, 'Biển, đảo Việt Nam', ['Biển Đông giàu hải sản, dầu khí, muối, phong cảnh du lịch.', 'Quần đảo Hoàng Sa (Đà Nẵng) và Trường Sa (Khánh Hoà) thuộc chủ quyền Việt Nam.'], '', `
       Quần đảo Hoàng Sa thuộc thành phố = Đà Nẵng | Hải Phòng | Cần Thơ | Huế
-      Quần đảo Trường Sa thuộc tỉnh = Khánh Hoà | Cà Mau | Quảng Ninh | Nghệ An
+      Quần đảo Trường Sa thuộc tỉnh = Khánh Hoà | Cà Mau | Lâm Đồng | Nghệ An
       Đảo lớn nhất nước ta là = Phú Quốc | Cát Bà | Côn Đảo | Lý Sơn
       Tài nguyên khai thác từ thềm lục địa phía Nam là = dầu mỏ và khí tự nhiên | than đá | vàng | gỗ
       Người dân ven biển làm muối từ = nước biển | nước sông | nước mưa | nước giếng
@@ -680,7 +680,7 @@ MK.add(5, 'lsdl', { gk1: [1, 6], ck1: [1, 12], gk2: [13, 20], ck2: [13, 28] }, [
       Thế vận hội Ô-lim-pích bắt nguồn từ = Hy Lạp | Ai Cập | Trung Quốc | Ấn Độ
       Công trình kiến trúc nổi tiếng của Hy Lạp cổ đại là = đền Pác-tê-nông | kim tự tháp | Thạt Luổng | Cố cung
       Nhà toán học Hy Lạp cổ đại là = Pi-ta-go | Lương Thế Vinh | Niu-tơn | Ê-đi-xơn
-      Thần đứng đầu các vị thần trong thần thoại Hy Lạp là = Dớt | Sơn Tinh | Ra | Phật
+      Thần đứng đầu các vị thần trong thần thoại Hy Lạp là = Dớt | Sơn Tinh | Ra | Thần Nông
       + Thần thoại Hy Lạp có nhiều vị thần trên đỉnh Ô-lim-pơ.
       + Người Hy Lạp cổ có nhiều đóng góp cho khoa học.
       - Hy Lạp nằm ở châu Á.

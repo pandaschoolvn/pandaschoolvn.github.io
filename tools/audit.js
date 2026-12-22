@@ -5,7 +5,7 @@ const el = () => ({ innerHTML: '', className: '', classList: { add() { }, remove
 const ctx = { console, Math, JSON, Date, Set, Map, String, Number, Array, Object, RegExp, parseFloat, parseInt, isNaN, setTimeout, clearTimeout, setInterval, clearInterval,
   document: { querySelector: () => el(), querySelectorAll: () => [], addEventListener() { }, createElement: () => el(), body: el() }, localStorage: { getItem: () => null, setItem() { } } };
 ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['data/curriculum.js', 'js/core.js', 'js/math.js', 'js/math2.js', 'js/lang.js', 'js/english.js', 'js/nghe.js', 'js/tiengviet.js', 'js/tiengviet1.js', 'js/nguvan.js', 'js/content.js'])
+for (const f of ['data/curriculum.js', 'js/core.js', 'js/math.js', 'js/math2.js', 'js/lang.js', 'js/english.js', 'js/nghe.js', 'js/en12.js', 'js/tiengviet.js', 'js/tiengviet1.js', 'js/nguvan.js', 'js/content.js'])
   vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
 const out = vm.runInContext(`(() => { const L = [];
  for (let g = 1; g <= 9; g++) { if (${only ? 'g!==' + only : 'false'}) continue; L.push('===== LỚP ' + g);
