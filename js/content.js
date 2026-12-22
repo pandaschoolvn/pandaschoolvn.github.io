@@ -68,12 +68,17 @@ function resolveLesson(g, s, ci, li) {
 function buildQs(gen, n) {
   // ưu tiên câu khác hẳn nhau; nếu dạng bài ít biến thể thì cho phép trùng đề nhưng khác thứ tự đáp án
   const out = [], strict = new Set(), loose = new Set(); let guard = 0;
+  // mỗi kiểu câu (đề bỏ hết số) chỉ lấy vài câu, để một lượt học có nhiều kiểu khác nhau; tìm lâu không đủ thì nới dần
+  const kind = {}, cap = Math.max(2, Math.ceil(n / 4));
   while (out.length < n && guard++ < n * 25) {
     let q; try { q = gen(); } catch (e) { console.warn(e); continue; }
     if (!q) continue;
     const tail = (q.art || '').length + '|' + (q.pass || '').length;
     const k1 = q.q + '|' + (q.ch ? [...q.ch].sort().join() : q.ans) + tail, k2 = q.q + '|' + (q.ch ? q.ch.join() : q.ans) + tail;
     if (guard < n * 15 ? strict.has(k1) : loose.has(k2)) continue;
+    const k3 = /\d/.test(q.q) ? q.q.replace(/<[^>]+>/g, '').replace(/[\d.,]*\d/g, '#') : '';
+    if (k3 && (kind[k3] || 0) >= cap * (1 + Math.floor(guard / (n * 3)))) continue;
+    if (k3) kind[k3] = (kind[k3] || 0) + 1;
     strict.add(k1); loose.add(k2); out.push(q);
   }
   return out;
