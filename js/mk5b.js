@@ -4,7 +4,7 @@
 MK.add(5, 'tin', { gk1: [1, 4], ck1: [1, 7], gk2: [8, 11], ck2: [8, 16] }, [
   ['Chủ đề 1. Máy tính và em', [
     [1, 'Em có thể làm gì với máy tính?', ['Máy tính giúp học tập, làm việc, liên lạc, giải trí.', 'Dùng máy tính tạo sản phẩm số: văn bản, tranh vẽ, bài trình chiếu, chương trình.'], '', `
-      Đâu là sản phẩm số? = Bài trình chiếu lưu trong máy tính | Cái bàn gỗ | Bình hoa đất nung | Áo len
+      Đâu là sản phẩm số? = Bài trình chiếu lưu trong máy tính | Quyển sách in ở nhà sách | Bức tranh vẽ trên giấy | Mô hình nặn bằng đất sét
       Muốn trò chuyện, nhìn thấy người thân ở xa qua mạng, ta dùng = phần mềm gọi video | phần mềm Calculator | Notepad | đồng hồ
       Muốn lập trình cho nhân vật chuyển động, em dùng = Scratch | Calculator | loa | máy in
       Việc nào máy tính không làm thay em được? = Tự tập thể dục cho em khoẻ | Tính toán | Lưu ảnh | Soạn văn bản
@@ -23,7 +23,7 @@ MK.add(5, 'tin', { gk1: [1, 4], ck1: [1, 7], gk2: [8, 11], ck2: [8, 16] }, [
       Để vào một website, em gõ địa chỉ vào = thanh địa chỉ của trình duyệt | bảng tính | cửa sổ Paint | tên thư mục
       Khi di chuột vào liên kết, con trỏ thường đổi thành = hình bàn tay | hình đồng hồ cát | hình cái kéo | biến mất
       Địa chỉ nào giống địa chỉ website? = vietnam.vn | baivan.docx | anh.jpg | nhac.mp3
-      Để tìm thông tin trong một website, em có thể = dùng ô tìm kiếm hoặc bảng chọn của website | tắt màn hình | rút dây mạng | đổi tên thư mục
+      Để tìm thông tin trong một website, em có thể = dùng ô tìm kiếm hoặc bảng chọn của website | đổi địa chỉ của website đó | tải lại trang chủ nhiều lần liên tục | tắt trình duyệt rồi mở lại
       + Một website thường gồm nhiều trang web.
       + Liên kết giúp chuyển từ trang này sang trang khác.
       - Website không bao giờ có ô tìm kiếm.
@@ -179,7 +179,7 @@ MK.add(5, 'tin', { gk1: [1, 4], ck1: [1, 7], gk2: [8, 11], ck2: [8, 16] }, [
       - Khối “nếu … thì” thuộc nhóm Âm thanh.
       T Viết câu “Nếu … thì … nếu không thì …” về trời mưa và đi học. = Nếu trời mưa thì mang áo mưa, nếu không thì đội mũ.`],
     [14, 'Sử dụng biến trong chương trình', ['Biến dùng để lưu giá trị, giá trị có thể thay đổi khi chương trình chạy.', '“đặt … thành” gán giá trị; “thay đổi … một lượng” cộng thêm.'], '“Đặt Điểm thành 5” khác “thay đổi Điểm một lượng 5”.', `
-      Biến trong chương trình dùng để = lưu giá trị có thể thay đổi | vẽ phông nền | tắt máy | phát nhạc
+      Biến trong chương trình dùng để = lưu giá trị có thể thay đổi | đổi phông nền của sân khấu | làm nhân vật di chuyển nhanh | dừng chương trình đang chạy
       Đặt Điểm thành 0, rồi thay đổi Điểm một lượng 1 ba lần. Điểm bằng = 3 | 0 | 1 | 4
       Đặt Điểm thành 10, rồi thay đổi Điểm một lượng 5. Điểm bằng = 15 | 5 | 10 | 105
       Đặt Điểm thành 8, rồi đặt Điểm thành 2. Điểm bằng = 2 | 10 | 8 | 6
@@ -248,7 +248,7 @@ MK.add(5, 'cn', { gk1: [1, 3], ck1: [1, 5], gk2: [6, 7], ck2: [6, 9] }, [
       ~ Anh em Rai = máy bay
       T Nếu là nhà sáng chế, em muốn làm ra đồ vật gì? Nó giúp ích ra sao? = Nêu ý tưởng và lợi ích hợp lí.`],
     [3, 'Tìm hiểu thiết kế', ['Thiết kế là quá trình tạo ra sản phẩm mới đáp ứng nhu cầu.', 'Các bước: xác định yêu cầu → tìm ý tưởng → vẽ phác thảo, chọn vật liệu → làm mẫu → đánh giá, chỉnh sửa.'], '', `
-      Công việc đầu tiên khi thiết kế một sản phẩm là = xác định nhu cầu, yêu cầu của sản phẩm | làm ngay sản phẩm | trang trí | đem bán
+      Công việc đầu tiên khi thiết kế một sản phẩm là = xác định nhu cầu, yêu cầu của sản phẩm | làm ngay một sản phẩm mẫu | chọn màu sắc, trang trí thật đẹp | giới thiệu sản phẩm với mọi người
       Bản vẽ sơ bộ thể hiện ý tưởng gọi là = bản phác thảo | hoá đơn | thời khoá biểu | biên lai
       Sau khi làm xong sản phẩm mẫu cần = thử, đánh giá và chỉnh sửa | cất đi | phá bỏ | không cần làm gì
       Người làm công việc thiết kế gọi là = nhà thiết kế | thủ thư | bác sĩ | lái xe
@@ -322,7 +322,7 @@ MK.add(5, 'cn', { gk1: [1, 3], ck1: [1, 5], gk2: [6, 7], ck2: [6, 9] }, [
       Bộ phận đón gió của mô hình là = cánh quạt | đèn LED | đế | cột
       Bộ phận biến chuyển động quay thành điện là = máy phát (mô-tơ) | cánh quạt giấy | đèn LED | đế
       Gió thổi càng mạnh thì đèn LED thường = sáng rõ hơn | tắt | đổi thành quạt | không liên quan
-      Cột của mô hình dùng để = đỡ cánh quạt và máy phát ở trên cao | phát ra gió | thay pin | làm đèn
+      Cột của mô hình dùng để = đỡ cánh quạt và máy phát ở trên cao | biến gió thành dòng điện | nối dây điện với đèn LED | làm cánh quạt quay nhanh hơn
       Điện gió là nguồn năng lượng = sạch, tái tạo | gây nhiều khói | sắp cạn kiệt | từ than
       + Cánh quạt cần cân đối để quay đều.
       + Đế cần nặng, chắc để mô hình không đổ.

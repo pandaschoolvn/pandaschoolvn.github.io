@@ -24,7 +24,7 @@ MK.add(5, 'kh', { gk1: [1, 8], ck1: [1, 16], gk2: [18, 23], ck2: [18, 30] }, [
       Xói mòn đất xảy ra mạnh nhất ở = đồi núi trọc, dốc | ruộng bằng có bờ | rừng rậm | sân lát gạch
       Biện pháp chống xói mòn ở vùng đồi núi là = làm ruộng bậc thang | chặt hết cây | đốt nương | đào đất bán
       Cây rừng giúp chống xói mòn vì = rễ giữ đất, tán lá cản bớt nước mưa | làm đất khô cứng | hút hết đất | che mất gió nên đất tan
-      Đất bị xói mòn thì = mất lớp đất màu, cây trồng kém phát triển | màu mỡ hơn | nhiều mùn hơn | giữ nước tốt hơn
+      Đất bị xói mòn thì = mất lớp đất màu, cây trồng kém phát triển | được bổ sung thêm nhiều chất mùn | giữ nước và chất dinh dưỡng tốt hơn | tơi xốp hơn, cây trồng lớn nhanh
       Vỏ thuốc trừ sâu sau khi dùng nên = thu gom vào nơi quy định | vứt xuống ruộng | chôn cạnh giếng | đốt trong bếp
       + Dùng quá nhiều phân hoá học có thể làm đất ô nhiễm, thoái hoá.
       + Mưa lớn, gió mạnh có thể gây xói mòn đất.
@@ -52,7 +52,7 @@ MK.add(5, 'kh', { gk1: [1, 8], ck1: [1, 16], gk2: [18, 23], ck2: [18, 30] }, [
       Chất nào ở thể khí? = Ô-xi | Nhôm | Nước mắm | Cát
       Nước đá chuyển thành nước lỏng gọi là = nóng chảy | đông đặc | ngưng tụ | bay hơi
       Nước lỏng cho vào ngăn đá thành nước đá gọi là = đông đặc | nóng chảy | bay hơi | ngưng tụ
-      Giọt nước bám ngoài cốc đá lạnh là do = hơi nước trong không khí ngưng tụ | nước thấm qua cốc | đá bay hơi | cốc bị nứt
+      Giọt nước bám ngoài cốc đá lạnh là do = hơi nước trong không khí ngưng tụ | nước trong cốc thấm qua thành cốc | nước đá trong cốc bay hơi ra ngoài | thành cốc bị nứt nên rỉ nước
       Phơi quần áo ướt, quần áo khô do nước = bay hơi | đông đặc | ngưng tụ | nóng chảy
       Chất lỏng có đặc điểm = không có hình dạng nhất định | luôn giữ nguyên hình dạng | không nhìn thấy được | không chảy được
       + Chất rắn có hình dạng nhất định.
@@ -69,7 +69,7 @@ MK.add(5, 'kh', { gk1: [1, 8], ck1: [1, 16], gk2: [18, 23], ck2: [18, 30] }, [
       Trường hợp nào không phải biến đổi hoá học? = Nước bay hơi | Đốt tờ giấy | Cơm bị thiu | Đường cháy thành than
       Khi đốt giấy, giấy biến thành = tro và khói (chất mới) | giấy vẫn như cũ | nước đá | đất sét
       Đun đường lâu trên lửa, đường = chuyển màu nâu đen, thành chất khác | đông lại như đá | bay đi vẫn là đường | không đổi
-      Cách hạn chế đồ sắt bị gỉ là = sơn hoặc bôi dầu, để nơi khô | ngâm nước muối | phơi mưa | để nơi ẩm
+      Cách hạn chế đồ sắt bị gỉ là = sơn hoặc bôi dầu, để nơi khô | rửa bằng nước muối mỗi ngày | để ngoài trời cho khô ráo | bọc bằng khăn ẩm cho mát
       Để quả chuối chín lâu ngày bị thối là = biến đổi hoá học | biến đổi trạng thái | không biến đổi | sự ngưng tụ
       + Sự cháy là một biến đổi hoá học.
       + Sắt để lâu nơi ẩm bị gỉ.
@@ -77,7 +77,7 @@ MK.add(5, 'kh', { gk1: [1, 8], ck1: [1, 16], gk2: [18, 23], ck2: [18, 30] }, [
       - Cắt nhỏ miếng gỗ làm gỗ thành chất khác.
       ~ Đốt que diêm = biến đổi hoá học
       ~ Đá lạnh tan = biến đổi trạng thái
-      ~ Sắt gỉ = tạo chất mới màu nâu
+      ~ Sắt gỉ = biến đổi hoá học
       T Vì sao đinh sắt để ngoài mưa bị gỉ? Nêu một cách phòng. = Sắt tiếp xúc nước và không khí biến thành gỉ sắt; sơn, bôi dầu, lau khô.`],
     [6, 'Ôn tập chủ đề Chất', [], '', ''],
   ]],
@@ -309,7 +309,7 @@ MK.add(5, 'kh', { gk1: [1, 8], ck1: [1, 16], gk2: [18, 23], ck2: [18, 30] }, [
     [26, 'Phòng tránh bị xâm hại', ['Vùng riêng tư không ai được tự ý chạm vào (trừ khi chăm sóc sức khoẻ có người thân bên cạnh).', 'Nói “Không!”, bỏ đi, kể với người tin cậy; gọi 111 (Tổng đài bảo vệ trẻ em).'], '', `
       Tổng đài quốc gia bảo vệ trẻ em là số = 111 | 114 | 115 | 113
       Người lạ rủ đi cùng và cho quà, em nên = từ chối, tránh xa và báo người lớn | đi theo | nhận quà rồi giấu | lên xe ngay
-      Ai đó đụng chạm làm em khó chịu, em cần = nói “Không”, rời đi và kể với người tin cậy | im lặng chịu đựng | hứa giữ bí mật | tự trách mình
+      Ai đó đụng chạm làm em khó chịu, em cần = nói “Không”, rời đi và kể với người tin cậy | im lặng vì sợ người đó giận | giữ bí mật nếu người đó cho quà | tự trách mình rồi tránh kể với ai
       Bí mật làm em sợ hãi, khó chịu thì = nên kể với bố mẹ hoặc thầy cô | tuyệt đối giữ kín | kể trên mạng cho người lạ | quên đi
       Người bạn quen trên mạng hẹn gặp riêng, em = không đi và báo bố mẹ | đi một mình | gửi ảnh trước | cho địa chỉ nhà
       + Trẻ em trai và gái đều cần phòng tránh bị xâm hại.
@@ -334,7 +334,7 @@ MK.add(5, 'kh', { gk1: [1, 8], ck1: [1, 16], gk2: [18, 23], ck2: [18, 30] }, [
       ~ Chim = làm tổ trên cây
       T Nêu 3 thứ môi trường cung cấp cho con người. = Không khí, nước, thức ăn, nơi ở, nguyên liệu…`],
     [29, 'Tác động của con người và một số biện pháp bảo vệ môi trường', ['Tác động xấu: phá rừng, xả rác, khói bụi, săn bắt.', 'Bảo vệ: trồng cây, tiết kiệm, phân loại rác, xử lí nước thải (3R: giảm – dùng lại – tái chế).'], '', `
-      Hành động nào gây hại môi trường? = Xả nước thải chưa xử lí ra sông | Trồng cây | Phân loại rác | Đi xe đạp
+      Hành động nào gây hại môi trường? = Xả nước thải chưa xử lí ra sông | Phân loại rác trước khi đổ | Dùng túi vải khi đi chợ | Đi xe đạp thay cho xe máy
       Hành động nào bảo vệ môi trường? = Trồng rừng | Đốt rác nhựa | Săn chim | Đổ dầu xuống ao
       Phá rừng đầu nguồn dễ gây = lũ lụt, sạt lở | khí hậu mát hơn | nhiều thú rừng hơn | đất màu mỡ hơn
       Dùng túi vải đi chợ giúp = giảm rác ni lông | tăng rác | tốn điện | ô nhiễm nước
@@ -360,7 +360,7 @@ MK.add(5, 'lsdl', { gk1: [1, 6], ck1: [1, 12], gk2: [13, 20], ck2: [13, 28] }, [
       Quốc ca Việt Nam là bài = Tiến quân ca | Đội ca | Lên đàng | Như có Bác trong ngày đại thắng
       Tác giả bài Quốc ca là nhạc sĩ = Văn Cao | Phạm Tuyên | Phong Nhã | Trịnh Công Sơn
       Từ ngày 1/7/2025, cả nước có bao nhiêu tỉnh, thành phố? = 34 | 63 | 54 | 28
-      Lãnh thổ Việt Nam gồm = vùng đất, vùng biển và vùng trời | chỉ đất liền | chỉ các đảo | chỉ vùng biển
+      Lãnh thổ Việt Nam gồm = vùng đất, vùng biển và vùng trời | vùng đất liền và các đảo lớn | vùng đất và vùng biển | vùng đất và vùng trời
       Phần đất liền nước ta có hình dạng giống chữ = S | C | O | T
       + Quốc kì Việt Nam là lá cờ đỏ sao vàng năm cánh.
       + Thủ đô của nước ta là Hà Nội.
@@ -376,7 +376,7 @@ MK.add(5, 'lsdl', { gk1: [1, 6], ck1: [1, 12], gk2: [13, 20], ck2: [13, 28] }, [
       Khí hậu nước ta mang tính chất = nhiệt đới ẩm gió mùa | hàn đới | hoang mạc khô | ôn đới lạnh
       Đỉnh núi cao nhất nước ta là = Phan-xi-păng | Bạch Mã | Ngọc Linh | Bà Đen
       Hai đồng bằng lớn nhất nước ta là = đồng bằng Bắc Bộ và đồng bằng Nam Bộ | đồng bằng Thanh Hoá và Nghệ An | Mường Thanh và Tuy Hoà | Phú Yên và Bình Định
-      Sông ngòi nước ta có đặc điểm = dày đặc, nhiều phù sa, mùa lũ – mùa cạn | rất thưa thớt | đóng băng quanh năm | không có phù sa
+      Sông ngòi nước ta có đặc điểm = dày đặc, nhiều phù sa, mùa lũ – mùa cạn | thưa thớt, ít phù sa, nước đều quanh năm | dày đặc, đóng băng vào mùa đông | chỉ có ở miền Nam, nhiều phù sa
       Phần lãnh thổ phía Bắc có mùa đông = lạnh | nóng như mùa hè | không tồn tại mưa bao giờ | có tuyết phủ cả đồng bằng
       + Nước ta chủ yếu là đồi núi thấp.
       + Phù sa của sông bồi đắp nên đồng bằng.
@@ -463,7 +463,7 @@ MK.add(5, 'lsdl', { gk1: [1, 6], ck1: [1, 12], gk2: [13, 20], ck2: [13, 28] }, [
       Ngô Quyền đánh tan quân nào trên sông Bạch Đằng năm 938? = Nam Hán | Tống | Nguyên | Thanh
       Lý Bí đặt tên nước là = Vạn Xuân | Đại Việt | Âu Lạc | Đại Ngu
       Vị nữ anh hùng khởi nghĩa năm 248 là = Bà Triệu | Trưng Trắc | Bùi Thị Xuân | Võ Thị Sáu
-      Kế đánh giặc của Ngô Quyền là = đóng cọc nhọn dưới sông, lợi dụng thuỷ triều | đốt rừng | xây thành cao | rút vào hang núi
+      Kế đánh giặc của Ngô Quyền là = đóng cọc nhọn dưới sông, lợi dụng thuỷ triều | cho quân phục kích trong rừng núi hiểm trở | thả bè lửa từ thượng nguồn xuống đốt thuyền | xây thành cao, chờ giặc hết lương thực
       + Chiến thắng năm 938 mở ra thời kì độc lập lâu dài.
       + Hai Bà Trưng đóng đô ở Mê Linh.
       - Hai Bà Trưng đánh quân Nguyên.
@@ -537,7 +537,7 @@ MK.add(5, 'lsdl', { gk1: [1, 6], ck1: [1, 12], gk2: [13, 20], ck2: [13, 28] }, [
       Bác Hồ đọc Tuyên ngôn Độc lập tại = Quảng trường Ba Đình | Bến Nhà Rồng | Điện Biên | Cố đô Huế
       Tổng khởi nghĩa giành chính quyền ở Hà Nội thắng lợi ngày = 19/8 | 2/9 | 3/2 | 30/4
       Sau Cách mạng tháng Tám, nước ta có tên là = Việt Nam Dân chủ Cộng hoà | Đại Việt | Vạn Xuân | Đại Nam
-      Người lãnh đạo nhân dân ta làm Cách mạng tháng Tám là = Đảng Cộng sản và Chủ tịch Hồ Chí Minh | vua Bảo Đại | chính quyền Pháp | quân Nhật
+      Người lãnh đạo nhân dân ta làm Cách mạng tháng Tám là = Đảng Cộng sản và Chủ tịch Hồ Chí Minh | vua Bảo Đại và triều đình Huế | chính quyền thực dân Pháp | các sĩ phu phong trào Cần vương
       + Ngày 2/9 là ngày Quốc khánh nước ta.
       + Cách mạng tháng Tám chấm dứt chế độ phong kiến ở nước ta.
       - Tuyên ngôn Độc lập được đọc ở Huế.

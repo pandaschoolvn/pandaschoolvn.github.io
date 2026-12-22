@@ -25,7 +25,7 @@ MK.add(3, 'tnxh', { gk1: [1, 7], ck1: [1, 16], gk2: [17, 23], ck2: [17, 30] }, [
       Vật nào dễ bắt lửa, không nên để gần bếp? = Giấy, vải | Nồi nhôm | Bát sứ | Thìa sắt
       Việc làm nào có thể gây cháy? = Nghịch bật lửa, diêm | Tắt bếp sau khi nấu | Rút phích bàn là khi dùng xong | Khoá bình gas khi không dùng
       Nhà ở tầng cao bị cháy, em không nên = đi thang máy | đi thang bộ | hô to báo mọi người | gọi người lớn
-      Ngửi thấy mùi gas trong bếp, em nên = mở cửa, báo người lớn, không bật lửa hay công tắc điện | bật bếp kiểm tra | bật quạt điện ngay | bật đèn lên để tìm
+      Ngửi thấy mùi gas trong bếp, em nên = mở cửa, báo người lớn, không bật lửa hay công tắc điện | bật quạt điện cho mùi gas bay nhanh ra ngoài | bật đèn lên để tìm chỗ gas bị rò | đóng kín cửa để mùi không bay sang nhà khác
       + Cần khoá bếp gas sau khi nấu xong.
       + Khi phát hiện cháy cần hô to để mọi người biết.
       - Khi cháy nên trốn dưới gầm giường.
@@ -72,8 +72,8 @@ MK.add(3, 'tnxh', { gk1: [1, 7], ck1: [1, 16], gk2: [17, 23], ck2: [17, 30] }, [
     [7, 'Giữ an toàn và vệ sinh ở trường', ['Không chơi trò nguy hiểm: trèo lan can, xô đẩy ở cầu thang, ném vật cứng.', 'Giữ vệ sinh: bỏ rác đúng chỗ, dùng nhà vệ sinh đúng cách, rửa tay.'], '', `
       Trò chơi nào nguy hiểm ở trường? = Trèo lên lan can | Đọc sách | Chơi cờ vua | Nhảy dây ở sân phẳng
       Khi lên xuống cầu thang, em nên = đi nhẹ nhàng, vịn tay vịn, không xô đẩy | chạy thật nhanh | trượt trên tay vịn | nhảy nhiều bậc một lúc
-      Sau khi đi vệ sinh, em cần = dội nước và rửa tay bằng xà phòng | lau tay vào áo | đi chơi ngay | ăn quà ngay
-      Thấy bạn chơi trò nguy hiểm, em nên = khuyên bạn dừng lại và báo thầy cô | cổ vũ bạn | làm theo bạn | đứng cười
+      Sau khi đi vệ sinh, em cần = dội nước và rửa tay bằng xà phòng | rửa qua tay bằng nước, không cần xà phòng | dội nước rồi vào lớp ngay cho kịp giờ | lau khô tay bằng giấy là đủ
+      Thấy bạn chơi trò nguy hiểm, em nên = khuyên bạn dừng lại và báo thầy cô | đứng xem và nhắc bạn cẩn thận hơn | bỏ đi chỗ khác, coi như không biết | chơi thử một lần cho biết
       Thấy rác ở sân trường, em nên = nhặt bỏ vào thùng rác | đá sang lớp khác | mặc kệ | giấu dưới gốc cây
       + Không nên ném đá, vật cứng trong giờ ra chơi.
       + Giữ lớp học sạch sẽ giúp bảo vệ sức khoẻ.
@@ -103,7 +103,7 @@ MK.add(3, 'tnxh', { gk1: [1, 7], ck1: [1, 16], gk2: [17, 23], ck2: [17, 30] }, [
       T Kể tên một hoạt động sản xuất nông nghiệp ở địa phương em hoặc em biết, và sản phẩm, ích lợi của nó. = Nêu đúng hoạt động, sản phẩm và ích lợi.`],
     [10, 'Hoạt động sản xuất thủ công và công nghiệp', ['Thủ công làm chủ yếu bằng tay: gốm, mây tre đan, thêu, dệt lụa.', 'Công nghiệp dùng máy móc trong nhà máy: ô tô, xi măng, điện, đồ điện tử.'], '', `
       Sản phẩm nào là sản phẩm thủ công? = Rổ rá đan bằng tre | Ô tô | Điện thoại | Xi măng
-      Hoạt động nào là sản xuất công nghiệp? = Lắp ráp xe máy trong nhà máy | Cấy lúa | Nuôi gà | Đan nón
+      Hoạt động nào là sản xuất công nghiệp? = Lắp ráp xe máy trong nhà máy | Đan nón lá ở làng nghề | Nuôi gà trong trang trại | Cấy lúa bằng tay trên ruộng
       Làng gốm Bát Tràng nổi tiếng với = đồ gốm sứ | lụa | tranh dân gian | nón lá
       Làng Vạn Phúc (Hà Nội) nổi tiếng với nghề = dệt lụa | làm gốm | đúc đồng | làm muối
       Để tiết kiệm và bảo vệ môi trường khi dùng sản phẩm, em nên = giữ gìn, dùng lại, không lãng phí | dùng một lần rồi bỏ | phá đồ cũ | mua thật nhiều
@@ -244,7 +244,7 @@ MK.add(3, 'tnxh', { gk1: [1, 7], ck1: [1, 16], gk2: [17, 23], ck2: [17, 30] }, [
       - Buộc dây thật chặt quanh tay giúp máu chảy tốt.
       T Nêu hai việc nên làm và một việc không nên làm để bảo vệ tim. = Nên: vận động vừa sức, ăn nhiều rau quả, ngủ đủ. Không nên: mặc chật, vận động quá sức, ăn mặn/béo.`],
     [22, 'Cơ quan thần kinh', ['Cơ quan thần kinh gồm não, tuỷ sống và các dây thần kinh.', 'Não điều khiển mọi hoạt động, suy nghĩ, ghi nhớ; tuỷ sống điều khiển phản xạ nhanh.'], 'Rụt tay khi chạm vật nóng là phản xạ do tuỷ sống điều khiển.', `
-      Cơ quan thần kinh gồm = não, tuỷ sống và các dây thần kinh | tim và mạch máu | phổi và khí quản | dạ dày và ruột
+      Cơ quan thần kinh gồm = não, tuỷ sống và các dây thần kinh | tim, động mạch và tĩnh mạch | mũi, khí quản và hai lá phổi | dạ dày, ruột non và ruột già
       Não được bảo vệ bởi = hộp sọ | xương sườn | xương chân | móng tay
       Tuỷ sống nằm trong = cột sống | hộp sọ | lồng ngực | bụng
       Chạm tay vào vật nóng, em rụt tay ngay. Đó là = phản xạ | tiêu hoá | tuần hoàn | hô hấp
@@ -396,7 +396,7 @@ MK.add(3, 'tin', { gk1: [1, 4], ck1: [1, 8], gk2: [9, 12], ck2: [9, 16] }, [
       Khi cầm chuột bằng tay phải, ngón trỏ đặt vào = nút trái chuột | nút phải chuột | dây chuột | đế chuột
       Nháy đúp chuột là = nhấn nút trái hai lần liên tiếp | nhấn nút phải một lần | giữ nút và kéo | lăn nút cuộn
       Khoảng cách từ mắt đến màn hình nên là = 50 đến 80 cm | 5 cm | 3 mét | 10 cm
-      Tư thế ngồi đúng khi dùng máy tính là = lưng thẳng, mắt ngang tầm màn hình | nằm sấp | cúi sát màn hình | gác chân lên bàn
+      Tư thế ngồi đúng khi dùng máy tính là = lưng thẳng, mắt ngang tầm màn hình | lưng tựa hẳn ra sau, ngửa cổ lên | cúi người, mắt sát màn hình | nghiêng người, chống một tay lên bàn
       Khi dùng xong máy tính, em cần = tắt máy đúng cách | rút phích điện ngay | đập nhẹ thân máy | để máy chạy cả đêm
       Việc nào không an toàn? = Tay ướt chạm vào ổ cắm điện | Lau màn hình bằng khăn khô mềm | Ngồi đúng tư thế | Nhờ người lớn khi máy hỏng
       + Nên nghỉ mắt sau khi dùng máy tính một lúc.
@@ -430,8 +430,8 @@ MK.add(3, 'tin', { gk1: [1, 4], ck1: [1, 8], gk2: [9, 12], ck2: [9, 16] }, [
       Muốn xem dự báo thời tiết, em có thể tìm trên = Internet | cục tẩy | hộp bút | vở trắng
       Để vào các trang web, ta dùng = trình duyệt web | máy tính bỏ túi | đèn bàn | thước kẻ
       Gặp nội dung không phù hợp trên mạng, em nên = tắt đi và báo người lớn | xem tiếp | gửi cho bạn | giấu kín
-      Thông tin trên Internet = có cả đúng và sai, có thứ không phù hợp trẻ em | luôn luôn đúng | chỉ dành cho em | không bao giờ hữu ích
-      Thiết bị nào thường cần để vào Internet? = Máy tính hoặc điện thoại có kết nối mạng | Quạt điện | Bàn là | Nồi cơm
+      Thông tin trên Internet = có cả đúng và sai, có thứ không phù hợp trẻ em | luôn đúng vì đã được đăng lên mạng | đều phù hợp với mọi lứa tuổi | chỉ có trò chơi và phim hoạt hình
+      Thiết bị nào thường cần để vào Internet? = Máy tính hoặc điện thoại có kết nối mạng | Máy tính không nối mạng | Máy ảnh và thẻ nhớ | Đài thu thanh chạy pin
       + Internet giúp em tìm hiểu nhiều điều hay.
       + Trẻ em nên dùng Internet khi có người lớn hướng dẫn.
       - Mọi thứ trên Internet đều phù hợp với trẻ em.
@@ -479,7 +479,7 @@ MK.add(3, 'tin', { gk1: [1, 4], ck1: [1, 8], gk2: [9, 12], ck2: [9, 16] }, [
   ]],
   ['Chủ đề 4. Đạo đức, pháp luật và văn hoá trong môi trường số', [
     [10, 'Bảo vệ thông tin khi dùng máy tính', ['Thông tin cá nhân: họ tên, địa chỉ, số điện thoại, ảnh, mật khẩu.', 'Không chia sẻ thông tin cá nhân với người lạ; không tự ý xem tệp của người khác.'], '', `
-      Đâu là thông tin cá nhân? = Địa chỉ nhà và số điện thoại của em | Bảng cửu chương | Tên các loài hoa | Dự báo thời tiết
+      Đâu là thông tin cá nhân? = Địa chỉ nhà và số điện thoại của em | Bảng nhân, bảng chia trong sách Toán | Tên các loài hoa trong công viên | Dự báo thời tiết của ngày mai
       Người lạ trên mạng hỏi địa chỉ nhà, em nên = không trả lời và báo bố mẹ | cho ngay | cho cả mật khẩu | hẹn gặp
       Mật khẩu nên = giữ kín, chỉ bố mẹ biết | ghi lên bảng lớp | đọc cho bạn bè | đặt là 123 rồi kể mọi người
       Máy tính của bạn đang mở tệp riêng, em = không tự ý xem | đọc hết | chụp lại | sửa nội dung
@@ -606,7 +606,7 @@ MK.add(3, 'cn', { gk1: [1, 3], ck1: [1, 6], gk2: [7, 8], ck2: [7, 10] }, [
     [3, 'Sử dụng quạt điện', ['Quạt gồm: cánh quạt, lồng quạt, hộp động cơ, tuốc năng, bảng điều khiển, thân, đế, dây nguồn.', 'Không thò tay, que vào lồng quạt; không để quạt thổi thẳng vào người quá lâu.'], '', `
       Bộ phận nào quay tạo ra gió? = Cánh quạt | Đế quạt | Lồng quạt | Dây nguồn
       Bộ phận nào che cánh quạt, giữ an toàn? = Lồng quạt | Thân quạt | Nút bấm | Đế
-      Muốn quạt quay qua quay lại, em dùng = nút chuyển hướng (tuốc năng) | nút tắt | phích cắm | đế quạt
+      Muốn quạt quay qua quay lại, em dùng = nút chuyển hướng (tuốc năng) | nút chọn tốc độ gió | nút hẹn giờ tắt quạt | phích cắm điện của quạt
       Muốn gió mạnh hơn, em = chọn số tốc độ cao hơn | thò tay quay cánh | tháo lồng quạt | đặt quạt nằm ngửa
       Việc nào nguy hiểm? = Cho ngón tay vào lồng quạt đang quay | Tắt quạt khi ra khỏi phòng | Đặt quạt trên mặt phẳng | Lau quạt khi đã rút điện
       + Trước khi lau quạt cần rút phích điện.
@@ -620,7 +620,7 @@ MK.add(3, 'cn', { gk1: [1, 3], ck1: [1, 6], gk2: [7, 8], ck2: [7, 10] }, [
       ~ Tuốc năng = đổi hướng gió
       T Vì sao không được thò tay vào lồng quạt khi quạt đang quay? = Cánh quạt quay nhanh có thể làm đứt, đau tay.`],
     [4, 'Sử dụng máy thu thanh', ['Máy thu thanh (radio) thu sóng từ đài phát thanh để nghe.', 'Các bộ phận: ăng-ten, loa, nút bật/tắt – âm lượng, nút chọn kênh.'], 'Đài phát thanh phát sóng; máy thu thanh nhận sóng.', `
-      Máy thu thanh dùng để = nghe chương trình phát thanh | xem phim | làm mát | chiếu sáng
+      Máy thu thanh dùng để = nghe chương trình phát thanh | xem chương trình truyền hình | gọi điện cho người ở xa | chụp ảnh và quay phim
       Nơi sản xuất và phát chương trình là = đài phát thanh | máy thu thanh | loa nhà em | ăng-ten ở máy
       Bộ phận nào phát ra âm thanh? = Loa | Ăng-ten | Nút chọn kênh | Vỏ máy
       Bộ phận nào giúp thu sóng tốt hơn? = Ăng-ten | Loa | Nút âm lượng | Tay xách
@@ -640,7 +640,7 @@ MK.add(3, 'cn', { gk1: [1, 3], ck1: [1, 6], gk2: [7, 8], ck2: [7, 10] }, [
       Nơi sản xuất và phát chương trình truyền hình là = đài truyền hình | đài phát thanh tiếng nói chỉ có tiếng | ti vi nhà em | điều khiển
       Đổi kênh, chỉnh âm lượng từ xa bằng = điều khiển từ xa | ổ cắm điện | ăng-ten | chân đế
       Khoảng cách ngồi xem ti vi nên = đủ xa, gấp vài lần chiều ngang màn hình | sát màn hình | càng gần càng tốt | nằm dưới ti vi
-      Chương trình nào phù hợp với trẻ em? = Phim hoạt hình, chương trình thiếu nhi | Phim bạo lực | Phim kinh dị khuya | Quảng cáo rượu bia
+      Chương trình nào phù hợp với trẻ em? = Phim hoạt hình, chương trình thiếu nhi | Phim hành động có cảnh đánh nhau | Phim kinh dị chiếu lúc khuya | Quảng cáo rượu, bia
       + Không nên xem ti vi quá lâu.
       + Nên tắt ti vi khi không xem.
       - Xem ti vi trong bóng tối, thật sát màn hình là tốt.
@@ -680,7 +680,7 @@ MK.add(3, 'cn', { gk1: [1, 3], ck1: [1, 6], gk2: [7, 8], ck2: [7, 10] }, [
       ~ Com-pa = vẽ hình tròn
       T Kể 2 dụng cụ, 2 vật liệu làm thủ công và công dụng. = Phân đúng dụng cụ / vật liệu.`],
     [8, 'Làm đồ dùng học tập', ['Ví dụ: làm thước kẻ, ống đựng bút từ bìa, giấy.', 'Quy trình: chuẩn bị vật liệu, đo cắt, dán ghép, trang trí, kiểm tra.'], '', `
-      Việc đầu tiên khi làm một đồ dùng học tập là = chuẩn bị vật liệu, dụng cụ | trang trí | dọn dẹp | đem tặng
+      Việc đầu tiên khi làm một đồ dùng học tập là = chuẩn bị vật liệu, dụng cụ | trang trí cho thật đẹp | cắt giấy theo ý thích | dọn dẹp, cất dụng cụ
       Làm thước kẻ giấy cần nhất điều gì? = Chia vạch chính xác | Vẽ thật nhiều hoa | Cắt cong | Dán thật nhiều hồ
       Ống đựng bút cần = đứng vững, chứa được bút | có lỗ thủng ở đáy | mềm oặt | nghiêng đổ
       Vạch chia trên thước thủ công có đơn vị thường là = xăng-ti-mét | ki-lô-gam | lít | giờ
@@ -707,8 +707,8 @@ MK.add(3, 'cn', { gk1: [1, 3], ck1: [1, 6], gk2: [7, 8], ck2: [7, 10] }, [
       T Kể một biển báo em hay gặp trên đường đi học và ý nghĩa. = Nêu đúng hình dạng và ý nghĩa.`],
     [10, 'Làm đồ chơi', ['Làm đồ chơi đơn giản từ giấy, bìa, ống hút, nắp chai.', 'Chọn vật liệu an toàn, làm đúng quy trình, tính chi phí tiết kiệm.'], '', `
       Vật liệu nào an toàn để làm đồ chơi? = Giấy, bìa | Mảnh thuỷ tinh vỡ | Kim tiêm cũ | Đinh gỉ
-      Làm đồ chơi từ vỏ hộp đã dùng giúp = tiết kiệm, bảo vệ môi trường | tốn tiền hơn | tăng rác | gây ô nhiễm
-      Trước khi làm đồ chơi, em cần = xác định món đồ định làm và chuẩn bị vật liệu | sơn luôn | đem chơi | dọn đi ngủ
+      Làm đồ chơi từ vỏ hộp đã dùng giúp = tiết kiệm, bảo vệ môi trường | tốn thêm tiền mua vỏ hộp | tăng thêm rác trong nhà | đồ chơi không bao giờ hỏng
+      Trước khi làm đồ chơi, em cần = xác định món đồ định làm và chuẩn bị vật liệu | cắt giấy trước rồi nghĩ xem làm gì | chọn màu sơn và trang trí trước tiên | tìm món đồ chơi đắt tiền để làm theo
       Đồ chơi nào gấp được từ giấy? = Máy bay giấy | Xe đạp thật | Ti vi | Tủ lạnh
       + Đồ chơi tự làm cần chắc chắn và không có cạnh sắc.
       + Có thể trang trí đồ chơi theo ý thích.

@@ -6,7 +6,9 @@
      + câu khẳng định đúng            - câu khẳng định sai
      ~ vế trái = vế phải              (nối cột)
      > câu dẫn : bước 1 > bước 2 > …  (sắp thứ tự)
-     T câu tự luận = gợi ý chấm */
+     T câu tự luận = gợi ý chấm
+     Cuối dòng câu hỏi và câu +, -, có thể thêm “ # lời giải”.
+   Câu bổ sung (mkthem3.js, mkthem5.js) nối vào bằng MK.more, có thêm dòng “!” và “%” (cú pháp ghi ở đầu mkthem3.js). */
 'use strict';
 (() => {
   const META = {
@@ -21,16 +23,17 @@
 
   function parse(text) {
     const d = { mc: [], ds: [], pairs: [], ord: [], tl: [] };
-    text.split('\n').map(x => x.trim()).filter(Boolean).forEach(ln => {
+    text.split('\n').map(x => x.trim()).filter(Boolean).forEach(raw => {
+      const h = raw.indexOf(' # '), ln = h < 0 ? raw : raw.slice(0, h).trim(), why = h < 0 ? '' : raw.slice(h + 3).trim();
       const head = ln.slice(0, 2), body = ln.slice(2).trim();
       const cut = (s, sep) => { const i = s.indexOf(sep); return [s.slice(0, i).trim(), s.slice(i + sep.length).trim()]; };
-      if (head === '+ ' || head === '- ') d.ds.push({ s: body, ok: head === '+ ' });
+      if (head === '+ ' || head === '- ') d.ds.push({ s: body, ok: head === '+ ', why });
       else if (head === '~ ') d.pairs.push(cut(body, ' = '));
       else if (head === '> ') { const [q, rest] = cut(body, ' : '); d.ord.push({ q, steps: rest.split(' > ').map(x => x.trim()) }); }
       else if (head === 'T ') d.tl.push(cut(body, ' = '));
       else { // câu hỏi có thể chứa dấu “=” (Điểm = 9…): cắt ở dấu “=” cuối cùng trước đáp án sai đầu tiên
         const [first, ...w] = ln.split('|').map(x => x.trim()), i = first.lastIndexOf(' = ');
-        d.mc.push({ q: first.slice(0, i).trim(), c: first.slice(i + 3).trim(), w });
+        d.mc.push({ q: first.slice(0, i).trim(), c: first.slice(i + 3).trim(), w, why });
       }
     });
     return d;
@@ -49,18 +52,34 @@
       B.topics.push(nos); cur.push({ t, l: names });
     });
   }
+  /** nối thêm câu vào bài đã có: MK.more(3, 'tnxh', { số bài: `…` }) */
+  function more(g, s, map) {
+    const B = BANK[g + '|' + s];
+    Object.keys(map).forEach(no => {
+      const l = Object.values(B.les).find(x => x.no === no); if (!l) { console.error('MK.more: không có bài', g, s, no); return; }
+      const keep = [];
+      map[no].split('\n').map(x => x.trim()).filter(Boolean).forEach(ln => {
+        if (ln.startsWith('! ')) { const F = l.ds.filter(x => !x.ok); ln.slice(2).split(' | ').forEach((t, i) => { if (F[i]) F[i].why = t.trim(); else console.error('MK.more: thừa lời sửa', g, s, no); }); }
+        else if (ln.startsWith('% ')) {
+          const i = ln.lastIndexOf(' = '), m = l.mc.find(x => x.q.startsWith(ln.slice(2, i).trim()));
+          if (m) m.w = ln.slice(i + 3).split(' | ').map(x => x.trim()); else console.error('MK.more: không thấy câu', g, s, no, ln);
+        } else keep.push(ln);
+      });
+      const d = parse(keep.join('\n')); ['mc', 'ds', 'pairs', 'ord', 'tl'].forEach(k => l[k].push(...d[k]));
+    });
+  }
   const has = (g, s) => !!BANK[g + '|' + s];
   const subjects = g => ORDER.filter(s => has(g, s)).map(s => Object.assign({ id: s, extra: true }, META[s]));
   const empty = l => !l.mc.length && !l.ds.length;
 
   /* ---------- sinh câu hỏi từ một bài ---------- */
-  const ex = (l, s) => `${s || ''}${l.tips && l.tips[0] ? `<br><small>💡 ${l.tips[0]}</small>` : ''}`;
+  const ex = (l, s, why) => why ? `${s ? s + ' ' : ''}${why}` : `${s || ''}${l.tips && l.tips[0] ? `<br><small>💡 ${l.tips[0]}</small>` : ''}`;
   function pool(l) { // mọi câu trắc nghiệm có thể sinh từ một bài
-    const out = l.mc.map(m => () => Q(m.q, m.c, m.w, ex(l, `Đáp án: ${m.c}.`)));
+    const out = l.mc.map(m => () => Q(m.q, m.c, m.w, ex(l, `Đáp án: ${m.c}.`, m.why)));
     const T = l.ds.filter(x => x.ok), F = l.ds.filter(x => !x.ok);
-    l.ds.forEach(it => out.push(() => Q(`Đúng hay sai?<br><b>${it.s}</b>`, it.ok ? 'Đúng' : 'Sai', [it.ok ? 'Sai' : 'Đúng'], ex(l, it.ok ? 'Câu này đúng.' : 'Câu này sai.'))));
-    if (F.length >= 3) T.forEach(t => out.push(() => Q('Câu nào dưới đây <b>đúng</b>?', t.s, sample(F, 3).map(x => x.s), ex(l, t.s))));
-    if (T.length >= 3) F.forEach(f => out.push(() => Q('Câu nào dưới đây <b>không đúng</b>?', f.s, sample(T, 3).map(x => x.s), ex(l, `Câu sai là: ${f.s}`))));
+    l.ds.forEach(it => out.push(() => Q(`Đúng hay sai?<br><b>${it.s}</b>`, it.ok ? 'Đúng' : 'Sai', [it.ok ? 'Sai' : 'Đúng'], ex(l, it.ok ? 'Câu này đúng.' : 'Câu này sai.', it.why))));
+    if (F.length >= 3) T.forEach(t => out.push(() => Q('Câu nào dưới đây <b>đúng</b>?', t.s, sample(F, 3).map(x => x.s), ex(l, `Câu đúng: ${t.s}`, t.why))));
+    if (T.length >= 3) F.forEach(f => out.push(() => Q('Câu nào dưới đây <b>không đúng</b>?', f.s, sample(T, 3).map(x => x.s), ex(l, `Câu sai là: ${f.s}`, f.why))));
     const rights = [...new Set(l.pairs.map(p => p[1]))];
     if (rights.length >= 3) l.pairs.forEach(([a, b]) => out.push(() => Q(`Chọn ý ghép đúng với: <b>${a}</b>`, b, sample(rights.filter(x => x !== b), 3), ex(l, `${a} – ${b}`))));
     return out;
@@ -165,5 +184,5 @@
       ck2: ['Trong Scratch: cho nhân vật hỏi một số, nếu số đó chẵn thì nói “Số chẵn”, ngược lại nói “Số lẻ”.', 'Trong Scratch: tạo biến “Điểm”, mỗi lần bấm vào nhân vật thì điểm tăng thêm 1.'],
     },
   };
-  window.MK = { add, has, subjects, gen, tipsFor, exam, lessonsOf, BANK, TERM_ORDER };
+  window.MK = { add, more, has, subjects, gen, tipsFor, exam, lessonsOf, BANK, TERM_ORDER };
 })();

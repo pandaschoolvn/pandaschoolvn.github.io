@@ -1,0 +1,28 @@
+// Soát ngân hàng môn khác (MK): số câu mỗi bài, câu trùng, đáp án đúng dài lộ. Chạy: node tools/mkcheck.js . [pairs]
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const root = process.argv[2];
+const el = () => ({ innerHTML: '', className: '', classList: { add() { }, remove() { } }, style: {}, querySelector: () => el(), querySelectorAll: () => [], appendChild() { }, onclick: null });
+const ctx = { window: {}, console, Math, JSON, Date, Set, Map, String, Number, Array, Object, RegExp, parseFloat, parseInt, isNaN, setTimeout, clearTimeout, setInterval, clearInterval,
+  document: { querySelector: () => el(), querySelectorAll: () => [], addEventListener() { }, createElement: () => el(), body: el() }, localStorage: { getItem: () => null, setItem() { } } };
+ctx.window = ctx; vm.createContext(ctx);
+for (const f of ['data/curriculum.js', 'js/core.js', 'js/math.js', 'js/math2.js', 'js/math35.js', 'js/toan3.js', 'js/toan5.js', 'js/lang.js', 'js/english.js', 'js/nghe.js', 'js/en12.js', 'js/tiengviet.js', 'js/docthem.js', 'js/tiengviet1.js', 'js/nguvan.js', 'js/advanced.js', 'js/advmath2.js', 'js/advmath3.js', 'js/advmath4.js', 'js/advmath5.js', 'js/advhard.js', 'js/vio.js', 'js/vio2.js', 'js/advtv.js', 'js/advtv2.js', 'js/content.js', 'js/monkhac.js', 'js/mk3.js', 'js/mk5.js', 'js/mk5b.js', 'js/mkthem3.js', 'js/mkthem5.js', 'js/mkthem5b.js', 'js/quiz.js', 'js/screens.js', 'js/dethi.js', 'js/games.js', 'js/tntv.js', 'js/khothem.js', 'js/thibank.js'])
+  vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
+const B = vm.runInContext('MK.BANK', ctx), nz = s => s.toLowerCase().replace(/[^\p{L}\d*/+−-]+/gu, ' ').trim();
+let bad = 0, long = 0, tot = 0, min = 99; const say = (...a) => { bad++; console.log(...a); };
+for (const k in B) for (const n of B[k].list) {
+  const l = B[k].les[n]; if (!l.mc.length && !l.ds.length) continue;
+  const t = l.mc.length + l.ds.length + (new Set(l.pairs.map(p => p[1])).size >= 3 ? l.pairs.length : 0); min = Math.min(min, t); if (t < 15) say('ÍT', k, n, t);
+  const seen = new Map();
+  l.mc.forEach(m => {
+    tot++; if (m.w.length !== 3) say('SỐ ĐÁP ÁN', k, n, m.q, m.w.length);
+    if (new Set([m.c, ...m.w].map(nz)).size !== m.w.length + 1 && !/[+\-*/^×:()°,]/.test(m.c + m.w)) say('TRÙNG ĐÁP ÁN', k, n, m.q);
+    const q = nz(m.q); if (seen.has(q)) say('TRÙNG CÂU', k, n, m.q); seen.set(q, 1);
+    if (m.c.length > 25 && m.c.length > 1.9 * Math.max(...m.w.map(x => x.length))) { long++; if (process.argv[3] === 'long') console.log('DÀI', k, n, '|', m.q, '|', m.c, '|', m.w.join(' / ')); }
+    // hai câu hỏi rất giống nhau
+    for (const o of l.mc) if (o !== m && o.q < m.q) { const a = new Set(nz(o.q).split(' ')), b = new Set(q.split(' ')), c = [...a].filter(x => b.has(x)).length; if (c / Math.min(a.size, b.size) > .8 && nz(o.c) === nz(m.c)) say('GẦN TRÙNG', k, n, '|', o.q, '|', m.q, '|', m.c); }
+  });
+  const S = l.ds.map(x => nz(x.s)); S.forEach((x, i) => { if (S.indexOf(x) !== i) say('TRÙNG Đ/S', k, n, x); });
+  const P = new Map(); l.pairs.forEach(([a, b]) => { if (P.has(nz(a))) say('TRÙNG CẶP', k, n, a, '=', b, '/', P.get(nz(a))); P.set(nz(a), b); });
+  if (process.argv[3] === 'pairs') console.log(k, n, '::', l.pairs.map(p => p.join(' = ')).join(' ; '));
+}
+console.log('câu trắc nghiệm:', tot, '· bài ít nhất:', min, '· đáp án đúng dài trội:', long, '· lỗi:', bad);
