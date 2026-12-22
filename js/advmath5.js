@@ -10,7 +10,7 @@
   const nm = () => pick(['Lan', 'Minh', 'Hoa', 'Nam', 'Mai', 'Bình']);
 
   const LIST = [
-    G('goc_conlai', 'Tính góc còn lại', '📐', 3, 5, [['Góc vuông 90°, góc bẹt 180°, góc đầy 360°.', 'Tổng ba góc của tam giác là 180°, của tứ giác là 360°.'], 'Lấy 180° cho mọi trường hợp mà không xem đó là góc gì.'], g => {
+    G('goc_conlai', 'Tính góc còn lại', '📐', 4, 5, [['Góc vuông 90°, góc bẹt 180°, góc đầy 360°.', 'Tổng ba góc của tam giác là 180°, của tứ giác là 360°.'], 'Lấy 180° cho mọi trường hợp mà không xem đó là góc gì.'], g => {
       const t = ri(0, g >= 4 ? 4 : 1);
       if (t === 0) { const a = 5 * ri(3, 15); return NUM(`Một góc vuông được chia thành hai góc. Một góc bằng ${a}°. Góc còn lại bằng bao nhiêu độ?`, 90 - a, `Góc vuông bằng 90°: 90° − ${a}° = ${90 - a}°.`, svgWrap(170, 130, L(20, 110, 20, 15) + L(20, 110, 150, 110) + L(20, 110, 20 + 100 * Math.cos(a * Math.PI / 180), 110 - 100 * Math.sin(a * Math.PI / 180), '#ef6c00') + T(80, 126, a + '° và ?', 13)), { u: '°', w: [180 - a] }); }
       if (t === 1) { const a = 5 * ri(4, 32); return NUM(`Hai góc ghép lại thành một góc bẹt. Một góc bằng ${a}°. Góc còn lại bằng bao nhiêu độ?`, 180 - a, `Góc bẹt bằng 180°: 180° − ${a}° = ${180 - a}°.`, svgWrap(220, 120, L(10, 100, 210, 100) + L(110, 100, 110 + 85 * Math.cos(a * Math.PI / 180), 100 - 85 * Math.sin(a * Math.PI / 180), '#ef6c00')), { u: '°', w: a < 90 ? [90 - a, 360 - a] : [360 - a] }); }

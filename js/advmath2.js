@@ -20,7 +20,7 @@
         if (t === 2) { const m = ri(1, 4), n = ri(m + 1, 8), k = ri(3, 30); return NUM(`Mẹ hơn con ${(n - m) * k} tuổi. Tuổi con bằng ${fr(m, n)} tuổi mẹ. Hỏi con bao nhiêu tuổi?`, m * k, `Hiệu số phần: ${n} − ${m} = ${n - m}. Một phần: ${(n - m) * k} : ${n - m} = ${k}. Tuổi con: ${k} × ${m} = ${m * k}.`, '', { u: 'tuổi', w: [n * k] }); }
         const x = ri(5, 60), d = ri(2, 15), S = 2 * x + d; return NUM(`Tổng hai số là ${S}. Nếu thêm vào số thứ nhất ${d} đơn vị thì hai số bằng nhau. Tìm số thứ nhất.`, x, `Số thứ nhất kém số thứ hai ${d} đơn vị. Số thứ nhất = (${S} − ${d}) : 2 = ${x}.`, '', { w: [x + d] }); } },
 
-    { id: 'tbc', name: 'Trung bình cộng & điểm số', icon: '📊', g1: 3, g2: 7,
+    { id: 'tbc', name: 'Trung bình cộng & điểm số', icon: '📊', g1: 4, g2: 7,
       tips: [['Trung bình cộng = tổng các số : số các số.', 'Tổng = trung bình cộng × số các số.', 'Muốn TBC tăng thêm a khi thêm một số: số đó = TBC mới + a × (số số hạng cũ).'], 'Chia cho sai số lượng (quên tính số mới thêm vào).'],
       gen: g => { const t = g <= 3 ? ri(0, 1) : ri(0, 3);
         if (t === 0) { const n = ri(3, 5), avg = ri(10, 60), a = Array.from({ length: n - 1 }, () => avg + ri(-9, 9)); a.push(avg * n - a.reduce((x, y) => x + y, 0)); return NUM(`Tìm trung bình cộng của các số: ${a.join('; ')}.`, avg, `Tổng: ${a.join(' + ')} = ${avg * n}. Trung bình cộng: ${avg * n} : ${n} = ${avg}.`); }

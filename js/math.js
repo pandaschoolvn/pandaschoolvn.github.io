@@ -40,12 +40,14 @@ function nearN(c, min = 0) {
 function NUM(q, c, ex = '', art = '', o = {}) {
   const f = v => fmt(v) + (o.u ? (o.u === '°' ? '°' : ' ' + o.u) : '');
   if (o.inp !== 0 && Math.random() < (o.inp ?? .35)) return { type: 'input', q, ans: String(c), unit: o.u || '', ex, art };
-  return Q(q, f(c), (o.w || []).concat(nearN(c, o.min ?? 0)).map(v => typeof v === 'number' ? f(v) : v), ex, art);
+  return Q(q, f(c), (o.w || []).concat(nearN(c, o.min ?? (o.u && o.u !== '°C' && c >= 1 ? 1 : 0))).map(v => typeof v === 'number' ? f(v) : v), ex, art);
 }
 /** Lời giải toán có lời văn theo mẫu vở (sách KNTT): Bài giải → mỗi bước một câu lời giải + một phép tính (đơn vị) → Đáp số.
  *  BG([[câu lời giải, phép tính], ...], 'đáp số', 'ghi nhớ (tùy chọn)'). Câu lời giải để '' nếu bước chỉ có phép tính. */
+/** chèn dấu chấm hàng nghìn cho số viết liền từ 4 chữ số (bỏ qua số trong thẻ HTML) */
+const dotNum = s => String(s).replace(/<[^>]*>|[\d.,]*\d/g, x => /^\d{4,}(,\d+)?$/.test(x) ? x.replace(/^\d+/, d => fmt(+d)) : x);
 function BG(steps, ds, nb = '') {
-  return `<div class="bg"><b class="bg-h">Bài giải</b>${steps.map(([l, p]) => (l ? `<div class="bg-l">${l}</div>` : '') + `<div class="bg-pt">${p}</div>`).join('')}<div class="bg-ds"><u>Đáp số</u>: ${ds}.</div>${nb ? `<div class="bg-nb">💡 ${nb}</div>` : ''}</div>`;
+  return `<div class="bg"><b class="bg-h">Bài giải</b>${steps.map(([l, p]) => [l, dotNum(p)]).map(([l, p]) => (l ? `<div class="bg-l">${l}</div>` : '') + `<div class="bg-pt">${p}</div>`).join('')}<div class="bg-ds"><u>Đáp số</u>: ${dotNum(ds)}.</div>${nb ? `<div class="bg-nb">💡 ${nb}</div>` : ''}</div>`;
 }
 const fr = (n, d) => d === 1 ? fmt(n) : `<span class="fr"><b>${fmt(n)}</b><b>${fmt(d)}</b></span>`;
 const frS = (n, d) => d === 1 ? String(n) : n + '/' + d; // dạng gõ được
@@ -167,9 +169,10 @@ SK.bigCompare = ({ digits = 4 }) => {
   const s = new Set(); while (s.size < 4) s.add(ri(lo, hi)); const a = [...s], big = Math.random() < .5, v = big ? Math.max(...a) : Math.min(...a);
   return Q(`Số nào ${big ? 'lớn' : 'bé'} nhất: ${a.map(fmt).join(' ; ')}?`, fmt(v), a.map(fmt), 'So sánh từ hàng cao nhất; hàng nào lớn hơn thì số đó lớn hơn.');
 };
-SK.round = ({ to = [10, 100] }) => {
-  const r = pick(to), n = ri(r, r * 99), v = Math.round(n / r) * r, names = { 10: 'chục', 100: 'trăm', 1000: 'nghìn', 10000: 'chục nghìn', 100000: 'trăm nghìn' };
-  return NUM(`Làm tròn số <b>${fmt(n)}</b> đến hàng ${names[r]}.`, v, `Xét chữ số ngay sau hàng ${names[r]}: bé hơn 5 thì làm tròn xuống, từ 5 trở lên thì làm tròn lên. Kết quả: ${fmt(v)}`, '', { w: [Math.floor(n / r) * r, Math.ceil(n / r) * r + r] });
+SK.round = ({ to = [10, 100], max = Infinity }) => {
+  const r = pick(to); let n; do n = ri(r, Math.min(r * 99, max)); while (n % r === 0);
+  const v = Math.round(n / r) * r, names = { 10: 'chục', 100: 'trăm', 1000: 'nghìn', 10000: 'chục nghìn', 100000: 'trăm nghìn' };
+  return NUM(`Làm tròn số <b>${fmt(n)}</b> đến hàng ${names[r]}.`, v, `Xét chữ số ngay sau hàng ${names[r]}: bé hơn 5 thì làm tròn xuống, từ 5 trở lên thì làm tròn lên. Kết quả: ${fmt(v)}`, '', { w: [n < v ? v - r : v + r, n < v ? v + r : v - r, v + 2 * r].filter(x => x > 0 || r <= n) });
 };
 SK.evenOdd = () => { const n = ri(10, 9999), e = n % 2 === 0; return Q(`Số <b>${fmt(n)}</b> là số chẵn hay số lẻ?`, e ? 'Số chẵn' : 'Số lẻ', ['Số chẵn', 'Số lẻ'], `Chữ số tận cùng là ${n % 10}, ${e ? 'chia hết cho 2 nên là số chẵn' : 'không chia hết cho 2 nên là số lẻ'}.`); };
 const ROMAN = n => { const m = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]; let s = ''; for (const [v, r] of m) while (n >= v) { s += r; n -= v; } return s; };
@@ -331,7 +334,14 @@ SK.measureWord = ({ kind = 'kg' }) => {
   if (t === 0) return NUM(`Một ${U[0]} nặng/chứa ${a} ${U[1]}, ${U[0]} thứ hai ${b} ${U[1]}. Cả hai có bao nhiêu ${U[1]}?`, a + b, `${a} + ${b} = ${a + b} (${U[1]})`, '', { u: U[1] });
   return NUM(`Có ${a} ${U[1]}, dùng hết ${b} ${U[1]}. Còn lại bao nhiêu ${U[1]}?`, a - b, `${a} − ${b} = ${a - b} (${U[1]})`, '', { u: U[1] });
 };
-SK.temp = () => { const t = ri(-5, 40); const svg = svgWrap(80, 200, `<rect x="30" y="10" width="20" height="160" rx="10" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="40" cy="178" r="16" fill="#e53935"/><rect x="35" y="${170 - (t + 10) * 3}" width="10" height="${(t + 10) * 3 + 8}" fill="#e53935"/>` + [-10, 0, 10, 20, 30, 40, 50].map(v => `<line x1="50" y1="${170 - (v + 10) * 2.6}" x2="58" y2="${170 - (v + 10) * 2.6}" stroke="#555"/>`).join('')); const ok = `${t} °C`; return Q(`Ngày hôm nay nhiệt độ là ${t} độ C. Viết là:`, ok, [`${t} °F`, `${t + 10} °C`, `${t} cm`], 'Đơn vị đo nhiệt độ là độ C, viết tắt là °C.'); };
+SK.temp = () => {
+  const t = ri(2, 42), Y = v => 160 - v * 2.8;
+  const svg = svgWrap(100, 200, `<rect x="30" y="10" width="20" height="160" rx="10" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="40" cy="178" r="16" fill="#e53935"/><rect x="35" y="${Y(t)}" width="10" height="${172 - Y(t)}" fill="#e53935"/>` + [0, 10, 20, 30, 40, 50].map(v => `<line x1="50" y1="${Y(v)}" x2="60" y2="${Y(v)}" stroke="#555" stroke-width="2"/>` + T(64, Y(v) + 4, v, 12, 'start')).join('') + [5, 15, 25, 35, 45].map(v => `<line x1="50" y1="${Y(v)}" x2="55" y2="${Y(v)}" stroke="#555"/>`).join(''));
+  const k = ri(0, 2);
+  if (k === 0) return Q(`Nhiệt độ hôm nay là ${t} độ C. Cách viết nào đúng?`, `${t} °C`, [`${t} C°`, `${t} cm`, `°C ${t}`], 'Độ C là đơn vị đo nhiệt độ, viết là °C, đứng sau số đo.');
+  if (k === 1) { const m = 5 * ri(1, 9), y = v => Y(v); return Q('Nhiệt kế chỉ bao nhiêu độ C?', `${m} °C`, [m + 5, m - 5, m + 10].map(v => `${v} °C`), `Mỗi vạch nhỏ là 5 °C. Mực đỏ dừng ở vạch ${m} °C.`, svg.replace(/<rect x="35"[^>]*>/, `<rect x="35" y="${y(m)}" width="10" height="${172 - y(m)}" fill="#e53935"/>`)); }
+  const a = ri(18, 30), d = ri(2, 8); return NUM(`Buổi sáng nhiệt độ là ${a} °C, buổi trưa tăng thêm ${d} °C. Hỏi buổi trưa nhiệt độ là bao nhiêu độ C?`, a + d, BG([['Buổi trưa nhiệt độ là:', `${a} + ${d} = ${a + d} (°C)`]], `${a + d} °C`), '', { u: '°C', w: [a - d] });
+};
 SK.clock = ({ step = 5 }) => {
   const h = ri(1, 12), m = step === 60 ? 0 : ri(0, 59 / step | 0) * step, TX = (h, m) => `${h} giờ${m ? ' ' + m + ' phút' : ''}`;
   const mh = Math.round(m / 5) || 12, mm = (h * 5) % 60;
@@ -382,15 +392,24 @@ SK.perimeter = ({ shapes = ['cn', 'vuong', 'tg'] }) => {
   if (s === 'vuong') { const a = ri(3, 25); return NUM(`Hình vuông có cạnh ${a} ${u}. Tính chu vi.`, a * 4, BG([['Chu vi hình vuông là:', `${a} × 4 = ${a * 4} (${u})`]], `${a * 4} ${u}`, 'Chu vi hình vuông = độ dài cạnh × 4.'), rectSVG(`${a} ${u}`, `${a} ${u}`, 90, 90), { u, w: [a * a, a * 2] }); }
   const x = ri(3, 15), y = ri(3, 15), z = ri(Math.abs(x - y) + 1, x + y - 1); return NUM(`Hình tam giác có độ dài các cạnh là ${x} ${u}, ${y} ${u}, ${z} ${u}. Tính chu vi.`, x + y + z, BG([['Chu vi hình tam giác là:', `${x} + ${y} + ${z} = ${x + y + z} (${u})`]], `${x + y + z} ${u}`, 'Chu vi hình tam giác = tổng độ dài ba cạnh.'), shapeSVG('hình tam giác'), { u });
 };
-SK.area = ({ shapes = ['cn', 'vuong'] }) => {
-  const s = pick(shapes), u = pick(['cm', 'm', 'dm']);
-  if (s === 'cn') { const l = ri(4, 25), w = ri(2, l - 1); return NUM(`Hình chữ nhật có chiều dài ${l} ${u}, chiều rộng ${w} ${u}. Tính diện tích.`, l * w, BG([['Diện tích hình chữ nhật là:', `${l} × ${w} = ${l * w} (${u}²)`]], `${l * w} ${u}²`, 'Diện tích hình chữ nhật = chiều dài × chiều rộng (cùng đơn vị đo).'), rectSVG(`${l} ${u}`, `${w} ${u}`), { u: u + '²', w: [(l + w) * 2] }); }
-  if (s === 'vuong') { const a = ri(2, 20); return NUM(`Hình vuông có cạnh ${a} ${u}. Tính diện tích.`, a * a, BG([['Diện tích hình vuông là:', `${a} × ${a} = ${a * a} (${u}²)`]], `${a * a} ${u}²`, 'Diện tích hình vuông = cạnh × cạnh.'), rectSVG(`${a} ${u}`, `${a} ${u}`, 90, 90), { u: u + '²', w: [a * 4] }); }
+SK.area = ({ shapes = ['cn', 'vuong'], g3 = false }) => {
+  const s = pick(shapes), u = g3 ? 'cm' : pick(['cm', 'm', 'dm']);
+  if (s === 'cn') { const l = ri(4, 25), w = ri(2, Math.min(l - 1, g3 ? 9 : 24)); return NUM(`Hình chữ nhật có chiều dài ${l} ${u}, chiều rộng ${w} ${u}. Tính diện tích.`, l * w, BG([['Diện tích hình chữ nhật là:', `${l} × ${w} = ${l * w} (${u}²)`]], `${l * w} ${u}²`, 'Diện tích hình chữ nhật = chiều dài × chiều rộng (cùng đơn vị đo).'), rectSVG(`${l} ${u}`, `${w} ${u}`), { u: u + '²', w: [(l + w) * 2] }); }
+  if (s === 'vuong') { const a = ri(2, g3 ? 9 : 20); return NUM(`Hình vuông có cạnh ${a} ${u}. Tính diện tích.`, a * a, BG([['Diện tích hình vuông là:', `${a} × ${a} = ${a * a} (${u}²)`]], `${a * a} ${u}²`, 'Diện tích hình vuông = cạnh × cạnh.'), rectSVG(`${a} ${u}`, `${a} ${u}`, 90, 90), { u: u + '²', w: [a * 4] }); }
   if (s === 'tg') { const a = ri(3, 20) * 2, h = ri(2, 15); return NUM(`Hình tam giác có đáy ${a} ${u}, chiều cao ${h} ${u}. Tính diện tích.`, a * h / 2, BG([['Diện tích hình tam giác là:', `${a} × ${h} : 2 = ${a * h / 2} (${u}²)`]], `${a * h / 2} ${u}²`, 'Diện tích hình tam giác = độ dài đáy × chiều cao : 2.'), shapeSVG('hình tam giác'), { u: u + '²', w: [a * h] }); }
   if (s === 'thang') { const a = ri(6, 20), b = ri(2, a - 1), h = ri(2, 10) * 2; return NUM(`Hình thang có hai đáy ${a} ${u} và ${b} ${u}, chiều cao ${h} ${u}. Tính diện tích.`, (a + b) * h / 2, BG([['Diện tích hình thang là:', `(${a} + ${b}) × ${h} : 2 = ${(a + b) * h / 2} (${u}²)`]], `${(a + b) * h / 2} ${u}²`, 'Diện tích hình thang = (đáy lớn + đáy bé) × chiều cao : 2.'), shapeSVG('hình thang'), { u: u + '²', w: [(a + b) * h] }); }
   if (s === 'bh') { const a = ri(4, 20), h = ri(2, 15); return NUM(`Hình bình hành có độ dài đáy ${a} ${u}, chiều cao ${h} ${u}. Tính diện tích.`, a * h, BG([['Diện tích hình bình hành là:', `${a} × ${h} = ${a * h} (${u}²)`]], `${a * h} ${u}²`, 'Diện tích hình bình hành = độ dài đáy × chiều cao.'), shapeSVG('hình bình hành'), { u: u + '²' }); }
   if (s === 'thoi') { const m = ri(2, 12) * 2, n = ri(2, 12); return NUM(`Hình thoi có hai đường chéo ${m} ${u} và ${n} ${u}. Tính diện tích.`, m * n / 2, BG([['Diện tích hình thoi là:', `${m} × ${n} : 2 = ${m * n / 2} (${u}²)`]], `${m * n / 2} ${u}²`, 'Diện tích hình thoi = tích hai đường chéo : 2.'), shapeSVG('hình thoi'), { u: u + '²' }); }
   const r = ri(1, 10); return NUM(`Hình tròn bán kính ${r} ${u}. Tính diện tích (lấy π = 3,14).`, +(r * r * 3.14).toFixed(2), BG([['Diện tích hình tròn là:', `${r} × ${r} × 3,14 = ${fmt(+(r * r * 3.14).toFixed(2))} (${u}²)`]], `${fmt(+(r * r * 3.14).toFixed(2))} ${u}²`, 'Diện tích hình tròn = bán kính × bán kính × 3,14.'), '', { u: u + '²' });
+};
+/** đếm ô vuông để biết diện tích (lớp 3, trước khi học quy tắc tính) */
+SK.squares = () => {
+  const mk = () => { const W = ri(3, 6), a = [ri(2, W), ri(2, W), ri(1, W)]; return a; };
+  const draw = (a, x0, f) => a.map((n, y) => Array.from({ length: n }, (_, x) => `<rect x="${x0 + x * 22}" y="${24 + y * 22}" width="22" height="22" fill="${f}" stroke="#2e7d32" stroke-width="2"/>`).join('')).join('');
+  const sum = a => a.reduce((x, y) => x + y, 0), a = mk(), s = sum(a), k = ri(0, 2);
+  if (k === 0) return NUM('Mỗi ô vuông có diện tích 1 cm². Hình vẽ có diện tích bao nhiêu xăng-ti-mét vuông?', s, `Hình gồm ${s} ô vuông, mỗi ô 1 cm², nên diện tích là ${s} cm².`, svgWrap(150, 100, draw(a, 8, '#c8e6c9')), { u: 'cm²' });
+  if (k === 1) { const b = mk(), n = sum(b), c = s === n ? 'Hai hình bằng nhau' : s > n ? 'Hình A' : 'Hình B'; return Q(n === s ? 'Các ô vuông đều bằng nhau. So sánh diện tích hai hình:' : 'Các ô vuông đều bằng nhau. Hình nào có diện tích lớn hơn?', c, ['Hình A', 'Hình B', 'Hai hình bằng nhau'], `Hình A có ${s} ô vuông, hình B có ${n} ô vuông.`, svgWrap(300, 100, draw(a, 8, '#c8e6c9') + draw(b, 160, '#bbdefb') + T(50, 17, 'A') + T(200, 17, 'B'))); }
+  const x = ri(12, 60), y = ri(5, x - 3), p = Math.random() < .5; return NUM(`${x} cm² ${p ? '+' : '−'} ${y} cm² = ?`, p ? x + y : x - y, `Tính như với số tự nhiên rồi viết đơn vị cm²: ${p ? x + y : x - y} cm².`, '', { u: 'cm²' });
 };
 SK.circleLen = () => { const d = ri(2, 20); return NUM(`Hình tròn có đường kính ${d} cm. Tính chu vi (π = 3,14).`, +(d * 3.14).toFixed(2), BG([['Chu vi hình tròn là:', `${d} × 3,14 = ${fmt(+(d * 3.14).toFixed(2))} (cm)`]], `${fmt(+(d * 3.14).toFixed(2))} cm`, 'Chu vi hình tròn = đường kính × 3,14.'), '', { u: 'cm' }); };
 SK.box = ({ cube = false, what = 'V' }) => {
@@ -448,7 +467,7 @@ SK.decFrac = () => { const p = pick([10, 100, 1000]), n = ri(1, p - 1); return Q
 const dRand = (lo, hi, dp) => +(ri(lo * 10 ** dp, hi * 10 ** dp) / 10 ** dp).toFixed(dp);
 SK.decRead = () => { const x = dRand(1, 99, ri(1, 3)), [ip, dp] = String(x).split('.'); return Q(`Số thập phân <b>${fmt(x)}</b> có phần nguyên là:`, ip, [dp || '0', ip + dp, String(+ip + 1)], `Phần nguyên đứng trước dấu phẩy: ${ip}; phần thập phân đứng sau dấu phẩy: ${dp}.`); };
 SK.decCompare = () => { const a = dRand(1, 20, ri(1, 3)); let b = Math.random() < .5 ? +(a + pick([0.01, 0.1, -0.1, 1, -0.01])).toFixed(3) : dRand(1, 20, 2); if (b < 0) b = 0.5; const s = a > b ? '>' : a < b ? '<' : '='; return Q(`So sánh: <b>${fmt(a)} … ${fmt(b)}</b>`, s, ['>', '<', '='], 'So sánh phần nguyên trước; nếu bằng nhau thì so sánh lần lượt hàng phần mười, phần trăm, …'); };
-SK.decRound = () => { const x = dRand(1, 99, 3), k = pick([0, 1, 2]), v = +x.toFixed(k), nm = ['số tự nhiên gần nhất', 'hàng phần mười', 'hàng phần trăm'][k]; return NUM(`Làm tròn <b>${fmt(x)}</b> đến ${nm}.`, v, `Xét chữ số ngay bên phải: từ 5 trở lên thì làm tròn lên. Kết quả: ${fmt(v)}`, '', { inp: .3 }); };
+SK.decRound = () => { const k = pick([0, 1, 2]), dp = ri(k + 1, 3); let x; do x = dRand(1, 99, dp); while (Math.round(x * 10 ** dp) % 10 === 0); const v = Math.round(Math.round(x * 10 ** dp) / 10 ** (dp - k)) / 10 ** k, nm = ['số tự nhiên gần nhất', 'hàng phần mười', 'hàng phần trăm'][k]; return NUM(`Làm tròn <b>${fmt(x)}</b> đến ${nm}.`, v, `Xét chữ số ngay bên phải: từ 5 trở lên thì làm tròn lên. Kết quả: ${fmt(v)}`, '', { inp: .3 }); };
 SK.decOp = ({ op = '+' }) => {
   if (op === '+') { const a = dRand(1, 99, 2), b = dRand(1, 99, ri(1, 2)), r = +(a + b).toFixed(2); return NUM(`${fmt(a)} + ${fmt(b)} = ?`, r, 'Đặt tính sao cho các dấu phẩy thẳng cột, cộng như số tự nhiên rồi đặt dấu phẩy thẳng cột.', '', { inp: .4 }); }
   if (op === '-') { const a = dRand(20, 99, 2), b = dRand(1, 19, ri(1, 2)), r = +(a - b).toFixed(2); return NUM(`${fmt(a)} − ${fmt(b)} = ?`, r, 'Đặt tính thẳng dấu phẩy, trừ như số tự nhiên.', '', { inp: .4 }); }
@@ -463,9 +482,17 @@ SK.decUnit = () => { const p = pick([['m', 'cm', 100], ['kg', 'g', 1000], ['km',
 /* --- tỉ số, phần trăm, chuyển động --- */
 SK.ratio = () => { const a = ri(2, 30), b = ri(2, 30), [n, d] = reduce(a, b); return Q(`Lớp có ${a} bạn nam và ${b} bạn nữ. Tỉ số của số bạn nam và số bạn nữ là:`, fr(n, d), [fr(d, n), fr(a, a + b), fr(b, a + b)], `Tỉ số = ${a} : ${b} = ${a}/${b}${gcd(a, b) > 1 ? ' = ' + n + '/' + d : ''}`); };
 SK.percentOf = () => { const t = ri(0, 2); if (t === 0) { const a = ri(1, 20), b = pick([20, 25, 40, 50, 80]) ; const p = +(a / b * 100).toFixed(2); return NUM(`Tìm tỉ số phần trăm của ${a} và ${b}.`, p, `${a} : ${b} = ${fmt(a / b)} = ${fmt(p)}%`, '', { u: '%' }); } if (t === 1) { const p = pick([10, 20, 25, 30, 40, 50, 75]), n = ri(2, 30) * 4 * (p % 25 ? 5 : 1); return NUM(`Tìm ${p}% của ${n}.`, n * p / 100, `${n} × ${p} : 100 = ${fmt(n * p / 100)}`, '', { inp: .4 }); } const price = ri(10, 90) * 10000, p = pick([10, 20, 25, 50]); return NUM(`Một chiếc cặp giá ${fmt(price)} đồng, được giảm giá ${p}%. Hỏi giá sau khi giảm là bao nhiêu?`, price * (100 - p) / 100, `Số tiền giảm: ${fmt(price)} × ${p}% = ${fmt(price * p / 100)} đồng. Giá mới: ${fmt(price)} − ${fmt(price * p / 100)} = ${fmt(price * (100 - p) / 100)} đồng`, '', { u: 'đồng', inp: 0 }); };
-SK.sumRatio = ({ diff = false }) => { const m = ri(1, 5), n = ri(m + 1, 7), k = ri(3, 20), a = m * k, b = n * k; if (!diff) return NUM(`Tổng hai số là ${a + b}. Tỉ số của số bé và số lớn là ${fr(m, n)}. Tìm số lớn.`, b, `Ta có sơ đồ: số bé ${m} phần, số lớn ${n} phần.` + BG([['Tổng số phần bằng nhau là:', `${m} + ${n} = ${m + n} (phần)`], ['Giá trị một phần là:', `${a + b} : ${m + n} = ${k}`], ['Số lớn là:', `${k} × ${n} = ${b}`]], `${b}`, 'Tổng – tỉ: tìm tổng số phần → giá trị 1 phần → số cần tìm.'), '', { min: 1, w: [a] }); return NUM(`Hiệu hai số là ${b - a}. Tỉ số của số bé và số lớn là ${fr(m, n)}. Tìm số bé.`, a, `Ta có sơ đồ: số bé ${m} phần, số lớn ${n} phần.` + BG([['Hiệu số phần bằng nhau là:', `${n} − ${m} = ${n - m} (phần)`], ['Giá trị một phần là:', `${b - a} : ${n - m} = ${k}`], ['Số bé là:', `${k} × ${m} = ${a}`]], `${a}`, 'Hiệu – tỉ: tìm hiệu số phần → giá trị 1 phần → số cần tìm.'), '', { min: 1, w: [b] }); };
+SK.sumRatio = ({ diff = false }) => { let m, n; do { m = ri(1, 5); n = ri(m + 1, 7); } while (gcd(m, n) > 1); const k = ri(3, 20), a = m * k, b = n * k; if (!diff) return NUM(`Tổng hai số là ${a + b}. Tỉ số của số bé và số lớn là ${fr(m, n)}. Tìm số lớn.`, b, `Ta có sơ đồ: số bé ${m} phần, số lớn ${n} phần.` + BG([['Tổng số phần bằng nhau là:', `${m} + ${n} = ${m + n} (phần)`], ['Giá trị một phần là:', `${a + b} : ${m + n} = ${k}`], ['Số lớn là:', `${k} × ${n} = ${b}`]], `${b}`, 'Tổng – tỉ: tìm tổng số phần → giá trị 1 phần → số cần tìm.'), '', { min: 1, w: [a] }); return NUM(`Hiệu hai số là ${b - a}. Tỉ số của số bé và số lớn là ${fr(m, n)}. Tìm số bé.`, a, `Ta có sơ đồ: số bé ${m} phần, số lớn ${n} phần.` + BG([['Hiệu số phần bằng nhau là:', `${n} − ${m} = ${n - m} (phần)`], ['Giá trị một phần là:', `${b - a} : ${n - m} = ${k}`], ['Số bé là:', `${k} × ${m} = ${a}`]], `${a}`, 'Hiệu – tỉ: tìm hiệu số phần → giá trị 1 phần → số cần tìm.'), '', { min: 1, w: [b] }); };
 SK.mapScale = () => { const s = pick([1000, 10000, 100000, 500000]), cm = ri(2, 12), real = cm * s; return NUM(`Trên bản đồ tỉ lệ 1 : ${fmt(s)}, quãng đường dài ${cm} cm. Độ dài thật là bao nhiêu mét?`, real / 100, BG([['Độ dài thật của quãng đường là:', `${cm} × ${fmt(s)} = ${fmt(real)} (cm)`], ['', `${fmt(real)} cm = ${fmt(real / 100)} m`]], `${fmt(real / 100)} m`, 'Độ dài thật = độ dài trên bản đồ × số lần thu nhỏ.'), '', { u: 'm', inp: .3 }); };
-SK.motion = ({ ask = 'v' }) => { const v = ri(4, 60), t = ri(2, 6), s = v * t; const k = ask === 'any' ? pick(['v', 's', 't']) : ask; if (k === 'v') return NUM(`Một ô tô đi quãng đường ${s} km trong ${t} giờ. Tính vận tốc của ô tô.`, v, BG([['Vận tốc của ô tô là:', `${s} : ${t} = ${v} (km/giờ)`]], `${v} km/giờ`, 'Vận tốc = quãng đường : thời gian.'), '', { u: 'km/giờ' }); if (k === 's') return NUM(`Một người đi xe đạp với vận tốc ${v} km/giờ trong ${t} giờ. Tính quãng đường đi được.`, s, BG([['Quãng đường người đó đi được là:', `${v} × ${t} = ${s} (km)`]], `${s} km`, 'Quãng đường = vận tốc × thời gian.'), '', { u: 'km' }); return NUM(`Một con thuyền đi quãng đường ${s} km với vận tốc ${v} km/giờ. Hỏi thuyền đi hết bao nhiêu giờ?`, t, BG([['Thời gian thuyền đi hết quãng đường là:', `${s} : ${v} = ${t} (giờ)`]], `${t} giờ`, 'Thời gian = quãng đường : vận tốc.'), '', { u: 'giờ' }); };
+SK.motion = ({ ask = 'v' }) => {
+  // vận tốc sát thực tế của từng phương tiện (km/giờ)
+  const [who, act, lo, hi] = pick([['Một ô tô', 'đi', 40, 80], ['Một xe máy', 'đi', 30, 50], ['Một người đi xe đạp', 'đi', 10, 16], ['Một người đi bộ', 'đi', 4, 5], ['Một ca nô', 'chạy', 18, 30], ['Một tàu hỏa', 'chạy', 50, 90]]);
+  const walk = hi < 20, half = Math.random() < .4, t = ri(1, walk ? 2 : 4) + (half ? .5 : walk ? 0 : 1); let v = ri(lo, hi); if (half && v % 2) v += v < hi ? 1 : -1;
+  const s = v * t, F = fmt, N = who.replace(/^Một /, ''), it = /^người/.test(N) ? 'người đó' : N, k = ask === 'any' ? pick(['v', 's', 't']) : ask;
+  if (k === 'v') return NUM(`${who} ${act} quãng đường ${F(s)} km hết ${F(t)} giờ. Tính vận tốc của ${it}.`, v, BG([[`Vận tốc của ${it} là:`, `${F(s)} : ${F(t)} = ${v} (km/giờ)`]], `${v} km/giờ`, 'Vận tốc = quãng đường : thời gian.'), '', { u: 'km/giờ' });
+  if (k === 's') return NUM(`${who} ${act} với vận tốc ${v} km/giờ trong ${F(t)} giờ. Tính quãng đường ${it} ${act} được.`, s, BG([[`Quãng đường ${it} ${act} được là:`, `${v} × ${F(t)} = ${F(s)} (km)`]], `${F(s)} km`, 'Quãng đường = vận tốc × thời gian.'), '', { u: 'km' });
+  return NUM(`${who} ${act} quãng đường ${F(s)} km với vận tốc ${v} km/giờ. Hỏi ${it} ${act} hết bao nhiêu giờ?`, t, BG([[`Thời gian ${it} ${act} hết quãng đường là:`, `${F(s)} : ${v} = ${F(t)} (giờ)`]], `${F(t)} giờ`, 'Thời gian = quãng đường : vận tốc.'), '', { u: 'giờ' });
+};
 
 /* --- lớp 6–9 --- */
 SK.setCount = () => { const n = ri(3, 8), s = ri(0, 20), arr = Array.from({ length: n }, (_, i) => s + i); return NUM(`Tập hợp A = {x ∈ ℕ | ${s} ≤ x ≤ ${s + n - 1}} có bao nhiêu phần tử?`, n, `A = {${arr.join('; ')}} có ${n} phần tử.`, '', { inp: 0, w: [n - 1, n + 1] }); };
@@ -596,24 +623,25 @@ const MATH_RULES = [
   R(3, 3, /phép nhân, phép chia trong phạm vi 100, 1000/, ['mulBy1', { d: 3, max: 999 }], ['divBy1', { d: 3 }], ['mulTable', { t: [2, 9] }]),
   R(3, 3, /bốn chữ số\. Số 10000|So sánh các số trong phạm vi 10000/, ['place3', { digits: 4 }], ['bigCompare', { digits: 4 }]),
   R(3, 3, /La Mã/, ['roman', { max: 20 }]),
-  R(3, 3, /Làm tròn số đến hàng chục, hàng trăm/, ['round', { to: [10, 100] }]),
+  R(3, 3, /Làm tròn số đến hàng chục, hàng trăm/, ['round', { to: [10, 100], max: 9999 }]),
   R(3, 3, /Chu vi hình tam giác/, ['perimeter', {}]),
-  R(3, 3, /Diện tích của một hình|Diện tích hình chữ nhật/, ['area', { shapes: ['cn', 'vuong'] }]),
+  R(3, 3, /Diện tích của một hình/, ['squares']),
+  R(3, 3, /Diện tích hình chữ nhật/, ['area', { shapes: ['cn', 'vuong'], g3: true }]),
   R(3, 3, /Phép cộng trong phạm vi 10000/, ['add', { a: [1000, 8000], b: [100, 1999], max: 9999 }]),
   R(3, 3, /Phép trừ trong phạm vi 10000/, ['sub', { a: [2000, 9999], b: [100, 1999] }]),
   R(3, 3, /Nhân số có bốn chữ số/, ['mulBy1', { d: 4, max: 99999 }]),
   R(3, 3, /Chia số có bốn chữ số/, ['divBy1', { d: 4 }]),
   R(3, 3, /năm chữ số\. Số 100000|So sánh các số trong phạm vi 100000/, ['place3', { digits: 5 }], ['bigCompare', { digits: 5 }]),
-  R(3, 3, /hàng nghìn, hàng chục nghìn/, ['round', { to: [1000, 10000] }]),
+  R(3, 3, /hàng nghìn, hàng chục nghìn/, ['round', { to: [1000, 10000], max: 99999 }]),
   R(3, 3, /Phép cộng trong phạm vi 100000/, ['add', { a: [10000, 80000], b: [1000, 19999], max: 99999 }]),
   R(3, 3, /Phép trừ trong phạm vi 100000/, ['sub', { a: [20000, 99999], b: [1000, 19999] }]),
   R(3, 3, /Xem đồng hồ|xem đồng hồ, xem lịch/, ['clock', { step: 1 }], ['dayHour']),
   R(3, 3, /^Tiền Việt Nam/, ['money', { big: true }]),
   R(3, 3, /Nhân số có năm chữ số/, ['mulBy1', { d: 5, max: 99999 }]),
   R(3, 3, /Chia số có năm chữ số/, ['divBy1', { d: 5 }]),
-  R(3, 3, /Bảng số liệu|bảng số liệu/, ['chart', { kind: 'table' }], ['chance']),
+  R(3, 3, /Bảng số liệu|bảng số liệu/, ['chart', { kind: 'table' }]),
   R(3, 3, /Khả năng xảy ra/, ['chance']),
-  R(3, 3, /Ôn tập các số trong phạm vi 10000, 100000/, ['place3', { digits: 5 }], ['bigCompare', { digits: 5 }], ['round', { to: [1000, 10000] }]),
+  R(3, 3, /Ôn tập các số trong phạm vi 10000, 100000/, ['place3', { digits: 5 }], ['bigCompare', { digits: 5 }], ['round', { to: [1000, 10000], max: 99999 }]),
   R(3, 3, /Ôn tập phép cộng, phép trừ trong phạm vi 100000/, ['add', { a: [10000, 80000], b: [1000, 19999], max: 99999 }], ['sub', { a: [20000, 99999], b: [1000, 19999] }]),
   R(3, 3, /Ôn tập phép nhân, phép chia trong phạm vi 100000/, ['mulBy1', { d: 4, max: 99999 }], ['divBy1', { d: 4 }]),
   // lớp 4
@@ -704,7 +732,7 @@ const MATH_RULES = [
   R(5, 5, /Vận tốc/, ['motion', { ask: 'v' }]),
   R(5, 5, /Quãng đường, thời gian|chuyển động đều/, ['motion', { ask: 'any' }]),
   R(5, 5, /số liệu|Biểu đồ hình quạt/, ['chart', { kind: 'bar' }], ['percentOf']),
-  R(5, 5, /lặp một sự kiện|thống kê và xác suất/, ['freq'], ['chart', { kind: 'table' }]),
+  R(5, 5, /lặp một sự kiện|thống kê và xác suất/, ['freq']),
   R(5, 5, /Ôn tập số tự nhiên, phân số, số thập phân/, ['decCompare'], ['fracCompare'], ['bigCompare', { digits: 6 }]),
   R(5, 5, /Ôn tập các phép tính với số tự nhiên, phân số/, ['decOp', { op: '*' }], ['fracOps', {}], ['mulBig', { da: 3, db: 2 }]),
   R(5, 5, /Ôn tập hình học/, ['area', { shapes: ['tg', 'thang', 'tron'] }], ['box', { what: 'V' }]),

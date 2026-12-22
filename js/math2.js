@@ -32,9 +32,9 @@ SK.longer = () => {
 };
 SK.measureWord = ({ kind = 'kg' }) => {
   const U = { kg: ['bao gạo', 'kg', 'nặng', 'ki-lô-gam'], l: ['can nước', 'l', 'chứa', 'lít'], cm: ['sợi dây', 'cm', 'dài', 'xăng-ti-mét'], g: ['gói kẹo', 'g', 'nặng', 'gam'], ml: ['chai sữa', 'ml', 'chứa', 'mi-li-lít'] }[kind] || ['bao gạo', 'kg', 'nặng', 'ki-lô-gam'];
-  const a = ri(5, 60), b = ri(2, a - 1), t = ri(0, 2);
-  if (t === 0) return NUM(`${U[0][0].toUpperCase() + U[0].slice(1)} thứ nhất ${U[2]} ${a} ${U[1]}, ${U[0]} thứ hai ${U[2]} ${b} ${U[1]}. Cả hai ${U[2]} bao nhiêu ${U[1]}?`, a + b, BG([[`Cả hai ${U[0]} ${U[2]} số ${U[3]} là:`, `${a} + ${b} = ${a + b} (${U[1]})`]], `${a + b} ${U[1]}`), '', { u: U[1] });
-  if (t === 1) return NUM(`Có ${a} ${U[1]}, đã dùng hết ${b} ${U[1]}. Hỏi còn lại bao nhiêu ${U[1]}?`, a - b, BG([[`Số ${U[3]} còn lại là:`, `${a} − ${b} = ${a - b} (${U[1]})`]], `${a - b} ${U[1]}`), '', { u: U[1] });
+  const st = { g: 50, ml: 50, l: 1, kg: 1, cm: 1 }[kind] || 1, a = st * (st > 1 ? ri(3, 12) : ri(5, 60)), b = st * ri(1, a / st - 1), t = ri(0, 2);
+  if (t === 0) return NUM(`${U[0][0].toUpperCase() + U[0].slice(1)} thứ nhất ${U[2]} ${a} ${U[1]}, ${U[0]} thứ hai ${U[2]} ${b} ${U[1]}. Cả hai ${U[2]} bao nhiêu ${U[3]}?`, a + b, BG([[`Cả hai ${U[0]} ${U[2]} số ${U[3]} là:`, `${a} + ${b} = ${a + b} (${U[1]})`]], `${a + b} ${U[1]}`), '', { u: U[1] });
+  if (t === 1) return NUM(`Có ${a} ${U[1]}, đã dùng hết ${b} ${U[1]}. Hỏi còn lại bao nhiêu ${U[3]}?`, a - b, BG([[`Số ${U[3]} còn lại là:`, `${a} − ${b} = ${a - b} (${U[1]})`]], `${a - b} ${U[1]}`), '', { u: U[1] });
   return NUM(`${a} ${U[1]} + ${b} ${U[1]} = ?`, a + b, `Cộng các số đo rồi viết đơn vị: ${a + b} ${U[1]}`, '', { u: U[1] });
 };
 SK.wordAdd = ({ max = 100, mode = 'any' }) => {
@@ -356,7 +356,7 @@ MATH_RULES.unshift(
   R(3, 3, /Gấp một số lên/, ['timesUp', { op: 'up' }]),
   R(3, 3, /Giảm một số đi/, ['timesUp', { op: 'down' }]),
   R(3, 3, /lớn gấp mấy lần/, ['timesUp', { op: 'cmp' }]),
-  R(3, 3, /Mi-li-mét/, ['convert', { kind: 'len', units: ['m', 'cm', 'mm'] }]),
+  R(3, 3, /Mi-li-mét/, ['convert', { kind: 'len', units: ['cm', 'mm'] }], ['convert', { kind: 'len', units: ['m', 'mm'] }]),
   R(3, 3, /^Gam$/, ['convert', { kind: 'mass', units: ['kg', 'g'] }], ['measureWord', { kind: 'g' }]),
   R(3, 3, /^Mi-li-lít$/, ['convert', { kind: 'vol' }], ['measureWord', { kind: 'ml' }]),
   R(3, 3, /trải nghiệm với các đơn vị mi-li-mét/, ['convert', { kind: 'len', units: ['m', 'cm', 'mm'] }], ['convert', { kind: 'mass', units: ['kg', 'g'] }], ['convert', { kind: 'vol' }], ['temp']),
@@ -509,6 +509,7 @@ function columnHTML(q, ans) {
   return `<div class="col-calc"><div>${pad(a)}</div><div><span class="op">${m[2]}</span>${pad(b).slice(6)}</div><div class="line"></div><div class="res">${pad(r)}</div></div>`;
 }
 Object.assign(SKILL_TIPS, {
+  squares: [['Diện tích là phần bề mặt hình chiếm chỗ: đếm số ô vuông bằng nhau.', 'Ô vuông cạnh 1 cm có diện tích 1 cm² (xăng-ti-mét vuông).'], 'Viết đơn vị diện tích là cm thay vì cm².'],
   shapeName: [['Hình vuông: 4 cạnh bằng nhau, 4 góc vuông. Hình chữ nhật: 4 góc vuông, 2 cặp cạnh đối bằng nhau.', 'Hình tam giác có 3 cạnh; hình tròn không có cạnh.'], 'Gọi hình chữ nhật là hình vuông.'],
   polyOps: [['Cộng, trừ đa thức: nhóm các hạng tử đồng dạng rồi cộng hệ số.', 'Nhân: nhân từng hạng tử với nhau, cộng số mũ của cùng biến.'], 'Quên đổi dấu các hạng tử khi bỏ ngoặc có dấu trừ đằng trước.'],
   prob: [['Xác suất = số kết quả thuận lợi : tổng số kết quả có thể.', 'Xác suất luôn nằm trong khoảng từ 0 đến 1.'], 'Đếm thiếu kết quả có thể xảy ra.'],
