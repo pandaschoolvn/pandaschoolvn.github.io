@@ -18,7 +18,7 @@ function rawGen(g, s, ci, li) {
   const T = topicsOf(g, s)[ci]; if (!T) return null;
   const title = li < 0 ? T.t : T.l[li];
   if (window.MK && MK.has(g, s)) return MK.gen(g, s, ci, li);
-  if (s === 'toan') return mathGenFor(g, title);
+  if (s === 'toan') return mathGenFor(g, title, T.t);
   if (s === 'en') return enGenFor(g, T.t + ' ' + title, title);
   const bank = tvBankFor(g, title), old = bank.length ? deckGen(bank) : null;
   const nw = s === 'tv' && window.tvGenFor ? tvGenFor(g, T.t, title, li) : s === 'van' && window.vanGenFor ? vanGenFor(g, T.t, title, li, ci) : null;

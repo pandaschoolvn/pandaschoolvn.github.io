@@ -132,3 +132,12 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Toán 7: "Tìm x, biết …" thay cho "Giải phương trình" (khái niệm lớp 8).
 - [ ] Số khẩn cấp 113 / 114 / 115 đang được gộp dần về 113. Khi 114, 115 ngừng hẳn thì sửa ở mk3.js, mk5b.js, rcv.js.
 - [ ] Đề lớp 6–9: phạm vi chương của từng kì và thang điểm Tiếng Anh là ước lượng; Ngữ văn mới có 3 đề mỗi kì, giữa kì và cuối kì dùng chung ngữ liệu. Nên nhờ giáo viên xem.
+
+## 2026-12-22 (sửa phần học tập theo 7 nhóm)
+- [x] Nhóm 1: câu sai, câu có hai đáp án đúng, số liệu vô lí.
+- [x] Nhóm 2: bài lệch nội dung, vượt lớp – Toán lớp 3, 5 (`js/math35.js`), đề và khu Nâng cao Tiếng Anh lớp 5 (`js/en5.js`).
+- [ ] Nhóm 3: thêm bài đọc Tiếng Việt lớp 3, 5; lời giải đọc hiểu có giải thích.
+- [ ] Nhóm 4: thêm dạng câu, bài toán có lời văn cho Toán lớp 3, 5.
+- [ ] Nhóm 5: thêm câu cho các môn mới lớp 3, 5.
+- [ ] Nhóm 6: luyện viết đoạn, viết bài văn trong bài học Tiếng Việt.
+- [ ] Nhóm 7: thêm câu Ngữ văn 6–9.

@@ -814,8 +814,8 @@ const MATH_RULES = [
 ];
 
 /** tìm kỹ năng cho 1 bài Toán; trả về hàm sinh câu hỏi hoặc null */
-function mathGenFor(grade, title) {
-  const r = MATH_RULES.find(r => grade >= r.g1 && grade <= r.g2 && r.re.test(title));
+function mathGenFor(grade, title, topic = '') {
+  const r = MATH_RULES.find(r => grade >= r.g1 && grade <= r.g2 && r.re.test(title) && (!r.topic || r.topic.test(topic)));
   if (!r) return null;
   return () => { const [name, p] = pick(r.skills); return SK[name](p || {}); };
 }

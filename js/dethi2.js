@@ -198,7 +198,8 @@
     const nounsP = nouns.filter(picN).length >= 6 ? nouns.filter(picN) : nouns.concat((g <= 2 ? ['fruit', 'pets', 'toys', 'body'] : g === 3 ? ['things', 'family', 'pets', 'toys', 'zoo'] : ['jobs', 'transport', 'house', 'food']).flatMap(k => THEMES[k]).filter(okEmo)).filter(picN);
     const art = e => /^(hour|honest)/i.test(e) || (/^[aeiou]/i.test(e) && !/^(uni|use|eu|one)/i.test(e)) ? 'an' : 'a';
     words = [...new Map(words.map(w => [w[0], w])).values()];
-    const sents = th.flatMap(x => SENT[x] || []).filter(x => !/=/.test(x[0])); const wide = () => enThemes(g, term.endsWith('1') ? 'ck1' : 'ck2').flatMap(x => SENT[x] || []).filter(x => !/=/.test(x[0]));
+    const E5 = g === 5 && window.EN5; // lớp 5: câu theo đúng Unit của kì (en5.js)
+    const sents = E5 ? EN5.sents(term) : th.flatMap(x => SENT[x] || []).filter(x => !/=/.test(x[0])); const wide = () => E5 ? EN5.sents(term.endsWith('1') ? 'ck1' : 'ck2') : enThemes(g, term.endsWith('1') ? 'ck1' : 'ck2').flatMap(x => SENT[x] || []).filter(x => !/=/.test(x[0]));
     const allS = sents.length >= 8 ? sents : [...new Set(sents.concat(wide()))];
     const uniq = (mk, n) => { const r = []; let k = 0; while (r.length < n && k++ < n * 30) { const q = mk(); const key = q && q.q + (q.say || '') + (q.full || ''); if (q && !seen.has(key)) { seen.add(key); r.push(q); } } return r; };
     const usedS = new Set(), nextS = (pool = allS, ok = () => true) => { let x; for (let i = 0; i < 40; i++) { x = pick(pool); if (!usedS.has(x[0]) && ok(x)) break; } usedS.add(x[0]); return x; }; // tránh lặp câu giữa các phần
@@ -214,14 +215,18 @@
       if (g === 3) add(uniq(() => { const [q, c, w] = nextS(allS, x => !/___/.test(x[0]) && x[1].split(' ').length > 1); if (/___/.test(q) || c.split(' ').length < 2) return null; return Object.assign(Q('🎧 Listen and choose the sentence you hear.', c, w, c), { say: c, lang: 'en-US' }); }, 4), 'LISTENING', 'Listen and choose.', P);
     }
     // READING
-    add(uniq(() => { const w = pick(nounsP), ok = Math.random() < .5, o = ok ? w : pick(nounsP.filter(x => x[0] !== w[0] && x[2] !== w[2])); return Q(`<span class="big-emo">${w[2]}</span><br>Look and read: “This is ${art(o[0])} ${o[0]}.”`, ok ? '✓ (đúng)' : '✗ (sai)', [ok ? '✗ (sai)' : '✓ (đúng)'], `${w[2]} = ${w[0]}`); }, 4), 'READING', 'Look, read and tick ✓ or cross ✗.', P);
-    add(uniq(() => { const [q, c, w] = nextS(); return /___/.test(q) ? Q(`Read and complete: ${q}`, c, w, `${q.replace('___', c)}`) : Q(`Read and choose the correct answer:<br><b>${q}</b>`, c, w, `${q} – ${c}`); }, 4), 'READING', 'Read and choose the correct answer.', P);
+    if (E5) add(uniq(() => { // lớp 5: tìm từ khác nhóm
+      const G5 = [['teacher', 'writer', 'gardener', 'reporter', 'pilot', 'firefighter'], ['plane', 'coach', 'train', 'boat', 'motorbike', 'taxi'], ['toothache', 'headache', 'stomach ache', 'sore throat', 'fever'], ['spring', 'summer', 'autumn', 'winter'], ['Japanese', 'Vietnamese', 'Australian', 'American', 'Malaysian'], ['library', 'gym', 'computer room', 'music room', 'art room'], ['friendly', 'helpful', 'clever', 'kind', 'active']], ten = ['nghề nghiệp', 'phương tiện', 'bệnh, chỗ đau', 'mùa trong năm', 'quốc tịch', 'phòng ở trường', 'tính cách'];
+      const [i, j] = sample([0, 1, 2, 3, 4, 5, 6], 2), odd = pick(G5[j]), three = sample(G5[i], 3); return Q(`Odd one out: <b>${shuf([odd, ...three]).join(' – ')}</b>`, odd, three, `Ba từ ${three.join(', ')} chỉ ${ten[i]}; ${odd} chỉ ${ten[j]}.`); }, 4), 'READING', 'Odd one out. Chọn từ khác nhóm với các từ còn lại.', P);
+    else add(uniq(() => { const w = pick(nounsP), ok = Math.random() < .5, o = ok ? w : pick(nounsP.filter(x => x[0] !== w[0] && x[2] !== w[2])); return Q(`<span class="big-emo">${w[2]}</span><br>Look and read: “This is ${art(o[0])} ${o[0]}.”`, ok ? '✓ (đúng)' : '✗ (sai)', [ok ? '✗ (sai)' : '✓ (đúng)'], `${w[2]} = ${w[0]}`); }, 4), 'READING', 'Look, read and tick ✓ or cross ✗.', P);
+    add(uniq(() => { const [q, c, w] = nextS(allS, x => !E5 || !/___/.test(x[0])); return /___/.test(q) ? Q(`Read and complete: ${q}`, c, w, `${q.replace('___', c)}`) : Q(`Read and choose the correct answer:<br><b>${q}</b>`, c, w, `${q} – ${c}`); }, 4), 'READING', 'Read and choose the correct answer.', P);
     if (g >= 4) { let rd = take(gen, 4, seen, q => q.pass ? q : null); if (rd.length < 2) rd = take(gen, 4, seen); add(rd, 'READING', 'Read the passage and choose the correct answer.', P); }
     // WRITING
-    add(uniq(() => { const w = pick(nounsP.filter(x => /^[a-z]{3,9}$/i.test(x[0]))); if (!w) return null; const s = w[0].toLowerCase(), i = ri(0, s.length - 1), L = 'aeioubcdfghklmnprstw'.split('').filter(l => l !== s[i]); return Q(`<span class="big-emo">${w[2]}</span><br>Look and write the missing letter: <b>${s.slice(0, i)}_${s.slice(i + 1)}</b>`, s[i], sample(L, 3), s); }, 4), 'WRITING', 'Look and write.', .25);
+    if (E5) { const gap = shuf(EN5.sents(term.endsWith('1') ? 'ck1' : 'ck2').filter(x => /___/.test(x[0]))).sort((a, b) => sents.includes(b) - sents.includes(a)); let gi = 0; add(uniq(() => { const x = gap[gi++]; if (!x || usedS.has(x[0])) return null; usedS.add(x[0]); return Q(`Read and complete the sentence: ${x[0]}`, x[1], x[2], x[0].replace('___', `<b>${x[1]}</b>`)); }, 4), 'WRITING', 'Read and complete.', .25); }
+    else add(uniq(() => { const w = pick(nounsP.filter(x => /^[a-z]{3,9}$/i.test(x[0]))); if (!w) return null; const s = w[0].toLowerCase(), i = ri(0, s.length - 1), L = 'aeioubcdfghklmnprstw'.split('').filter(l => l !== s[i]); return Q(`<span class="big-emo">${w[2]}</span><br>Look and write the missing letter: <b>${s.slice(0, i)}_${s.slice(i + 1)}</b>`, s[i], sample(L, 3), s); }, 4), 'WRITING', 'Look and write.', .25);
     if (g >= 3) {
       const toSen = ([q, c]) => /___/.test(q) ? q.replace(/\(.*?\)/, '').replace('___', c).replace(/\s+/g, ' ').trim() : c;
-      const okS = x => { const n = toSen(x).split(/\s+/).length; return n >= 3 && n <= 9; };
+      const okS = x => { const n = toSen(x).split(/\s+/).length; return n >= 3 && n <= 9 && !(E5 && /[.,] |^To /.test(toSen(x))); };
       let pool = allS.filter(okS); if (pool.length < 6) pool = [...new Set(pool.concat(wide().filter(okS)))];
       add(uniq(() => { const sen = toSen(nextS(pool)), ws = sen.replace(/([.?!])$/, ' $1').split(/\s+/).filter(Boolean); return { type: 'order', q: 'Order the words to make a sentence.', tiles: shuf(ws), ans: ws.join(' '), full: sen }; }, 4), 'WRITING', 'Order the words.', .25);
     }
