@@ -134,8 +134,12 @@ SK.place3 = ({ digits = 3 }) => {
     return NUM(`Số gồm ${parts} là số nào?`, n, `Viết lần lượt các chữ số từ hàng cao nhất: ${fmt(n)}`, '', { inp: .5 });
   }
   if (k === 1) {
-    const pos = ri(0, digits - 1);
-    return NUM(`Trong số <b>${fmt(n)}</b>, chữ số ${d[pos]} thuộc hàng nào? (giá trị của nó là bao nhiêu?)`, d[pos] * Math.pow(10, digits - 1 - pos), `Chữ số ${d[pos]} ở hàng ${names[digits - 1 - pos]} nên có giá trị ${fmt(d[pos] * Math.pow(10, digits - 1 - pos))}.`, '', { inp: 0, w: [d[pos]] });
+    // chỉ hỏi chữ số khác 0 và xuất hiện đúng một lần, để câu hỏi có một đáp án duy nhất
+    const ok = d.map((_, i) => i).filter(i => d[i] && d.indexOf(d[i]) === d.lastIndexOf(d[i]));
+    if (!ok.length) return SK.place3({ digits });
+    const pos = pick(ok), e = digits - 1 - pos, val = d[pos] * Math.pow(10, e), ex = `Chữ số ${d[pos]} ở hàng ${names[e]} nên có giá trị ${fmt(val)}.`;
+    if (Math.random() < .5) return Q(`Trong số <b>${fmt(n)}</b>, chữ số ${d[pos]} thuộc hàng nào?`, 'Hàng ' + names[e], shuf(names.slice(0, Math.max(digits, 4)).filter((_, i) => i !== e)).slice(0, 3).map(x => 'Hàng ' + x), ex);
+    return Q(`Trong số <b>${fmt(n)}</b>, chữ số ${d[pos]} có giá trị là bao nhiêu?`, fmt(val), shuf(names.slice(0, Math.max(digits, 4)).map((_, i) => i).filter(i => i !== e)).slice(0, 3).map(i => fmt(d[pos] * Math.pow(10, i))), ex);
   }
   const sum = d.map((v, i) => v * Math.pow(10, digits - 1 - i)).filter(v => v).map(fmt).join(' + ');
   return Q(`Viết số <b>${fmt(n)}</b> thành tổng:`, sum, [d.map((v, i) => v).join(' + '), d.map((v, i) => v * Math.pow(10, digits - 2 - i < 0 ? 0 : digits - 2 - i)).filter(v => v).map(fmt).join(' + '), d.slice().reverse().map((v, i) => v * Math.pow(10, i)).filter(v => v).map(fmt).join(' + ')], `${fmt(n)} = ${sum}`);
