@@ -91,7 +91,7 @@ window.KHO = {
   ],
   TRAU: [
     [2, 'Mùa …uân đến, hoa nở', 'x', 'c'], [2, 'Cái …ân nhà rộng rãi', 's', 'c'], [2, 'Con …âu cày ruộng', 'tr', 'c'], [2, 'Bé …ơi đồ chơi', 'ch', 'c'], [2, '…ớp học sạch đẹp', 'l', 'c'],
-    [2, 'Chim …ẻ hót trên cành', 's', 'c'], [2, '…ông tin vui', 'th', 'c'], [2, 'Bạn …ào cũng chăm chỉ', 'n', 'c'], [2, 'Cô bé …ạy học bài', 'd', 'c'],
+    [2, 'Chim …ẻ hót trên cành', 's', 'c'], [2, '…ông tin vui', 'th', 'c'], [2, 'Bạn …ào cũng chăm chỉ', 'n', 'c'], [2, 'Cô giáo …ạy học sinh', 'd', 'c'],
     [3, '…ình bày bài văn', 'tr', 'c'], [3, 'Chăm …ỉ làm bài', 'ch', 'c'], [3, 'Cánh đồng …úa chín vàng', 'l', 'c'], [3, 'Ánh nắng …ực rỡ', 'r', 'c'],
     [3, 'Trời …ét căm căm', 'r', 'c'], [3, 'Em …ọc bài thật to', 'đ', 'c'], [3, 'Ông …ặt trời mọc đằng đông', 'm', 'c'],
     [4, '…ắng nghe lời thầy cô', 'l', 'c'], [4, 'Bầu trời …ong xanh', 'tr', 'c'], [4, 'Lá cây …ụng xuống sân', 'r', 'c'],

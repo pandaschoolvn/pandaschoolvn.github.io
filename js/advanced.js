@@ -93,7 +93,7 @@ const ADV_MATH = [
     tips: [['1/(n × (n + 1)) = 1/n − 1/(n + 1): các số ở giữa triệt tiêu nhau.', '1/2 + 1/4 + … + 1/2ⁿ = 1 − 1/2ⁿ.'], 'Quy đồng tất cả các phân số, rất dài.'],
     gen: g => { const t = ri(0, 2), n = ri(4, 20);
       if (t === 0) return Q(`Tính: 1/(1×2) + 1/(2×3) + 1/(3×4) + … + 1/(${n}×${n + 1})`, `${n}/${n + 1}`, [`1/${n + 1}`, `${n + 1}/${n}`, `${n - 1}/${n}`, `1/${n}`], `Mỗi số hạng 1/(k(k+1)) = 1/k − 1/(k+1). Cộng lại còn 1 − 1/${n + 1} = ${n}/${n + 1}.`);
-      if (t === 1) { const k = ri(3, 7), p = 2 ** k; return Q(`Tính: 1/2 + 1/4 + 1/8 + … + 1/${p}`, `${p - 1}/${p}`, [`1/${p}`, `${p + 1}/${p}`, `${p - 1}/${p / 2}`, '1'], `Tổng thiếu 1/${p} nữa thì bằng 1, nên tổng = 1 − 1/${p} = ${p - 1}/${p}.`); }
+      if (t === 1) { const k = ri(5, 8), p = 2 ** k; return Q(`Tính: 1/2 + 1/4 + 1/8 + … + 1/${p}`, `${p - 1}/${p}`, [`1/${p}`, `${p + 1}/${p}`, `${p - 1}/${p / 2}`, '1'], `Tổng thiếu 1/${p} nữa thì bằng 1, nên tổng = 1 − 1/${p} = ${p - 1}/${p}.`); }
       const a = ri(2, 9), b = a + ri(1, 5); return Q(`Phân số nào lớn hơn: ${a}/${a + 1} hay ${b}/${b + 1}?`, `${b}/${b + 1}`, [`${a}/${a + 1}`, 'Hai phân số bằng nhau'], `So sánh phần bù với 1: 1/${a + 1} > 1/${b + 1} nên ${a}/${a + 1} < ${b}/${b + 1}.`); } },
   { id: 'hinhnc', name: 'Hình học nâng cao', icon: '📐', g1: 3, g2: 8,
     tips: [['Chu vi hình vuông = cạnh × 4 → cạnh = chu vi : 4.', 'Hình chữ nhật: nửa chu vi = dài + rộng.', 'Khối lập phương sơn mặt ngoài cắt thành n×n×n khối nhỏ: 3 mặt sơn có 8 khối, 2 mặt sơn có 12 × (n − 2) khối.'], 'Nhầm chu vi với nửa chu vi.'],

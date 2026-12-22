@@ -134,7 +134,7 @@ window.TNTV = (() => {
     [3, 'Câu “Bạn có thích đọc truyện không?” là câu [hỏi|kể|cảm].'],
     [4, 'Trong câu “Cánh diều bay cao.”, từ “cánh diều” là [danh từ|động từ|tính từ].'],
     [4, 'Bà kể chuyện rất hay, giọng bà [ấm áp|ấm ức|ấm ách] như dòng suối mát.'],
-    [4, '[Nhờ|Vì|Tuy] chăm tập thể dục, sức khỏe của ông ngày càng tốt.'],
+    [4, '[Nhờ|Tuy|Nếu] chăm tập thể dục, sức khỏe của ông ngày càng tốt.'],
     [4, 'Trên bầu trời, những đám mây trắng [bồng bềnh|bập bềnh|bì bõm] trôi.'],
     [4, 'Câu “Ồ, bạn vẽ đẹp quá!” là câu [cảm|khiến|hỏi].'],
     [4, 'Con suối chảy [róc rách|ầm ầm|lộp độp] qua khe đá.'],

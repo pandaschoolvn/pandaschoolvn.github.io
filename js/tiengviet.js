@@ -204,10 +204,12 @@
     hoctap: ['Học tập', ['tự học', 'đọc sách', 'kiến thức', 'ham học hỏi', 'chuyên cần', 'sáng tạo', 'nghiên cứu', 'ôn luyện']],
     nghethuat: ['Nghệ thuật', ['hội họa', 'âm nhạc', 'điêu khắc', 'múa ba lê', 'họa sĩ', 'nhạc cụ', 'sân khấu', 'tranh dân gian']],
   };
+  /* chủ điểm gần nhau: không lấy từ của nhau làm đáp án sai */
+  const GAN = [['thiennhien', 'quehuong', 'datnuoc', 'traiNghiem', 'moitruong'], ['congdong', 'giadinh', 'datnuoc', 'quehuong'], ['tuoitho', 'thethao', 'truonghoc', 'traiNghiem'], ['truonghoc', 'hoctap', 'nghenghiep'], ['nghethuat', 'nghenghiep', 'tuoitho'], ['thethao', 'traiNghiem']];
   function mrvtQ(key) {
-    const [name, words] = MRVT[key], rest = Object.entries(MRVT).filter(([k]) => k !== key).flatMap(([, v]) => v[1]).filter(w => !words.includes(w));
+    const [name, words] = MRVT[key], rest = Object.entries(MRVT).filter(([k]) => k !== key && !GAN.some(n => n.includes(k) && n.includes(key))).flatMap(([, v]) => v[1]).filter(w => !words.includes(w));
     if (Math.random() < .55) { const c = pick(words); return mc(`Từ nào thuộc chủ điểm <b>${name}</b>?`, c, sample(rest, 3), `“${c}” là từ ngữ về ${name.toLowerCase()}.`); }
-    const odd = pick(rest), set = sample(words, 3); return mc(`Từ nào <b>không</b> cùng nhóm với các từ còn lại: ${shuf([...set, odd]).join(', ')}?`, odd, set, `${set.join(', ')} là từ ngữ về ${name.toLowerCase()}; “${odd}” thì không.`);
+    const odd = pick(rest), set = sample(words, 3); return mc(`Ba từ thuộc chủ điểm <b>${name}</b>, một từ không thuộc. Đó là từ nào: ${shuf([...set, odd]).join(', ')}?`, odd, set, `${set.join(', ')} là từ ngữ về ${name.toLowerCase()}; “${odd}” thì không.`);
   }
 
   /* --- thành ngữ, tục ngữ --- */
@@ -402,7 +404,7 @@
           ['Trong câu “Các bạn chia nhau dựng lều”, từ chỉ hoạt động là:', 'dựng', ['lều', 'các bạn', 'nhau']]]),
         R('Mùa hè này, bố dạy Na tập bơi ở bể bơi gần nhà. Lúc đầu, Na sợ lắm, cứ bám chặt lấy thành bể. Bố nhẹ nhàng nói: “Con cứ thả lỏng người, bố ở ngay đây.”. Na hít một hơi thật sâu rồi đạp chân. Đến ngày thứ ba, Na đã bơi được mấy mét. Na sung sướng reo lên, nước bắn tung tóe.', [
           ['Ai dạy Na tập bơi?', 'Bố', ['Mẹ', 'Thầy giáo', 'Anh trai']], ['Lúc đầu Na thế nào?', 'Sợ, bám chặt lấy thành bể', ['Bơi rất giỏi', 'Nhảy ngay xuống nước', 'Khóc đòi về']],
-          ['Bố khuyên Na điều gì?', 'Thả lỏng người', ['Bơi thật nhanh', 'Nín thở thật lâu', 'Đứng yên một chỗ']], ['Đến ngày thứ mấy Na bơi được mấy mét?', 'Ngày thứ ba', ['Ngày đầu tiên', 'Ngày thứ hai', 'Ngày thứ năm']],
+          ['Bố khuyên Na điều gì?', 'Thả lỏng người', ['Bơi thật nhanh', 'Nín thở thật lâu', 'Đứng yên một chỗ']], ['Đến ngày thứ mấy thì Na đã tự bơi được?', 'Ngày thứ ba', ['Ngày đầu tiên', 'Ngày thứ hai', 'Ngày thứ năm']],
           ['Từ nào trong bài có nghĩa giống với “vui mừng”?', 'sung sướng', ['nhẹ nhàng', 'thả lỏng', 'bám chặt']]])],
       truong: [
         R('Góc thư viện của lớp em nằm cạnh cửa sổ. Trên giá có đủ loại sách: truyện cổ tích, sách khoa học và những cuốn truyện tranh nhiều màu. Sách do các bạn mang từ nhà đến góp. Bạn Lan làm thủ thư, ghi chép cẩn thận ai mượn cuốn nào. Giờ ra chơi, nhiều bạn ngồi đọc say sưa. Nhờ có góc thư viện, cả lớp ai cũng thích đọc sách hơn.', [

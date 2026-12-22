@@ -96,12 +96,13 @@
   }
 
   /* ================= TIẾNG VIỆT ================= */
+  /* câu viết dùng được cho mọi bài đọc, kể cả bài tả cảnh không có nhân vật */
   const WQ = {
     1: ['Em thích bạn nào (con vật nào) trong bài? Vì sao?'],
-    2: ['Em thích nhân vật nào trong bài? Vì sao?', 'Qua bài đọc, em học được điều gì?', 'Nếu là bạn nhỏ trong bài, em sẽ làm gì?', 'Viết một câu nói về một nhân vật trong bài.'],
-    3: ['Em thích chi tiết nào nhất trong bài? Vì sao?', 'Bài đọc muốn nói với em điều gì?', 'Em hãy đặt một tên khác cho bài đọc.', 'Nếu được gặp nhân vật trong bài, em sẽ nói gì với bạn ấy?', 'Viết 1–2 câu nêu cảm nghĩ của em về nhân vật chính.'],
-    4: ['Em học được điều gì từ nhân vật chính? Viết 1–2 câu.', 'Em hãy đặt một tên khác cho bài đọc và giải thích vì sao.', 'Chi tiết nào trong bài làm em xúc động nhất? Vì sao?', 'Nếu là nhân vật trong bài, em sẽ làm gì? Vì sao?'],
-    5: ['Nêu ý nghĩa (nội dung chính) của bài đọc.', 'Em hãy đặt một tên khác cho bài đọc.', 'Em thích nhân vật nào nhất? Vì sao?', 'Qua bài đọc, em rút ra bài học gì cho bản thân?', 'Nếu được nói với nhân vật chính một câu, em sẽ nói gì?'],
+    2: ['Em thích chi tiết nào trong bài? Vì sao?', 'Bài đọc cho em biết điều gì?', 'Viết một câu nói về nội dung bài đọc.', 'Em hãy đặt một tên cho bài đọc.'],
+    3: ['Em thích chi tiết nào nhất trong bài? Vì sao?', 'Bài đọc muốn nói với em điều gì?', 'Em hãy đặt một tên khác cho bài đọc.', 'Viết 1–2 câu nêu cảm nghĩ của em sau khi đọc bài.', 'Viết 1–2 câu nói về điều em nhớ nhất trong bài.'],
+    4: ['Em học được điều gì từ bài đọc? Viết 1–2 câu.', 'Em hãy đặt một tên khác cho bài đọc và giải thích vì sao.', 'Chi tiết nào trong bài làm em thích nhất? Vì sao?', 'Viết 1–2 câu nêu cảm nghĩ của em sau khi đọc bài.'],
+    5: ['Nêu ý nghĩa (nội dung chính) của bài đọc.', 'Em hãy đặt một tên khác cho bài đọc và giải thích vì sao.', 'Hình ảnh hoặc chi tiết nào trong bài làm em ấn tượng nhất? Vì sao?', 'Qua bài đọc, em rút ra bài học gì cho bản thân?', 'Viết 2–3 câu nêu cảm xúc của em sau khi đọc bài.'],
   };
   const TLV2 = {
     1: [['Tập chép đoạn văn bên dưới.'], ['Tập chép đoạn văn bên dưới.']],

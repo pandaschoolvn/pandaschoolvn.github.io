@@ -154,7 +154,7 @@ SK.rationalSet = () => {
   const t = ri(0, 2), a = ri(1, 9), b = ri(2, 9);
   if (t === 0) return Q(`Số đối của <b>−${fr(a, b)}</b> là:`, fr(a, b), [`−${fr(a, b)}`, fr(b, a), `−${fr(b, a)}`], 'Số đối của −x là x.');
   if (t === 1) { const c = ri(1, 9), d = ri(2, 9); if (a * d === c * b) return SK.rationalSet(); const s = -a * d > -c * b ? '>' : '<'; return Q(`So sánh: −${fr(a, b)} … −${fr(c, d)}`, s, ['>', '<', '='], `Với hai số âm, số nào có giá trị tuyệt đối lớn hơn thì nhỏ hơn. ${fr(a, b)} ${a * d > c * b ? '>' : '<'} ${fr(c, d)} nên −${fr(a, b)} ${s} −${fr(c, d)}.`); }
-  const k = ri(2, 4); return Q(`Phân số nào biểu diễn cùng số hữu tỉ với ${fr(a, b)}?`, fr(a * k, b * k), [fr(a + k, b + k), fr(a * k, b), fr(b, a)].filter(x => x !== fr(a * k, b * k)), `Nhân cả tử và mẫu với ${k}: ${fr(a, b)} = ${fr(a * k, b * k)}`);
+  if (a === b) return SK.rationalSet(); const k = ri(2, 4); return Q(`Phân số nào biểu diễn cùng số hữu tỉ với ${fr(a, b)}?`, fr(a * k, b * k), [fr(a + k, b + k), fr(a * k, b), fr(b, a)].filter(x => x !== fr(a * k, b * k)), `Nhân cả tử và mẫu với ${k}: ${fr(a, b)} = ${fr(a * k, b * k)}`);
 };
 SK.powerQ = () => {
   const p = ri(1, 4) * (Math.random() < .5 ? -1 : 1), q = ri(2, 5), n = ri(2, 3); if (gcd(p, q) !== 1) return SK.powerQ();

@@ -4,9 +4,26 @@
 'use strict';
 
 /* ===== khuôn câu hỏi ===== */
+/** giá trị của một lựa chọn là số hoặc phân số (1/2, 0,5, 1.000…); không phải số thì null */
+function numVal(t) {
+  t = String(t).replace(/<span class="fr"><[bi]>(.*?)<\/[bi]><[bi]>(.*?)<\/[bi]><\/span>/g, ' $1/$2').replace(/<[^>]+>/g, '').replace(/−/g, '-').trim();
+  const n = s => +s.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
+  let m; if (m = t.match(/^(-?)\s*([\d.]+)\s*\/\s*([\d.]+)$/)) return (m[1] ? -1 : 1) * n(m[2]) / n(m[3]);
+  return /^-?\d[\d.]*(,\d+)?$/.test(t) ? n(t) : null;
+}
 function Q(q, correct, wrongs, ex = '', art = '') {
   correct = String(correct);
   let w = [...new Set(wrongs.map(String))].filter(x => x !== correct && !/NaN|undefined|Infinity/.test(x));
+  // bỏ đáp án sai có giá trị bằng đáp án đúng (1/2 và 10/20), trừ câu hỏi về rút gọn
+  const cv = numVal(correct);
+  if (cv !== null && !/rút gọn|tối giản|tử số và mẫu số|hơn tử số|hơn mẫu số/i.test(q)) {
+    w = w.filter(x => { const v = numVal(x); return v === null || Math.abs(v - cv) > 1e-9; });
+    const F = correct.match(/^<span class="fr"><b>(\d+)<\/b><b>(\d+)<\/b><\/span>$/);
+    if (F && w.length && w.length < 3) for (const [a, b] of [[+F[1] + 1, +F[2]], [+F[1], +F[2] + 1], [+F[1] + 1, +F[2] + 2], [+F[1], +F[2] + 3]]) {
+      if (w.length >= 3) break;
+      if (Math.abs(a / b - cv) > 1e-9 && a !== b && !w.some(x => { const v = numVal(x); return v !== null && Math.abs(v - a / b) < 1e-9; })) w.push(fr(a, b));
+    }
+  }
   w = shuf(w).slice(0, 3);
   const ch = shuf([correct, ...w]);
   return { type: 'mc', q, ch, a: ch.indexOf(correct), ex, art };
@@ -317,7 +334,7 @@ SK.measureWord = ({ kind = 'kg' }) => {
 SK.temp = () => { const t = ri(-5, 40); const svg = svgWrap(80, 200, `<rect x="30" y="10" width="20" height="160" rx="10" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="40" cy="178" r="16" fill="#e53935"/><rect x="35" y="${170 - (t + 10) * 3}" width="10" height="${(t + 10) * 3 + 8}" fill="#e53935"/>` + [-10, 0, 10, 20, 30, 40, 50].map(v => `<line x1="50" y1="${170 - (v + 10) * 2.6}" x2="58" y2="${170 - (v + 10) * 2.6}" stroke="#555"/>`).join('')); const ok = `${t} °C`; return Q(`Ngày hôm nay nhiệt độ là ${t} độ C. Viết là:`, ok, [`${t} °F`, `${t + 10} °C`, `${t} cm`], 'Đơn vị đo nhiệt độ là độ C, viết tắt là °C.'); };
 SK.clock = ({ step = 5 }) => {
   const h = ri(1, 12), m = step === 60 ? 0 : ri(0, 59 / step | 0) * step, TX = (h, m) => `${h} giờ${m ? ' ' + m + ' phút' : ''}`;
-  const mh = (m / 5) || 12, mm = (h * 5) % 60;
+  const mh = Math.round(m / 5) || 12, mm = (h * 5) % 60;
   return Q('Đồng hồ chỉ mấy giờ?', TX(h, m), [TX(mh, mm), TX(h % 12 + 1, m), TX(h === 1 ? 12 : h - 1, m), TX(h, (m + 30) % 60)], `Kim ngắn chỉ giờ (số ${h}), kim dài chỉ phút${m ? ` (${m} phút)` : ' (số 12 – đúng giờ)'}.`, clockSVG(h, m));
 };
 SK.dayHour = () => {

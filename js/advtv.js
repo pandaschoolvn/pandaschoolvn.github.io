@@ -170,7 +170,7 @@
     Con ngựa đá đá con ngựa đá.|đá|một nghĩa là hòn đá, một nghĩa là dùng chân hất
     Ruồi đậu mâm xôi đậu.|đậu|một nghĩa là dừng lại, một nghĩa là hạt đỗ
     Kiến bò đĩa thịt bò.|bò|một nghĩa là di chuyển, một nghĩa là con bò
-    Bác bác trứng, tôi tôi vôi.|bác|một nghĩa là cách xưng hô, một nghĩa là làm chín trứng
+    Bác đang bác trứng cho cả nhà ăn sáng.|bác|một nghĩa là cách xưng hô, một nghĩa là làm chín trứng
     Chúng em bàn nhau kê lại bàn học.|bàn|một nghĩa là trao đổi, một nghĩa là đồ vật
     Mùa thu, mẹ đi thu tiền điện.|thu|một nghĩa là mùa, một nghĩa là nhận tiền
     Năm nay em vừa tròn năm tuổi.|năm|một nghĩa là thời gian 12 tháng, một nghĩa là số 5
