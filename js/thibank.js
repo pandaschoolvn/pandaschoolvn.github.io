@@ -223,10 +223,6 @@
       binhyen: R('Trong giờ học, cô giáo cho cả lớp xem bức ảnh một em bé ở vùng chiến tranh ôm con búp bê rách. Cả lớp im lặng. Cô nói: “Trẻ em ở đâu cũng cần được đến trường, được vui chơi trong hòa bình”. Hôm đó, lớp em cùng gấp một nghìn con hạc giấy gửi tới chương trình vì trẻ em.', [
         ['Bức ảnh cô giáo cho xem chụp gì?', 'Em bé ở vùng chiến tranh', ['Một lễ hội', 'Một trường học mới', 'Một khu vườn']], ['Cô giáo muốn nói điều gì?', 'Trẻ em ở đâu cũng cần được sống trong hòa bình', ['Phải giữ gìn đồ chơi', 'Không nên xem ảnh', 'Phải gấp hạc giấy']], ['Lớp em đã làm gì?', 'Gấp một nghìn con hạc giấy', ['Vẽ tranh tường', 'Hát đồng ca', 'Trồng cây']], ['Bài đọc thuộc chủ điểm nào?', 'Vì một thế giới bình yên', ['Niềm vui sáng tạo', 'Mỗi người một vẻ', 'Quê hương trong tôi']]]),
     },
-    5: {
-      cuocsong: R('Ở đầu ngõ nhà tôi có một bà cụ bán xôi. Sáng nào bà cũng dậy từ ba giờ để đồ xôi. Gặp học sinh nghèo, bà thường lén cho thêm một nắm. Có lần tôi hỏi bà có lỗ không, bà cười móm mém: “Cho đi một chút, lòng mình lại được đầy thêm cháu ạ”. Câu nói ấy theo tôi mãi.', [
-        ['Bà cụ bán gì?', 'Xôi', ['Bánh mì', 'Phở', 'Nước chè']], ['Gặp học sinh nghèo, bà thường làm gì?', 'Lén cho thêm một nắm xôi', ['Bán rẻ hơn', 'Không bán', 'Cho nợ']], ['Câu nói của bà có ý nghĩa gì?', 'Cho đi cũng là nhận lại niềm vui', ['Bán hàng phải có lãi', 'Phải dậy thật sớm', 'Không nên cho ai thứ gì']], ['Từ “móm mém” gợi tả điều gì?', 'Miệng người già rụng răng khi cười', ['Giọng nói to', 'Đôi mắt sáng', 'Mái tóc bạc']]]),
-    },
   };
   const RD = (window.TV_DEBUG || {}).RD;
   if (RD) for (const g in MORE) for (const th in MORE[g]) { (RD[g] = RD[g] || {}); (RD[g][th] = RD[g][th] || []).push(MORE[g][th]); }

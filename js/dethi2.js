@@ -136,6 +136,12 @@
     if (ps.length < 3) ps = ps.concat(Object.values(D.RD[g]).flat());
     return [...new Set(ps)];
   }
+  /* các đoạn thuộc đúng hai chủ điểm của kì, xếp xen kẽ chủ điểm */
+  function tvOwn(g, term) {
+    const D = window.TV_DEBUG, i = T4.indexOf(term) * 2, L = D.THEME[g].slice(i, i + 2).map(t => D.RD[g][t[1]] || []), out = [];
+    for (let k = 0; k < Math.max(...L.map(x => x.length)); k++) L.forEach(x => x[k] && out.push(x[k]));
+    return out;
+  }
   function tv(g, term, ctx) {
     const { gen, seen, take } = ctx, hk = term.endsWith('1') ? 0 : 1, out = [], paper = [];
     const SA = 'A. KIỂM TRA ĐỌC – Đọc hiểu', SL = 'A. KIỂM TRA ĐỌC – Luyện từ và câu';
@@ -158,12 +164,13 @@
       take(gen, 4, seen, q => q.pass ? null : q).forEach(q => out.push(Object.assign(q, { sec: 'B. KIỂM TRA VIẾT – Bài tập chính tả', ins: 'Chọn đáp án đúng.', pt: 1 })));
       return { qs: out, paper, minutes: 30, half: true };
     }
-    const ps = tvPassages(g, term); [P, P2, P3] = sample(ps, 3); P2 = P2 || P; P3 = P3 || P;
+    // bài đọc hiểu chọn theo số đề nên các đề trong một kì không trùng bài (lớp 3, 5: 10 đoạn mỗi kì)
+    const ps = tvPassages(g, term), own = tvOwn(g, term); P = own[((ctx.k || 1) - 1) % own.length]; [P2, P3] = sample(ps.filter(x => x !== P), 2); P2 = P2 || P; P3 = P3 || P;
     // I. Đọc thành tiếng
     paper.push({ name: 'Đọc thành tiếng (kèm 1 câu hỏi)', max: 2, html: `Con đọc to đoạn văn (khoảng ${g <= 3 ? 60 : 90} tiếng/phút), rồi trả lời một câu hỏi bố mẹ hỏi về đoạn văn:<div class="passage">${P2.t}</div>${P2.qs[0] ? `<div class="muted">Câu hỏi gợi ý: ${P2.qs[0][0]} – <i>${P2.qs[0][1]}</i></div>` : ''}` });
     // II. Đọc hiểu: 4 câu khoanh (0,5 đ)
     const pq = sample(P.qs, Math.min(4, P.qs.length));
-    pq.forEach(([q, c, w]) => { const x = Object.assign(Q(q, c, w, 'Đọc lại bài để tìm ý trả lời.'), { pass: P.t, sec: SA, ins: 'Đọc thầm bài văn rồi khoanh vào chữ đặt trước câu trả lời đúng.', pt: 2 / pq.length }); seen.add(x.q); out.push(x); });
+    pq.forEach(it => { const [q, c, w] = it, x = Object.assign(Q(q, c, w, window.DOC ? DOC.exOf(P, it) : 'Đọc lại bài để tìm ý trả lời.'), { pass: P.t, sec: SA, ins: 'Đọc thầm bài văn rồi khoanh vào chữ đặt trước câu trả lời đúng.', pt: 2 / pq.length }); seen.add(x.q); out.push(x); });
     // câu trả lời viết (bố mẹ chấm)
     sample(WQ[g], 2).forEach((w, i) => paper.push({ name: `Đọc hiểu – câu viết ${i + 1}`, max: 1, html: `${w}<div class="muted">Con viết câu trả lời ra giấy. Đọc bài: <i>${plain(P.t).slice(0, 60)}…</i></div>` }));
     // Luyện từ và câu: 4 câu × 1 đ

@@ -93,7 +93,7 @@
     return seeded(hash(`${g}|${s}|${term}|${k}`), () => {
       const gens = gensFor(g, s, term); if (!gens.length) return null;
       const gen = () => pick(gens)(), seen = new Set(); let qs = [];
-      if (g <= 5 && window.DETHI2 && DETHI2[s]) return DETHI2[s](g, term, { gen, seen, take, toMC, toInput });
+      if (g <= 5 && window.DETHI2 && DETHI2[s]) return DETHI2[s](g, term, { gen, seen, take, toMC, toInput, k });
       if (g >= 6 && window.DETHI3) { if (s === 'toan') return DETHI3.toan(g, term, { gen, seen, take, toMC, toInput }); if (s === 'van') return DETHI3.van(g, term, k); if (s === 'en') return DETHI3.en(g, term, k, { gen, seen, take }); }
       if (s === 'toan') {
         const adv = g >= 2 && window.advTopics ? advTopics(g, 'toan').filter(t => t.mang !== 'kho' && t.mang !== 'vio') : [];

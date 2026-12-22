@@ -522,9 +522,10 @@
           ['Từ ngữ “Tuy vậy” dùng để liên kết câu theo cách nào?', 'Dùng từ ngữ nối', ['Lặp từ ngữ', 'Thay thế từ ngữ', 'Không liên kết']], ['Bài viết khuyên chúng ta điều gì?', 'Dùng điện thoại một cách hợp lí', ['Không bao giờ dùng điện thoại', 'Dùng điện thoại cả ngày', 'Chỉ viết thư tay']]])],
     },
   };
-  function readQ(g, theme) {
-    const set = (RD[g] || {})[theme] || Object.values(RD[g] || RD[3]).flat(), P = pick(set), q = pick(P.qs);
-    return mc(q[0], q[1], q[2], 'Đọc lại đoạn văn để tìm ý trả lời.', P.t);
+  // slot: số thứ tự bài học trong chủ điểm; lớp 3, 5 mỗi bài học dùng một đoạn riêng (docthem.js)
+  function readQ(g, theme, slot) {
+    const set = (RD[g] || {})[theme] || Object.values(RD[g] || RD[3]).flat(), P = (slot >= 0 && window.DOC && set.length > 2 && DOC.passOf(g, theme, slot)) || pick(set), q = pick(P.qs);
+    return mc(q[0], q[1], q[2], window.DOC ? DOC.exOf(P, q) : 'Đọc lại đoạn văn để tìm ý trả lời.', P.t);
   }
 
   /* ================= GẮN DẠNG VÀO TUẦN ================= */
@@ -581,9 +582,9 @@
   const specOf = (g, w) => (WEEK[g] && WEEK[g][w]) || null;
   function weekGen(g, w, li) {
     const sp = specOf(g, w); if (!sp) return null;
-    const main = li % 2 ? sp[1] : sp[0], other = li % 2 ? sp[0] : sp[1], ct = 'ct:' + sp[2], th = themeOf(g, w);
+    const main = li % 2 ? sp[1] : sp[0], other = li % 2 ? sp[0] : sp[1], ct = 'ct:' + sp[2], th = themeOf(g, w), slot = th ? (w - th[0]) * 2 + li % 2 : 0;
     return () => { const r = Math.random();
-      if (th && r < .3) return readQ(g, th[1]);
+      if (th && r < .3) return readQ(g, th[1], slot);
       if (r < .72) return runSkill(main, g);
       if (r < .87) return runSkill(other, g);
       return runSkill(ct, g); };
