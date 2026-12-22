@@ -562,7 +562,7 @@
         const ans = q.type === 'input' ? fmt(+q.ans) + (q.unit ? ' ' + q.unit : '') : q.ch[q.a];
         const judge = good => {
           if (done || over) return; done = true;
-          if (good) { ok++; pos++; SND.ok(); } else { pos = Math.max(0, pos - 1); SND.no(); wr.push({ q: q.q, ans, ex: q.ex }); }
+          if (good) { ok++; pos++; SND.ok(); } else { pos = Math.max(0, pos - 1); SND.no(); wr.push({ q: q.q, ans, ex: q.ex, ch: q.ch, art: q.art, pass: q.pass }); }
           if (sk === 'leo') { const h = box.querySelector('.lt-hp'); if (h) { h.style.left = Math.min(100, pos / m * 100) + '%'; h.classList.add(good ? 'up' : 'down'); } }
           box.querySelector('#ltRes').innerHTML = `<div class="lt-ans ${good ? 'good' : ''}">${good ? '✅ Đúng rồi!' : `Đáp án đúng: <b>${ans}</b>`}</div>`;
           after(() => { if (over) return; it++; if (it < m) show(); else { over = true; finish(ok / m, wr); } }, good ? 800 : 2000);
@@ -650,7 +650,7 @@
     function runStage() {
       const st = A.stages[Z.k]; Z.fin = false;
       v.innerHTML = `<div class="qtop"><button class="round" id="ltQuit" aria-label="Thoát">✕</button><div class="pbar"><i style="width:${Z.k / n * 100}%"></i></div><div class="cnt">Bài ${Z.k + 1}/${n}</div><div id="timer" class="timer"></div></div>
-        <div class="lt-head"><span class="lt-ic">${st.icon}</span><div><small>${Ar.icon} ${Ar.short} · Lớp ${A.g} · Vòng ${A.r}</small><b>${st.title}</b><span>${st.guide}</span></div></div><div id="ltBox"></div>`;
+        <div class="lt-head"><span class="lt-ic">${st.icon}</span><div><small>${Ar.icon} ${Ar.short} · Lớp ${A.g} · Vòng ${A.r}</small><b>${st.title}</b><span>${st.guide}</span></div>${window.BAOLOI && st.type !== 'quiz' ? BAOLOI.btn({ ...st, stage: 1, q: st.title + ' – ' + st.guide }) : ''}</div><div id="ltBox"></div>`;
       $('#ltQuit').onclick = quit;
       const end = RENDER[st.type]($('#ltBox'), st, (pct, wr, note) => {
         if (Z.fin) return; Z.fin = true; clearInterval(Z.tid);
@@ -681,7 +681,7 @@
         ${opened ? `<div class="lt-open">🔓 Mở khóa <b>Vòng ${A.r + 1}</b>!</div>` : pct < .5 ? '<div class="lt-open no">Cần từ 150 điểm để mở vòng tiếp theo.</div>' : ''}
         <div class="rewards">${rw.map(r => `<span class="rw">${r}</span>`).join('')}</div>
         <div class="actions"><button class="btn" id="again">🔁 Thi lại vòng này</button>${opened || (A.r < ROUNDS && rec.open > A.r) ? `<button class="btn" id="nextR">▶ Vòng ${A.r + 1}</button>` : ''}<button class="btn ghost" id="back">🏅 Về Luyện thi</button></div>
-        ${Z.wrong.length ? `<div class="review"><h3>📌 Xem lại câu sai</h3><ol>${Z.wrong.slice(0, 20).map(w => `<li><div>${w.q}</div><div class="right">Đáp án: <b>${w.ans}</b></div>${w.ex ? `<div class="ex">${w.ex}</div>` : ''}</li>`).join('')}</ol></div>` : ''}</div>`;
+        ${Z.wrong.length ? `<div class="review"><h3>📌 Xem lại câu sai</h3><ol>${Z.wrong.slice(0, 20).map(w => `<li><div>${w.q}</div><div class="right">Đáp án: <b>${w.ans}</b></div>${w.ex ? `<div class="ex">${w.ex}</div>` : ''}${window.BAOLOI ? BAOLOI.btn(w) : ''}</li>`).join('')}</ol></div>` : ''}</div>`;
       $('#again').onclick = () => startRound(A.s, A.g, A.r);
       const nr = $('#nextR'); if (nr) nr.onclick = () => startRound(A.s, A.g, A.r + 1);
       $('#back').onclick = () => go('luyenthi', { s: A.s, g: A.g });

@@ -39,7 +39,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [ ] Thử trên điện thoại / máy tính bảng thật: cỡ chữ, nút bấm, giọng đọc tiếng Anh (iPhone đôi khi chặn giọng đọc).
 
 ## 5. Tiện ích
-- [ ] Nút "Góp ý / báo lỗi câu này" để phụ huynh ghi lại câu sai, rồi đưa cho Claude sửa.
+- [x] (22/12) Nút "Báo lỗi" ở mọi câu hỏi (`js/baoloi.js`), danh sách ở Góc phụ huynh, chép ra để đưa cho Claude sửa. Chưa có ở 11 trò chơi nhỏ (`games.js`).
 - [ ] Góc phụ huynh: biểu đồ theo tuần, những dạng bài bé hay sai.
 - [ ] Tên miền riêng (ví dụ pandaschool.io.vn): user mua, rồi gắn trong GitHub → Settings → Pages.
 - [ ] Xoá bản artifact claude.ai cũ, nếu user đồng ý.
@@ -121,7 +121,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Kho câu hỏi: `js/khothem.js` (nạp trước thibank.js), cắm vào `rcv.js`, `thibank.js`, `luyenthi.js`.
 - [x] Khu vui chơi: thi đua Boss tuần, hóa thạch, đường chướng ngại 7–8, cột bên, Leo dốc / Đập dế, chương 2 Đảo 3D (19 nhiệm vụ).
 - [ ] Chưa thử trên điện thoại thật: bài nghe (giọng đọc), Leo dốc / Đập dế, đường 7–8, chương 2 Đảo 3D.
-- [ ] Chưa làm: PWA, nút Góp ý, biểu đồ Góc phụ huynh, tên miền riêng.
+- [ ] Chưa làm: PWA, biểu đồ Góc phụ huynh, tên miền riêng.
 
 ## 2026-12-21
 - [x] Môn mới: Tự nhiên và Xã hội, Tin học, Công nghệ lớp 3; Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ lớp 5 (ôn theo bài + đề GK/CK).

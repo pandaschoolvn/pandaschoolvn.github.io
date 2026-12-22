@@ -43,7 +43,7 @@ const filled = a => a != null && a !== '' && !(Array.isArray(a) && !a.some(x => 
 function lessonSecs(A) { const per = { toan: 75, tv: 60, van: 60, en: 45 }[A.s] || 60; return A.qs.length * (per + (A.g <= 2 ? 20 : 0)); }
 function qBody(q) {
   return `${q.pass ? `<div class="passage">📖 ${q.pass}</div>` : ''}<div class="qt">${q.q}</div>
-  ${q.say ? `<button class="say" data-say="${esc(q.say)}"${q.lang ? ` data-lang="${q.lang}"` : ''}>🔊 Nghe</button>` : ''}${q.art ? `<div class="art">${q.art}</div>` : ''}`;
+  ${q.say ? `<button class="say" data-say="${esc(q.say)}"${q.lang ? ` data-lang="${q.lang}"` : ''}>🔊 Nghe</button>` : ''}${q.art ? `<div class="art">${q.art}</div>` : ''}${window.BAOLOI ? BAOLOI.btn(q) : ''}`;
 }
 const KEYPAD = () => `<div class="keypad">${['7', '8', '9', '⌫', '4', '5', '6', '−', '1', '2', '3', ',', '0', '00'].map(k => `<button class="key" data-k="${k}">${k}</button>`).join('')}</div>`;
 function answerView(q) {
@@ -206,7 +206,7 @@ SCREENS.quiz = (v, A) => {
     else { ok = !gaveUp && Z.picked === q.a; v.querySelectorAll('.ch').forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add('ok'); else if (k === Z.picked) b.classList.add('no'); else b.classList.add('dim'); }); }
     if (q.type === 'input') $('#inpBox').classList.add(ok ? 'ok' : 'no');
     const ans = ansOf(q);
-    if (ok) { Z.right++; SND.ok(); } else { SND.no(); Z.wrong.push({ q: q.q, ans, ex: q.ex }); }
+    if (ok) { Z.right++; SND.ok(); } else { SND.no(); Z.wrong.push({ q: q.q, ans, ex: q.ex, ch: q.ch, art: q.art, pass: q.pass }); }
     const fb = $('#fb'); fb.className = 'feedback show ' + (ok ? 'good' : 'bad');
     fb.innerHTML = `<div class="in">${panda(56, ok ? 'hop' : 'shake')}<div class="msg"><b>${ok ? pick(PRAISE) : gaveUp ? 'Cùng xem lời giải nhé!' : pick(CHEER)}</b>
       <span>${ok ? '' : `Đáp án đúng: <u>${ans}</u>. `}${q.ex || ''}</span></div><button class="btn ${ok ? '' : 'red'}" id="go">${Z.i < A.qs.length - 1 ? 'Tiếp tục' : 'Xem kết quả'}</button></div>`;
@@ -220,10 +220,10 @@ SCREENS.quiz = (v, A) => {
       Z.right = 0; Z.wrong = [];
       A.qs.forEach((q, i) => {
         const a = Z.answers[i], f = fracOf(q, a), w = q.pt || 1; got += f * w; max += w;
-        if (f === 1) Z.right++; else Z.wrong.push({ q: q.q + (q.type === 'order' ? `<br><i>${q.tiles.join(' / ')}</i>` : q.type === 'match' ? `<br>${q.left.join(' · ')}` : q.type === 'ds' ? `<br>${q.items.map((it, k) => `${'abcd'[k]}) ${it.s}`).join('<br>')}` : ''), ans: ansOf(q), ex: q.ex, mine: mineOf(q, a) + (f > 0 ? ` (đúng ${Math.round(f * 100)}%)` : '') });
+        if (f === 1) Z.right++; else Z.wrong.push({ q: q.q + (q.type === 'order' ? `<br><i>${q.tiles.join(' / ')}</i>` : q.type === 'match' ? `<br>${q.left.join(' · ')}` : q.type === 'ds' ? `<br>${q.items.map((it, k) => `${'abcd'[k]}) ${it.s}`).join('<br>')}` : ''), ans: ansOf(q), ex: q.ex, ch: q.ch, art: q.art, pass: q.pass, mine: mineOf(q, a) + (f > 0 ? ` (đúng ${Math.round(f * 100)}%)` : '') });
       });
     } else if (Z.timeUp) {
-      for (let i = Z.i + (Z.done ? 1 : 0); i < A.qs.length; i++) { const q = A.qs[i]; Z.wrong.push({ q: q.q, ans: ansOf(q), ex: q.ex, mine: '(hết giờ, chưa làm)' }); }
+      for (let i = Z.i + (Z.done ? 1 : 0); i < A.qs.length; i++) { const q = A.qs[i]; Z.wrong.push({ q: q.q, ans: ansOf(q), ex: q.ex, ch: q.ch, art: q.art, pass: q.pass, mine: '(hết giờ, chưa làm)' }); }
     }
     const paperMax = (A.paper || []).reduce((t, x) => t + x.max, 0);
     const p = me(), n = A.qs.length, pct = isExamMode ? got / (max + paperMax) : Z.right / n, st = starOf(isExamMode && paperMax ? got / max : pct);
@@ -236,7 +236,7 @@ SCREENS.quiz = (v, A) => {
     const score10 = Math.round(pct * 100) / 10;
     const steps = m => { const st = m <= 2 ? .25 : .5, r = []; for (let x = 0; x <= m + 1e-9; x += st) r.push(+x.toFixed(2)); return r; };
     const paperHTML = paperMax ? `<div class="de-write paper"><h3>✍️ Phần bố mẹ chấm (${fmt(paperMax)} điểm)</h3><p class="muted">Phần máy chấm: <b>${fmt(Math.round(got * 100) / 100)}/${fmt(Math.round(max * 100) / 100)}</b> điểm. Con làm các phần dưới đây trên giấy hoặc đọc to cho bố mẹ nghe, bố mẹ chọn điểm rồi bấm Lưu.</p>
-      <ol>${A.paper.map((x, k) => `<li><b>${x.name}</b> <small>(tối đa ${fmt(x.max)} điểm)</small><div class="pp-task">${x.html}${x.key ? `<div class="pp-key"><b>Gợi ý chấm:</b> ${x.key}</div>` : ''}</div><div class="pp-pick">${steps(x.max).map(v2 => `<button class="pp" data-k="${k}" data-v="${v2}">${fmt(v2)}</button>`).join('')}</div></li>`).join('')}</ol>
+      <ol>${A.paper.map((x, k) => `<li><b>${x.name}</b> <small>(tối đa ${fmt(x.max)} điểm)</small><div class="pp-task">${x.html}${x.key ? `<div class="pp-key"><b>Gợi ý chấm:</b> ${x.key}</div>` : ''}${window.BAOLOI ? BAOLOI.btn({ q: x.name + '<br>' + x.html, ans: x.key || '' }) : ''}</div><div class="pp-pick">${steps(x.max).map(v2 => `<button class="pp" data-k="${k}" data-v="${v2}">${fmt(v2)}</button>`).join('')}</div></li>`).join('')}</ol>
       ${A.half ? '<p class="muted">Điểm Tiếng Việt = (điểm Đọc + điểm Viết) : 2.</p>' : ''}<div class="actions"><button class="btn" id="ppSave">💾 Lưu điểm bố mẹ chấm</button></div></div>` : '';
     v.innerHTML = `<div class="result">${panda(130, st ? 'hop' : 'shake')}
       <h2>${st === 3 ? 'Xuất sắc!' : st === 2 ? 'Giỏi lắm!' : st === 1 ? 'Khá tốt! Luyện thêm chút nữa nhé!' : 'Đừng buồn, mình làm lại nhé!'}</h2>
@@ -246,7 +246,7 @@ SCREENS.quiz = (v, A) => {
       <div class="rewards">${rewards.map(r => `<span class="rw">${r}</span>`).join('')}</div>
       <div class="actions"><button class="btn" id="again">🔁 Làm lại</button>${A.back ? `<button class="btn ghost" id="toMap">🗺️ Về bản đồ</button>` : ''}${A.backTo ? `<button class="btn ghost" id="toAdv">${A.backTo[0] === 'exams' ? '📝 Về Phòng thi' : A.backTo[0] === 'luyenthi' ? '🏅 Về Luyện thi' : '🚀 Về Nâng cao'}</button>` : ''}<button class="btn ghost" data-go="home">🏡 Về làng</button></div>
       ${A.after || ''}${paperHTML}
-      ${Z.wrong.length ? `<div class="review"><h3>📌 Xem lại câu sai</h3><ol>${Z.wrong.map(w => `<li><div>${w.q}</div>${w.mine ? `<div class="mine">Con chọn: ${w.mine}</div>` : ''}<div class="right">Đáp án: <b>${w.ans}</b></div>${w.ex ? `<div class="ex">${w.ex}</div>` : ''}</li>`).join('')}</ol></div>` : ''}</div>`;
+      ${Z.wrong.length ? `<div class="review"><h3>📌 Xem lại câu sai</h3><ol>${Z.wrong.map(w => `<li><div>${w.q}</div>${w.mine ? `<div class="mine">Con chọn: ${w.mine}</div>` : ''}<div class="right">Đáp án: <b>${w.ans}</b></div>${w.ex ? `<div class="ex">${w.ex}</div>` : ''}${window.BAOLOI ? BAOLOI.btn(w) : ''}</li>`).join('')}</ol></div>` : ''}</div>`;
     $('#again').onclick = () => { if (A.again) A.again(); else if (A.mode === 'lesson') { const [g, s, ci, li] = A.key.split('|'); startLesson({ g: +g, s, ci: +ci, li: +li }); } else go('exams'); };
     if (A.backTo) $('#toAdv').onclick = () => go(...A.backTo);
     if (paperMax) {

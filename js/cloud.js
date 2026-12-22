@@ -19,7 +19,7 @@
     const r = await fetch(CLOUD_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, u, pw, ...extra }), keepalive });
     return r.json();
   }
-  const payload = () => ({ profiles: DB.profiles, sound: DB.sound, freePlay: DB.freePlay });
+  const payload = () => ({ profiles: DB.profiles, sound: DB.sound, freePlay: DB.freePlay, reports: DB.reports || [] });
 
   /* ---- tự đẩy lên sau mỗi lần lưu (gom lại 3 giây) ---- */
   let timer = null, pushing = false;
@@ -41,6 +41,7 @@
     (data.profiles || []).forEach(p => byId[p.id] = p);
     DB.profiles = Object.values(byId);
     if ('sound' in data) DB.sound = data.sound; if ('freePlay' in data) DB.freePlay = data.freePlay;
+    if (data.reports) { const ids = new Set(data.reports.map(r => r.id)); DB.reports = merge ? data.reports.concat((DB.reports || []).filter(r => !ids.has(r.id))) : data.reports; }
     if (!DB.profiles.some(p => p.id === DB.current)) DB.current = null;
     baseSet(DB);
   }
@@ -78,7 +79,7 @@
         <button class="btn ghost sm" id="accOut">Đăng xuất</button>`;
       $('#accOut').onclick = () => {
         if (!confirm('Đăng xuất? Hồ sơ của các bé vẫn nằm trên tài khoản, đăng nhập lại là có.')) return;
-        push().finally(() => { setAcc(null); setDirty(false); DB.profiles = []; DB.current = null; baseSet(DB); go('profiles'); });
+        push().finally(() => { setAcc(null); setDirty(false); DB.profiles = []; DB.reports = []; DB.current = null; baseSet(DB); go('profiles'); });
       };
       return;
     }

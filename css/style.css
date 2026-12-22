@@ -820,3 +820,13 @@ label.full select { width: 100%; }
 /* Rung chuông vàng: câu ghi bảng */
 .rcv-board{display:block;width:min(440px,100%);margin:14px auto 4px;padding:16px;font:700 1.4rem inherit;font-family:inherit;text-align:center;color:#fff;background:#2e5d3a;border:6px solid #a1744a;border-radius:14px;outline:none}
 .rcv-board::placeholder{color:#c8dccd;font-weight:400;font-size:1rem}.rcv-board:focus{border-color:#ffb74d}.rcv-board.ok{background:#388e3c}.rcv-board.no{background:#b23b3b}.rcv-note{text-align:center;margin:0 0 8px}
+
+/* báo lỗi câu hỏi (baoloi.js) */
+.bl-btn { display: block; margin: 8px 0 -6px auto; padding: 6px 8px; font-size: .8rem; font-weight: 700; color: var(--mut); border-radius: 10px; }
+.bl-btn:hover { background: #ffebee; color: #c62828; }
+.bl-dlg { position: fixed; inset: 0; z-index: 55; background: rgba(0, 0, 0, .4); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.bl-in { background: var(--cream); border-radius: var(--r); padding: 18px; width: min(440px, 100%); max-height: 90vh; overflow: auto; text-align: center; }
+.bl-why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 16px; }
+.bl-item { border-top: 1px dashed #e0e0e0; padding: 10px 0; overflow-wrap: anywhere; }
+.bl-h { display: flex; align-items: center; gap: 8px; } .bl-h small { flex: 1; color: var(--mut); }
+.bl-del { padding: 8px 12px; color: var(--mut); } .bl-q { white-space: pre-line; }
