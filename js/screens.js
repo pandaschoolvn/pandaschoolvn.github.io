@@ -81,11 +81,11 @@ SCREENS.map = (v, A) => {
       let wk = ''; if (r.kind === 'lesson' && li >= 0) { const nxt = T.l.slice(li).find(x => /Tuần \d+/.test(x)); if (nxt) wk = `<span class="wk">· ${nxt.match(/Tuần \d+/)[0]}</span>`; }
       return `<button class="lrow ${r.gen ? '' : 'soon'}" data-li="${li}"><span class="lic">${ic}</span><span class="lt">${esc(t)}${wk}${r.gen ? '' : '<small>Gấu đang soạn</small>'}</span>${rec ? starsHTML(rec.best) : ''}</button>`;
     }).join('');
-    sh.innerHTML = `<div class="sheet-in"><div class="sheet-head"><b>${esc(T.t)}</b><button class="round" id="closeSheet">✕</button></div>${rows}</div>`;
+    sh.innerHTML = `<div class="sheet-in"><div class="sheet-head"><b>${esc(T.t)}</b><button class="round" id="closeSheet">✕</button></div>${rows}${subj.id === 'tv' && window.VIET ? VIET.rowHTML(p, g, T.t) : ''}</div>`;
     sh.classList.add('show');
     $('#closeSheet').onclick = () => sh.classList.remove('show');
     sh.onclick = e => { if (e.target === sh) sh.classList.remove('show'); };
-    sh.querySelectorAll('.lrow').forEach(b => b.onclick = () => { if (b.classList.contains('soon')) return toast('🐼 Bài này Gấu đang soạn nhé!'); startLesson({ g, s: subj.id, ci, li: +b.dataset.li }); });
+    sh.querySelectorAll('.lrow[data-li]').forEach(b => b.onclick = () => { if (b.classList.contains('soon')) return toast('🐼 Bài này Gấu đang soạn nhé!'); startLesson({ g, s: subj.id, ci, li: +b.dataset.li }); });
   }
   if (A.open != null && tops[A.open]) { setTimeout(() => { v.querySelector(`.island[data-ci="${A.open}"]`)?.scrollIntoView({ block: 'center' }); openTopic(A.open); }, 50); }
 };

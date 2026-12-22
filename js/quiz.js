@@ -84,8 +84,9 @@ function startLesson({ g, s, ci, li }) {
   const qs = buildQs(doc.length ? () => { const q = r.gen(); return q && q.pass ? null : q; } : r.gen, n + 1 - doc.length), demo = qs.pop();
   qs.unshift(...doc);
   if (s === 'en' && g <= 2 && window.EN12) for (const k of [2, 5]) if (qs[k]) qs[k] = EN12.pairQ(g, T.t + ' ' + r.title);
+  if (s === 'tv' && window.VIET && /Tuần \d/.test(T.t) && qs.length > 5) { const v = VIET.layoutQ(g, T.t); if (v) qs[4] = v; } // câu về bố cục đoạn văn
   addHard(qs, g, s, r.kind === 'mixed' ? T.t + ' ' + r.title : r.title);
-  go('quiz', { mode: 'lesson', g, s, title: r.title, topic: T.t, qs, demo, key: lessonKey(g, s, ci, li), kind: r.kind, back: { g, s, ci } });
+  go('quiz', { mode: 'lesson', g, s, title: r.title, topic: T.t, qs, demo, key: lessonKey(g, s, ci, li), kind: r.kind, back: { g, s, ci }, after: s === 'tv' && window.VIET ? VIET.card(g, T.t) : '' });
 }
 /** thay 2 câu cuối bài học bằng câu nâng cao cùng mạch kiến thức (kho Violympic / Trạng Nguyên / IOE) */
 function addHard(qs, g, s, title) {
