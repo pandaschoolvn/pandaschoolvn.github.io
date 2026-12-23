@@ -91,7 +91,7 @@ function shapeSVG(kind, fill = '#c8e6c9') {
     'hình chữ nhật': `<rect x="10" y="30" width="130" height="70" ${st}/>`,
     'hình tứ giác': `<polygon points="25,30 120,15 135,105 15,110" ${st}/>`,
     'hình bình hành': `<polygon points="40,25 140,25 110,105 10,105" ${st}/>`,
-    'hình thoi': `<polygon points="75,10 130,65 75,120 20,65" ${st}/>`,
+    'hình thoi': `<polygon points="75,22 142,65 75,108 8,65" ${st}/>`,
     'hình thang': `<polygon points="45,25 105,25 140,105 10,105" ${st}/>`,
     'hình lục giác': `<polygon points="45,15 105,15 135,65 105,115 45,115 15,65" ${st}/>`,
   };
