@@ -1,7 +1,7 @@
 /* PandaSchool – VƯỢT CHƯỚNG NGẠI: Gấu chạy qua một đường đầy chướng ngại. Mỗi bước là một câu hỏi có giờ đếm ngược:
    trả lời đúng kịp giờ thì Gấu nhảy qua, sai hoặc hết giờ thì Gấu rơi về cờ 🚩 gần nhất và mất 1 trái tim (có 3 tim).
-   6 đường, đường sau dài hơn, ít giờ hơn; qua đường trước mới mở đường sau. Câu hỏi lấy từ chương trình lớp của bé.
-   Dữ liệu: p.obby = { best: {đường: sao}, runs, fall }. Nạp sau adventure.js. */
+   16 đường (đường 9–16 là hạng KHÓ, thêm 23/12), đường sau dài hơn, ít giờ hơn; qua đường trước mới mở đường sau. Câu hỏi lấy từ chương trình lớp của bé.
+   Dữ liệu: p.obby = { best: {đường: sao}, tm: {đường: giây nhanh nhất}, runs, fall }. Nạp sau adventure.js. */
 'use strict';
 (() => {
   // [tên, biểu tượng, nền, số bước, giây mỗi câu, chướng ngại]
@@ -14,25 +14,38 @@
     ['Cầu vồng trên mây', '🌈', 'linear-gradient(#f8bbd0,#e1bee7,#bbdefb)', 16, 14, ['☁️', '⚡', '🌪️', '🦅']],
     ['Đảo bay đêm sao', '🌌', 'linear-gradient(#5c6bc0,#b39ddb,#fff9c4)', 18, 13, ['⭐', '🌙', '🛸', '☄️']],
     ['Lâu đài rồng lửa', '🏰', 'linear-gradient(#ffcc80,#ef9a9a,#b0bec5)', 20, 12, ['🐉', '🔥', '🏰', '🗡️']],
+    // hạng KHÓ (từ đường 9): vật cản mới, bục xa và nhỏ hơn, có câu hỏi khó, rơi nhiều thì mất tim
+    ['Xưởng bánh răng', '⚙️', 'linear-gradient(#cfd8dc,#ffcc80)', 20, 24, ['⚙️', '🔩', '🧲', '🛠️']],
+    ['Sân băng ma thuật', '⛸️', 'linear-gradient(#b2ebf2,#d1c4e9)', 20, 24, ['⛸️', '🧊', '❄️', '🐧']],
+    ['Cối xay gió khổng lồ', '🎡', 'linear-gradient(#c8e6c9,#fff59d)', 20, 23, ['🎡', '🌀', '🌾', '💨']],
+    ['Thành phố nhấp nháy', '🌃', 'linear-gradient(#5e35b1,#f06292)', 22, 23, ['🚦', '💡', '🌃', '🚕']],
+    ['Rừng gai bóng đêm', '🌵', 'linear-gradient(#33691e,#8d6e63)', 22, 22, ['🌵', '🦔', '🕸️', '🌑']],
+    ['Tháp đồng hồ', '🕰️', 'linear-gradient(#ffe082,#a1887f)', 22, 22, ['🕰️', '⏳', '🔔', '⚙️']],
+    ['Bão vũ trụ', '☄️', 'linear-gradient(#1a237e,#ad1457)', 24, 21, ['☄️', '🛸', '🌠', '🪐']],
+    ['Đấu trường huyền thoại', '👑', 'linear-gradient(#ffd54f,#e53935,#4a148c)', 24, 20, ['👑', '🔥', '⚡', '🗡️']],
   ];
+  const HARD_FROM = 8;
   const CP = 4, HEARTS = 3;
   const O = p => { if (!p.obby) p.obby = { best: {}, runs: 0, fall: 0 }; return p.obby; };
+  const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
   const open = (p, i) => DB.freePlay || i === 0 || O(p).best[i - 1] > 0;
 
   function makeQ(p, ci) {
     if (!window.ADVENTURE) return null;
     const makers = [];
     for (let L = 0; L <= Math.min(7, ci + 2); L++) for (let k = 0; k < 3; k++) { const f = ADVENTURE.questionMaker(p.grade, L, k); if (f) makers.push(f); }
-    return makers.length ? () => { for (let t = 0; t < 6; t++) { const q = pick(makers)(); if (q) return q; } return null; } : null;
+    const base = makers.length ? () => { for (let t = 0; t < 6; t++) { const q = pick(makers)(); if (q) return q; } return null; } : null;
+    return base && ci >= HARD_FROM && ADVENTURE.mixHard ? ADVENTURE.mixHard(base, p.grade, .3 + .05 * (ci - HARD_FROM)) : base;
   }
 
   SCREENS.obby = (v) => {
     const p = me(), o = O(p);
     v.innerHTML = `${topbar('🏃 Vượt chướng ngại')}
       <p class="muted">🎮 <b>Đường 3D:</b> con điều khiển Gấu chạy, nhảy qua các bục trên không (bục di chuyển, bục sụp, dung nham, bệ bật nhảy). Rơi xuống thì quay về cờ 🚩 gần nhất. Tới mỗi <b>cổng ❓</b> phải trả lời đúng câu hỏi (có giờ đếm ngược) mới mở cổng; sai hoặc hết giờ mất 1 ❤️, hết 3 tim là phải chạy lại. Mỗi lượt chạy dùng 1 vé 🎟️ (đang có ${p.tickets} vé).</p>
-      <div class="ob-list">${COURSES.map(([name, ic, bg, n, sec], i) => { const ok = open(p, i), b = o.best[i] || 0;
-        return `<button class="ob-c ${ok ? '' : 'lock'}" data-i="${i}" style="background:${bg}" ${ok ? '' : 'disabled'}><span class="ob-ic">${ok ? ic : '🔒'}</span>
-          <span class="ob-t"><b>${i + 1}. ${name}</b><small>${window.OBBY3D ? OBBY3D.buildCourse(i).gates.length + ' cổng câu hỏi' : n + ' bước'} · ${sec + (window.OBBY3D ? 6 : 0)} giây mỗi câu</small>${b ? starsHTML(b) : ok ? '<small>Chưa vượt qua</small>' : '<small>Vượt đường trước để mở</small>'}</span></button>`; }).join('')}</div>
+      <div class="ob-list">${COURSES.map(([name, ic, bg, n, sec], i) => { const ok = open(p, i), b = o.best[i] || 0, tm = (o.tm || {})[i];
+        const rec = DB.profiles.map(x => [((x.obby || {}).tm || {})[i], x.name]).filter(x => x[0]).sort((a, b) => a[0] - b[0])[0];
+        return `${i === HARD_FROM ? '<h3 class="ob-h">🔥 Hạng KHÓ: vật cản mới, câu hỏi khó hơn. Cứ rơi 6 lần thì mất 1 tim!</h3>' : ''}<button class="ob-c ${ok ? '' : 'lock'}" data-i="${i}" style="background:${bg}" ${ok ? '' : 'disabled'}><span class="ob-ic">${ok ? ic : '🔒'}</span>
+          <span class="ob-t"><b>${i + 1}. ${name}</b><small>${window.OBBY3D ? OBBY3D.buildCourse(i).gates.length + ' cổng câu hỏi' : n + ' bước'} · ${sec + (window.OBBY3D ? 6 : 0)} giây mỗi câu</small>${tm ? `<small>⏱️ Nhanh nhất của con: ${mmss(tm)}${rec && DB.profiles.length > 1 ? ` · 🏅 Nhà mình: ${esc(rec[1])} ${mmss(rec[0])}` : ''}</small>` : ''}${b ? starsHTML(b) : ok ? '<small>Chưa vượt qua</small>' : '<small>Vượt đường trước để mở</small>'}</span></button>`; }).join('')}</div>
       <p class="muted center">Đã chạy ${o.runs} lượt · ngã ${o.fall} lần · vượt ${Object.keys(o.best).length}/${COURSES.length} đường</p>`;
     v.querySelectorAll('.ob-c').forEach(b => b.onclick = () => {
       const i = +b.dataset.i, next = makeQ(p, i); if (!next) return toast('Lớp này chưa có câu hỏi');
@@ -86,7 +99,7 @@
       const first = win && !o.best[A.ci], stars = win ? R.hearts : 0, out = [];
       if (win) {
         o.best[A.ci] = Math.max(o.best[A.ci] || 0, stars);
-        const leaf = first ? 40 + 20 * A.ci : 10 + 5 * A.ci; p.bamboo += leaf; out.push(`🎋 +${leaf} lá tre`);
+        const leaf = first ? 40 + 20 * A.ci : 10 + 3 * A.ci; p.bamboo += leaf; out.push(`🎋 +${leaf} lá tre`);
         if (first) { p.bamboo += 20; out.push('🎋 Lần đầu vượt đường: +20 lá tre'); }
         if (first && A.ci < COURSES.length - 1) out.push(`🔓 Mở đường mới: ${COURSES[A.ci + 1][1]} ${COURSES[A.ci + 1][0]}`);
         if (window.ISLAND && stars === HEARTS) { const s = ISLAND.I(p); s.inv.vang = (s.inv.vang || 0) + 1; out.push('🧱 Không ngã lần nào: +1 khối Vàng cho Đảo Gấu'); }
@@ -116,6 +129,7 @@
     const p = me(); if (!p) return; const o = O(p);
     v.querySelector('.village')?.insertAdjacentHTML('beforeend', `<button class="house" style="--c:#7e57c2" data-go="obby"><span class="roof"></span><span class="ic">🏃</span><b>Vượt chướng ngại</b><small>${Object.keys(o.best).length}/${COURSES.length} đường · trả lời nhanh để nhảy</small></button>`);
   };
-  if (window.HERO) HERO.BADGES.push(['obby6', '🌈', 'Vua vượt rào', 'Vượt cả 6 đường chướng ngại', p => [p.obby ? Object.keys(p.obby.best).length : 0, 6]]);
-  window.OBBY = { COURSES, O, makeQ };
+  if (window.HERO) HERO.BADGES.push(['obby6', '🌈', 'Vua vượt rào', 'Vượt 6 đường chướng ngại', p => [p.obby ? Object.keys(p.obby.best).length : 0, 6]]);
+  if (window.HERO) HERO.BADGES.push(['obby16', '👑', 'Huyền thoại vượt rào', 'Vượt cả 16 đường chướng ngại', p => [p.obby ? Object.keys(p.obby.best).length : 0, 16]]);
+  window.OBBY = { COURSES, O, makeQ, HARD_FROM, mmss };
 })();

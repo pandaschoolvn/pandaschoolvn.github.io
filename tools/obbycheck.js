@@ -3,15 +3,14 @@ const fs=require('fs');const root=process.argv[2]||'.';
 const s=fs.readFileSync(root+'/js/obby3d.js','utf8');
 const a=s.indexOf('function rng(seed)'),b=s.indexOf('/* ---------- Gấu trúc hình khối');
 const G=26,JUMP=10.5,SPEED=6.2;
-const buildCourse=new Function(s.slice(a,b)+';return buildCourse;')();
+const buildCourse=new Function('G','JUMP','SPEED',s.slice(a,b)+';return buildCourse;')(G,JUMP,SPEED);
 const reach=dy=>{ // quãng ngang tối đa khi nhảy tới bục cao hơn dy (dy>0 là cao hơn)
   // y(t)=JUMP t − G/2 t², giải y(t)=dy ở nhánh đi xuống
   const D=JUMP*JUMP-2*G*dy; if(D<0)return 0; return (JUMP+Math.sqrt(D))/G*SPEED; };
 let bad=0;
-for(let ci=0;ci<8;ci++){
-  const {P,gates}=buildCourse(ci);let worst=0,n=0;
+for(let ci=0;ci<16;ci++){
+  const C=buildCourse(ci),gates=C.gates,P=C.P.filter(q=>!['gate','lava','ball','spin'].includes(q.type)),ALL=C.P;let worst=0,n=0;
   for(let i=1;i<P.length;i++){const A=P[i-1],B=P[i];
-    if(B.type==='gate'||A.type==='gate'||B.type==='lava'||A.type==='lava')continue;
     if(A.type==='pad'||B.type==='pad')continue;
     const gap=Math.max(0,(A.z-A.d/2)-(B.z+B.d/2)); // khoảng trống theo trục z
     const dx=Math.max(0,Math.abs(A.x-B.x)-(A.w+B.w)/2);
@@ -22,6 +21,6 @@ for(let ci=0;ci<8;ci++){
   for(let i=0;i<P.length;i++){if(P[i].type!=='pad')continue;const B=P[i+1];
     const near=P[i].z-(B.z+B.d/2),far=P[i].z-(B.z-B.d/2),dyp=B.y-P[i].y,t=(16.275+Math.sqrt(16.275*16.275-2*G*dyp))/G,fly=t*SPEED;
     const ok=near<=fly-1.2&&far>=fly+1.2;if(!ok){bad++;console.log('đường',ci+1,'bệ bật',i,'bay',fly.toFixed(1),'vùng đáp',near.toFixed(1),'-',far.toFixed(1))}}
-  console.log('đường',ci+1,'bục',P.length,'cổng',gates.length,'khoảng cách lớn nhất / tầm nhảy (80%):',worst.toFixed(2));
+  console.log('đường',ci+1,'bục',P.length,'vật cản',ALL.length-P.length-gates.length,'cổng',gates.length,'khoảng cách lớn nhất / tầm nhảy (80%):',worst.toFixed(2));
 }
 console.log('lỗi',bad);

@@ -154,3 +154,8 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Toán: sửa bài lệch nội dung, "Viết số thành tổng", cách viết công thức; thêm kiểu câu và bài toán lời văn cho lớp 1, 2, 4 (`js/toanthem2.js`), lớp 6–9 (`js/toanthem3.js`).
 - [x] Tiếng Việt lớp 1, 2, 4: thêm 75 bài đọc (`js/docthem2.js`), mỗi chủ điểm có từ 5 bài. Bài học lớp 2, 4 mở đầu bằng 3 câu đọc hiểu như lớp 3, 5. Kiểm tra `node tools/doccheck.js . [dai]`.
 - [ ] Để sau (user dặn): app cài trên điện thoại Android và iOS.
+
+## 2026-12-23 (nâng cấp khu vui chơi)
+- [x] Phiêu lưu: bản đồ đường mòn, cốt truyện 8 vùng, rương, đường dễ / khó, chiêu của quái, Boss đổi chiêu, quái bóng (câu từng sai quay lại), thú cưng lớn nhờ học, sưu tập quái, Tháp thử thách (`js/advdata.js`, `js/adventure.js`). Kiểm tra `node tools/advcheck2.js .`.
+- [x] Vượt chướng ngại 3D: thêm 8 đường hạng khó (9–16), tính giờ, kỉ lục nhà mình. Đã cho máy tự chạy qua cả 8 đường. Kiểm tra `node tools/obbycheck.js .`.
+- [x] Đồng bộ: tiến độ Phiêu lưu và Vượt chướng ngại ở hai máy được gộp, giữ kết quả tốt nhất.

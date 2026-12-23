@@ -1,8 +1,13 @@
 // Thử đồng bộ tài khoản (js/cloud.js) với máy chủ giả: hai máy, mạng chậm, mất mạng, xóa hồ sơ. Chạy: node tools/cloudcheck.js
 const vm=require('vm'),fs=require('fs');const src=fs.readFileSync('js/cloud.js','utf8');
-let srv=null,delay=5,down=false;const W=ms=>new Promise(r=>setTimeout(r,ms));
+let srv=null,delay=5,down=false;
+// đồng hồ giả lập: hẹn giờ chạy theo thứ tự, không phụ thuộc máy nhanh hay chậm
+let now=1.8e12,tid=0;const Q=new Map(),realImm=setImmediate;const setT=(f,ms=0)=>{Q.set(++tid,{f,t:now+ms,i:tid});return tid},clearT=i=>Q.delete(i);
+const VDate=class extends Date{constructor(...a){a.length?super(...a):super(now)}static now(){return now}};
+(function pump(){let n=0;(function idle(){if(++n<4)return realImm(idle);const e=[...Q.values()].sort((a,b)=>a.t-b.t||a.i-b.i)[0];if(e){Q.delete(e.i);now=Math.max(now,e.t);e.f()}if(!global.DONE)realImm(pump)})()})();
+const W=ms=>new Promise(r=>setT(r,ms));
 function machine(store={}){const ls={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>store[k]=String(v),removeItem:k=>delete store[k]};
- const ctx={localStorage:ls,console,setTimeout,clearTimeout,Date,JSON,Promise,Object,Map,Set,crypto:require('crypto').webcrypto,TextEncoder,document:{addEventListener(){},visibilityState:'visible'},
+ const ctx={localStorage:ls,console,setTimeout:setT,clearTimeout:clearT,Date:VDate,JSON,Promise,Object,Map,Set,crypto:require('crypto').webcrypto,TextEncoder,document:{addEventListener(){},visibilityState:'visible'},
  fetch:async(u,o)=>{const b=JSON.parse(o.body);await W(delay);if(down)throw 1;if(b.action==='save'){srv=JSON.parse(JSON.stringify(b.data));return{json:async()=>({ok:true})}}const d=srv&&JSON.parse(JSON.stringify(srv));await W(delay);return{json:async()=>({ok:true,data:d})}}};
  ctx.window=ctx;ctx.addEventListener=()=>{};vm.createContext(ctx);
  vm.runInContext(`const STORE_KEY='s';function storeSet(v){localStorage.setItem('s',JSON.stringify(v))};const DB=Object.assign({profiles:[],current:null,sound:true,freePlay:false},JSON.parse(localStorage.getItem('s')||'{}'));const save=()=>storeSet(DB);const me=()=>DB.profiles.find(p=>p.id===DB.current)||null;const SCREENS={profiles(){}};const ROUTE={name:'quiz'};const go=()=>{};window.DB=DB;window.save=save;`+src.replace(/, 3000\)/g,', 60)').replace('later(3000)','later(60)').replace(/later\(1000\)/g,'later(60)'),ctx);ctx.store=store;return ctx;}
@@ -26,5 +31,9 @@ const P=(m,id)=>m.DB.profiles.find(p=>p.id===id);
  const C=machine({...acc,pandaschool_dirty:'1',s:JSON.stringify({profiles:[{id:'a',leaves:777,lessons:{}}]})});await W(80);l=srv.profiles.find(p=>p.id==='a');T('máy cũ nâng cấp giữ bài',l.lessons.m1&&l.lessons.m2&&l.lessons.m3);
  // cài đặt
  C.DB.sound=false;C.save();await W(200);await A.CLOUD.push();T('âm thanh',A.DB.sound===false);
- console.log('đạt',ok,'sai',bad);
+ // Phiêu lưu, Vượt chướng ngại chơi ở hai máy: giữ kết quả tốt nhất
+ await B.CLOUD.push();await A.CLOUD.push();down=true;P(A,'a').journey={g:{3:{0:3,1:1}},bag:['w0','w1'],dex:{0:2}};P(A,'a').obby={best:{0:3},tm:{0:50},runs:1};A.save();await W(150);down=false;
+ P(B,'a').journey={g:{3:{0:1,1:2,2:1}},bag:['w0','a1'],tw:{best:4}};P(B,'a').obby={best:{0:1,1:2},tm:{0:40},runs:2};B.save();await W(250);await A.CLOUD.push();
+ const J=srv.profiles.find(p=>p.id==='a'),j=J.journey;T('gộp phiêu lưu',j.g[3][0]===3&&j.g[3][1]===2&&j.g[3][2]===1&&['w1','a1'].every(x=>j.bag.includes(x))&&j.tw.best===4&&j.dex[0]===2);T('gộp chướng ngại',J.obby.best[0]===3&&J.obby.best[1]===2&&J.obby.tm[0]===40);
+ console.log('đạt',ok,'sai',bad);process.exit(bad?1:0);
 })();

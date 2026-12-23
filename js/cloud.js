@@ -38,6 +38,16 @@
     ['lessons', 'games', 'lt'].forEach(k => { if (o[k]) { r[k] = r[k] || {}; for (const i in o[k]) if (!(i in r[k]) || better(r[k][i], o[k][i])) r[k][i] = o[k][i]; } });
     if (Array.isArray(o.stickers)) r.stickers = [...new Set([...(r.stickers || []), ...o.stickers])];
     if (Array.isArray(o.viet)) { const has = new Set((r.viet || []).map(x => JSON.stringify(x))); r.viet = (r.viet || []).concat(o.viet.filter(x => !has.has(JSON.stringify(x)))).slice(0, 40); }
+    // Phiêu lưu, Vượt chướng ngại: giữ kết quả tốt nhất của cả hai máy
+    const top = (x, y, low) => { for (const i in y || {}) if (!(i in x) || (low ? y[i] < x[i] : y[i] > x[i])) x[i] = y[i]; return x; }, a1 = r.journey, b1 = o.journey;
+    if (a1 && b1) {
+      for (const g in b1.g || {}) a1.g[g] = top(a1.g[g] || {}, b1.g[g]);
+      a1.bag = [...new Set([...(a1.bag || []), ...(b1.bag || [])])];
+      ['up', 'px', 'dex', 'story'].forEach(k => { if (b1[k]) a1[k] = top(a1[k] || {}, b1[k]); });
+      ['ch', 'hd'].forEach(k => { for (const g in b1[k] || {}) { a1[k] = a1[k] || {}; a1[k][g] = top(a1[k][g] || {}, b1[k][g]); } });
+      if (b1.tw && (!a1.tw || b1.tw.best > a1.tw.best)) a1.tw = b1.tw; if (b1.dxr > (a1.dxr || 0)) a1.dxr = b1.dxr;
+    } else if (b1) r.journey = b1;
+    if (r.obby && o.obby) { r.obby.best = top(r.obby.best || {}, o.obby.best); if (o.obby.tm) r.obby.tm = top(r.obby.tm || {}, o.obby.tm, true); } else if (o.obby) r.obby = o.obby;
     return r;
   }
   function merge(srv, base) {

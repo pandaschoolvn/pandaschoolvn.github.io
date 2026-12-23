@@ -18,7 +18,14 @@ const res = vm.runInContext(`(() => {
         if (/NaN|undefined|Infinity/.test(txt)) errs.push([g, L, k, 'BAD ' + txt.slice(0, 120)]);
         if (!(q.a >= 0 && q.a < q.ch.length) || new Set(q.ch.map(String)).size !== q.ch.length) errs.push([g, L, k, 'CH ' + q.ch.join('|')]);
       } }
+    const h = ADVENTURE.hardMaker(g); const kinds = new Set(); // câu khó (đường khó, Tháp)
+    for (let i = 0; i < 400; i++) { const q = h(); if (!q) { errs.push([g, 'hard', 'NULL']); break; } total++; kinds.add(q._s); const txt = q.q + ' ' + q.ch.join(' ');
+      if (/NaN|undefined|Infinity/.test(txt)) errs.push([g, 'hard', 'BAD ' + txt.slice(0, 120)]);
+      if (!(q.a >= 0 && q.a < q.ch.length) || new Set(q.ch.map(String)).size !== q.ch.length) errs.push([g, 'hard', 'CH ' + q.q.slice(0, 80) + q.ch.join('|')]); }
+    if (kinds.size < 3) errs.push([g, 'hard', 'thiếu môn: ' + [...kinds]]);
     per[g] = n; }
+  for (let L = 0; L < 8; L++) { if (ADVD.STORY[L].a.length < 3 || ADVD.SCENE[L].length !== 3) errs.push(['truyện', L]); for (let k = 0; k < 6; k++) if (!ADVENTURE.foe(L, k).tr.every(t => ADVD.TRICK[t])) errs.push(['chiêu', L, k]); }
+  for (let n = 1; n <= 80; n++) { const f = ADVENTURE.towerFoe(n); if (!f.ic || !(f.hp > 0) || !f.tr.length) errs.push(['tháp', n]); }
   const p = { grade: 5, lessons: {}, games: {}, exams: [], journey: null };
   const st = ADVENTURE.stats(p);
   return { errs, per, total, st, foes: [0, 7].map(L => [ADVENTURE.foe(L, 0), ADVENTURE.foe(L, 5)]) };

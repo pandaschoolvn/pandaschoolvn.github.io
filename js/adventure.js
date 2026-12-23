@@ -1,7 +1,9 @@
 /* PandaSchool – Phiêu lưu của Gấu: bản đồ 8 vùng, mỗi vùng 5 quái + 1 Boss. Trả lời đúng để đánh quái.
    Câu hỏi lấy từ chương trình lớp của bé (Toán, Tiếng Việt / Ngữ văn, Tiếng Anh), vùng sau ứng với phần sau của năm học.
    Có trang bị (vũ khí, áo giáp, thú cưng), kỹ năng mở theo level, bảng xếp hạng các bé trong nhà.
-   Dữ liệu: p.journey = { g: {lớp: {chặng: sao}}, eq: {w, a, p}, bag: [mã đồ], kill, boss, win, lose }. Nạp sau levels.js. */
+   Dữ liệu: p.journey = { g: {lớp: {chặng: sao}}, eq: {w, a, p}, bag: [mã đồ], kill, boss, win, lose }. 
+   (23/12) Quái có chiêu riêng, Boss đổi chiêu, chuỗi đúng; cốt truyện, bản đồ đường mòn, rương, ngã rẽ dễ / khó; quái bóng (câu sai gặp lại),
+   thú cưng lớn theo việc học, sưu tập quái, Tháp thử thách. Thêm: p.journey.{story, ch, hd, sh, shk, px, dex, dxr, tw}. Dữ liệu ở advdata.js. Nạp sau levels.js. */
 'use strict';
 (() => {
   const LANDS = [
@@ -14,7 +16,8 @@
     { name: 'Đảo Mây Sấm', icon: '☁️', bg: 'linear-gradient(#cfd8dc,#eceff1)', mon: [['🌪️', 'Lốc Xoáy'], ['⚡', 'Tia Sét'], ['🦅', 'Đại Bàng'], ['🐝', 'Ong Bão'], ['🌩️', 'Mây Đen']], boss: ['🦁', 'Sư Tử Sấm'] },
     { name: 'Thiên Hà Xa Xôi', icon: '🌌', bg: 'linear-gradient(#c5cae9,#e8eaf6)', mon: [['☄️', 'Thiên Thạch'], ['👾', 'Quái Không Gian'], ['🛸', 'Đĩa Bay'], ['🤖', 'Robot Sắt'], ['🪐', 'Hành Tinh Quậy']], boss: ['👽', 'Vua Ngân Hà'] },
   ];
-  const NL = LANDS.length, NS = 6; // 5 quái + Boss
+  const NL = LANDS.length, NS = 6, FORK = 3; // 5 quái + Boss; chặng 4 là ngã rẽ dễ / khó
+  const { TRICK, TR, SCENE, STORY } = ADVD;
 
   /* trang bị: [mã, ô, biểu tượng, tên, chỉ số, vùng rơi] ; ô w = vũ khí (+công), a = áo giáp (+máu), p = thú cưng */
   const GEAR = [
@@ -27,7 +30,12 @@
   ];
   const gear = id => GEAR.find(x => x[0] === id);
   const PET_TXT = { crit10: '10% đánh chí mạng (x2)', crit20: '20% đánh chí mạng (x2)', crit25: '25% đánh chí mạng (x2)', heal4: 'Mỗi câu đúng hồi 4 máu', heal6: 'Mỗi câu đúng hồi 6 máu', def20: 'Đỡ 20% sát thương', def30: 'Đỡ 30% sát thương', all: '20% chí mạng, hồi 5 máu, đỡ 20%' };
-  const petFx = id => { const g = id && gear(id); if (!g) return { crit: 0, heal: 0, def: 0 }; const k = g[4]; return k === 'all' ? { crit: .2, heal: 5, def: .2 } : { crit: /crit/.test(k) ? +k.slice(4) / 100 : 0, heal: /heal/.test(k) ? +k.slice(4) : 0, def: /def/.test(k) ? +k.slice(3) / 100 : 0 }; };
+  /* thú cưng lớn lên theo số câu đúng khi HỌC (bài học, đề thi, Luyện thi) */
+  const PET_LV = [[0, 'Bé con', 1], [40, 'Nhanh nhẹn', 1.2], [120, 'Trưởng thành', 1.4], [300, 'Huyền thoại', 1.7]];
+  const petLv = n => PET_LV.reduce((m, x, i) => (n >= x[0] ? i : m), 0);
+  const petTxt = (id, n) => { const f = petFx(id, n), o = []; if (f.crit) o.push(`${Math.round(f.crit * 100)}% đánh chí mạng (x2)`); if (f.heal) o.push(`mỗi câu đúng hồi ${f.heal} máu`); if (f.def) o.push(`đỡ ${Math.round(f.def * 100)}% sát thương`); const t = o.join(', '); return t[0].toUpperCase() + t.slice(1); };
+  const petFx = (id, n = 0) => { const f = petBase(id), m = PET_LV[petLv(n)][2]; return { crit: f.crit * m, heal: Math.round(f.heal * m), def: Math.min(.5, f.def * m) }; };
+  const petBase = id => { const g = id && gear(id); if (!g) return { crit: 0, heal: 0, def: 0 }; const k = g[4]; return k === 'all' ? { crit: .2, heal: 5, def: .2 } : { crit: /crit/.test(k) ? +k.slice(4) / 100 : 0, heal: /heal/.test(k) ? +k.slice(4) : 0, def: /def/.test(k) ? +k.slice(3) / 100 : 0 }; };
   /* nâng cấp vũ khí / áo giáp bằng lá tre (tối đa +5), mua đồ của vùng đã tới */
   const UP_MAX = 5, UP_ATK = 2, UP_HP = 6;
   const upOf = (j, id) => (j.up || {})[id] || 0;
@@ -70,13 +78,13 @@
   const heroLv = p => window.HERO ? HERO.H(p).lv : 1;
   function stats(p) {
     const j = J(p), lv = heroLv(p), w = gear(j.eq.w), a = gear(j.eq.a), up = j.up || {};
-    return { atk: 18 + Math.floor(lv / 3) + (w ? w[4] + UP_ATK * (up[w[0]] || 0) : 0), hp: 100 + lv + (a ? a[4] + UP_HP * (up[a[0]] || 0) : 0), pet: petFx(j.eq.p), lv };
+    return { atk: 18 + Math.floor(lv / 3) + (w ? w[4] + UP_ATK * (up[w[0]] || 0) : 0), hp: 100 + lv + (a ? a[4] + UP_HP * (up[a[0]] || 0) : 0), pet: petFx(j.eq.p, (j.px || {})[j.eq.p] || 0), lv };
   }
   const power = p => { const s = stats(p); return s.atk * 5 + s.hp; };
   function foe(L, k) {
     const boss = k === NS - 1, [ic, name] = boss ? LANDS[L].boss : LANDS[L].mon[k];
-    const hp = Math.round((60 + L * 22 + k * 8) * (boss ? 1.8 : 1)), atk = Math.round((12 + L * 4 + k) * (boss ? 1.15 : 1));
-    return { ic, name, hp, atk, boss, hue: boss && L === 3 ? 160 : 0 };
+    const hp = Math.round((60 + L * 22 + k * 8) * (boss ? 1.8 : 1)), atk = Math.round((12 + L * 4 + k) * (boss ? 1.35 : 1));
+    return { ic, name, hp, atk, boss, hue: boss && L === 3 ? 160 : 0, tr: [].concat(TR[L][k]) };
   }
 
   /* câu hỏi: vùng L ứng với phần L/8 của mục lục mỗi môn trong lớp; quái thứ k nghiêng về một môn, Boss trộn cả ba */
@@ -93,6 +101,17 @@
     });
     return GEN_CACHE[key] = out;
   }
+  /* câu khó: dạng Violympic / Trạng Nguyên / IOE của lớp, dùng ở đường khó và Tháp */
+  const HARD_CACHE = {};
+  function hardMaker(g) {
+    const L = HARD_CACHE[g] || (HARD_CACHE[g] = SUBJECTS(g).filter(x => !x.extra).map(({ id }) => {
+      let t = [];
+      try { t = id === 'toan' ? (window.VIO ? VIO.forGrade(g, 3).filter(x => x.lv >= 2) : []) : id === 'tv' ? (window.THI && THI.tvFor(g, 3).length ? THI.tvFor(g, 3) : advTopics(g, 'tv')) : id === 'en' ? (window.THI && g <= 6 ? THI.enFor(g, 3) : advTopics(g, 'en').filter(x => ['grammarmix', 'error', 'wordform', 'prep', 'resp'].includes(x.id))) : advTopics(g, id); } catch (e) { }
+      return [id, t];
+    }).filter(x => x[1].length));
+    return L.length ? () => { for (let i = 0; i < 20; i++) { const [s, t] = pick(L); let q; try { q = mcOnly(pick(t).gen(g)); } catch (e) { } if (q) return Object.assign(q, { _s: s, q: '<span class="vio-hard">🔥 Câu khó</span>' + q.q }); } return null; } : () => null;
+  }
+  const mixHard = (next, g, share) => { const h = hardMaker(g), seen = new Set(); return () => { if (Math.random() < share) for (let i = 0; i < 6; i++) { const q = h(); if (q && !seen.has(q.q)) { seen.add(q.q); return q; } } return next(); }; };
   const mcOnly = q => {
     if (!q) return null;
     if (q.type !== 'input') return q.ch && q.ch.length >= 2 ? q : null;
@@ -118,7 +137,7 @@
   SCREENS.adventure = (v, A = {}) => {
     const p = me(), j = J(p), st = stats(p), tab = A.tab || 'map';
     const L = A.land != null ? A.land : Math.min(NL - 1, landsDone(p));
-    const tabs = [['map', '🗺️ Bản đồ'], ['boss', '🔥 Boss tuần'], ['bag', '🎒 Trang bị'], ['shop', '🏪 Cửa hàng'], ['skill', '✨ Kỹ năng'], ['rank', '🏆 Xếp hạng']];
+    const tabs = [['map', '🗺️ Bản đồ'], ['boss', '🔥 Boss tuần'], ['tower', '🗼 Tháp'], ['bag', '🎒 Trang bị'], ['shop', '🏪 Cửa hàng'], ['skill', '✨ Kỹ năng'], ['dex', '📖 Sưu tập'], ['rank', '🏆 Xếp hạng']];
     v.innerHTML = `${topbar('⚔️ Phiêu lưu của Gấu')}
       <div class="card adv-hero"><div class="ah-pic">${panda(84)}<span class="ah-gear">${gear(j.eq.w)[2]}${gear(j.eq.a)[2]}${j.eq.p ? gear(j.eq.p)[2] : ''}</span></div>
         <div class="ah-txt"><b>${esc(p.name)} · Level ${st.lv}</b><div class="ah-st"><span>⚔️ Sức đánh <b>${st.atk}</b></span><span>❤️ Máu <b>${st.hp}</b></span><span>💪 Lực chiến <b>${fmt(power(p))}</b></span></div>
@@ -132,29 +151,125 @@
     if (tab === 'shop') shopView(body, p);
     if (tab === 'boss') bossView(body, p);
     if (tab === 'skill') skillView(body, p);
+    if (tab === 'dex') dexView(body, p);
+    if (tab === 'tower') towerView(body, p);
     if (tab === 'rank') rankView(body, p);
   };
 
+  /* ---- hộp thoại truyện: lines = ['n|lời nhân vật', 'g|lời Gấu'] ---- */
+  function talk(v, L, lines, done) {
+    const p = me(), N = STORY[L].npc, d = document.createElement('div'); let i = 0; d.className = 'adv-dlg'; v.appendChild(d);
+    const show = () => {
+      const [w, t] = lines[i].split('|'), g = w === 'g';
+      d.innerHTML = `<div class="dlg-in ${g ? 'me' : ''}"><div class="dlg-pic">${g ? panda(76) : `<span>${N[0]}</span>`}</div><div class="dlg-t"><b>${g ? 'Gấu ' + esc(p.name) : N[1]}</b><p>${t}</p>
+        <div class="dlg-b"><button class="btn ghost sm" data-x="skip">Bỏ qua</button><button class="btn sm" data-x="next">${i < lines.length - 1 ? 'Tiếp ▶' : 'Xong ✓'}</button></div></div></div>`;
+      d.querySelector('[data-x=next]').onclick = () => { SND.tap(); if (++i < lines.length) show(); else end(); };
+      d.querySelector('[data-x=skip]').onclick = end;
+    };
+    const end = () => { d.remove(); if (done) done(); };
+    show();
+  }
+  const trickHTML = t => `<div class="trick"><span>${TRICK[t][0]}</span><div><b>${TRICK[t][1]}</b><small>${TRICK[t][2]}</small></div></div>`;
+  const landStars = (p, L) => { let n = 0; for (let k = 0; k < NS; k++) n += prog(p)[sid(L, k)] || 0; return n; };
+  const GOLD_STARS = 15;
+  const chestOf = p => { const j = J(p); j.ch = j.ch || {}; return j.ch[p.grade] = j.ch[p.grade] || {}; };
+
+  /* vị trí trên bản đồ: x %, y px. Chặng 4 có hai nhánh: dễ (3) và khó (h) */
+  const POS = { npc: [13, 70], 0: [40, 78], 1: [73, 128], 2: [54, 232], c1: [20, 262], 3: [24, 392], h: [74, 372], 4: [50, 486], 5: [44, 616], c2: [82, 610] };
+  const ROAD = [['npc', 0], [0, 1], [1, 2], [2, 'c1'], [2, 3], [2, 'h'], [3, 4], ['h', 4], [4, 5], [5, 'c2']];
   function mapView(el, p, L) {
-    const land = LANDS[L], open0 = unlocked(p, L, 0);
-    el.innerHTML = `<div class="lands">${LANDS.map((x, i) => { const ok = unlocked(p, i, 0); return `<button class="land ${i === L ? 'on' : ''} ${ok ? '' : 'lock'}" data-l="${i}"><span>${ok ? x.icon : '🔒'}</span><small>${i + 1}. ${x.name}</small>${cleared(p, i, NS - 1) ? '<i>✓</i>' : ''}</button>`; }).join('')}</div>
+    const j = J(p), land = LANDS[L], open0 = unlocked(p, L, 0), S0 = STORY[L], ch = chestOf(p), hd = ((j.hd || {})[p.grade] || {})[L], nSh = shadows(p).length;
+    const at = [0, 1, 2, 3, 4, 5].find(k => unlocked(p, L, k) && !cleared(p, L, k)), stars = landStars(p, L);
+    const reached = k => k === 'npc' ? open0 : k === 'c1' ? cleared(p, L, 2) : k === 'c2' ? cleared(p, L, 5) : k === 'h' ? !!hd : cleared(p, L, k);
+    const put = (k, cls, html, attr = '') => `<button class="nd ${cls}" style="left:${POS[k][0]}%;top:${POS[k][1]}px" ${attr}>${html}</button>`;
+    const foeNode = (key, k, hard) => { const f = foe(L, k), ok = unlocked(p, L, k), s = prog(p)[sid(L, k)] || 0, done = hard ? hd : s;
+      return put(key, `${f.boss ? 'boss' : ''} ${ok ? '' : 'lock'} ${done ? 'done' : ''} ${k === at ? 'now' : ''} ${hard ? 'hard' : ''}`, `<span class="nd-ic" ${f.hue ? `style="filter:hue-rotate(${f.hue}deg)"` : ''}>${ok ? f.ic : '🔒'}</span><b>${f.boss ? '👑 ' : ''}${f.name}</b><small>${k === FORK ? (hard ? '🔥 Đường khó' : '🌿 Đường dễ') : f.boss ? 'BOSS' : `Chặng ${k + 1}`}</small>${hard ? (hd ? '<small>🔥 Đã vượt</small>' : '') : s ? starsHTML(s) : ''}`, ok ? `data-k="${k}"${hard ? ' data-h="1"' : ''}` : 'disabled'); };
+    const c1ok = cleared(p, L, 2), c2ok = cleared(p, L, 5) && stars >= GOLD_STARS, g1 = (ch[L] || 0) & 1, g2 = (ch[L] || 0) & 2;
+    const line = ([a, b]) => { const [x1, y1] = POS[a], [x2, y2] = POS[b], my = (y1 + y2) / 2; return `<path d="M${x1} ${y1} C${x1} ${my + 14} ${x2} ${my - 14} ${x2} ${y2}" class="${reached(b) && reached(a) || a === 'npc' && open0 ? 'on' : ''} ${b === 'h' || a === 'h' ? 'hot' : ''}" vector-effect="non-scaling-stroke"/>`; };
+    const deco = SCENE[L][1].concat(SCENE[L][0]), spots = [[92, 60], [6, 180], [92, 250], [47, 330], [7, 480], [92, 480], [16, 650]];
+    el.innerHTML = `<div class="lands">${LANDS.map((x, i) => { const ok = unlocked(p, i, 0); return `<button class="land ${i === L ? 'on' : ''} ${ok ? '' : 'lock'}" data-l="${i}"><span>${ok ? x.icon : '🔒'}</span><small>${i + 1}. ${x.name}</small>${cleared(p, i, NS - 1) ? '<i>📜</i>' : ''}</button>`; }).join('')}</div>
       <div class="card adv-map" style="background:${land.bg}"><h3>${land.icon} Vùng ${L + 1}: ${land.name}</h3>
-      <p class="muted">${open0 ? `Mỗi trận dùng 1 vé 🎟️ (đang có ${p.tickets} vé). Câu hỏi lấy từ phần ${L + 1}/${NL} chương trình lớp ${p.grade}: Toán, ${p.grade <= 5 ? 'Tiếng Việt' : 'Ngữ văn'}, Tiếng Anh. Thắng quái để mở chặng sau, hạ Boss để sang vùng mới.` : '🔒 Hạ Boss của vùng trước để mở vùng này nhé!'}</p>
-      <div class="trail">${Array.from({ length: NS }, (_, k) => {
-        const f = foe(L, k), ok = unlocked(p, L, k), s = prog(p)[sid(L, k)] || 0;
-        return `<button class="stage ${k % 2 ? 'r' : 'l'} ${f.boss ? 'boss' : ''} ${ok ? '' : 'lock'} ${s ? 'done' : ''}" data-k="${k}" ${ok ? '' : 'disabled'}>
-          <span class="st-ic" ${f.hue ? `style="filter:hue-rotate(${f.hue}deg)"` : ''}>${ok ? f.ic : '🔒'}</span>
-          <span class="st-t"><b>${f.boss ? '👑 BOSS · ' : `Chặng ${k + 1} · `}${f.name}</b><small>❤️ ${f.hp} · ⚔️ ${f.atk}</small>${s ? starsHTML(s) : ''}</span></button>`;
-      }).join('')}</div></div>`;
+      <p class="muted">${open0 ? `📜 Tìm <b>${S0.pg}</b> · ⭐ ${stars}/${NS * 3} · 🎟️ ${p.tickets} vé (mỗi trận 1 vé)${nSh ? ` · 👻 ${nSh} quái bóng đang chờ: câu con từng làm sai sẽ quay lại, làm đúng để xua nó đi!` : ''}` : '🔒 Hạ Boss vùng trước để mở vùng này.'}</p>
+      <div class="amap"><svg viewBox="0 0 100 690" preserveAspectRatio="none" aria-hidden="true">${ROAD.map(line).join('')}</svg>
+        ${spots.map(([x, y], i) => `<i class="deco" style="left:${x}%;top:${y}px">${deco[i % deco.length]}</i>`).join('')}
+        ${put('npc', open0 ? 'npc' : 'npc lock', `<span class="nd-ic">${S0.npc[0]}</span><b>${S0.npc[1]}</b><small>💬 Nói chuyện</small>`, open0 ? 'data-npc="1"' : 'disabled')}
+        ${[0, 1, 2, 3, 4, 5].map(k => foeNode(k, k)).join('')}${foeNode('h', FORK, true)}
+        ${put('c1', `rchest ${g1 ? 'got' : c1ok ? 'ready' : 'lock'}`, `<span class="nd-ic">${g1 ? '📭' : '🎁'}</span><b>Rương Bạc</b><small>${g1 ? 'Đã mở' : c1ok ? 'Mở được rồi!' : 'Qua chặng 3'}</small>`, c1ok && !g1 ? 'data-c="1"' : 'disabled')}
+        ${put('c2', `rchest gold ${g2 ? 'got' : c2ok ? 'ready' : 'lock'}`, `<span class="nd-ic">${g2 ? '📭' : '💰'}</span><b>Rương Vàng</b><small>${g2 ? 'Đã mở' : c2ok ? 'Mở được rồi!' : `Hạ Boss và đủ ${GOLD_STARS} ⭐`}</small>`, c2ok && !g2 ? 'data-c="2"' : 'disabled')}
+        ${at != null ? `<div class="nd-me" style="left:calc(${POS[at][0]}% - 64px);top:${POS[at][1] - 18}px">${panda(50, 'bob')}</div>` : ''}</div></div>`;
     el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => go('adventure', { tab: 'map', land: +b.dataset.l }));
-    el.querySelectorAll('.stage').forEach(b => b.onclick = () => startBattle(L, +b.dataset.k));
+    el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => preview(el, p, L, +b.dataset.k, !!b.dataset.h));
+    el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => openChest(p, L, +b.dataset.c));
+    const n = el.querySelector('[data-npc]'); if (n) n.onclick = () => talk(el, L, cleared(p, L, 5) ? S0.a.concat(S0.b) : S0.a);
+    j.story = j.story || {};
+    if (open0 && !((j.story[L] || 0) & 1)) { j.story[L] = (j.story[L] || 0) | 1; save(); if (!cleared(p, L, 5)) talk(el, L, S0.a); }
+  }
+  /* bảng giới thiệu quái trước khi đánh */
+  function preview(el, p, L, k, hard) {
+    const f = hardFoe(foe(L, k), hard), st = stats(p), d = document.createElement('div'); d.className = 'adv-dlg';
+    d.innerHTML = `<div class="dlg-in pv"><div class="pv-top"><span class="foe-ic" ${f.hue ? `style="filter:hue-rotate(${f.hue}deg)"` : ''}>${f.ic}</span><div><b>${f.boss ? '👑 ' : ''}${f.name}</b><small>❤️ ${f.hp} · ⚔️ ${f.atk}</small><small>Gấu: ❤️ ${st.hp} · ⚔️ ${st.atk}</small></div></div>
+      ${f.tr.map(trickHTML).join(f.tr.length > 1 ? '<p class="muted pv-n">Còn nửa máu, Boss đổi sang chiêu:</p>' : '')}
+      ${k === FORK ? `<p class="pv-n">${hard ? '🔥 <b>Đường khó:</b> quái mạnh hơn, có câu hỏi khó. Thắng được nhiều lá tre, XP hơn và dễ nhặt được đồ.' : '🌿 <b>Đường dễ:</b> quái vừa sức. Muốn thưởng nhiều hơn thì thử đường khó bên kia!'}</p>` : ''}
+      <div class="dlg-b"><button class="btn ghost" data-x="no">Để sau</button><button class="btn" data-x="go">⚔️ Vào trận (1 🎟️)</button></div></div>`;
+    el.appendChild(d);
+    d.onclick = e => { if (e.target === d) d.remove(); };
+    d.querySelector('[data-x=no]').onclick = () => d.remove();
+    d.querySelector('[data-x=go]').onclick = () => startBattle(L, k, hard);
+  }
+  function openChest(p, L, bit) {
+    const j = J(p), ch = chestOf(p); if ((ch[L] || 0) & bit) return; ch[L] = (ch[L] || 0) | bit;
+    const leaf = bit === 1 ? 15 + L * 5 : 50 + L * 10; p.bamboo += leaf; const out = [`🎋 +${leaf} lá tre`];
+    if (bit === 2) { const g = GEAR.filter(x => x[5] >= 0 && x[5] <= L && !j.bag.includes(x[0])).pop(); if (g) { j.bag.push(g[0]); if (!j.eq[g[1]]) j.eq[g[1]] = g[0]; out.push(`${g[2]} ${g[3]}`); } }
+    save(); confetti(60); SND.win(); toast(`🎁 Trong rương có: ${out.join(', ')}!`); go('adventure', { tab: 'map', land: L });
+  }
+
+  /* ---- quái bóng: câu làm sai trong Phiêu lưu quay lại ở trận sau (giữ tối đa 12 câu mỗi bé) ---- */
+  const SH_MAX = 12, SH_KEYS = ['q', 'ch', 'a', 'ex', 'pass', 'say', 'lang', 'art', 'sk', '_s'];
+  const shadows = p => (J(p).sh || []).filter(x => x.g === p.grade);
+  function addShadow(p, q) {
+    const o = { g: p.grade, t: Date.now() }; SH_KEYS.forEach(k => { if (q[k] != null) o[k] = q[k]; });
+    if (JSON.stringify(o).length > 1800) return; // câu có hình lớn: không giữ
+    const j = J(p); j.sh = (j.sh || []).filter(x => x.q !== o.q || x.ch[x.a] !== o.ch[o.a]).concat(o).slice(-SH_MAX);
+  }
+  const fromShadow = x => { const ch = shuf(x.ch.slice()); return Object.assign({}, x, { ch, a: ch.indexOf(x.ch[x.a]), _sh: x }); };
+
+  /* ---- sưu tập quái ---- */
+  const dexOf = j => { if (!j.dex) { j.dex = {}; Object.values(j.g).forEach(g => Object.keys(g).forEach(k => { if (g[k] > 0) j.dex[k] = 1; })); } return j.dex; };
+  const DEX_GIFT = [[8, 40], [16, 60], [24, 90], [36, 130], [48, 200]];
+  function dexView(el, p) {
+    const j = J(p), D = dexOf(j), n = Object.keys(D).length, got = j.dxr || 0, nx = DEX_GIFT[got];
+    el.innerHTML = `<div class="card"><h3>📖 Sưu tập quái: ${n}/${NL * NS}</h3><p class="muted">Thắng quái nào thì quái đó vào sách. Thắng 3 lần được viền bạc, 6 lần được viền vàng. Bấm vào quái để xem chiêu.</p>
+      ${nx ? `<div class="mini-bar big"><i style="width:${Math.min(100, n / nx[0] * 100)}%"></i></div><p class="center">${n >= nx[0] ? `<button class="btn" id="dxGet">🎁 Nhận quà mốc ${nx[0]} quái: 🎋 ${nx[1]}</button>` : `Đủ ${nx[0]} quái: 🎋 ${nx[1]} lá tre`}</p>` : '<p class="center"><b>🏆 Con đã nhận hết quà sưu tập!</b></p>'}<div id="dxI"></div></div>
+      ${LANDS.map((x, L) => `<div class="card dex-l"><h3>${x.icon} ${x.name}</h3><div class="dex">${[0, 1, 2, 3, 4, 5].map(k => { const f = foe(L, k), c = D[sid(L, k)] || 0; return `<button class="dx ${c >= 6 ? 'au' : c >= 3 ? 'ag' : ''} ${c ? '' : 'no'}" data-d="${L},${k}" ${c ? '' : 'disabled'}><span ${f.hue && c ? `style="filter:hue-rotate(${f.hue}deg)"` : ''}>${f.ic}</span><small>${c ? f.name : '???'}</small>${c ? `<em>×${c}</em>` : ''}</button>`; }).join('')}</div></div>`).join('')}`;
+    const g = $('#dxGet'); if (g) g.onclick = () => { p.bamboo += nx[1]; j.dxr = got + 1; save(); confetti(60); SND.win(); toast(`🎁 +${nx[1]} lá tre!`); go('adventure', { tab: 'dex' }); };
+    el.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const [L, k] = b.dataset.d.split(',').map(Number), f = foe(L, k); $('#dxI').innerHTML = `<div class="dx-i"><span class="foe-ic" ${f.hue ? `style="filter:hue-rotate(${f.hue}deg)"` : ''}>${f.ic}</span><div><b>${f.name}</b><small>${LANDS[L].icon} ${LANDS[L].name} · ❤️ ${f.hp} · ⚔️ ${f.atk}</small>${f.tr.map(trickHTML).join('')}</div></div>`; $('#dxI').scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+  }
+
+  /* ---- Tháp thử thách: mở khi qua cả 8 vùng, càng lên càng khó, cứ 5 tầng có một mốc ---- */
+  const towerOpen = p => DB.freePlay || Object.keys(J(p).g).some(g => LANDS.every((_, L) => J(p).g[g][sid(L, NS - 1)] > 0));
+  function towerFoe(n) {
+    const boss = n % 5 === 0, L = boss ? (n / 5 - 1) % NL : (n * 3) % NL, k = boss ? NS - 1 : (n * 2) % 5, f = foe(L, k);
+    return Object.assign(f, { L, hp: Math.round((190 + n * 13) * (boss ? 1.4 : 1)), atk: Math.round((34 + n * 2.6) * (boss ? 1.1 : 1)) });
+  }
+  const twStart = best => Math.floor(best / 5) * 5 + 1;
+  function towerMaker(g, n) { const M = LANDS.map((_, L) => questionMaker(g, L, NS - 1)).filter(Boolean); return M.length ? mixHard(() => pick(M)(), g, Math.min(.7, .25 + n * .02)) : null; }
+  function towerView(el, p) {
+    const j = J(p), best = (j.tw || {}).best || 0, open = towerOpen(p), s = twStart(best);
+    if (!open) { el.innerHTML = `<div class="card center"><div class="foe-ic big">🗼</div><h3>🔒 Tháp Thử Thách</h3><p>Tìm đủ 8 trang của Cuốn Sách Trí Tuệ (hạ Boss cả 8 vùng) thì cửa tháp mở ra.</p><p class="muted">Con đã có ${landsDone(p)}/${NL} trang.</p></div>`; return; }
+    const rows = DB.profiles.map(x => ({ x, b: ((x.journey || {}).tw || {}).best || 0 })).sort((a, b) => b.b - a.b);
+    el.innerHTML = `<div class="card tw-card"><h3>🗼 Tháp Thử Thách</h3><div class="tw">${[4, 3, 2, 1, 0].map(i => { const n = s + i, f = towerFoe(n); return `<div class="tw-f ${n <= best ? 'done' : ''} ${i === 0 ? 'now' : ''}"><b>Tầng ${n}</b><span>${f.ic}</span><small>${f.boss ? '👑 ' : ''}${f.name}</small></div>`; }).join('')}</div>
+      <p class="center">Cao nhất: <b>tầng ${best}</b></p><div class="center"><button class="btn big" id="twGo">⬆️ Leo từ tầng ${s} (1 🎟️)</button></div></div>
+      <div class="card"><h3>📜 Luật leo tháp</h3><ul class="rules"><li>Một vé leo được <b>nhiều tầng</b>, tới khi Gấu hết máu.</li><li>Lên một tầng được hồi 25% máu. Kỹ năng chỉ dùng lại được sau mỗi mốc 5 tầng.</li><li>Cứ qua tầng 5, 10, 15… là có mốc: lần sau bắt đầu từ mốc đó.</li><li>Tầng cao có nhiều câu khó hơn. Phá kỉ lục thì được nhiều lá tre.</li></ul></div>
+      ${rows.length > 1 ? `<div class="card"><h3>🏁 Ai leo cao nhất nhà?</h3><div class="rank-tbl">${rows.map((r, i) => `<div class="rk ${r.x.id === p.id ? 'me' : ''}"><span class="rk-n">${['🥇', '🥈', '🥉'][i] || i + 1}</span><div class="rk-who"><b>${esc(r.x.name)}</b><small>Lớp ${r.x.grade}</small></div><div class="rk-st"><span>🗼 Tầng <b>${r.b}</b></span></div></div>`).join('')}</div></div>` : ''}`;
+    $('#twGo').onclick = () => { const next = towerMaker(p.grade, s); if (!next) return toast('Lớp này chưa có câu hỏi'); if (!useTicket(p, 'leo tháp')) return; go('advfight', { tw: { n: s }, next }); };
   }
 
   function bagView(el, p) {
-    const j = J(p), slots = [['w', '⚔️ Vũ khí'], ['a', '🛡️ Áo giáp'], ['p', '🐾 Thú cưng']];
-    el.innerHTML = slots.map(([s, name]) => `<div class="card"><h3>${name}</h3><div class="gear-grid">${GEAR.filter(g => g[1] === s && g[5] >= 0 || g[1] === s && j.bag.includes(g[0])).map(g => {
+    const j = J(p), slots = [['w', '⚔️ Vũ khí'], ['a', '🛡️ Áo giáp'], ['p', '🐾 Thú cưng']], px = id => (j.px || {})[id] || 0;
+    const petBar = n => { const k = petLv(n), nx = PET_LV[k + 1]; return `<small class="pet-lv">${'⭐'.repeat(k + 1)} ${PET_LV[k][1]}</small>${nx ? `<div class="mini-bar"><i style="width:${(n - PET_LV[k][0]) / (nx[0] - PET_LV[k][0]) * 100}%"></i></div><small>còn ${nx[0] - n} câu đúng nữa thì lớn</small>` : '<small>Đã lớn hết cỡ!</small>'}`; };
+    el.innerHTML = slots.map(([s, name]) => `<div class="card"><h3>${name}</h3>${s === 'p' ? '<p class="muted">Thú cưng con đang mang theo sẽ lớn lên mỗi khi con trả lời đúng trong bài học, đề thi và Luyện thi.</p>' : ''}<div class="gear-grid">${GEAR.filter(g => g[1] === s && g[5] >= 0 || g[1] === s && j.bag.includes(g[0])).map(g => {
       const have = j.bag.includes(g[0]), on = j.eq[s] === g[0], n = upOf(j, g[0]);
-      return `<button class="gear ${have ? '' : 'lock'} ${on ? 'on' : ''}" data-id="${g[0]}" ${have ? '' : 'disabled'}><span>${have ? g[2] : '❔'}</span><b>${have ? gearName(g, n) : '???'}</b><small>${have ? gearTxt(g, n) : `Rơi ở vùng ${g[5] + 1}`}</small>${on ? '<em>Đang dùng</em>' : ''}</button>`;
+      return `<button class="gear ${have ? '' : 'lock'} ${on ? 'on' : ''}" data-id="${g[0]}" ${have ? '' : 'disabled'}><span>${have ? g[2] : '❔'}</span><b>${have ? gearName(g, n) : '???'}</b><small>${have ? (s === 'p' ? petTxt(g[0], px(g[0])) : gearTxt(g, n)) : `Rơi ở vùng ${g[5] + 1}`}</small>${have && s === 'p' ? petBar(px(g[0])) : ''}${on ? '<em>Đang dùng</em>' : ''}</button>`;
     }).join('')}</div></div>`).join('') + `<p class="muted center-col">Trang bị rơi ra khi đánh quái (Boss chắc chắn rơi đồ). Vùng càng xa, đồ càng mạnh. Ghé 🏪 Cửa hàng để mua đồ hoặc nâng cấp bằng lá tre.</p>`;
     el.querySelectorAll('.gear:not(.lock)').forEach(b => b.onclick = () => {
       const g = gear(b.dataset.id); j.eq[g[1]] = j.eq[g[1]] === g[0] && g[1] === 'p' ? '' : g[0]; save(); SND.tap(); go('adventure', { tab: 'bag' });
@@ -239,110 +354,185 @@
   }
 
   /* ================= trận đánh ================= */
-  function startBattle(L, k) {
+  const hardFoe = (f, hard) => hard ? Object.assign(f, { hp: Math.round(f.hp * 1.5), atk: Math.round(f.atk * 1.7), hard: true }) : f;
+  function startBattle(L, k, hard) {
     const p = me(); if (!unlocked(p, L, k)) return;
-    const next = questionMaker(p.grade, L, k); if (!next) return toast('Lớp này chưa có câu hỏi cho vùng này');
+    let next = questionMaker(p.grade, L, k); if (!next) return toast('Lớp này chưa có câu hỏi cho vùng này');
     if (!useTicket(p, 'đánh quái')) return;
-    go('advfight', { L, k, next });
+    if (hard) next = mixHard(next, p.grade, .5);
+    go('advfight', { L, k, hard: !!hard, next });
   }
   SCREENS.advfight = (v, A) => {
-    const p = me(), j = J(p), st = stats(p), f = A.wb || foe(A.L, A.k), lv = st.lv, land = A.wb ? A.wb.land : LANDS[A.L];
-    const F = { me: st.hp, foe: A.wb ? A.wb.left : f.hp, right: 0, wrong: 0, used: {}, bolt: false, shield: false, q: null, lock: false, sub: {} };
-    const skillBtns = () => SKILLS.filter(s => lv >= s[3]).map(([id, ic, name]) => `<button class="btn sm ${F.used[id] ? 'ghost' : ''} ${(id === 'bolt' && F.bolt) || (id === 'shield' && F.shield) ? 'glow' : ''}" data-sk="${id}" ${F.used[id] ? 'disabled' : ''} title="${name}">${ic} ${name}</button>`).join('');
+    const p = me(), j = J(p), st = stats(p), TW = A.tw, f = A.wb ? Object.assign({ tr: ['charge'] }, A.wb) : TW ? towerFoe(TW.n) : hardFoe(foe(A.L, A.k), A.hard), lv = st.lv;
+    const LI = A.wb ? null : TW ? f.L : A.L, land = A.wb ? A.wb.land : LANDS[LI], sc = LI == null ? [['⚡', '☁️', '🔥'], ['🪨', '🔥', '🪨', '🔥'], '#9e9e9e'] : SCENE[LI];
+    const F = { me: TW && TW.hp ? TW.hp : st.hp, foe: A.wb ? A.wb.left : f.hp, right: 0, wrong: 0, used: Object.assign({}, TW && TW.used), bolt: false, shield: false, q: null, lock: false, sub: {},
+      t0: Date.now(), n: 0, streak: 0, top: 0, ph: 0, armor: 0, poison: false, frozen: false, charge: false, guard: 0, called: false, sh: 0, fixed: 0 };
+    const tr = () => f.tr[F.ph], enter = () => { F.armor = tr() === 'armor' ? 2 : 0; F.n0 = F.n; };
+    enter();
+    const skillBtns = () => SKILLS.filter(s => lv >= s[3]).map(([id, ic, name]) => `<button class="btn sm ${F.used[id] ? 'ghost' : ''} ${(id === 'bolt' && F.bolt) || (id === 'shield' && F.shield) ? 'glow' : ''}" data-sk="${id}" ${F.used[id] || F.frozen ? 'disabled' : ''} title="${name}">${F.frozen && !F.used[id] ? '❄️' : ic} ${name}</button>`).join('');
     const bar = (n, m) => `<div class="hp"><i style="width:${Math.max(0, n / m * 100)}%"></i></div>`;
+    const status = () => `${F.streak >= 2 ? `<span class="fx hot">🔥 Chuỗi ${F.streak} · đánh +${Math.min(5, F.streak - 1) * 10}%</span>` : ''}${F.poison ? '<span class="fx bad">☠️ Trúng độc</span>' : ''}${F.frozen ? '<span class="fx bad">❄️ Kỹ năng đóng băng</span>' : ''}${F.charge ? '<span class="fx warn">⚡ Quái đang tụ lực!</span>' : ''}`;
+    const foeSt = () => `<span class="fx" title="${TRICK[tr()][2]}">${TRICK[tr()][0]} ${TRICK[tr()][1]}</span>${F.armor > 0 ? `<span class="fx warn">🛡️ ${F.armor === 2 ? 'Giáp còn nguyên' : 'Giáp nứt rồi!'}</span>` : ''}${F.guard > 0 ? `<span class="fx warn">👥 Bạn đỡ đòn: ${F.guard}</span>` : ''}`;
+    const title = () => A.wb ? `🔥 BOSS TUẦN · Câu ${F.right + F.wrong + 1}/${WB_Q}` : TW ? `🗼 Tầng ${TW.n}` : f.boss ? '👑 BOSS' : `Chặng ${A.k + 1}${A.hard ? ' 🔥' : ''}`;
+    function nextQ() {
+      const old = shadows(p).filter(x => x.t < F.t0);
+      if (F.n > 1 && F.sh < 2 && old.length && Math.random() < .5) { F.sh++; return fromShadow(old[0]); }
+      return A.next();
+    }
     function render() {
       if (A.wb && F.right + F.wrong >= WB_Q) return finish();
-      const q = F.q = A.next(); F.lock = false;
+      F.n++; const q = F.q = nextQ(); F.lock = false;
       if (!q) return finish();
-      v.innerHTML = `<div class="qtop"><button class="round" id="flee" aria-label="Rút lui">✕</button><div class="cnt">${land.icon} ${A.wb ? `🔥 BOSS TUẦN · Câu ${F.right + F.wrong + 1}/${WB_Q}` : f.boss ? '👑 BOSS' : `Chặng ${A.k + 1}`} · ${f.name}</div></div>
-        <div class="arena-field adv-field" style="background:${land.bg}">
-          <div class="fighter mine">${bar(F.me, st.hp)}${panda(96, 'f-me')}<b>${esc(p.name)}</b><small>❤️ ${F.me}/${st.hp}</small></div>
-          <div class="vs">VS</div>
-          <div class="fighter bot">${bar(F.foe, f.hp)}<span class="foe-ic f-bot ${f.boss ? 'big' : ''}" ${f.hue ? `style="filter:hue-rotate(${f.hue}deg)"` : ''}>${f.ic}</span><b>${f.name}</b><small>❤️ ${F.foe}/${f.hp}</small></div></div>
+      F.charge = tr() === 'charge' && (F.n - F.n0) % 3 === 0;
+      const ink = tr() === 'ink' && (F.n - F.n0) % 2 === 0;
+      v.innerHTML = `<div class="qtop"><button class="round" id="flee" aria-label="Rút lui">✕</button><div class="cnt">${land.icon} ${title()} · ${f.name}</div></div>
+        <div class="arena-field adv-field ${F.charge ? 'charging' : ''}" style="background:${land.bg};--gr:${sc[2]}">
+          <div class="sky">${sc[0].map((x, i) => `<i style="left:${12 + i * 32}%;top:${6 + i % 2 * 16}%;animation-delay:-${i * 3}s">${x}</i>`).join('')}</div><div class="grd">${sc[1].map((x, i) => `<i style="left:${4 + i * 30}%">${x}</i>`).join('')}</div>
+          <div class="fighter mine">${bar(F.me, st.hp)}<small>❤️ ${F.me}/${st.hp}</small><span class="f-wrap">${panda(96, 'f-me')}<em class="wp">${(gear(j.eq.w) || [])[2] || ''}</em>${j.eq.p ? `<em class="pt pl${petLv((j.px || {})[j.eq.p] || 0)}">${gear(j.eq.p)[2]}</em>` : ''}</span><b>${esc(p.name)}</b></div>
+          <div class="vs">${F.streak >= 2 ? `🔥${F.streak}` : 'VS'}</div>
+          <div class="fighter bot">${bar(F.foe, f.hp)}<small>❤️ ${F.foe}/${f.hp}</small><span class="foe-ic f-bot ${f.boss ? 'big' : ''} ${F.n === 1 ? 'enter' : 'idle'}" ${f.hue ? `style="filter:hue-rotate(${f.hue}deg)"` : ''}>${f.ic}</span><b>${f.name}</b></div></div>
+        <div class="fx-row"><div id="fxMe">${status()}</div><div id="fxFoe">${foeSt()}</div></div>
+        ${F.n === 1 ? `<p class="center fx-tip">${TRICK[tr()][0]} <b>${TRICK[tr()][1]}:</b> ${TRICK[tr()][2]}</p>` : ''}
         <div class="tools adv-skills">${skillBtns()}</div>
-        <div class="card">${qBody(q)}</div>${answerView(q)}`;
-      $('#flee').onclick = () => { if (A.wb) { if (confirm('Dừng lượt đánh Boss? Sát thương đã gây vẫn được tính.')) finish(); return; } if (confirm('Rút lui khỏi trận này?')) go('adventure', { land: A.L }); };
+        <div class="card ${q._sh ? 'sh-card' : ''}">${q._sh ? '<div class="sh-tag">👻 Quái bóng! Lần trước con làm sai câu này. Làm đúng để xua nó đi.</div>' : ''}${qBody(q)}</div>${answerView(q)}`;
+      const ch = v.querySelector('.choices');
+      if (ink && ch) { ch.classList.add('inked'); after(() => ch.classList.remove('inked'), 3000); }
+      $('#flee').onclick = () => { if (A.wb) { if (confirm('Dừng lượt đánh Boss? Sát thương đã gây vẫn được tính.')) finish(); return; } if (confirm('Rút lui khỏi trận này?')) go('adventure', TW ? { tab: 'tower' } : { land: A.L }); };
       v.querySelectorAll('.ch').forEach(b => b.onclick = () => answer(+b.dataset.i));
       v.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => skill(b.dataset.sk));
     }
     function float(sel, txt, cls) {
-      const el = v.querySelector(sel); if (!el) return;
-      const d = document.createElement('span'); d.className = 'dmg ' + (cls || ''); d.textContent = txt; el.parentElement.appendChild(d); setTimeout(() => d.remove(), 1100);
+      const el = v.querySelector(sel), box = el && el.closest('.fighter'); if (!box) return;
+      const d = document.createElement('span'); d.className = 'dmg ' + (cls || ''); d.textContent = txt; box.appendChild(d); setTimeout(() => d.remove(), 1100);
     }
     function refresh() {
       const m = v.querySelector('.mine'), b = v.querySelector('.bot');
       if (m) { m.querySelector('.hp i').style.width = Math.max(0, F.me / st.hp * 100) + '%'; m.querySelector('small').textContent = `❤️ ${F.me}/${st.hp}`; }
       if (b) { b.querySelector('.hp i').style.width = Math.max(0, F.foe / f.hp * 100) + '%'; b.querySelector('small').textContent = `❤️ ${F.foe}/${f.hp}`; }
       const sk = v.querySelector('.adv-skills'); if (sk) { sk.innerHTML = skillBtns(); sk.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => skill(b.dataset.sk)); }
+      const a = v.querySelector('#fxMe'), c = v.querySelector('#fxFoe'); if (a) a.innerHTML = status(); if (c) c.innerHTML = foeSt();
     }
-    function anim(side) { const t = v.querySelector(side === 'foe' ? '.f-bot' : '.f-me'), a = v.querySelector(side === 'foe' ? '.f-me' : '.f-bot'); [t, a].forEach(x => x && x.classList.remove('hurt', 'atk')); void (t && t.offsetWidth); t?.classList.add('hurt'); a?.classList.add('atk'); }
+    function anim(side, big) {
+      const foeHit = side === 'foe', t = v.querySelector(foeHit ? '.f-bot' : '.f-me'), a = v.querySelector(foeHit ? '.f-me' : '.f-bot'), fd = v.querySelector('.adv-field');
+      [t, a].forEach(x => x && x.classList.remove('hurt', 'atk', 'idle', 'enter')); void (t && t.offsetWidth); t?.classList.add('hurt'); a?.classList.add('atk');
+      if (!fd || !fd.appendChild) return;
+      const s = document.createElement('span'); s.className = 'shot ' + (foeHit ? 'to-r' : 'to-l') + (big ? ' big' : ''); s.textContent = foeHit ? (gear(j.eq.w) || [])[2] || '🎋' : TRICK[tr()][0]; fd.appendChild(s); setTimeout(() => s.remove(), 600);
+      if (big) { fd.classList.remove('quake'); void fd.offsetWidth; fd.classList.add('quake'); }
+    }
+    /** quái mất máu (bạn đỡ đòn trước); trả về lời báo nếu Boss đổi chiêu hoặc gọi bạn */
+    function hitFoe(d) {
+      let note = '';
+      if (F.guard > 0) { const g = Math.min(F.guard, d); F.guard -= g; d -= g; note += F.guard > 0 ? ` 👥 Bạn của quái đỡ mất ${g}.` : ' 👥 Bạn của quái chạy mất rồi!'; }
+      F.foe = Math.max(0, F.foe - d);
+      if (F.foe > 0 && F.foe <= f.hp / 2) {
+        if (f.tr.length > 1 && F.ph === 0) { F.ph = 1; enter(); note += ` <b>⚠️ ${f.name} đổi chiêu: ${TRICK[tr()][0]} ${TRICK[tr()][1]}!</b> ${TRICK[tr()][2]}`; }
+        if (tr() === 'summon' && !F.called) { F.called = true; F.guard = Math.round(f.hp * .15); note += ' 👥 Quái gọi bạn ra đỡ đòn!'; }
+      }
+      return note;
+    }
     function skill(id) {
-      if (F.used[id] || F.lock) return; SND.tap();
+      if (F.used[id] || F.lock || F.frozen) return; SND.tap();
       if (id === 'bolt') { F.bolt = true; toast('⚡ Câu đúng tiếp theo đánh gấp đôi!'); }
       if (id === 'heal') { const h = Math.min(35, st.hp - F.me); F.me += h; float('.f-me', `+${h}`, 'heal'); }
       if (id === 'shield') { F.shield = true; toast('🛡️ Khiên tre sẽ chặn lần đánh tới'); }
       if (id === 'half') { const q = F.q, bad = shuf(q.ch.map((_, i) => i).filter(i => i !== q.a)).slice(0, Math.max(0, q.ch.length - 2)); bad.forEach(i => { const b = v.querySelector(`.ch[data-i="${i}"]`); if (b) { b.disabled = true; b.classList.add('dim'); } }); }
-      if (id === 'combo') { F.foe = Math.max(0, F.foe - 40); anim('foe'); float('.f-bot', '−40'); SND.ok(); }
+      if (id === 'combo') { const note = hitFoe(40); anim('foe', true); float('.f-bot', '−40'); SND.ok(); if (note) toast(note.replace(/<[^>]+>/g, '').trim()); }
       F.used[id] = true; refresh();
-      if (F.foe <= 0) after(finish, 700);
+      if (F.foe <= 0) { F.lock = true; after(finish, 700); }
     }
     function answer(i) {
       if (F.lock) return; F.lock = true;
-      const q = F.q, ok = i === q.a;
+      const q = F.q, ok = i === q.a, t = tr();
       v.querySelectorAll('.ch').forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add('ok'); else if (k === i) b.classList.add('no'); else b.classList.add('dim'); });
       let msg;
       if (ok) {
-        F.right++; F.sub[q._s] = (F.sub[q._s] || 0) + 1;
-        const crit = Math.random() < st.pet.crit; let d = st.atk + ri(-2, 3);
-        if (crit) d *= 2; if (F.bolt) { d *= 2; F.bolt = false; }
-        F.foe = Math.max(0, F.foe - d); anim('foe'); float('.f-bot', `−${d}`, crit ? 'crit' : '');
-        if (st.pet.heal && F.me < st.hp) { const h = Math.min(st.pet.heal, st.hp - F.me); F.me += h; }
-        msg = `💥 ${pick(PRAISE)} ${f.name} mất ${d} máu${crit ? ' (chí mạng!)' : ''}.`; SND.ok();
+        F.right++; F.streak++; F.top = Math.max(F.top, F.streak); F.sub[q._s] = (F.sub[q._s] || 0) + 1;
+        const crit = Math.random() < st.pet.crit, x = []; let d = (st.atk + ri(-2, 3)) * (1 + .1 * Math.min(5, F.streak - 1));
+        if (crit) { d *= 2; x.push('chí mạng!'); } if (F.bolt) { d *= 2; F.bolt = false; x.push('sấm sét!'); }
+        if (F.charge) { d *= 1.5; x.push('phản đòn!'); }
+        if (q._sh) { d *= 1.5; j.sh = j.sh.filter(o => o !== q._sh); j.shk = (j.shk || 0) + 1; F.fixed++; }
+        let ar = '';
+        if (F.armor > 0) { F.armor--; if (F.armor > 0) { d *= .5; ar = ' 🛡️ Giáp nứt rồi, đúng thêm câu nữa là vỡ!'; } else ar = ' 💥 Giáp vỡ tan!'; }
+        d = Math.round(d); F.poison = F.frozen = false;
+        const note = hitFoe(d), big = crit || F.charge || x.length > 0; anim('foe', big); float('.f-bot', `−${d}`, big ? 'crit' : '');
+        if (st.pet.heal && F.me < st.hp) { const h = Math.min(st.pet.heal, st.hp - F.me); F.me += h; float('.f-me', `+${h}`, 'heal'); }
+        msg = `💥 ${pick(PRAISE)} ${f.name} bị đánh ${d}${x.length ? ` (${x.join(' ')})` : ''}.${q._sh ? ' 👻 Quái bóng biến mất!' : ''}${ar}${note}`; SND.ok();
       } else {
-        F.wrong++;
+        F.wrong++; F.streak = 0; if (F.armor > 0) F.armor = 2;
+        if (q._sh) q._sh.t = Date.now(); else addShadow(p, q);
         if (F.shield) { F.shield = false; msg = `🛡️ Khiên tre đã chặn đòn của ${f.name}!`; }
-        else { const d = Math.max(3, Math.round((f.atk + ri(-2, 2)) * (1 - st.pet.def))); F.me = Math.max(0, F.me - d); anim('me'); float('.f-me', `−${d}`); msg = `😵 ${f.name} đánh trúng! Gấu mất ${d} máu.`; }
+        else {
+          let m = 1; if (t === 'quick') m *= 1.35; if (t === 'rage' && F.foe <= f.hp / 2) m *= 1.4; if (F.charge) m *= 2;
+          let d = (f.atk + ri(-2, 2)) * m; if (F.poison) d += st.hp * .08;
+          d = Math.max(3, Math.round(d * (1 - st.pet.def))); F.me = Math.max(0, F.me - d); anim('me', m > 1); float('.f-me', `−${d}`); msg = `😵 ${f.name} đánh trúng! Gấu mất ${d} máu.`;
+          if (t === 'poison') { F.poison = true; msg += ' ☠️ Gấu trúng độc!'; }
+          if (t === 'freeze') { F.frozen = true; msg += ' ❄️ Kỹ năng bị đóng băng!'; }
+        }
+        if (t === 'regen' && F.foe < f.hp) { const h = Math.min(Math.round(f.hp * .08), f.hp - F.foe); F.foe += h; float('.f-bot', `+${h}`, 'heal'); msg += ` 💚 Quái hồi ${h} máu.`; }
         SND.no();
       }
-      refresh();
+      F.charge = false; save(); refresh();
       const end = F.me <= 0 || F.foe <= 0 || A.wb && F.right + F.wrong >= WB_Q, fb = $('#fb');
       fb.className = 'feedback show ' + (ok ? 'good' : 'bad');
       fb.innerHTML = `<div class="in"><div class="msg"><b>${msg}</b><span>${ok ? '' : `Đáp án đúng: <u>${q.ch[q.a]}</u>. `}${q.ex || ''}</span></div><button class="btn ${ok ? '' : 'red'}" id="goOn">${end ? 'Xem kết quả' : 'Đánh tiếp ⚔️'}</button></div>`;
       $('#goOn').onclick = () => { fb.className = 'feedback'; if (end) finish(); else render(); };
     }
+    const xpGain = xp => { // XP: học nhiều trong ngày thì giảm một nửa
+      if (!window.HERO) return []; const h = HERO.H(p); h.day.runs++; if (h.day.runs > HERO.TIRED_AFTER) xp /= 2;
+      const map = { toan: 'tt', tv: 'nt', van: 'nt', en: 'nn' }, subs = Object.entries(F.sub).filter(x => map[x[0]]);
+      subs.slice(1).forEach(([s, n]) => h.st[map[s]] += n);
+      return HERO.gain(p, xp, subs.length ? map[subs[0][0]] : null, subs.length ? subs[0][1] : 0, n => { n.n.adv = (n.n.adv || 0) + 1; });
+    };
+    const extra = out => { if (F.top >= 5) out.push(`🔥 Chuỗi đúng dài nhất: ${F.top}`); if (F.fixed) { const l = F.fixed * 3; p.bamboo += l; out.push(`👻 Sửa đúng ${F.fixed} câu từng sai: +${l} lá tre`); } };
     function finish() {
       if (F.done) return; F.done = true; $('#fb').className = 'feedback';
       if (A.wb) return finishWeek();
-      const win = F.foe <= 0 && F.me > 0, key = sid(A.L, A.k), first = !(prog(p)[key] > 0);
+      if (TW) return finishTower();
+      const win = F.foe <= 0 && F.me > 0, key = sid(A.L, A.k), first = !(prog(p)[key] > 0), hx = A.hard ? 1.7 : 1;
       const stars = win ? (F.wrong === 0 ? 3 : F.wrong <= 2 ? 2 : 1) : 0, out = [];
       if (win) {
+        const D = dexOf(j); D[key] = (D[key] || 0) + 1;
+        if (A.hard) { j.hd = j.hd || {}; (j.hd[p.grade] = j.hd[p.grade] || {})[A.L] = 1; }
         prog(p)[key] = Math.max(prog(p)[key] || 0, stars); j.win++; j.kill++; if (f.boss) j.boss++;
-        const leaf = Math.round((f.boss ? 30 : 8) * (first ? 1 : .5) + A.L * 2); p.bamboo += leaf; out.push(`🎋 +${leaf} lá tre`);
-        const drop = rollDrop(j, A.L, f.boss, first); if (drop) out.push(`🎁 Nhặt được: ${drop[2]} ${drop[3]} (${gearTxt(drop)})`);
+        const leaf = Math.round(((f.boss ? 30 : 8) * (first ? 1 : .5) + A.L * 2) * hx); p.bamboo += leaf; out.push(`🎋 +${leaf} lá tre${A.hard ? ' (đường khó)' : ''}`);
+        const drop = rollDrop(j, A.L, f.boss, first, A.hard); if (drop) out.push(`🎁 Nhặt được: ${drop[2]} ${drop[3]} (${gearTxt(drop)})`);
+        if (f.boss && first) out.push(`📜 Tìm lại được ${STORY[A.L].pg}`);
         if (f.boss && first && A.L < NL - 1) out.push(`🗺️ Mở vùng mới: ${LANDS[A.L + 1].icon} ${LANDS[A.L + 1].name}`);
+        if (A.k === 2 && first) out.push('🎁 Rương Bạc trên bản đồ đã mở được!');
       } else j.lose++;
-      // XP: mỗi câu đúng 8 XP, thắng thêm thưởng; đánh lại chặng đã qua thì ít hơn; học nhiều trong ngày thì giảm một nửa
-      if (window.HERO) {
-        const h = HERO.H(p); h.day.runs++;
-        let xp = F.right * 8 + (win ? (f.boss ? 60 : 20) * (first ? 1 : .5) : 0); if (h.day.runs > HERO.TIRED_AFTER) xp /= 2;
-        const map = { toan: 'tt', tv: 'nt', van: 'nt', en: 'nn' }, subs = Object.entries(F.sub);
-        subs.slice(1).forEach(([s, n]) => h.st[map[s]] += n);
-        out.unshift(...HERO.gain(p, xp, subs.length ? map[subs[0][0]] : null, subs.length ? subs[0][1] : 0, n => { n.n.adv = (n.n.adv || 0) + 1; }));
-      }
+      extra(out);
+      out.unshift(...xpGain((F.right * 8 + (win ? (f.boss ? 60 : 20) * (first ? 1 : .5) : 0)) * hx));
       save();
       if (win) { confetti(f.boss ? 120 : 60); SND.win(); }
-      const nk = A.k < NS - 1 ? [A.L, A.k + 1] : A.L < NL - 1 ? [A.L + 1, 0] : null;
+      const nk = A.k < NS - 1 ? [A.L, A.k + 1] : A.L < NL - 1 ? [A.L + 1, 0] : null, stay = !nk || A.k === FORK - 1 || f.boss; // tới ngã rẽ hoặc hết vùng: về bản đồ để chọn
       v.innerHTML = `<div class="result adv-result">${win ? `<div class="foe-ic big dead">${f.ic}</div>` : panda(120, 'shake')}
         <h2>${win ? (f.boss ? `👑 Hạ gục Boss ${f.name}!` : `🏆 Thắng ${f.name}!`) : `${f.name} mạnh quá, luyện thêm rồi quay lại nhé!`}</h2>
         ${win ? `<div class="bigstars">${[0, 1, 2].map(i => `<i class="${i < stars ? 'on' : ''}">★</i>`).join('')}</div>` : ''}
         <div class="score">Đúng <b>${F.right}</b> · Sai <b>${F.wrong}</b> · Máu còn ${F.me}/${st.hp}</div>
         <div class="rewards">${out.map(r => `<span class="rw">${r}</span>`).join('')}</div>
-        ${!win ? '<p class="muted">Mẹo: ôn lại bài trong phần học, lên level để mở kỹ năng, mặc trang bị mạnh hơn ở mục 🎒 Trang bị.</p>' : ''}
-        <div class="actions">${win && nk && unlocked(p, ...nk) ? `<button class="btn" id="nextSt">⚔️ Đánh tiếp (1 🎟️)</button>` : `<button class="btn" id="retry">🔁 ${win ? 'Đánh lại' : 'Thử lại'} (1 🎟️)</button>`}
-          <button class="btn ghost" id="toMap">🗺️ Về bản đồ</button><button class="btn ghost" data-go="home">🏡 Về làng</button></div></div>`;
-      $('#toMap').onclick = () => go('adventure', { land: nk && win && A.k === NS - 1 ? nk[0] : A.L });
+        ${!win ? `<p class="muted">Mẹo: ${TRICK[tr()][0]} <b>${TRICK[tr()][1]}</b> – ${TRICK[tr()][2]} Lên level để mở kỹ năng, mặc trang bị mạnh hơn ở mục 🎒 Trang bị.</p>` : ''}
+        <div class="actions">${win && stay ? `<button class="btn" id="toMap">🗺️ ${A.k === FORK - 1 ? 'Tới ngã rẽ: chọn đường' : 'Đi tiếp trên bản đồ'}</button>` : win && unlocked(p, ...nk) ? `<button class="btn" id="nextSt">⚔️ Đánh tiếp (1 🎟️)</button>` : `<button class="btn" id="retry">🔁 Thử lại (1 🎟️)</button>`}
+          ${win && stay ? '' : '<button class="btn ghost" id="toMap">🗺️ Về bản đồ</button>'}<button class="btn ghost" data-go="home">🏡 Về làng</button></div></div>`;
+      $('#toMap').onclick = () => go('adventure', { land: nk && win && f.boss ? nk[0] : A.L });
       const n = $('#nextSt'); if (n) n.onclick = () => startBattle(...nk);
-      const r = $('#retry'); if (r) r.onclick = () => startBattle(A.L, A.k);
+      const r = $('#retry'); if (r) r.onclick = () => startBattle(A.L, A.k, A.hard);
+      j.story = j.story || {};
+      if (win && f.boss && !((j.story[A.L] || 0) & 2)) { j.story[A.L] = (j.story[A.L] || 0) | 2; save(); after(() => talk(v, A.L, STORY[A.L].b), 1200); }
+    }
+    function finishTower() {
+      const n = TW.n, win = F.foe <= 0 && F.me > 0, t = j.tw = j.tw || { best: 0 }, rec = win && n > t.best, out = [];
+      if (win) {
+        j.win++; j.kill++; const leaf = rec ? Math.min(40, 6 + n) : 2; p.bamboo += leaf; out.push(`🎋 +${leaf} lá tre`);
+        if (rec) { t.best = n; out.push(`🏅 Kỉ lục mới: tầng ${n}`); if (n % 5 === 0) out.push(`🚩 Mốc mới: lần sau leo từ tầng ${n + 1}`); if (n % 10 === 0 && window.ISLAND) { const s = ISLAND.I(p); s.inv.kc = (s.inv.kc || 0) + 2; out.push('💎 +2 khối kim cương cho Đảo Gấu'); } }
+      } else j.lose++;
+      extra(out); out.unshift(...xpGain(F.right * 8 + (win ? 15 : 0))); save();
+      if (win) { confetti(rec ? 80 : 30); SND.win(); }
+      const heal = Math.round(st.hp * .25), hp = Math.min(st.hp, F.me + heal);
+      v.innerHTML = `<div class="result adv-result">${win ? `<div class="foe-ic big dead">${f.ic}</div>` : panda(120, 'shake')}<h2>${win ? `🗼 Qua tầng ${n}!` : `Dừng ở tầng ${n}. Cao nhất: tầng ${t.best}`}</h2>
+        <div class="score">Đúng <b>${F.right}</b> · Sai <b>${F.wrong}</b> · Máu còn ${F.me}/${st.hp}</div><div class="rewards">${out.map(r => `<span class="rw">${r}</span>`).join('')}</div>
+        <div class="actions">${win ? `<button class="btn" id="up">⬆️ Lên tầng ${n + 1} (hồi máu còn ${hp})</button>` : ''}<button class="btn ghost" id="tw0">🗼 Về chân tháp</button><button class="btn ghost" data-go="home">🏡 Về làng</button></div></div>`;
+      $('#tw0').onclick = () => go('adventure', { tab: 'tower' });
+      const u = $('#up'); if (u) u.onclick = () => go('advfight', { tw: { n: n + 1, hp, used: n % 5 === 0 ? {} : F.used }, next: towerMaker(p.grade, n + 1) });
     }
     function finishWeek() {
       const W = wb(p), dealt = A.wb.left - F.foe, out = [];
@@ -353,12 +543,7 @@
         W.won = true; j.wkWins = (j.wkWins || 0) + 1; p.bamboo += WB_LEAF; out.push(`👑 Hạ Boss tuần! +${WB_LEAF} lá tre`);
         if (window.ISLAND) { const s = ISLAND.I(p); s.inv.kc = (s.inv.kc || 0) + 2; out.push('💎 +2 khối kim cương cho Đảo Gấu'); }
       }
-      if (window.HERO) {
-        const h = HERO.H(p); h.day.runs++; let xp = F.right * 8 + (kill ? 80 : 10); if (h.day.runs > HERO.TIRED_AFTER) xp /= 2;
-        const map = { toan: 'tt', tv: 'nt', van: 'nt', en: 'nn' }, subs = Object.entries(F.sub);
-        subs.slice(1).forEach(([s, n]) => h.st[map[s]] += n);
-        out.unshift(...HERO.gain(p, xp, subs.length ? map[subs[0][0]] : null, subs.length ? subs[0][1] : 0, n => { n.n.adv = (n.n.adv || 0) + 1; }));
-      }
+      extra(out); out.unshift(...xpGain(F.right * 8 + (kill ? 80 : 10)));
       save(); if (kill) { confetti(140); SND.win(); } else SND.ok();
       const left = Math.max(0, W.hp - W.dmg);
       v.innerHTML = `<div class="result adv-result"><div class="foe-ic big ${kill ? 'dead' : ''}">${f.ic}</div>
@@ -370,9 +555,9 @@
     }
     render();
   };
-  function rollDrop(j, L, boss, first) {
+  function rollDrop(j, L, boss, first, hard) {
     const pool = GEAR.filter(g => g[5] >= 0 && g[5] <= L && !j.bag.includes(g[0]));
-    if (!pool.length || !(boss || Math.random() < (first ? .3 : .12))) return null;
+    if (!pool.length || !(boss || hard && Math.random() < .5 || Math.random() < (first ? .3 : .12))) return null;
     const top = pool.filter(g => g[5] === L), g = boss && top.length ? pick(top) : pick(pool);
     j.bag.push(g[0]);
     const cur = gear(j.eq[g[1]]);
@@ -380,11 +565,25 @@
     return g;
   }
 
+  /* học bài thì thú cưng đang mang theo lớn lên */
+  const give0 = giveRewards;
+  giveRewards = function (p, right, total, kind) {
+    const out = give0(p, right, total, kind), j = p.journey, id = j && j.eq.p;
+    if (id && right > 0 && kind !== 'game' && kind !== 'arena') {
+      j.px = j.px || {}; const a = petLv(j.px[id] || 0); j.px[id] = (j.px[id] || 0) + right; const b = petLv(j.px[id]);
+      if (b > a) out.push(`${gear(id)[2]} ${gear(id)[3]} đã lớn: ${PET_LV[b][1]}!`);
+      save();
+    }
+    return out;
+  };
+
   /* huy hiệu mới cho Hành trình */
   if (window.HERO) HERO.BADGES.push(
     ['adv1', '🗡️', 'Dũng sĩ nhí', 'Thắng 1 trận phiêu lưu', p => [J(p).win, 1]],
     ['boss1', '👑', 'Hạ Boss đầu tiên', 'Hạ gục 1 Boss', p => [J(p).boss, 1]],
     ['land8', '🌌', 'Chinh phục 8 vùng', 'Qua cả 8 vùng của một lớp', p => [Math.max(0, ...Object.values(J(p).g).map(pg => LANDS.filter((_, L) => (pg[sid(L, NS - 1)] || 0) > 0).length)), NL]],
+    ['shadow10', '👻', 'Xua Bóng Quên', 'Sửa đúng 10 câu từng làm sai', p => [J(p).shk || 0, 10]],
+    ['tower10', '🗼', 'Leo tháp', 'Lên tầng 10 Tháp Thử Thách', p => [(J(p).tw || {}).best || 0, 10]],
     ['gear12', '🎒', 'Nhà sưu tầm', 'Có 12 món trang bị', p => [J(p).bag.length, 12]],
   );
 
@@ -409,5 +608,5 @@
   };
 
   if (window.HERO) HERO.BADGES.push(['wboss', '🔥', 'Săn Boss tuần', 'Hạ 1 Boss tuần', p => [J(p).wkWins || 0, 1]]);
-  window.ADVENTURE = { LANDS, GEAR, SKILLS, foe, stats, questionMaker, landGens, J, wb, landsDone, mcOnly };
+  window.ADVENTURE = { LANDS, GEAR, SKILLS, foe, stats, questionMaker, landGens, J, wb, landsDone, mcOnly, hardMaker, mixHard, towerFoe, petLv, dexOf };
 })();
