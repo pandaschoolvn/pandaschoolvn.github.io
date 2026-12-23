@@ -158,7 +158,7 @@ SCREENS.parent = (v, A) => {
   v.innerHTML = `${topbar('👨‍👩‍👧 Góc phụ huynh')}
   <div class="card"><h3>${esc(p.name)} · Lớp ${p.grade}</h3><p>Chuỗi ngày học: <b>${p.streak}</b> · Lá tre: <b>${p.bamboo}</b> · Sticker: <b>${p.stickers.length}</b> · Gấu: <b>${PANDA_LEVELS[p.level].name}</b></p>
   <table class="tbl"><tr><th>Môn</th><th>Bài đã học</th><th>Bài vững</th><th>Tỉ lệ đúng</th></tr>${stats.map(x => `<tr><td>${x.sj.icon} ${x.sj.name}</td><td>${x.played}</td><td>${x.done}/${x.tot}</td><td>${x.acc == null ? '–' : `<span class="pill ${x.acc >= 70 ? 'g' : 'r'}">${x.acc}%</span>`}</td></tr>`).join('')}</table>
-  ${stats.some(x => x.weak.length) ? `<h4>💡 Nên ôn thêm</h4><div>${stats.flatMap(x => x.weak.slice(0, 6).map(w => `<span class="pill r">${x.sj.icon} ${esc(w)}</span>`)).join(' ')}</div>` : ''}
+  ${!(window.TK && TK.weak(p).length) && stats.some(x => x.weak.length) ? `<h4>💡 Nên ôn thêm</h4><div>${stats.flatMap(x => x.weak.slice(0, 6).map(w => `<span class="pill r">${x.sj.icon} ${esc(w)}</span>`)).join(' ')}</div>` : ''}
   ${p.exams.length ? `<h4>📝 Điểm thi thử gần đây</h4><table class="tbl">${p.exams.slice(0, 6).map(e => `<tr><td>${e.date}</td><td>${esc(e.title)}</td><td><b>${fmt(e.score)}</b>${e.pending ? ' <small>(chờ chấm)</small>' : ''}</td></tr>`).join('')}</table>` : ''}
   <h4>🎮 Điểm cao trò chơi</h4><div>${Object.entries(p.games).map(([k, s]) => `<span class="pill g">${(GAMES.find(x => x.id === k) || {}).name || k}: ${s}</span>`).join(' ') || '<span class="muted">Chưa chơi</span>'}</div></div>
   <div class="card"><h3>Cài đặt</h3>

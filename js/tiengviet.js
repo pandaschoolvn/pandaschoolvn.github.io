@@ -535,7 +535,12 @@
     abc: abcQ, dau2: dau2Q, dtrieng: dtriengQ, cnvn: cnvnQ, danhtu: g => tuloaiQ(g, ['sv']), dongtu: g => tuloaiQ(g, ['hd']), tinhtu: g => tuloaiQ(g, ['dd']),
     daitu: daituQ, daituXH: daituXHQ, ketu: ketuQ, capketu: capketuQ, caughep: caughepQ, danghia: danghiaQ, lienket: lienketQ, diepngu: diepnguQ,
   };
-  const runSkill = (k, g) => k.startsWith('mrvt:') ? mrvtQ(k.slice(5)) : k.startsWith('ct:') ? ctQ(k.slice(3)) : SKILL[k](g);
+  const SKNAME = { abc: 'Bảng chữ cái', dau2: 'Dấu câu', danhtu: 'Danh từ', dtrieng: 'Danh từ chung, danh từ riêng', dongtu: 'Động từ', tinhtu: 'Tính từ', cnvn: 'Chủ ngữ, vị ngữ', tuloai: 'Từ loại', dongnghia: 'Từ đồng nghĩa', trainghia: 'Từ trái nghĩa', kieucau: 'Kiểu câu', caunhom: 'Câu Ai là gì? Ai làm gì? Ai thế nào?', cauhoi: 'Trả lời câu hỏi Khi nào? Ở đâu? Vì sao?', trangngu: 'Trạng ngữ', sosanh: 'So sánh', nhanhoa: 'Nhân hóa', daucau: 'Dấu câu', thanhngu: 'Thành ngữ, tục ngữ', viethoa: 'Viết hoa', daitu: 'Đại từ', daituXH: 'Đại từ xưng hô', ketu: 'Kết từ', capketu: 'Cặp kết từ', caughep: 'Câu ghép', danghia: 'Từ đa nghĩa', lienket: 'Liên kết câu', diepngu: 'Điệp từ, điệp ngữ' };
+  const runSkill = (k, g) => {
+    const q = k.startsWith('mrvt:') ? mrvtQ(k.slice(5)) : k.startsWith('ct:') ? ctQ(k.slice(3)) : SKILL[k](g);
+    if (q) q.sk = k.startsWith('mrvt:') ? 'Mở rộng vốn từ' : k.startsWith('ct:') ? 'Chính tả ' + CTTIP[k.slice(3)] : SKNAME[k.replace(/_.*/, '')]; // tên dạng cho thống kê
+    return q;
+  };
   // [tuần bắt đầu, chủ điểm đọc hiểu, tên chủ điểm]
   const THEME = {
     2: [[1, 'lonlen', 'Em lớn lên từng ngày'], [5, 'dihoc', 'Đi học vui sao'], [10, 'tuoitho', 'Niềm vui tuổi thơ'], [14, 'giadinh', 'Mái ấm gia đình'], [19, 'vedep', 'Vẻ đẹp quanh em'], [23, 'hanhtinh', 'Hành tinh xanh của em'], [28, 'giaotiep', 'Giao tiếp và kết nối'], [30, 'connguoi', 'Con người Việt Nam'], [32, 'quehuong', 'Việt Nam quê hương em']],

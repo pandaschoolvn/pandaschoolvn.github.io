@@ -15,6 +15,10 @@ const lessonKey = (g, s, ci, li) => `${g}|${s}|${ci}|${li}`;
 
 /** hàm sinh câu hỏi cho một bài "thường"; null nếu chưa có nội dung */
 function rawGen(g, s, ci, li) {
+  const f = rawGen0(g, s, ci, li);
+  return f && (() => { const q = f(); if (q && typeof q === 'object') q.src = [g, s, ci, li]; return q; }); // src: câu thuộc bài nào (thongke.js dùng)
+}
+function rawGen0(g, s, ci, li) {
   const T = topicsOf(g, s)[ci]; if (!T) return null;
   const title = li < 0 ? T.t : T.l[li];
   if (window.MK && MK.has(g, s)) return MK.gen(g, s, ci, li);

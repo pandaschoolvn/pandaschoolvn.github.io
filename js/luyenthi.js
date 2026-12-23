@@ -639,7 +639,7 @@
 
   /* ====================== màn hình thi một vòng ====================== */
   SCREENS.ltround = (v, A) => {
-    const n = A.stages.length, Z = { k: 0, scores: [], wrong: [], tid: null, fin: false };
+    const n = A.stages.length, Z = { k: 0, scores: [], wrong: [], tid: null, fin: false, log: [], t0: Date.now() };
     const Ar = ARENA[A.s];
     const quit = () => { if (confirm('Thoát vòng thi này? Kết quả sẽ không được lưu.')) go('luyenthi', { s: A.s, g: A.g }); };
     function timer(sec, onEnd) {
@@ -654,7 +654,7 @@
       $('#ltQuit').onclick = quit;
       const end = RENDER[st.type]($('#ltBox'), st, (pct, wr, note) => {
         if (Z.fin) return; Z.fin = true; clearInterval(Z.tid);
-        Z.scores.push(Math.round(pct * 100)); Z.wrong.push(...wr); between(note);
+        Z.scores.push(Math.round(pct * 100)); Z.wrong.push(...wr); Z.log.push({ st, pct: pct * 100, wrong: wr }); between(note);
       });
       timer(st.sec, end);
     }
@@ -671,6 +671,7 @@
       const rec = ltRec(p, A.s, A.g), prev = rec.best[A.r];
       rec.best[A.r] = Math.max(prev || 0, tot);
       let opened = false; if (pct >= .5 && rec.open <= A.r && A.r < ROUNDS) { rec.open = A.r + 1; opened = true; }
+      if (window.TK) TK.logRound(p, A, Z.log, (Date.now() - Z.t0) / 1000);
       const rw = giveRewards(p, Math.round(pct * 10), 10, 'lesson'); save();
       if (st >= 2) { confetti(); SND.win(); }
       v.innerHTML = `<div class="result">${panda(130, st ? 'hop' : 'shake')}

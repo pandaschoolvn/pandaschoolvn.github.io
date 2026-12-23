@@ -84,7 +84,7 @@ function startLesson({ g, s, ci, li }) {
   const qs = buildQs(doc.length ? () => { const q = r.gen(); return q && q.pass ? null : q; } : r.gen, n + 1 - doc.length), demo = qs.pop();
   qs.unshift(...doc);
   if (s === 'en' && g <= 2 && window.EN12) for (const k of [2, 5]) if (qs[k]) qs[k] = EN12.pairQ(g, T.t + ' ' + r.title);
-  if (s === 'tv' && window.VIET && /Tuần \d/.test(T.t) && qs.length > 5) { const v = VIET.layoutQ(g, T.t); if (v) qs[4] = v; } // câu về bố cục đoạn văn
+  if (s === 'tv' && window.VIET && /Tuần \d/.test(T.t) && qs.length > 5) { const v = VIET.layoutQ(g, T.t); if (v) qs[4] = Object.assign(v, { sk: 'Bố cục đoạn văn' }); } // câu về bố cục đoạn văn
   addHard(qs, g, s, r.kind === 'mixed' ? T.t + ' ' + r.title : r.title);
   go('quiz', { mode: 'lesson', g, s, title: r.title, topic: T.t, qs, demo, key: lessonKey(g, s, ci, li), kind: r.kind, back: { g, s, ci }, after: s === 'tv' && window.VIET ? VIET.card(g, T.t) : '' });
 }
@@ -96,7 +96,7 @@ function addHard(qs, g, s, title) {
   if (!L.length && s === 'en' && g >= 6) L = advTopics(g, 'en').filter(t => ['grammarmix', 'error', 'wordform', 'prep', 'resp'].includes(t.id));
   if (!L.length || qs.length < 6) return;
   const tag = '<span class="vio-hard">🔥 Câu nâng cao</span>';
-  for (let k = 1; k <= 2; k++) { let q; try { q = pick(L).gen(g); } catch (e) { continue; } if (q) qs[qs.length - k] = Object.assign(q, { q: tag + q.q }); }
+  for (let k = 1; k <= 2; k++) { const t = pick(L); let q; try { q = t.gen(g); } catch (e) { continue; } if (q) qs[qs.length - k] = Object.assign(q, { q: tag + q.q, sk: t.name ? 'Nâng cao: ' + t.name : 'Câu nâng cao', adv: advList(s).some(x => x.id === t.id) ? t.id : null }); }
 }
 function startExam({ g, s, title, gen, n = 12, minutes = 40, key = null }) {
   const qs = buildQs(gen, n);
@@ -104,7 +104,7 @@ function startExam({ g, s, title, gen, n = 12, minutes = 40, key = null }) {
 }
 
 SCREENS.quiz = (v, A) => {
-  const Z = { i: 0, right: 0, wrong: [], answers: [], picked: null, done: false, input: '' };
+  const Z = { i: 0, right: 0, wrong: [], answers: [], picked: null, done: false, input: '', log: [], t0: Date.now() };
   const isExamMode = A.mode === 'exam';
   if (!A.qs.length) { v.innerHTML = '<p>Không tạo được câu hỏi.</p>'; return; }
 
@@ -210,6 +210,7 @@ SCREENS.quiz = (v, A) => {
     else { ok = !gaveUp && Z.picked === q.a; v.querySelectorAll('.ch').forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add('ok'); else if (k === Z.picked) b.classList.add('no'); else b.classList.add('dim'); }); }
     if (q.type === 'input') $('#inpBox').classList.add(ok ? 'ok' : 'no');
     const ans = ansOf(q);
+    Z.log.push({ q, ok, ans, mine: gaveUp ? '(xem lời giải)' : q.type === 'input' ? Z.input : q.type === 'pair' ? mineOf(q, Z.answers[Z.i]) : q.ch[Z.picked] });
     if (ok) { Z.right++; SND.ok(); } else { SND.no(); Z.wrong.push({ q: q.q, ans, ex: q.ex, ch: q.ch, art: q.art, pass: q.pass }); }
     const fb = $('#fb'); fb.className = 'feedback show ' + (ok ? 'good' : 'bad');
     fb.innerHTML = `<div class="in">${panda(56, ok ? 'hop' : 'shake')}<div class="msg"><b>${ok ? pick(PRAISE) : gaveUp ? 'Cùng xem lời giải nhé!' : pick(CHEER)}</b>
@@ -223,15 +224,16 @@ SCREENS.quiz = (v, A) => {
     if (isExamMode) {
       Z.right = 0; Z.wrong = [];
       A.qs.forEach((q, i) => {
-        const a = Z.answers[i], f = fracOf(q, a), w = q.pt || 1; got += f * w; max += w;
+        const a = Z.answers[i], f = fracOf(q, a), w = q.pt || 1; Z.log.push({ q, ok: f === 1, ans: ansOf(q), mine: mineOf(q, a), skip: !filled(a) }); got += f * w; max += w;
         if (f === 1) Z.right++; else Z.wrong.push({ q: q.q + (q.type === 'order' ? `<br><i>${q.tiles.join(' / ')}</i>` : q.type === 'match' ? `<br>${q.left.join(' · ')}` : q.type === 'ds' ? `<br>${q.items.map((it, k) => `${'abcd'[k]}) ${it.s}`).join('<br>')}` : ''), ans: ansOf(q), ex: q.ex, ch: q.ch, art: q.art, pass: q.pass, mine: mineOf(q, a) + (f > 0 ? ` (đúng ${Math.round(f * 100)}%)` : '') });
       });
     } else if (Z.timeUp) {
-      for (let i = Z.i + (Z.done ? 1 : 0); i < A.qs.length; i++) { const q = A.qs[i]; Z.wrong.push({ q: q.q, ans: ansOf(q), ex: q.ex, ch: q.ch, art: q.art, pass: q.pass, mine: '(hết giờ, chưa làm)' }); }
+      for (let i = Z.i + (Z.done ? 1 : 0); i < A.qs.length; i++) { const q = A.qs[i]; Z.wrong.push({ q: q.q, ans: ansOf(q), ex: q.ex, ch: q.ch, art: q.art, pass: q.pass, mine: '(hết giờ, chưa làm)' }); Z.log.push({ q, ok: false, skip: true }); }
     }
     const paperMax = (A.paper || []).reduce((t, x) => t + x.max, 0);
     const p = me(), n = A.qs.length, pct = isExamMode ? got / (max + paperMax) : Z.right / n, st = starOf(isExamMode && paperMax ? got / max : pct);
     if (A.key) { const r = p.lessons[A.key] || (p.lessons[A.key] = { best: 0, pct: 0, plays: 0, right: 0, total: 0 }); r.plays++; r.right += Z.right; r.total += n; r.best = Math.max(r.best, st); r.pct = Math.max(r.pct, pct); r.last = todayStr(); }
+    if (window.TK && p) TK.log(p, A, Z.log, (Date.now() - Z.t0) / 1000);
     const ent = isExamMode ? { date: todayStr(), g: A.g, s: A.s, title: A.title, score: Math.round(pct * 100) / 10 } : null;
     if (ent && paperMax) ent.pending = 1;
     if (ent) p.exams.unshift(ent);

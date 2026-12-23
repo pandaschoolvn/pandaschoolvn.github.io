@@ -40,8 +40,8 @@
 
   /* ---------- đổi dạng câu ---------- */
   const num = t => { if (/</.test(String(t))) return null; const m = /^(−|-)?[\d.]+(,\d+)?(\s+\S+)?$/.exec(String(t).replace(/<[^>]+>/g, '').trim()); if (!m) return null; const v = String(t).replace(/<[^>]+>/g, '').trim().split(/\s+/); const x = v[0].replace(/−/, '-').replace(/\./g, '').replace(',', '.'); return isNaN(+x) ? null : { ans: x, unit: v[1] || '' }; };
-  const toInput = q => { if (q.type === 'input') return q; const r = num(q.ch[q.a]); return r ? { type: 'input', q: q.q, ans: r.ans, unit: r.unit, ex: q.ex, art: q.art, pass: q.pass } : null; };
-  const toMC = q => { if (q.type !== 'input') return q; const c = +q.ans; if (isNaN(c)) return null; const f = v => fmt(v) + (q.unit ? ' ' + q.unit : ''); return Object.assign(Q(q.q, f(c), nearN(c, 0).map(f), q.ex, q.art), q.pass ? { pass: q.pass } : {}); };
+  const toInput = q => { if (q.type === 'input') return q; const r = num(q.ch[q.a]); return r ? { type: 'input', q: q.q, ans: r.ans, unit: r.unit, ex: q.ex, art: q.art, pass: q.pass, src: q.src } : null; };
+  const toMC = q => { if (q.type !== 'input') return q; const c = +q.ans; if (isNaN(c)) return null; const f = v => fmt(v) + (q.unit ? ' ' + q.unit : ''); return Object.assign(Q(q.q, f(c), nearN(c, 0).map(f), q.ex, q.art), q.pass ? { pass: q.pass, src: q.src } : { src: q.src }); };
 
   /** lấy n câu không trùng, qua bộ lọc/chuyển đổi f */
   function take(gen, n, seen, f = q => q, sec = '') {
