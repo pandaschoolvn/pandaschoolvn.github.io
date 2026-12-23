@@ -165,15 +165,11 @@
         Theo em, làng nghề truyền thống nên làm gì để phát triển trong thời đại mới? Nêu hai đề xuất.|Hai đề xuất hợp lí: gắn với du lịch trải nghiệm, quảng bá trên mạng, đổi mới mẫu mã, bảo vệ môi trường… (mỗi ý 0,5đ).`, 'Viết đoạn văn (khoảng 200 chữ) nêu ý kiến của em về việc giữ gìn các làng nghề truyền thống.'),
     ]],
   };
-  // Đề bài văn (4đ) theo học kì. Lấy theo số đề để ba đề trong một kì không trùng nhau.
-  const BAI = {
-    6: [['Viết bài văn kể lại một trải nghiệm đáng nhớ của em.', 'Viết bài văn tả một cảnh sinh hoạt mà em từng chứng kiến.', 'Viết bài văn kể lại một lần em giúp đỡ hoặc được người khác giúp đỡ.'], ['Viết bài văn đóng vai một nhân vật kể lại một truyện cổ tích mà em biết.', 'Viết bài văn trình bày ý kiến của em về một hiện tượng trong đời sống học đường.', 'Viết bài văn thuyết minh thuật lại một sự kiện (lễ hội, hoạt động) ở trường hoặc quê em.']],
-    7: [['Viết bài văn biểu cảm về một người thân mà em yêu quý.', 'Viết bài văn phân tích đặc điểm một nhân vật trong tác phẩm văn học em đã học.', 'Viết bài văn biểu cảm về một sự việc để lại trong em nhiều ấn tượng.'], ['Viết bài văn nghị luận trình bày ý kiến tán thành với quan niệm: “Có công mài sắt, có ngày nên kim”.', 'Viết bài văn trình bày ý kiến phản đối quan niệm: “Học sinh chỉ cần học giỏi, không cần làm việc nhà”.', 'Viết bài văn thuyết minh về quy tắc của một trò chơi hay hoạt động mà em biết.']],
-    8: [['Viết bài văn kể lại một chuyến tham quan di tích lịch sử, văn hóa.', 'Viết bài văn phân tích một bài thơ thất ngôn bát cú hoặc tứ tuyệt Đường luật mà em yêu thích.', 'Viết bài văn nghị luận về trách nhiệm của học sinh đối với cộng đồng.'], ['Viết bài văn phân tích một tác phẩm truyện mà em đã học hoặc đã đọc.', 'Viết bài văn nghị luận về một thói quen xấu của giới trẻ hiện nay.', 'Viết bài văn thuyết minh giải thích một hiện tượng tự nhiên.']],
-    9: [['Viết bài văn nghị luận về một vấn đề cần giải quyết trong đời sống của học sinh hiện nay.', 'Viết bài văn nghị luận phân tích một tác phẩm thơ mà em đã học.', 'Viết một truyện kể sáng tạo dựa trên một truyện em đã đọc.'], ['Viết bài văn nghị luận phân tích một tác phẩm truyện mà em yêu thích.', 'Viết bài văn nghị luận về một vấn đề cần giải quyết trong đời sống xã hội, đề xuất giải pháp.', 'Viết bài văn thuyết minh về một danh lam thắng cảnh hay di tích lịch sử.']],
-  };
+  // Mỗi đợt thi (GK1, CK1, GK2, CK2) có 4 văn bản riêng: văn bản ở trên chia theo OLD (số thứ tự tính liền hai học kì) + văn bản ở vande.js.
+  const T4 = ['gk1', 'ck1', 'gk2', 'ck2'], OLD = { 6: [[0], [1, 2], [3], [4, 5]], 7: [[0, 1], [2], [3], [4, 5]], 8: [[0, 1], [2], [3, 4], [5]], 9: [[0], [2], [1, 3], [4, 5]] };
+  const TV = {}; for (const g in V) { const all = V[g].flat(); TV[g] = OLD[g].map((ids, i) => ids.map(x => all[x]).concat(VAN_DE.V[g][i].map(x => P(...x)))); }
   function van(g, term, k) {
-    const h = term.endsWith('1') ? 0 : 1, i = (k - 1 + (term.startsWith('ck') ? 1 : 0)) % 3, p = V[g][h][(k - 1) % 3], bai = BAI[g][h][i];
+    const L = TV[g][T4.indexOf(term)], p = L[(k - 1) % L.length], bai = VAN_DE.B[g][T4.indexOf(term)][(k - 1) % 4];
     const qs = p.m.map(([q, c, ...w]) => Object.assign(Q(q, c, w, 'Đọc lại văn bản để tìm căn cứ.'), { pass: p.t, pt: .5, sec: 'I. Đọc hiểu (4 điểm)', ins: 'Chọn đáp án đúng.' }));
     const paper = p.o.map(([q, key], j) => ({ name: `I. Đọc hiểu – Câu ${j + 3}`, max: 1, html: q + (j ? '' : `<details><summary>Xem lại văn bản</summary><div class="passage">${p.t}</div></details>`), key }));
     paper.push({ name: 'II. Viết – Câu 1 (đoạn văn)', max: 2, html: p.w, key: 'Đúng hình thức đoạn văn, đủ độ dài (0,25đ); đúng vấn đề (0,25đ); ý rõ, có lí lẽ, dẫn chứng hoặc cảm xúc cụ thể (1đ); ít lỗi chính tả, diễn đạt (0,25đ); có nét riêng (0,25đ).' });
@@ -401,5 +397,5 @@
     return { minutes: 60, qs: out, paper };
   }
 
-  Object.assign(window.DETHI3, { van, en, N_VAN: 3, DATA: { V, E, BAI } });
+  Object.assign(window.DETHI3, { van, en, N_VAN: 4, DATA: { V, TV, E } });
 })();

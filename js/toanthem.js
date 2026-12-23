@@ -1,4 +1,4 @@
-/* PandaSchool – Toán lớp 1, 2, 4, 6, 7, 8: thêm kiểu câu cho các bài còn ít câu (24/12): hình phẳng, hình khối, vuông góc – song song,
+/* PandaSchool – Toán lớp 1, 2, 4, 6, 7, 8: thêm kiểu câu cho các bài còn ít câu (23/12): hình phẳng, hình khối, vuông góc – song song,
    chia hết, số nguyên tố, đối xứng, định lí, thu thập dữ liệu. Tự soạn. Tên dạng bắt đầu bằng tb_.
    B(`...`) = câu có sẵn, mỗi dòng: câu hỏi|đúng|sai|sai|sai # lời giải */
 'use strict';

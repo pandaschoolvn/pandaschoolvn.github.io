@@ -40,7 +40,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 
 ## 5. Tiện ích
 - [x] (22/12) Nút "Báo lỗi" ở mọi câu hỏi (`js/baoloi.js`), danh sách ở Góc phụ huynh, chép ra để đưa cho Claude sửa. Chưa có ở 11 trò chơi nhỏ (`games.js`).
-- [ ] Góc phụ huynh: biểu đồ theo tuần, những dạng bài bé hay sai.
+- [x] (23/12) Góc phụ huynh: biểu đồ theo tuần, những dạng bài bé hay sai (`js/thongke.js`).
 - [ ] Tên miền riêng (ví dụ pandaschool.io.vn): user mua, rồi gắn trong GitHub → Settings → Pages.
 - [ ] Xoá bản artifact claude.ai cũ, nếu user đồng ý.
 
@@ -121,7 +121,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Kho câu hỏi: `js/khothem.js` (nạp trước thibank.js), cắm vào `rcv.js`, `thibank.js`, `luyenthi.js`.
 - [x] Khu vui chơi: thi đua Boss tuần, hóa thạch, đường chướng ngại 7–8, cột bên, Leo dốc / Đập dế, chương 2 Đảo 3D (19 nhiệm vụ).
 - [ ] Chưa thử trên điện thoại thật: bài nghe (giọng đọc), Leo dốc / Đập dế, đường 7–8, chương 2 Đảo 3D.
-- [ ] Chưa làm: PWA, biểu đồ Góc phụ huynh, tên miền riêng.
+- [ ] Chưa làm: PWA, tên miền riêng.
 
 ## 2026-12-21
 - [x] Môn mới: Tự nhiên và Xã hội, Tin học, Công nghệ lớp 3; Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ lớp 5 (ôn theo bài + đề GK/CK).
@@ -131,7 +131,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Đọc soát toàn bộ câu hỏi các môn mới. Sửa bộ đọc ngân hàng (`monkhac.js`): 3 câu Tin học lớp 5 có dấu "=" trong đề từng hiện sai. Quảng Ninh là thành phố trực thuộc Trung ương từ 1/9/2026.
 - [x] Toán 7: "Tìm x, biết …" thay cho "Giải phương trình" (khái niệm lớp 8).
 - [ ] Số khẩn cấp 113 / 114 / 115 đang được gộp dần về 113. Khi 114, 115 ngừng hẳn thì sửa ở mk3.js, mk5b.js, rcv.js.
-- [ ] Đề lớp 6–9: phạm vi chương của từng kì và thang điểm Tiếng Anh là ước lượng; Ngữ văn mới có 3 đề mỗi kì, giữa kì và cuối kì dùng chung ngữ liệu. Nên nhờ giáo viên xem.
+- [ ] Đề lớp 6–9: phạm vi chương của từng kì và thang điểm Tiếng Anh là ước lượng. Nên nhờ giáo viên xem.
 
 ## 2026-12-22 (sửa phần học tập theo 7 nhóm)
 - [x] Nhóm 1: câu sai, câu có hai đáp án đúng, số liệu vô lí.
@@ -141,3 +141,10 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] (23/12) Nhóm 5: thêm câu cho các môn mới lớp 3, 5.
 - [x] (23/12) Nhóm 6: luyện viết đoạn, viết bài văn trong bài học Tiếng Việt.
 - [x] (23/12) Nhóm 7: thêm câu Ngữ văn 6–9.
+
+## 2026-12-23 (bổ sung sau 7 nhóm)
+- [x] Góc phụ huynh: "Con học theo tuần" (số câu, tỉ lệ đúng, thời gian, theo môn, 8 tuần) và "Dạng bài con hay sai" (câu sai gần nhất, nút cho con luyện lại). Số liệu ghi từ 23/12, không tính trò chơi.
+- [x] Toán lớp 1, 2, 4, 6, 7, 8: thêm câu cho 23 bài ít câu (`js/toanthem.js`); sửa hình thoi vẽ giống hình vuông.
+- [x] Ngữ văn 6–9: mỗi đợt GK1, CK1, GK2, CK2 có 4 đề riêng, không dùng chung bài đọc (`js/vande.js`, thêm 40 văn bản, 64 đề bài văn).
+- [x] Ngữ văn 6–9: khu Nâng cao 15 dạng + đề thi thử học sinh giỏi (`js/advvan.js`); bài học Ngữ văn có 2 câu nâng cao ở cuối.
+- [ ] User bỏ qua: đọc soát bằng mắt đề GK/CK lớp 1, 2, 4.

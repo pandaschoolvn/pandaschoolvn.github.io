@@ -94,6 +94,7 @@ function addHard(qs, g, s, title) {
   if (!L.length && window.THI && s === 'tv' && g >= 2) L = THI.tvFor(g, 3);
   if (!L.length && s === 'en') L = window.THI && g >= 2 && g <= 6 ? THI.enFor(g, 3) : [];
   if (!L.length && s === 'en' && g >= 6) L = advTopics(g, 'en').filter(t => ['grammarmix', 'error', 'wordform', 'prep', 'resp'].includes(t.id));
+  if (!L.length && s === 'van') L = advTopics(g, 'van').filter(t => t.id !== 'vn_thongdiep');
   if (!L.length || qs.length < 6) return;
   const tag = '<span class="vio-hard">🔥 Câu nâng cao</span>';
   for (let k = 1; k <= 2; k++) { const t = pick(L); let q; try { q = t.gen(g); } catch (e) { continue; } if (q) qs[qs.length - k] = Object.assign(q, { q: tag + q.q, sk: t.name ? 'Nâng cao: ' + t.name : 'Câu nâng cao', adv: advList(s).some(x => x.id === t.id) ? t.id : null }); }

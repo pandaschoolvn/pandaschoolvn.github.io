@@ -79,7 +79,7 @@
     if (s === 'kc') return kcGen(g, tier);
     const tops = topicsOf(g, s);
     let gens = gensInRange(g, s, 0, tier === 0 ? Math.max(1, Math.ceil(tops.length / 2)) : tops.length);
-    if (tier === 2) { const adv = advTopics(g, s).filter(t => t.mang !== 'kho').map(t => () => t.gen(g)); if (adv.length) gens = adv; }
+    if (tier === 2) { const adv = advTopics(g, s).filter(t => t.mang !== 'kho' && t.id !== 'vn_thongdiep').map(t => () => t.gen(g)); if (adv.length) gens = adv; }
     if (s === 'tv' && g >= 3 && tier >= 1 && window.TNTV) {
       const L = TNTV.QUIZ.filter(x => x.g <= g); if (L.length) gens = gens.concat(Array(gens.length || 1).fill(() => { const x = pick(L); return Q(x.q, x.c, x.w, x.ex); }));
     }
