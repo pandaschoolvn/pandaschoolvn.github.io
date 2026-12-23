@@ -744,11 +744,11 @@ Vì một thế giới bình yên => Bài nói về trẻ em vùng chiến tranh
     return 'Đáp án đúng: ' + q[1] + '. Đọc lại cả bài, nối các chi tiết với nhau để hiểu vì sao.';
   }
 
-  /** đoạn đọc hiểu theo tuần: mỗi bài học của lớp 3, 5 có một đoạn riêng (5 đoạn xoay vòng trong chủ điểm) */
+  /** đoạn đọc hiểu theo tuần: mỗi bài học của lớp 2–5 có một đoạn riêng (các đoạn xoay vòng trong chủ điểm) */
   const passOf = (g, th, slot) => { const L = (RD[g] || {})[th] || []; return L.length ? L[slot % L.length] : null; };
-  /** n câu về đoạn đọc của bài học (chủ đề “Tuần N”, bài thứ li); [] nếu không phải lớp 3, 5 hoặc không phải bài theo tuần */
+  /** n câu về đoạn đọc của bài học (chủ đề “Tuần N”, bài thứ li); [] nếu không phải lớp 2–5 hoặc không phải bài theo tuần */
   function lessonQs(g, topic, li, n) {
-    const w = +(/Tuần\s*(\d+)/i.exec(topic) || [])[1], D = window.TV_DEBUG; if ((g !== 3 && g !== 5) || !w || li < 0 || !D.specOf(g, w)) return [];
+    const w = +(/Tuần\s*(\d+)/i.exec(topic) || [])[1], D = window.TV_DEBUG; if (g < 2 || g > 5 || !w || li < 0 || !D.specOf(g, w)) return [];
     const th = D.themeOf(g, w), P = passOf(g, th[1], (w - th[0]) * 2 + li % 2); if (!P) return [];
     return sample(P.qs, n).map(q => Object.assign(Q(q[0], q[1], q[2], exOf(P, q)), { pass: P.t }));
   }

@@ -155,7 +155,7 @@
         take(gen, 4, seen).forEach(q => out.push(Object.assign(q, { sec: 'A. KIỂM TRA ĐỌC – Đọc hiểu', ins: 'Khoanh vào chữ đặt trước câu trả lời đúng.', pt: 1 })));
       } else {
         paper.push({ name: 'Đọc thành tiếng', max: 6, html: `Con đọc to đoạn văn (bố mẹ chấm: đọc đúng, rõ, ngắt nghỉ):<div class="passage big-read">${P2.t}</div>` });
-        sample(P.qs, Math.min(2, P.qs.length)).forEach(([q, c, ...w]) => out.push(Object.assign(Q(q, c, w, 'Đọc lại bài để tìm ý trả lời.'), { pass: P.t, sec: SA, ins: 'Đọc thầm bài văn rồi khoanh vào câu trả lời đúng.', pt: 1 })));
+        sample(P.qs, Math.min(2, P.qs.length)).forEach(([q, c, ...w]) => out.push(Object.assign(Q(q, c, w, window.DOC ? DOC.exOf(P, [q, c]) : 'Đọc lại bài để tìm ý trả lời.'), { pass: P.t, sec: SA, ins: 'Đọc thầm bài văn rồi khoanh vào câu trả lời đúng.', pt: 1 })));
         out.forEach(q => seen.add(q.q));
         take(gen, 4 - out.length, seen, q => q.pass ? null : q).forEach(q => out.push(Object.assign(q, { sec: 'A. KIỂM TRA ĐỌC – Bài tập', ins: 'Khoanh vào chữ đặt trước câu trả lời đúng.', pt: 1 })));
       }

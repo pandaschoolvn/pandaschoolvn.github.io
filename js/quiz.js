@@ -79,7 +79,7 @@ function startLesson({ g, s, ci, li }) {
   if (!r.gen) { toast('🐼 Bài này Gấu đang soạn, bạn học bài khác trước nhé!'); return; }
   if (r.kind === 'exam') return startExam({ g, s, title: r.title, gen: r.gen, n: s === 'toan' ? 12 : 14, minutes: 40, key: lessonKey(g, s, ci, li) });
   const n = r.kind === 'mixed' ? 10 : 8;
-  // Tiếng Việt lớp 3, 5: bài học theo tuần mở đầu bằng 3 câu về một bài đọc riêng (docthem.js)
+  // Tiếng Việt lớp 2–5: bài học theo tuần mở đầu bằng 3 câu về một bài đọc riêng (docthem.js)
   const doc = s === 'tv' && r.kind === 'lesson' && window.DOC ? DOC.lessonQs(g, T.t, li, 3) : [];
   const qs = buildQs(doc.length ? () => { const q = r.gen(); return q && q.pass ? null : q; } : r.gen, n + 1 - doc.length), demo = qs.pop();
   qs.unshift(...doc);

@@ -148,3 +148,9 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Ngữ văn 6–9: mỗi đợt GK1, CK1, GK2, CK2 có 4 đề riêng, không dùng chung bài đọc (`js/vande.js`, thêm 40 văn bản, 64 đề bài văn).
 - [x] Ngữ văn 6–9: khu Nâng cao 15 dạng + đề thi thử học sinh giỏi (`js/advvan.js`); bài học Ngữ văn có 2 câu nâng cao ở cuối.
 - [ ] User bỏ qua: đọc soát bằng mắt đề GK/CK lớp 1, 2, 4.
+
+## 2026-12-23 (rà soát toàn bộ trang web, trừ app điện thoại)
+- [x] Đồng bộ tài khoản: hai máy cùng học không còn ghi đè tiến độ của nhau (`js/cloud.js`, kiểm tra `node tools/cloudcheck.js .`).
+- [x] Toán: sửa bài lệch nội dung, "Viết số thành tổng", cách viết công thức; thêm kiểu câu và bài toán lời văn cho lớp 1, 2, 4 (`js/toanthem2.js`), lớp 6–9 (`js/toanthem3.js`).
+- [x] Tiếng Việt lớp 1, 2, 4: thêm 75 bài đọc (`js/docthem2.js`), mỗi chủ điểm có từ 5 bài. Bài học lớp 2, 4 mở đầu bằng 3 câu đọc hiểu như lớp 3, 5. Kiểm tra `node tools/doccheck.js . [dai]`.
+- [ ] Để sau (user dặn): app cài trên điện thoại Android và iOS.

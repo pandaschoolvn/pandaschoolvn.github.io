@@ -145,7 +145,7 @@ uyên:thuyền buồm,con thuyền,kể chuyện,luyện tập|uyêt:trăng khuy
   function spellQ() { return TV_DEBUG.ctQ(pick(['ck', 'gh', 'ngh', 'ck', 'gh', 'ngh', 'chtr'])); }
   function readQ(set) {
     const r = Math.random();
-    if (r < .55) { const P = pick(set), q = pick(P.qs); return mc(q[0], q[1], q.slice(2), 'Đọc lại đoạn văn để tìm câu trả lời.', P.t); }
+    if (r < .55) { const P = pick(set), q = pick(P.qs); return mc(q[0], q[1], q.slice(2), window.DOC ? DOC.exOf(P, [q[0], q[1]]) : 'Đọc lại đoạn văn để tìm câu trả lời.', P.t); }
     return r < .75 ? orderQ() : spellQ();
   }
 
