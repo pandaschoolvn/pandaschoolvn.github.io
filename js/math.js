@@ -11,9 +11,14 @@ function numVal(t) {
   let m; if (m = t.match(/^(-?)\s*([\d.]+)\s*\/\s*([\d.]+)$/)) return (m[1] ? -1 : 1) * n(m[2]) / n(m[3]);
   return /^-?\d[\d.]*(,\d+)?$/.test(t) ? n(t) : null;
 }
+/** viết công thức đúng quy ước: 1x → x, bỏ + 0x và + 0, dấu trừ dài trước số */
+const alg = s => {
+  s = String(s); if (!/\d[xy]|[xy] |[=;(] ?-\d|^-\d/.test(s)) return s;
+  return s.replace(/<[^>]*>|[^<]+/g, t => t[0] === '<' ? t : t.replace(/(^|[^\d,.\w])1(?=[xy](?![a-zà-ỹ]))/g, '$1').replace(/ [+−] 0[xy](?![\w²³])/g, '').replace(/([xy][²³]?|[xy]) [+−] 0(?=$|[ .;)]|,(?!\d))/g, '$1').replace(/(^|[=;(·:,] ?)-(?=\d|[xy](?![a-zà-ỹ]))/g, '$1−'));
+};
 function Q(q, correct, wrongs, ex = '', art = '') {
-  correct = String(correct);
-  let w = [...new Set(wrongs.map(String))].filter(x => x !== correct && !/NaN|undefined|Infinity/.test(x));
+  correct = alg(correct); q = alg(q); ex = alg(ex);
+  let w = [...new Set(wrongs.map(alg))].filter(x => x !== correct && !/NaN|undefined|Infinity/.test(x));
   // bỏ đáp án sai có giá trị bằng đáp án đúng (1/2 và 10/20), trừ câu hỏi về rút gọn
   const cv = numVal(correct);
   if (cv !== null && !/rút gọn|tối giản|tử số và mẫu số|hơn tử số|hơn mẫu số/i.test(q)) {
@@ -39,7 +44,7 @@ function nearN(c, min = 0) {
 /** câu hỏi đáp án là số: lúc trắc nghiệm, lúc tự nhập bằng bàn phím số */
 function NUM(q, c, ex = '', art = '', o = {}) {
   const f = v => fmt(v) + (o.u ? (o.u === '°' ? '°' : ' ' + o.u) : '');
-  if (o.inp !== 0 && Math.random() < (o.inp ?? .35)) return { type: 'input', q, ans: String(c), unit: o.u || '', ex, art };
+  if (o.inp !== 0 && Math.random() < (o.inp ?? .35)) return { type: 'input', q: alg(q), ans: String(c), unit: o.u || '', ex: alg(ex), art };
   return Q(q, f(c), (o.w || []).concat(nearN(c, o.min ?? (o.u && o.u !== '°C' && c >= 1 ? 1 : 0))).map(v => typeof v === 'number' ? f(v) : v), ex, art);
 }
 /** Lời giải toán có lời văn theo mẫu vở (sách KNTT): Bài giải → mỗi bước một câu lời giải + một phép tính (đơn vị) → Đáp số.
@@ -161,8 +166,14 @@ SK.place3 = ({ digits = 3 }) => {
     return Q(`Trong số <b>${fmt(n)}</b>, chữ số ${d[pos]} có giá trị là bao nhiêu?`, fmt(val), shuf(names.slice(0, Math.max(digits, 4)).map((_, i) => i).filter(i => i !== e)).slice(0, 3).map(i => fmt(d[pos] * Math.pow(10, i))), ex);
   }
   const sum = d.map((v, i) => v * Math.pow(10, digits - 1 - i)).filter(v => v).map(fmt).join(' + ');
-  return Q(`Viết số <b>${fmt(n)}</b> thành tổng:`, sum, [d.map((v, i) => v).join(' + '), d.map((v, i) => v * Math.pow(10, digits - 2 - i < 0 ? 0 : digits - 2 - i)).filter(v => v).map(fmt).join(' + '), d.slice().reverse().map((v, i) => v * Math.pow(10, i)).filter(v => v).map(fmt).join(' + ')], `${fmt(n)} = ${sum}`);
+  return Q(`Viết số <b>${fmt(n)}</b> thành tổng:`, sum, [d.map((v, i) => v).join(' + '), d.map((v, i) => v * Math.pow(10, digits - 2 - i < 0 ? 0 : digits - 2 - i)).filter(v => v).map(fmt).join(' + '), swapSum(d)], `${fmt(n)} = ${sum}`);
 };
+/** tổng sai: hai chữ số bị đổi hàng cho nhau (không dùng cách đổi chỗ các số hạng, vì tổng đó vẫn đúng) */
+function swapSum(d) {
+  const L = []; d.forEach((x, i) => d.forEach((y, j) => { if (i < j && x !== y) L.push([i, j]); }));
+  const e = d.slice(); if (L.length) { const [i, j] = pick(L);[e[i], e[j]] = [e[j], e[i]]; } else e[e.length - 1] = (e[e.length - 1] + 1) % 10;
+  return e.map((v, i) => v * Math.pow(10, d.length - 1 - i)).filter(v => v).map(fmt).join(' + ');
+}
 SK.bigCompare = ({ digits = 4 }) => {
   const lo = Math.pow(10, digits - 1), hi = Math.pow(10, digits) - 1;
   if (Math.random() < .5) return SK.compare({ min: lo, max: hi });

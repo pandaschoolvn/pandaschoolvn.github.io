@@ -19,51 +19,98 @@
     const r = await fetch(CLOUD_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, u, pw, ...extra }), keepalive });
     return r.json();
   }
-  const payload = () => ({ profiles: DB.profiles, sound: DB.sound, freePlay: DB.freePlay, reports: DB.reports || [] });
+  const settings = () => ({ sound: DB.sound, freePlay: DB.freePlay });
+  const payload = () => ({ profiles: DB.profiles, ...settings(), reports: DB.reports || [] });
 
-  /* ---- tự đẩy lên sau mỗi lần lưu (gom lại 3 giây) ---- */
-  let timer = null, pushing = false;
-  async function push(keepalive = false) {
-    const a = getAcc(); if (!a || !CLOUD_URL || pushing) return;
-    clearTimeout(timer); timer = null; pushing = true;
-    try { const r = await call('save', a.u, a.h, { data: payload() }, keepalive); if (r.ok) { setDirty(false); status = 'ok'; } else status = r.error; }
-    catch (e) { status = 'offline'; }
-    pushing = false;
+  /* ---- gộp theo từng bé: BASE = dấu vân tay của mỗi hồ sơ ở lần đồng bộ gần nhất.
+     Hồ sơ nào chỉ một bên thay đổi thì lấy bên đó; hai bên cùng thay đổi thì lấy bản mới hơn (p.mt), kèm bài đã làm ở bản kia. ---- */
+  const BASE_KEY = 'pandaschool_base';
+  const getBase = () => { try { return JSON.parse(localStorage.getItem(BASE_KEY) || 'null'); } catch (e) { return null; } };
+  const setBase = b => { try { b ? localStorage.setItem(BASE_KEY, JSON.stringify(b)) : localStorage.removeItem(BASE_KEY); } catch (e) { } };
+  const print = p => { const t = JSON.stringify(p, (k, v) => k === 'mt' ? undefined : v); let h = 5381, g = 7; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); h = (h * 33 ^ c) >>> 0; g = (g * 131 + c) >>> 0; } return t.length + '.' + h.toString(36) + '.' + g.toString(36); };
+  const baseOf = d => ({ p: Object.fromEntries((d.profiles || []).map(p => [p.id, print(p)])), r: (d.reports || []).map(r => r.id), s: JSON.stringify({ sound: d.sound, freePlay: d.freePlay }) });
+
+  let marks = Object.fromEntries(DB.profiles.map(p => [p.id, print(p)])), seq = 0;
+  const stamp = () => DB.profiles.forEach(p => { const h = print(p); if (marks[p.id] !== h) { marks[p.id] = h; p.mt = Date.now(); } });
+  const better = (x, y) => (y && typeof y === 'object' ? y.stars || y.s || y.best || 0 : +y || 0) > (x && typeof x === 'object' ? x.stars || x.s || x.best || 0 : +x || 0);
+  function mix(a, b) {                     // a, b: hai bản của cùng một bé
+    const [n, o] = (b.mt || 0) > (a.mt || 0) ? [b, a] : [a, b], r = JSON.parse(JSON.stringify(n));
+    ['lessons', 'games', 'lt'].forEach(k => { if (o[k]) { r[k] = r[k] || {}; for (const i in o[k]) if (!(i in r[k]) || better(r[k][i], o[k][i])) r[k][i] = o[k][i]; } });
+    if (Array.isArray(o.stickers)) r.stickers = [...new Set([...(r.stickers || []), ...o.stickers])];
+    if (Array.isArray(o.viet)) { const has = new Set((r.viet || []).map(x => JSON.stringify(x))); r.viet = (r.viet || []).concat(o.viet.filter(x => !has.has(JSON.stringify(x)))).slice(0, 40); }
+    return r;
   }
-  const baseSet = storeSet;
-  storeSet = function (v) { baseSet(v); if (getAcc() && CLOUD_URL) { setDirty(true); clearTimeout(timer); timer = setTimeout(push, 3000); } };
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && timer) push(true); });
-
-  /* gộp hồ sơ: trùng id thì lấy bản trên tài khoản */
-  function apply(data, merge) {
-    const byId = {};
-    if (merge) DB.profiles.forEach(p => byId[p.id] = p);
-    (data.profiles || []).forEach(p => byId[p.id] = p);
-    DB.profiles = Object.values(byId);
-    if ('sound' in data) DB.sound = data.sound; if ('freePlay' in data) DB.freePlay = data.freePlay;
-    if (data.reports) { const ids = new Set(data.reports.map(r => r.id)); DB.reports = merge ? data.reports.concat((DB.reports || []).filter(r => !ids.has(r.id))) : data.reports; }
+  function merge(srv, base) {
+    const S = new Map((srv.profiles || []).map(p => [p.id, p])), L = new Map(DB.profiles.map(p => [p.id, p])), out = [];
+    const put = (mine, v) => { if (!mine) return out.push(v); if (v !== mine) { Object.keys(mine).forEach(k => delete mine[k]); Object.assign(mine, v); } out.push(mine); };   // giữ nguyên đối tượng để màn đang mở không bị lệch
+    for (const id of new Set([...L.keys(), ...S.keys()])) {
+      const l = L.get(id), s = S.get(id), was = base && base.p[id];
+      if (l && s) { const lc = print(l) !== was, sc = print(s) !== was; put(l, print(l) === print(s) || !sc ? l : !lc ? s : mix(s, l)); }
+      else if (l) { if (!was || print(l) !== was) put(l, l); }        // máy khác đã xóa hồ sơ này: bỏ theo, trừ khi ở đây vừa học thêm
+      else if (!was) put(null, s);                                    // không có ở đây mà trước đó đã đồng bộ = vừa xóa ở máy này
+    }
+    DB.profiles = out;
+    if (!base || JSON.stringify(settings()) === base.s) { if ('sound' in srv) DB.sound = srv.sound; if ('freePlay' in srv) DB.freePlay = srv.freePlay; }
+    const had = new Set(base ? base.r : []), mine = DB.reports || [], ids = new Set(mine.map(r => r.id)), sid = new Set((srv.reports || []).map(r => r.id));
+    DB.reports = mine.filter(r => sid.has(r.id) || !had.has(r.id)).concat((srv.reports || []).filter(r => !ids.has(r.id) && !had.has(r.id)));
     if (!DB.profiles.some(p => p.id === DB.current)) DB.current = null;
+    DB.profiles.forEach(p => marks[p.id] = print(p));
     baseSet(DB);
   }
 
-  /* ---- mở trang: đã đăng nhập thì tải bản mới nhất ---- */
-  async function pull() {
-    const a = getAcc(); if (!a || !CLOUD_URL) return;
-    if (isDirty()) return push();          // máy có thay đổi chưa gửi: gửi lên trước
-    try {
-      const r = await call('login', a.u, a.h);
-      if (!r.ok) { status = r.error; return; }
-      if (r.data) { apply(r.data, false); status = 'ok'; if (['profiles', 'home'].includes(ROUTE.name) || !me()) go(me() ? ROUTE.name : 'profiles', ROUTE.args); }
-    } catch (e) { status = 'offline'; }
+  /* ---- đồng bộ: tải bản trên tài khoản, gộp, rồi gửi lên nếu có thay đổi. Trả về true nếu xong. ---- */
+  let timer = null, running = null, again = false, last = 0;
+  const later = ms => { clearTimeout(timer); timer = setTimeout(sync, ms); };
+  function sync() {
+    const a = getAcc(); if (!a || !CLOUD_URL) return Promise.resolve(false);
+    if (running) { again = true; return running; }
+    clearTimeout(timer); timer = null;
+    return running = (async () => {
+      try {
+        const r = await call('login', a.u, a.h);
+        if (!r.ok) { status = r.error; return false; }
+        const cur = getAcc(); if (!cur || cur.u !== a.u) return false;      // vừa đăng xuất hoặc đổi tài khoản
+        if (r.data) merge(r.data, getBase());
+        const data = JSON.parse(JSON.stringify(payload())), nb = baseOf(data), at = seq;
+        if (!r.data || JSON.stringify(baseOf(r.data)) !== JSON.stringify(nb)) {
+          const w = await call('save', a.u, a.h, { data });
+          if (!w.ok) { status = w.error; return false; }
+        }
+        setBase(nb); status = 'ok'; last = Date.now();
+        if (seq === at) setDirty(false); else later(1000);              // có bài vừa làm trong lúc gửi: gửi tiếp
+        return true;
+      } catch (e) { status = 'offline'; return false; }
+      finally { running = null; if (again) { again = false; if (isDirty()) later(1000); } }
+    })();
   }
+  const baseSet = storeSet;
+  storeSet = function (v) { stamp(); seq++; baseSet(v); if (getAcc() && CLOUD_URL) { setDirty(true); later(3000); } };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { if (timer) sync(); }
+    else if (getAcc() && Date.now() - last > 60000) refresh();
+  });
+  window.addEventListener('online', () => { if (isDirty()) sync(); });
+
+  /* mở web ở hai thẻ trên cùng một máy: nhận hồ sơ mới hơn từ thẻ kia */
+  window.addEventListener('storage', e => {
+    if (e.key !== STORE_KEY || !e.newValue) return;
+    try { JSON.parse(e.newValue).profiles.forEach(n => {
+      const p = DB.profiles.find(x => x.id === n.id);
+      if (!p) DB.profiles.push(n); else if ((n.mt || 0) > (p.mt || 0)) { Object.keys(p).forEach(k => delete p[k]); Object.assign(p, n); } else return;
+      marks[n.id] = print(n);
+    }); } catch (er) { }
+  });
+
+  /* ---- mở trang (hoặc quay lại trang): lấy bản mới nhất ---- */
+  async function refresh() { if (await sync() && (!me() || ['profiles', 'home'].includes(ROUTE.name))) go(me() ? ROUTE.name : 'profiles', ROUTE.args); }
 
   async function login(u, pw, isNew) {
     u = u.trim().toLowerCase(); const h = await sha(u + ':' + pw);
     const r = await call(isNew ? 'register' : 'login', u, h);
     if (!r.ok) return r.error || 'Có lỗi, thử lại nhé.';
-    setAcc({ u, h });
-    if (r.data) apply(r.data, true);     // gộp hồ sơ trên máy này với tài khoản
-    await push();                       // gửi bản đã gộp lên
+    setAcc({ u, h }); setBase(null); setDirty(true);
+    if (running) await running;
+    await sync();                       // gộp hồ sơ trên máy này với tài khoản rồi gửi lên
     return null;
   }
 
@@ -79,7 +126,9 @@
         <button class="btn ghost sm" id="accOut">Đăng xuất</button>`;
       $('#accOut').onclick = () => {
         if (!confirm('Đăng xuất? Hồ sơ của các bé vẫn nằm trên tài khoản, đăng nhập lại là có.')) return;
-        push().finally(() => { setAcc(null); setDirty(false); DB.profiles = []; DB.reports = []; DB.current = null; baseSet(DB); go('profiles'); });
+        sync().then(ok => {
+          if (!ok && isDirty() && !confirm('Chưa gửi được tiến độ mới nhất lên tài khoản (mất mạng?). Đăng xuất bây giờ sẽ mất phần chưa gửi. Vẫn đăng xuất?')) return;
+          clearTimeout(timer); timer = null; setAcc(null); setDirty(false); setBase(null); marks = {}; DB.profiles = []; DB.reports = []; DB.current = null; baseSet(DB); go('profiles'); });
       };
       return;
     }
@@ -98,6 +147,6 @@
     };
   };
 
-  window.CLOUD = { pull, push, getAcc, enabled: () => !!CLOUD_URL };
-  pull();
+  window.CLOUD = { pull: refresh, push: sync, getAcc, enabled: () => !!CLOUD_URL };
+  refresh();
 })();
