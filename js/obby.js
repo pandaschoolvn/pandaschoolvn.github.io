@@ -1,7 +1,8 @@
 /* PandaSchool – VƯỢT CHƯỚNG NGẠI: Gấu chạy qua một đường đầy chướng ngại. Mỗi bước là một câu hỏi có giờ đếm ngược:
    trả lời đúng kịp giờ thì Gấu nhảy qua, sai hoặc hết giờ thì Gấu rơi về cờ 🚩 gần nhất và mất 1 trái tim (có 3 tim).
    16 đường (đường 9–16 là hạng KHÓ, thêm 23/12), đường sau dài hơn, ít giờ hơn; qua đường trước mới mở đường sau. Câu hỏi lấy từ chương trình lớp của bé.
-   Dữ liệu: p.obby = { best: {đường: sao}, tm: {đường: giây nhanh nhất}, runs, fall }. Nạp sau adventure.js. */
+   Dữ liệu: p.obby = { best: {đường: sao}, tm: {đường: giây nhanh nhất}, runs, fall, xu: số xu, got: [mã đồ đã đổi],
+   wk: {w: tuần, st, tm} đường của tuần, wkn: số tuần đã qua, far: xa nhất ở đường vô tận (m) }. Nạp sau adventure.js. */
 'use strict';
 (() => {
   // [tên, biểu tượng, nền, số bước, giây mỗi câu, chướng ngại]
@@ -25,6 +26,14 @@
     ['Đấu trường huyền thoại', '👑', 'linear-gradient(#ffd54f,#e53935,#4a148c)', 24, 20, ['👑', '🔥', '⚡', '🗡️']],
   ];
   const HARD_FROM = 8;
+  /* hai đường đặc biệt (chỉ có bản 3D): 'w' = đường của tuần, 'e' = đường vô tận */
+  const SPECIAL = { w: ['Đường của tuần', '📅', 'linear-gradient(#ffe082,#ff8a65)', 0, 24], e: ['Đường vô tận', '♾️', 'linear-gradient(#80deea,#7e57c2)', 0, 24] };
+  const courseOf = ci => SPECIAL[ci] || COURSES[ci];
+  const weekNo = () => { const d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 + 3) / 7); };
+  const week = p => { const o = O(p), w = weekNo(); if (!o.wk || o.wk.w !== w) o.wk = { w }; return o.wk; };
+  const spOpen = (p, k) => DB.freePlay || O(p).best[k === 'w' ? 3 : 5] > 0;
+  /* đồ chỉ đổi được bằng xu; mã trùng với Tủ đồ (wardrobe.js) */
+  const XU_SHOP = [['o1', '🧦', 'Tất may mắn', 40], ['o2', '🥏', 'Đĩa bay', 60], ['o3', '🪽', 'Đôi cánh', 90], ['o4', '🛹', 'Ván trượt', 120], ['o5', '🐿️', 'Sóc chuột', 160], ['o6', '🚀', 'Tên lửa mini', 200], ['o7', '🌈', 'Vệt cầu vồng', 260], ['o8', '🏆', 'Cúp vượt rào', 350]];
   const CP = 4, HEARTS = 3;
   const O = p => { if (!p.obby) p.obby = { best: {}, runs: 0, fall: 0 }; return p.obby; };
   const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
@@ -32,25 +41,39 @@
 
   function makeQ(p, ci) {
     if (!window.ADVENTURE) return null;
+    if (SPECIAL[ci]) ci = ci === 'w' ? 10 : 12;
     const makers = [];
     for (let L = 0; L <= Math.min(7, ci + 2); L++) for (let k = 0; k < 3; k++) { const f = ADVENTURE.questionMaker(p.grade, L, k); if (f) makers.push(f); }
     const base = makers.length ? () => { for (let t = 0; t < 6; t++) { const q = pick(makers)(); if (q) return q; } return null; } : null;
     return base && ci >= HARD_FROM && ADVENTURE.mixHard ? ADVENTURE.mixHard(base, p.grade, .3 + .05 * (ci - HARD_FROM)) : base;
   }
 
+  function spCards(p, o) {
+    const W = week(p), left = 7 - (new Date().getDay() + 6) % 7, fam = DB.profiles.length > 1, medal = i => ['🥇', '🥈', '🥉'][i] || i + 1;
+    const race = (val, txt) => { const r = DB.profiles.map(x => [x.name, val(x)]).filter(x => x[1]); return fam && r.length ? `<small>${txt === mmss ? r.sort((a, b) => a[1] - b[1]).map((x, i) => `${medal(i)} ${esc(x[0])} ${mmss(x[1])}`).join(' · ') : r.sort((a, b) => b[1] - a[1]).map((x, i) => `${medal(i)} ${esc(x[0])} ${x[1]} m`).join(' · ')}</small>` : ''; };
+    const card = (k, info) => { const [name, ic, bg] = SPECIAL[k], ok = spOpen(p, k); return `<button class="ob-c ${ok ? '' : 'lock'}" data-i="${k}" style="background:${bg}" ${ok ? '' : 'disabled'}><span class="ob-ic">${ok ? ic : '🔒'}</span><span class="ob-t"><b>${name}</b>${ok ? info : `<small>Vượt đường ${k === 'w' ? 4 : 6} để mở</small>`}</span></button>`; };
+    return `<div class="ob-list">${card('w', `<small>Tuần nào cũng có đường mới, cả nhà chạy chung · còn ${left} ngày</small>${W.tm ? `<small>⏱️ Của con: ${mmss(W.tm)}</small>${starsHTML(W.st)}` : '<small>🎁 Lần đầu qua trong tuần: 🎋 120</small>'}${race(x => week(x).tm, mmss)}`)}
+      ${card('e', `<small>Không có đích: càng chạy càng khó, xem đi được bao xa</small>${o.far ? `<small>📏 Xa nhất của con: ${o.far} m</small>` : ''}${race(x => (x.obby || {}).far)}`)}</div>`;
+  }
+  const shopCard = o => `<div class="card ob-shop"><h3>🪙 Đổi xu lấy đồ cho Gấu <small class="muted">đang có ${o.xu || 0} xu</small></h3><p class="muted">Nhặt xu trên các đường 3D rồi đổi đồ. Đồ đổi xong nằm ở 👗 Tủ đồ.</p><div class="gear-grid">${XU_SHOP.map(([id, ic, name, c]) => { const got = (o.got || []).includes(id); return `<div class="gear ${got ? 'on' : ''}"><span>${ic}</span><b>${name}</b>${got ? '<small>✅ Đã đổi</small>' : `<button class="btn sm" data-xu="${id}">🪙 ${c}</button>`}</div>`; }).join('')}</div></div>`;
   SCREENS.obby = (v) => {
     const p = me(), o = O(p);
     v.innerHTML = `${topbar('🏃 Vượt chướng ngại')}
       <p class="muted">🎮 <b>Đường 3D:</b> con điều khiển Gấu chạy, nhảy qua các bục trên không (bục di chuyển, bục sụp, dung nham, bệ bật nhảy). Rơi xuống thì quay về cờ 🚩 gần nhất. Tới mỗi <b>cổng ❓</b> phải trả lời đúng câu hỏi (có giờ đếm ngược) mới mở cổng; sai hoặc hết giờ mất 1 ❤️, hết 3 tim là phải chạy lại. Mỗi lượt chạy dùng 1 vé 🎟️ (đang có ${p.tickets} vé).</p>
+      ${window.OBBY3D && OBBY3D.webgl() ? spCards(p, o) : ''}
       <div class="ob-list">${COURSES.map(([name, ic, bg, n, sec], i) => { const ok = open(p, i), b = o.best[i] || 0, tm = (o.tm || {})[i];
         const rec = DB.profiles.map(x => [((x.obby || {}).tm || {})[i], x.name]).filter(x => x[0]).sort((a, b) => a[0] - b[0])[0];
         return `${i === HARD_FROM ? '<h3 class="ob-h">🔥 Hạng KHÓ: vật cản mới, câu hỏi khó hơn. Cứ rơi 6 lần thì mất 1 tim!</h3>' : ''}<button class="ob-c ${ok ? '' : 'lock'}" data-i="${i}" style="background:${bg}" ${ok ? '' : 'disabled'}><span class="ob-ic">${ok ? ic : '🔒'}</span>
           <span class="ob-t"><b>${i + 1}. ${name}</b><small>${window.OBBY3D ? OBBY3D.buildCourse(i).gates.length + ' cổng câu hỏi' : n + ' bước'} · ${sec + (window.OBBY3D ? 6 : 0)} giây mỗi câu</small>${tm ? `<small>⏱️ Nhanh nhất của con: ${mmss(tm)}${rec && DB.profiles.length > 1 ? ` · 🏅 Nhà mình: ${esc(rec[1])} ${mmss(rec[0])}` : ''}</small>` : ''}${b ? starsHTML(b) : ok ? '<small>Chưa vượt qua</small>' : '<small>Vượt đường trước để mở</small>'}</span></button>`; }).join('')}</div>
-      <p class="muted center">Đã chạy ${o.runs} lượt · ngã ${o.fall} lần · vượt ${Object.keys(o.best).length}/${COURSES.length} đường</p>`;
+      <p class="muted center">Đã chạy ${o.runs} lượt · ngã ${o.fall} lần · vượt ${Object.keys(o.best).length}/${COURSES.length} đường</p>${window.OBBY3D && OBBY3D.webgl() ? shopCard(o) : ''}`;
     v.querySelectorAll('.ob-c').forEach(b => b.onclick = () => {
-      const i = +b.dataset.i, next = makeQ(p, i); if (!next) return toast('Lớp này chưa có câu hỏi');
+      const i = SPECIAL[b.dataset.i] ? b.dataset.i : +b.dataset.i, next = makeQ(p, i); if (!next) return toast('Lớp này chưa có câu hỏi');
       if (!useTicket(p, 'chạy')) return;
       go('obrun', { ci: i, next });
+    });
+    v.querySelectorAll('[data-xu]').forEach(b => b.onclick = () => {
+      const [id, ic, name, c] = XU_SHOP.find(x => x[0] === b.dataset.xu); if ((o.xu || 0) < c) return toast(`Còn thiếu ${c - (o.xu || 0)} xu. Chạy thêm để nhặt nhé! 🪙`);
+      o.xu -= c; o.got = (o.got || []).concat(id); if (window.WARD_GIVE) WARD_GIVE(p, id); save(); confetti(40); SND.win(); toast(`Đã đổi ${ic} ${name}! Vào Tủ đồ để mặc.`); go('obby');
     });
   };
 
@@ -131,5 +154,6 @@
   };
   if (window.HERO) HERO.BADGES.push(['obby6', '🌈', 'Vua vượt rào', 'Vượt 6 đường chướng ngại', p => [p.obby ? Object.keys(p.obby.best).length : 0, 6]]);
   if (window.HERO) HERO.BADGES.push(['obby16', '👑', 'Huyền thoại vượt rào', 'Vượt cả 16 đường chướng ngại', p => [p.obby ? Object.keys(p.obby.best).length : 0, 16]]);
-  window.OBBY = { COURSES, O, makeQ, HARD_FROM, mmss };
+  if (window.HERO) HERO.BADGES.push(['obwk4', '📅', 'Chăm chạy mỗi tuần', 'Qua đường của tuần trong 4 tuần', p => [(p.obby && p.obby.wkn) || 0, 4]], ['obfar', '♾️', 'Chạy không biết mệt', 'Chạy 600 m ở Đường vô tận', p => [(p.obby && p.obby.far) || 0, 600]]);
+  window.OBBY = { COURSES, O, makeQ, HARD_FROM, mmss, courseOf, week, weekNo, XU_SHOP };
 })();

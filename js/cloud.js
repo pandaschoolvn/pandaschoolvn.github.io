@@ -47,7 +47,10 @@
       ['ch', 'hd'].forEach(k => { for (const g in b1[k] || {}) { a1[k] = a1[k] || {}; a1[k][g] = top(a1[k][g] || {}, b1[k][g]); } });
       if (b1.tw && (!a1.tw || b1.tw.best > a1.tw.best)) a1.tw = b1.tw; if (b1.dxr > (a1.dxr || 0)) a1.dxr = b1.dxr;
     } else if (b1) r.journey = b1;
-    if (r.obby && o.obby) { r.obby.best = top(r.obby.best || {}, o.obby.best); if (o.obby.tm) r.obby.tm = top(r.obby.tm || {}, o.obby.tm, true); } else if (o.obby) r.obby = o.obby;
+    if (r.obby && o.obby) { r.obby.best = top(r.obby.best || {}, o.obby.best); if (o.obby.tm) r.obby.tm = top(r.obby.tm || {}, o.obby.tm, true);
+      const m = r.obby, n = o.obby; ['far', 'wkn'].forEach(k => { if (n[k] > (m[k] || 0)) m[k] = n[k]; }); if (n.got) m.got = [...new Set([...(m.got || []), ...n.got])];
+      if (n.wk && (!m.wk || n.wk.w > m.wk.w)) m.wk = n.wk; else if (n.wk && n.wk.w === m.wk.w) { m.wk.st = Math.max(m.wk.st || 0, n.wk.st || 0); const t = [m.wk.tm, n.wk.tm].filter(Boolean); if (t.length) m.wk.tm = Math.min(...t); }
+    } else if (o.obby) r.obby = o.obby;
     return r;
   }
   function merge(srv, base) {

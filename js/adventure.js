@@ -1,9 +1,10 @@
-/* PandaSchool – Phiêu lưu của Gấu: bản đồ 8 vùng, mỗi vùng 5 quái + 1 Boss. Trả lời đúng để đánh quái.
+/* PandaSchool – Phiêu lưu của Gấu: bản đồ 12 vùng, mỗi vùng 5 quái + 1 Boss. Trả lời đúng để đánh quái.
    Câu hỏi lấy từ chương trình lớp của bé (Toán, Tiếng Việt / Ngữ văn, Tiếng Anh), vùng sau ứng với phần sau của năm học.
    Có trang bị (vũ khí, áo giáp, thú cưng), kỹ năng mở theo level, bảng xếp hạng các bé trong nhà.
    Dữ liệu: p.journey = { g: {lớp: {chặng: sao}}, eq: {w, a, p}, bag: [mã đồ], kill, boss, win, lose }. 
    (23/12) Quái có chiêu riêng, Boss đổi chiêu, chuỗi đúng; cốt truyện, bản đồ đường mòn, rương, ngã rẽ dễ / khó; quái bóng (câu sai gặp lại),
-   thú cưng lớn theo việc học, sưu tập quái, Tháp thử thách. Thêm: p.journey.{story, ch, hd, sh, shk, px, dex, dxr, tw}. Dữ liệu ở advdata.js. Nạp sau levels.js. */
+   thú cưng lớn theo việc học, sưu tập quái, Tháp thử thách. Thêm: p.journey.{story, ch, hd, sh, shk, px, dex, dxr, tw}. Dữ liệu ở advdata.js.
+   (23/12, đợt 2) Vùng 9–12 (truyện phần 2, câu ôn cả năm trộn câu khó); Tháp chia khu 10 tầng, có tầng nghỉ / kho báu / đố nhanh (towerroom), phép giúp. Nạp sau levels.js. */
 'use strict';
 (() => {
   const LANDS = [
@@ -15,27 +16,34 @@
     { name: 'Lâu Đài Bóng Đêm', icon: '🏰', bg: 'linear-gradient(#d1c4e9,#f3e5f5)', mon: [['👻', 'Ma Nhỏ'], ['💀', 'Bộ Xương'], ['🦇', 'Dơi Ma'], ['🕸️', 'Lưới Nhện Ma'], ['🧙', 'Phù Thủy']], boss: ['👹', 'Quỷ Đỏ'] },
     { name: 'Đảo Mây Sấm', icon: '☁️', bg: 'linear-gradient(#cfd8dc,#eceff1)', mon: [['🌪️', 'Lốc Xoáy'], ['⚡', 'Tia Sét'], ['🦅', 'Đại Bàng'], ['🐝', 'Ong Bão'], ['🌩️', 'Mây Đen']], boss: ['🦁', 'Sư Tử Sấm'] },
     { name: 'Thiên Hà Xa Xôi', icon: '🌌', bg: 'linear-gradient(#c5cae9,#e8eaf6)', mon: [['☄️', 'Thiên Thạch'], ['👾', 'Quái Không Gian'], ['🛸', 'Đĩa Bay'], ['🤖', 'Robot Sắt'], ['🪐', 'Hành Tinh Quậy']], boss: ['👽', 'Vua Ngân Hà'] },
+    { name: 'Thành Phố Lộn Ngược', icon: '🏙️', bg: 'linear-gradient(#e1bee7,#fff3e0)', mon: [['🚕', 'Taxi Chạy Lùi'], ['🚦', 'Đèn Nhấp Nháy'], ['🐈‍⬛', 'Mèo Mái Nhà'], ['🚂', 'Tàu Lửa Bay'], ['🎡', 'Đu Quay Chóng Mặt']], boss: ['🦝', 'Trùm Gấu Mèo'] },
+    { name: 'Rừng Kẹo Ngọt', icon: '🍭', bg: 'linear-gradient(#f8bbd0,#fff8e1)', mon: [['🧸', 'Gấu Dẻo'], ['🍩', 'Bánh Vòng Lăn'], ['🍫', 'Sô-cô-la Chảy'], ['🍦', 'Kem Xoáy'], ['🎂', 'Bánh Kem Ba Tầng']], boss: ['🍪', 'Vua Bánh Quy'] },
+    { name: 'Thành Cổ Dưới Biển', icon: '🏛️', bg: 'linear-gradient(#80cbc4,#e0f2f1)', mon: [['🐚', 'Ốc Đồng Hồ'], ['🪼', 'Sứa Đèn'], ['🦞', 'Tôm Hùm Giáp'], ['🐬', 'Cá Heo Vọng'], ['🗿', 'Tượng Đá Cổ']], boss: ['🐋', 'Cá Voi Ngàn Năm'] },
+    { name: 'Cung Điện Gương', icon: '🪞', bg: 'linear-gradient(#c5cae9,#fce4ec)', mon: [['🎭', 'Mặt Nạ Gương'], ['🕰️', 'Đồng Hồ Ma'], ['🦜', 'Vẹt Nhại Lời'], ['🌹', 'Hoa Hồng Gai'], ['🧊', 'Gương Băng']], boss: ['🐼', 'Gấu Gương'] },
   ];
-  const NL = LANDS.length, NS = 6, FORK = 3; // 5 quái + Boss; chặng 4 là ngã rẽ dễ / khó
-  const { TRICK, TR, SCENE, STORY } = ADVD;
+  const NL = LANDS.length, BASE = 8, NS = 6, FORK = 3; // 5 quái + Boss; chặng 4 là ngã rẽ dễ / khó
+  const { TRICK, TR, SCENE, STORY, ZONES, BLESS } = ADVD;
 
   /* trang bị: [mã, ô, biểu tượng, tên, chỉ số, vùng rơi] ; ô w = vũ khí (+công), a = áo giáp (+máu), p = thú cưng */
   const GEAR = [
     ['w0', 'w', '🎋', 'Gậy Tre', 0, -1], ['w1', 'w', '🪃', 'Boomerang', 4, 0], ['w2', 'w', '🏹', 'Cung Tên', 8, 1], ['w3', 'w', '🗡️', 'Kiếm Gỗ', 12, 2],
     ['w4', 'w', '🔨', 'Búa Thần', 16, 3], ['w5', 'w', '⚔️', 'Song Kiếm', 20, 4], ['w6', 'w', '🔱', 'Đinh Ba', 25, 5], ['w7', 'w', '🪄', 'Đũa Phép Sao', 30, 6], ['w8', 'w', '☄️', 'Kiếm Sao Băng', 36, 7],
+    ['w9', 'w', '🪓', 'Rìu Gió', 41, 8], ['w10', 'w', '🎸', 'Đàn Sấm', 46, 9], ['w11', 'w', '🔮', 'Cầu Pha Lê', 51, 10], ['w12', 'w', '🌟', 'Quyền Trượng Ánh Sáng', 57, 11],
     ['a0', 'a', '👕', 'Áo Vải', 0, -1], ['a1', 'a', '🧢', 'Mũ Lưỡi Trai', 10, 0], ['a2', 'a', '🧥', 'Áo Khoác Dày', 20, 1], ['a3', 'a', '🦺', 'Giáp Lá Tre', 30, 2],
     ['a4', 'a', '🛡️', 'Khiên Đồng', 40, 3], ['a5', 'a', '🥋', 'Võ Phục', 50, 4], ['a6', 'a', '⛑️', 'Mũ Sắt', 60, 5], ['a7', 'a', '👘', 'Áo Rồng', 75, 6], ['a8', 'a', '👑', 'Vương Miện Sao', 90, 7],
+    ['a9', 'a', '🧤', 'Găng Tay Thép', 102, 8], ['a10', 'a', '🥾', 'Ủng Bay', 114, 9], ['a11', 'a', '🪖', 'Mũ Thợ Lặn Cổ', 127, 10], ['a12', 'a', '🎖️', 'Áo Choàng Anh Hùng', 142, 11],
     ['p1', 'p', '🐣', 'Gà Con', 'crit10', 0], ['p2', 'p', '🐰', 'Thỏ Ngọc', 'heal4', 1], ['p3', 'p', '🐢', 'Rùa Già', 'def20', 2], ['p4', 'p', '🦊', 'Cáo Lửa', 'crit20', 3],
     ['p5', 'p', '🦉', 'Cú Thông Thái', 'heal6', 4], ['p6', 'p', '🦄', 'Kỳ Lân', 'crit25', 5], ['p7', 'p', '🐲', 'Rồng Con', 'def30', 6], ['p8', 'p', '🐼', 'Gấu Trúc Thần', 'all', 7],
+    ['p9', 'p', '🦝', 'Gấu Mèo Tinh Nghịch', 'crit30', 8], ['p10', 'p', '🐹', 'Chuột Kẹo', 'heal8', 9], ['p11', 'p', '🐬', 'Cá Heo Bạc', 'def35', 10], ['p12', 'p', '🕊️', 'Chim Ánh Sáng', 'all2', 11],
   ];
   const gear = id => GEAR.find(x => x[0] === id);
-  const PET_TXT = { crit10: '10% đánh chí mạng (x2)', crit20: '20% đánh chí mạng (x2)', crit25: '25% đánh chí mạng (x2)', heal4: 'Mỗi câu đúng hồi 4 máu', heal6: 'Mỗi câu đúng hồi 6 máu', def20: 'Đỡ 20% sát thương', def30: 'Đỡ 30% sát thương', all: '20% chí mạng, hồi 5 máu, đỡ 20%' };
+  const PET_TXT = { crit10: '10% đánh chí mạng (x2)', crit20: '20% đánh chí mạng (x2)', crit25: '25% đánh chí mạng (x2)', heal4: 'Mỗi câu đúng hồi 4 máu', heal6: 'Mỗi câu đúng hồi 6 máu', def20: 'Đỡ 20% sát thương', def30: 'Đỡ 30% sát thương', all: '20% chí mạng, hồi 5 máu, đỡ 20%', crit30: '30% đánh chí mạng (x2)', heal8: 'Mỗi câu đúng hồi 8 máu', def35: 'Đỡ 35% sát thương', all2: '25% chí mạng, hồi 7 máu, đỡ 25%' };
   /* thú cưng lớn lên theo số câu đúng khi HỌC (bài học, đề thi, Luyện thi) */
   const PET_LV = [[0, 'Bé con', 1], [40, 'Nhanh nhẹn', 1.2], [120, 'Trưởng thành', 1.4], [300, 'Huyền thoại', 1.7]];
   const petLv = n => PET_LV.reduce((m, x, i) => (n >= x[0] ? i : m), 0);
   const petTxt = (id, n) => { const f = petFx(id, n), o = []; if (f.crit) o.push(`${Math.round(f.crit * 100)}% đánh chí mạng (x2)`); if (f.heal) o.push(`mỗi câu đúng hồi ${f.heal} máu`); if (f.def) o.push(`đỡ ${Math.round(f.def * 100)}% sát thương`); const t = o.join(', '); return t[0].toUpperCase() + t.slice(1); };
   const petFx = (id, n = 0) => { const f = petBase(id), m = PET_LV[petLv(n)][2]; return { crit: f.crit * m, heal: Math.round(f.heal * m), def: Math.min(.5, f.def * m) }; };
-  const petBase = id => { const g = id && gear(id); if (!g) return { crit: 0, heal: 0, def: 0 }; const k = g[4]; return k === 'all' ? { crit: .2, heal: 5, def: .2 } : { crit: /crit/.test(k) ? +k.slice(4) / 100 : 0, heal: /heal/.test(k) ? +k.slice(4) : 0, def: /def/.test(k) ? +k.slice(3) / 100 : 0 }; };
+  const petBase = id => { const g = id && gear(id); if (!g) return { crit: 0, heal: 0, def: 0 }; const k = g[4]; return k === 'all' ? { crit: .2, heal: 5, def: .2 } : k === 'all2' ? { crit: .25, heal: 7, def: .25 } : { crit: /crit/.test(k) ? +k.slice(4) / 100 : 0, heal: /heal/.test(k) ? +k.slice(4) : 0, def: /def/.test(k) ? +k.slice(3) / 100 : 0 }; };
   /* nâng cấp vũ khí / áo giáp bằng lá tre (tối đa +5), mua đồ của vùng đã tới */
   const UP_MAX = 5, UP_ATK = 2, UP_HP = 6;
   const upOf = (j, id) => (j.up || {})[id] || 0;
@@ -83,7 +91,7 @@
   const power = p => { const s = stats(p); return s.atk * 5 + s.hp; };
   function foe(L, k) {
     const boss = k === NS - 1, [ic, name] = boss ? LANDS[L].boss : LANDS[L].mon[k];
-    const hp = Math.round((60 + L * 22 + k * 8) * (boss ? 1.8 : 1)), atk = Math.round((12 + L * 4 + k) * (boss ? 1.35 : 1));
+    const hp = Math.round((60 + L * 22 + k * 8) * (boss ? 1.8 : 1)), atk = Math.round((12 + L * 4 + k) * (boss ? 1.35 : 1) * (L === NL - 1 ? 1.25 : 1));
     return { ic, name, hp, atk, boss, hue: boss && L === 3 ? 160 : 0, tr: [].concat(TR[L][k]) };
   }
 
@@ -92,9 +100,10 @@
   function landGens(g, L) {
     const key = g + '|' + L; if (GEN_CACHE[key]) return GEN_CACHE[key];
     const out = {};
+    if (L >= BASE) { SUBJECTS(g).filter(x => !x.extra).forEach(({ id }) => { const n = topicsOf(g, id).length, gens = n ? gensInRange(g, id, 0, n) : []; if (gens.length) out[id] = gens; }); return GEN_CACHE[key] = out; } // vùng 9–12: ôn cả năm
     SUBJECTS(g).filter(x => !x.extra).forEach(({ id }) => { // phiêu lưu chỉ dùng Toán, Tiếng Việt, Tiếng Anh
       const n = topicsOf(g, id).length; if (!n) return;
-      const a = Math.floor(L * n / NL), b = Math.max(a + 1, Math.floor((L + 1) * n / NL));
+      const a = Math.floor(L * n / BASE), b = Math.max(a + 1, Math.floor((L + 1) * n / BASE));
       let gens = gensInRange(g, id, a, b);
       if (!gens.length) gens = gensInRange(g, id, 0, b);
       if (gens.length) out[id] = gens;
@@ -122,7 +131,7 @@
   function questionMaker(g, L, k) {
     const G = landGens(g, L), subs = Object.keys(G); if (!subs.length) return null;
     const boss = k === NS - 1, seen = new Set();
-    return () => {
+    const base = () => {
       for (let t = 0; t < 40; t++) {
         const s = boss ? pick(subs) : (Math.random() < .7 ? subs[k % subs.length] : pick(subs));
         let q; try { q = mcOnly(pick(G[s])()); } catch (e) { q = null; }
@@ -131,6 +140,7 @@
       }
       return null;
     };
+    return L >= BASE ? mixHard(base, g, .25 + .05 * (L - BASE)) : base;
   }
 
   /* ================= trang Phiêu lưu ================= */
@@ -200,6 +210,7 @@
     el.querySelectorAll('[data-l]').forEach(b => b.onclick = () => go('adventure', { tab: 'map', land: +b.dataset.l }));
     el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => preview(el, p, L, +b.dataset.k, !!b.dataset.h));
     el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => openChest(p, L, +b.dataset.c));
+    const cur = el.querySelector('.land.on'); if (cur && cur.parentNode) cur.parentNode.scrollLeft = cur.offsetLeft - 200;
     const n = el.querySelector('[data-npc]'); if (n) n.onclick = () => talk(el, L, cleared(p, L, 5) ? S0.a.concat(S0.b) : S0.a);
     j.story = j.story || {};
     if (open0 && !((j.story[L] || 0) & 1)) { j.story[L] = (j.story[L] || 0) | 1; save(); if (!cleared(p, L, 5)) talk(el, L, S0.a); }
@@ -235,7 +246,7 @@
 
   /* ---- sưu tập quái ---- */
   const dexOf = j => { if (!j.dex) { j.dex = {}; Object.values(j.g).forEach(g => Object.keys(g).forEach(k => { if (g[k] > 0) j.dex[k] = 1; })); } return j.dex; };
-  const DEX_GIFT = [[8, 40], [16, 60], [24, 90], [36, 130], [48, 200]];
+  const DEX_GIFT = [[8, 40], [16, 60], [24, 90], [36, 130], [48, 200], [60, 260], [72, 400]];
   function dexView(el, p) {
     const j = J(p), D = dexOf(j), n = Object.keys(D).length, got = j.dxr || 0, nx = DEX_GIFT[got];
     el.innerHTML = `<div class="card"><h3>📖 Sưu tập quái: ${n}/${NL * NS}</h3><p class="muted">Thắng quái nào thì quái đó vào sách. Thắng 3 lần được viền bạc, 6 lần được viền vàng. Bấm vào quái để xem chiêu.</p>
@@ -246,22 +257,93 @@
   }
 
   /* ---- Tháp thử thách: mở khi qua cả 8 vùng, càng lên càng khó, cứ 5 tầng có một mốc ---- */
-  const towerOpen = p => DB.freePlay || Object.keys(J(p).g).some(g => LANDS.every((_, L) => J(p).g[g][sid(L, NS - 1)] > 0));
+  const towerOpen = p => DB.freePlay || Object.keys(J(p).g).some(g => LANDS.slice(0, BASE).every((_, L) => J(p).g[g][sid(L, NS - 1)] > 0));
   function towerFoe(n) {
-    const boss = n % 5 === 0, L = boss ? (n / 5 - 1) % NL : (n * 3) % NL, k = boss ? NS - 1 : (n * 2) % 5, f = foe(L, k);
-    return Object.assign(f, { L, hp: Math.round((190 + n * 13) * (boss ? 1.4 : 1)), atk: Math.round((34 + n * 2.6) * (boss ? 1.1 : 1)) });
+    const Z = zoneOf(n), i = (n - 1) % 10 + 1, m = i === 10 ? Z.boss : i === 5 ? Z.mid : Z.mon[(n * 3 + Math.floor(n / 10)) % 4], big = i === 10 ? 1.55 : i === 5 ? 1.3 : 1;
+    return { ic: m[0], name: m[1], tr: m.slice(2), boss: i === 10, hue: 0, L: 0, zone: Z, hp: Math.round((190 + n * 13 + n * n * .16) * big), atk: Math.round((34 + n * 2.6 + n * n * .06) * (big > 1 ? 1.1 : 1)) };
+  }
+  const zoneNo = n => Math.floor((n - 1) / 10), zoneOf = n => ZONES[zoneNo(n) % ZONES.length];
+  const zoneName = n => { const r = Math.floor(zoneNo(n) / ZONES.length); return zoneOf(n).name + (r ? ` (vòng ${r + 1})` : ''); };
+  /* loại tầng trong khu: 2, 7 nghỉ chọn phép; 3 kho báu; 8 đố nhanh; còn lại đánh quái */
+  const floorKind = n => ({ 2: 'rest', 7: 'rest', 3: 'chest', 8: 'quick' })[(n - 1) % 10 + 1] || 'fight';
+  const KIND = { rest: ['⛺', 'Tầng nghỉ: chọn 1 phép giúp'], chest: ['🎁', 'Kho báu: 3 rương, 3 câu khó'], quick: ['⏱️', 'Đố nhanh: 5 câu, mỗi câu 25 giây'] };
+  const blTxt = bl => Object.entries(bl || {}).filter(x => x[1] > 0).map(([k, c]) => { const b = BLESS.find(x => x[0] === k); return b ? `<span class="fx" title="${b[3]}">${b[1]} ${b[2]}${c > 1 ? ' ×' + c : ''}</span>` : ''; }).join('');
+  /** vào tầng n của Tháp (T = {n, hp, used, bl}) */
+  function goTower(p, T) {
+    if (floorKind(T.n) !== 'fight') return go('towerroom', { tw: T });
+    const next = towerMaker(p.grade, T.n); if (!next) return toast('Lớp này chưa có câu hỏi');
+    go('advfight', { tw: T, next });
+  }
+  /** ghi nhận qua tầng n: trả về [kỉ lục mới?, dòng thưởng] */
+  function passFloor(p, n, bl, base) {
+    const j = J(p), t = j.tw = j.tw || { best: 0 }, rec = n > t.best, out = [], leaf = Math.round((rec ? Math.min(40, 6 + n) : 2) * (bl && bl.leaf ? 1.5 : 1) + (base || 0));
+    p.bamboo += leaf; out.push(`🎋 +${leaf} lá tre`);
+    if (rec) { t.best = n; out.push(`🏅 Kỉ lục mới: tầng ${n}`); if (n % 5 === 0) out.push(`🚩 Mốc mới: lần sau leo từ tầng ${n + 1}`); if (n % 10 === 0) { out.push(`${zoneOf(n).icon} Huy hiệu khu ${zoneName(n)}`); if (window.ISLAND) { const s = ISLAND.I(p); s.inv.kc = (s.inv.kc || 0) + 2; out.push('💎 +2 khối kim cương cho Đảo Gấu'); } } }
+    return [rec, out];
+  }
+  /* các tầng không đánh quái */
+  SCREENS.towerroom = (v, A) => {
+    const p = me(), T = A.tw, n = T.n, Z = zoneOf(n), kind = floorKind(n), st = bless(stats(p), T.bl), bl = T.bl = T.bl || {}; if (!T.hp) T.hp = st.hp;
+    const frame = (h, act = '') => { v.innerHTML = `${topbar(`🗼 Tầng ${n} · ${Z.icon} ${zoneName(n)}`)}<div class="card tw-room" style="background:${Z.bg}"><div class="tw-deco">${Z.sc[1].map(x => `<i>${x}</i>`).join('')}</div><h2>${KIND[kind][0]} ${KIND[kind][1]}</h2><p class="center">❤️ ${T.hp}/${st.hp} ${blTxt(bl)}</p><div id="twB">${h}</div><div class="actions">${act}</div></div>`; const u = $('#up'); if (u) u.onclick = up; };
+    const up = () => goTower(p, { n: n + 1, hp: T.hp, used: T.used, bl });
+    const upBtn = `<button class="btn" id="up">⬆️ Lên tầng ${n + 1}</button>`;
+    const pay = extra => { const [rec, out] = passFloor(p, n, bl, extra); save(); if (rec) SND.win(); return `<div class="rewards">${out.map(r => `<span class="rw">${r}</span>`).join('')}</div>`; };
+    if (kind === 'rest') {
+      const opts = sample(BLESS.filter(b => b[4] || !bl[b[0]]).filter(b => b[0] !== 'heal' || T.hp < st.hp * .9), 3);
+      frame(`<div class="bless">${opts.map(b => `<button data-b="${b[0]}"><span>${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small></button>`).join('')}</div>`);
+      v.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const k = b.dataset.b, B = BLESS.find(x => x[0] === k); if (k === 'heal') T.hp = st.hp; else bl[k] = (bl[k] || 0) + 1; SND.ok(); frame(`<p class="center tw-got">${B[1]} Con đã chọn <b>${B[2]}</b>: ${B[3]}.</p>${pay()}`, upBtn); });
+      return;
+    }
+    // kho báu và đố nhanh: hỏi N câu, sai không mất máu
+    const quick = kind === 'quick', N = quick ? 5 : 3, SEC = 25, hard = hardMaker(p.grade), mk = towerMaker(p.grade, n); let i = 0, right = 0, sub = {}, tick, gifts = [];
+    const ask = () => {
+      let q = null; for (let t = 0; t < 12 && (!q || quick && (q.pass || q.say)); t++) q = (!quick && hard()) || mk && mk(); if (!q || i >= N) return done();
+      let lock = false;
+      frame(`<p class="center">Câu ${i + 1}/${N} · ${quick ? `đúng <b>${right}</b>` : `rương đã mở: ${gifts.join(' ') || 'chưa có'}`}</p>${quick ? '<div class="pbar"><i id="tbar" style="width:100%"></i></div>' : ''}<div class="card">${qBody(q)}</div>${answerView(q)}`);
+      v.querySelectorAll('.ch').forEach(b => b.onclick = () => ans(+b.dataset.i));
+      if (quick) { const t0 = Date.now(); tick = every(() => { const el = (Date.now() - t0) / 1000, b = $('#tbar'); if (b) b.style.width = Math.max(0, 100 - el / SEC * 100) + '%'; if (el >= SEC) ans(-1); }, 200); }
+      function ans(k) {
+        if (lock) return; lock = true; clearInterval(tick); i++; const ok = k === q.a; let gift = '';
+        v.querySelectorAll('.ch').forEach((b, x) => { b.disabled = true; b.classList.add(x === q.a ? 'ok' : x === k ? 'no' : 'dim'); });
+        if (ok) { right++; sub[q._s] = (sub[q._s] || 0) + 1; SND.ok(); if (!quick) gift = openBox(); } else { SND.no(); addShadow(p, q); }
+        const fb = $('#fb'); fb.className = 'feedback show ' + (ok ? 'good' : 'bad');
+        fb.innerHTML = `<div class="in"><div class="msg"><b>${ok ? pick(PRAISE) + gift : k < 0 ? '⏰ Hết giờ!' : quick ? 'Chưa đúng!' : '🔒 Chưa đúng, rương này không mở được!'}</b><span>${ok ? '' : `Đáp án đúng: <u>${q.ch[q.a]}</u>. `}${q.ex || ''}</span></div><button class="btn ${ok ? '' : 'red'}" id="goOn">${i >= N ? 'Xong' : 'Tiếp →'}</button></div>`;
+        $('#goOn').onclick = () => { fb.className = 'feedback'; i >= N ? done() : ask(); };
+      }
+    };
+    const openBox = () => {
+      const r = Math.random(); let g;
+      if (r < .4) { const l = 10 + Math.min(30, n); p.bamboo += l; g = `🎋 ${l} lá tre`; } else if (r < .65) { const h = Math.round(st.hp * .3); T.hp = Math.min(st.hp, T.hp + h); g = `💖 hồi ${h} máu`; }
+      else if (r < .85 && window.ISLAND) { const s = ISLAND.I(p); s.inv.vang = (s.inv.vang || 0) + 1; g = '🧱 1 khối Vàng cho Đảo Gấu'; } else { const b = pick(BLESS.filter(x => x[0] !== 'heal' && (x[4] || !bl[x[0]]))); bl[b[0]] = (bl[b[0]] || 0) + 1; g = `${b[1]} phép ${b[2]}`; }
+      gifts.push(g.split(' ')[0]); return ` Rương có ${g}!`;
+    };
+    const done = () => {
+      let t = ''; if (quick) { const h = Math.round(st.hp * .08 * right); T.hp = Math.min(st.hp, T.hp + h); t = `Đúng ${right}/${N} câu: hồi ${h} máu, thêm ${right * 3} lá tre.`; } else t = `Mở được ${right}/${N} rương.`;
+      const xp = xpFor(p, sub, right * 8 + 5); frame(`<p class="center tw-got">${t}</p>${pay(quick ? right * 3 : 0)}<div class="rewards">${xp.map(r => `<span class="rw">${r}</span>`).join('')}</div>`, upBtn);
+    };
+    ask();
+  };
+  /** phép giúp cộng vào chỉ số của Gấu trong lượt leo */
+  function bless(st, bl) { if (bl) { st.atk = Math.round(st.atk * (1 + .2 * (bl.atk || 0))); st.pet.def = Math.min(.65, st.pet.def + .15 * (bl.def || 0)); st.pet.heal += 4 * (bl.leech || 0); st.pet.crit = Math.min(.8, st.pet.crit + .15 * (bl.crit || 0)); } return st; }
+  /** cộng XP Hành trình; học nhiều trong ngày thì giảm một nửa */
+  function xpFor(p, sub, xp) {
+    if (!window.HERO) return []; const h = HERO.H(p); h.day.runs++; if (h.day.runs > HERO.TIRED_AFTER) xp /= 2;
+    const map = { toan: 'tt', tv: 'nt', van: 'nt', en: 'nn' }, subs = Object.entries(sub).filter(x => map[x[0]]);
+    subs.slice(1).forEach(([s, n]) => h.st[map[s]] += n);
+    return HERO.gain(p, xp, subs.length ? map[subs[0][0]] : null, subs.length ? subs[0][1] : 0, n => { n.n.adv = (n.n.adv || 0) + 1; });
   }
   const twStart = best => Math.floor(best / 5) * 5 + 1;
   function towerMaker(g, n) { const M = LANDS.map((_, L) => questionMaker(g, L, NS - 1)).filter(Boolean); return M.length ? mixHard(() => pick(M)(), g, Math.min(.7, .25 + n * .02)) : null; }
   function towerView(el, p) {
     const j = J(p), best = (j.tw || {}).best || 0, open = towerOpen(p), s = twStart(best);
-    if (!open) { el.innerHTML = `<div class="card center"><div class="foe-ic big">🗼</div><h3>🔒 Tháp Thử Thách</h3><p>Tìm đủ 8 trang của Cuốn Sách Trí Tuệ (hạ Boss cả 8 vùng) thì cửa tháp mở ra.</p><p class="muted">Con đã có ${landsDone(p)}/${NL} trang.</p></div>`; return; }
+    if (!open) { el.innerHTML = `<div class="card center"><div class="foe-ic big">🗼</div><h3>🔒 Tháp Thử Thách</h3><p>Tìm đủ 8 trang của Cuốn Sách Trí Tuệ (hạ Boss cả 8 vùng) thì cửa tháp mở ra.</p><p class="muted">Con đã có ${Math.min(BASE, landsDone(p))}/${BASE} trang.</p></div>`; return; }
     const rows = DB.profiles.map(x => ({ x, b: ((x.journey || {}).tw || {}).best || 0 })).sort((a, b) => b.b - a.b);
-    el.innerHTML = `<div class="card tw-card"><h3>🗼 Tháp Thử Thách</h3><div class="tw">${[4, 3, 2, 1, 0].map(i => { const n = s + i, f = towerFoe(n); return `<div class="tw-f ${n <= best ? 'done' : ''} ${i === 0 ? 'now' : ''}"><b>Tầng ${n}</b><span>${f.ic}</span><small>${f.boss ? '👑 ' : ''}${f.name}</small></div>`; }).join('')}</div>
-      <p class="center">Cao nhất: <b>tầng ${best}</b></p><div class="center"><button class="btn big" id="twGo">⬆️ Leo từ tầng ${s} (1 🎟️)</button></div></div>
-      <div class="card"><h3>📜 Luật leo tháp</h3><ul class="rules"><li>Một vé leo được <b>nhiều tầng</b>, tới khi Gấu hết máu.</li><li>Lên một tầng được hồi 25% máu. Kỹ năng chỉ dùng lại được sau mỗi mốc 5 tầng.</li><li>Cứ qua tầng 5, 10, 15… là có mốc: lần sau bắt đầu từ mốc đó.</li><li>Tầng cao có nhiều câu khó hơn. Phá kỉ lục thì được nhiều lá tre.</li></ul></div>
+    el.innerHTML = `<div class="card tw-card"><h3>🗼 Tháp Thử Thách · ${zoneOf(s).icon} Khu ${zoneName(s)}</h3><div class="tw">${[4, 3, 2, 1, 0].map(i => { const n = s + i, K = KIND[floorKind(n)], f = K ? { ic: K[0], name: K[1].split(':')[0] } : towerFoe(n); return `<div class="tw-f ${n <= best ? 'done' : ''} ${i === 0 ? 'now' : ''}"><b>Tầng ${n}</b><span>${f.ic}</span><small>${f.boss ? '👑 ' : ''}${f.name}</small></div>`; }).join('')}</div>
+      <p class="center">Cao nhất: <b>tầng ${best}</b></p><div class="center"><button class="btn big" id="twGo">⬆️ Leo từ tầng ${s} (1 🎟️)</button></div>
+      <div class="tw-z">${ZONES.map((z, i) => `<span class="${best >= i * 10 + 10 ? '' : 'no'}">${best >= i * 10 + 10 ? z.icon : '🔒'} ${z.name} · tầng ${i * 10 + 10}</span>`).join('')}</div></div>
+      <div class="card"><h3>📜 Luật leo tháp</h3><ul class="rules"><li>Một vé leo được <b>nhiều tầng</b>, tới khi Gấu hết máu.</li><li>Lên một tầng được hồi 25% máu. Kỹ năng chỉ dùng lại được sau mỗi mốc 5 tầng.</li><li>⛺ Tầng nghỉ được chọn 1 trong 3 phép giúp, có tác dụng tới hết lượt leo. 🎁 Tầng kho báu mở rương bằng câu khó. ⏱️ Tầng đố nhanh trả lời đúng thì được hồi máu.</li><li>Cứ 10 tầng là một khu mới, có quái và trùm riêng. Hạ trùm khu được huy hiệu.</li><li>Cứ qua tầng 5, 10, 15… là có mốc: lần sau bắt đầu từ mốc đó.</li><li>Tầng cao có nhiều câu khó hơn. Phá kỉ lục thì được nhiều lá tre.</li></ul></div>
       ${rows.length > 1 ? `<div class="card"><h3>🏁 Ai leo cao nhất nhà?</h3><div class="rank-tbl">${rows.map((r, i) => `<div class="rk ${r.x.id === p.id ? 'me' : ''}"><span class="rk-n">${['🥇', '🥈', '🥉'][i] || i + 1}</span><div class="rk-who"><b>${esc(r.x.name)}</b><small>Lớp ${r.x.grade}</small></div><div class="rk-st"><span>🗼 Tầng <b>${r.b}</b></span></div></div>`).join('')}</div></div>` : ''}`;
-    $('#twGo').onclick = () => { const next = towerMaker(p.grade, s); if (!next) return toast('Lớp này chưa có câu hỏi'); if (!useTicket(p, 'leo tháp')) return; go('advfight', { tw: { n: s }, next }); };
+    $('#twGo').onclick = () => { if (!towerMaker(p.grade, s)) return toast('Lớp này chưa có câu hỏi'); if (!useTicket(p, 'leo tháp')) return; goTower(p, { n: s, bl: {} }); };
   }
 
   function bagView(el, p) {
@@ -363,8 +445,8 @@
     go('advfight', { L, k, hard: !!hard, next });
   }
   SCREENS.advfight = (v, A) => {
-    const p = me(), j = J(p), st = stats(p), TW = A.tw, f = A.wb ? Object.assign({ tr: ['charge'] }, A.wb) : TW ? towerFoe(TW.n) : hardFoe(foe(A.L, A.k), A.hard), lv = st.lv;
-    const LI = A.wb ? null : TW ? f.L : A.L, land = A.wb ? A.wb.land : LANDS[LI], sc = LI == null ? [['⚡', '☁️', '🔥'], ['🪨', '🔥', '🪨', '🔥'], '#9e9e9e'] : SCENE[LI];
+    const p = me(), j = J(p), TW = A.tw, st = bless(stats(p), TW && TW.bl), f = A.wb ? Object.assign({ tr: ['charge'] }, A.wb) : TW ? towerFoe(TW.n) : hardFoe(foe(A.L, A.k), A.hard), lv = st.lv;
+    const LI = A.wb ? null : TW ? f.L : A.L, land = A.wb ? A.wb.land : TW ? f.zone : LANDS[LI], sc = TW ? f.zone.sc : LI == null ? [['⚡', '☁️', '🔥'], ['🪨', '🔥', '🪨', '🔥'], '#9e9e9e'] : SCENE[LI];
     const F = { me: TW && TW.hp ? TW.hp : st.hp, foe: A.wb ? A.wb.left : f.hp, right: 0, wrong: 0, used: Object.assign({}, TW && TW.used), bolt: false, shield: false, q: null, lock: false, sub: {},
       t0: Date.now(), n: 0, streak: 0, top: 0, ph: 0, armor: 0, poison: false, frozen: false, charge: false, guard: 0, called: false, sh: 0, fixed: 0 };
     const tr = () => f.tr[F.ph], enter = () => { F.armor = tr() === 'armor' ? 2 : 0; F.n0 = F.n; };
@@ -374,7 +456,9 @@
     const status = () => `${F.streak >= 2 ? `<span class="fx hot">🔥 Chuỗi ${F.streak} · đánh +${Math.min(5, F.streak - 1) * 10}%</span>` : ''}${F.poison ? '<span class="fx bad">☠️ Trúng độc</span>' : ''}${F.frozen ? '<span class="fx bad">❄️ Kỹ năng đóng băng</span>' : ''}${F.charge ? '<span class="fx warn">⚡ Quái đang tụ lực!</span>' : ''}`;
     const foeSt = () => `<span class="fx" title="${TRICK[tr()][2]}">${TRICK[tr()][0]} ${TRICK[tr()][1]}</span>${F.armor > 0 ? `<span class="fx warn">🛡️ ${F.armor === 2 ? 'Giáp còn nguyên' : 'Giáp nứt rồi!'}</span>` : ''}${F.guard > 0 ? `<span class="fx warn">👥 Bạn đỡ đòn: ${F.guard}</span>` : ''}`;
     const title = () => A.wb ? `🔥 BOSS TUẦN · Câu ${F.right + F.wrong + 1}/${WB_Q}` : TW ? `🗼 Tầng ${TW.n}` : f.boss ? '👑 BOSS' : `Chặng ${A.k + 1}${A.hard ? ' 🔥' : ''}`;
+    let tick = 0;
     function nextQ() {
+      if (F.echo) { const q = F.echo; F.echo = null; const ch = shuf(q.ch.slice()); return Object.assign({}, q, { ch, a: ch.indexOf(q.ch[q.a]), _echo: true, _sh: null }); }
       const old = shadows(p).filter(x => x.t < F.t0);
       if (F.n > 1 && F.sh < 2 && old.length && Math.random() < .5) { F.sh++; return fromShadow(old[0]); }
       return A.next();
@@ -384,7 +468,7 @@
       F.n++; const q = F.q = nextQ(); F.lock = false;
       if (!q) return finish();
       F.charge = tr() === 'charge' && (F.n - F.n0) % 3 === 0;
-      const ink = tr() === 'ink' && (F.n - F.n0) % 2 === 0;
+      const ink = tr() === 'ink' && (F.n - F.n0) % 2 === 0, clock = tr() === 'clock' ? (q.pass ? 120 : 50) : 0; clearInterval(tick);
       v.innerHTML = `<div class="qtop"><button class="round" id="flee" aria-label="Rút lui">✕</button><div class="cnt">${land.icon} ${title()} · ${f.name}</div></div>
         <div class="arena-field adv-field ${F.charge ? 'charging' : ''}" style="background:${land.bg};--gr:${sc[2]}">
           <div class="sky">${sc[0].map((x, i) => `<i style="left:${12 + i * 32}%;top:${6 + i % 2 * 16}%;animation-delay:-${i * 3}s">${x}</i>`).join('')}</div><div class="grd">${sc[1].map((x, i) => `<i style="left:${4 + i * 30}%">${x}</i>`).join('')}</div>
@@ -394,9 +478,12 @@
         <div class="fx-row"><div id="fxMe">${status()}</div><div id="fxFoe">${foeSt()}</div></div>
         ${F.n === 1 ? `<p class="center fx-tip">${TRICK[tr()][0]} <b>${TRICK[tr()][1]}:</b> ${TRICK[tr()][2]}</p>` : ''}
         <div class="tools adv-skills">${skillBtns()}</div>
-        <div class="card ${q._sh ? 'sh-card' : ''}">${q._sh ? '<div class="sh-tag">👻 Quái bóng! Lần trước con làm sai câu này. Làm đúng để xua nó đi.</div>' : ''}${qBody(q)}</div>${answerView(q)}`;
+        ${TW && TW.bl ? `<div class="fx-row"><div>${blTxt(TW.bl)}</div></div>` : ''}${clock ? '<div class="pbar"><i id="tbar" style="width:100%"></i></div>' : ''}
+        <div class="card ${q._sh ? 'sh-card' : ''}">${q._echo ? '<div class="sh-tag">🔁 Tiếng vọng! Câu vừa sai quay lại, lần này làm đúng nhé.</div>' : ''}${q._sh ? '<div class="sh-tag">👻 Quái bóng! Lần trước con làm sai câu này. Làm đúng để xua nó đi.</div>' : ''}${qBody(q)}</div>${answerView(q)}`;
       const ch = v.querySelector('.choices');
       if (ink && ch) { ch.classList.add('inked'); after(() => ch.classList.remove('inked'), 3000); }
+      if (tr() === 'swap' && ch) after(() => { if (F.lock || F.q !== q) return; const bs = [...ch.children], ls = bs.map(b => b.firstElementChild && b.firstElementChild.textContent); ch.classList.add('swapping'); after(() => { shuf(bs.slice()).forEach((b, x) => { ch.appendChild(b); if (b.firstElementChild) b.firstElementChild.textContent = ls[x]; }); ch.classList.remove('swapping'); }, 350); }, q.pass ? 9000 : 4000);
+      if (clock) { const t0 = Date.now(); tick = every(() => { const el = (Date.now() - t0) / 1000, b = $('#tbar'); if (b) { b.style.width = Math.max(0, 100 - el / clock * 100) + '%'; b.style.background = el > clock * .7 ? '#ef5350' : ''; } if (el >= clock) answer(-1); }, 250); }
       $('#flee').onclick = () => { if (A.wb) { if (confirm('Dừng lượt đánh Boss? Sát thương đã gây vẫn được tính.')) finish(); return; } if (confirm('Rút lui khỏi trận này?')) go('adventure', TW ? { tab: 'tower' } : { land: A.L }); };
       v.querySelectorAll('.ch').forEach(b => b.onclick = () => answer(+b.dataset.i));
       v.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => skill(b.dataset.sk));
@@ -441,15 +528,15 @@
       if (F.foe <= 0) { F.lock = true; after(finish, 700); }
     }
     function answer(i) {
-      if (F.lock) return; F.lock = true;
+      if (F.lock) return; F.lock = true; clearInterval(tick);
       const q = F.q, ok = i === q.a, t = tr();
-      v.querySelectorAll('.ch').forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add('ok'); else if (k === i) b.classList.add('no'); else b.classList.add('dim'); });
+      v.querySelectorAll('.ch').forEach(b => { const k = +b.dataset.i; b.disabled = true; if (k === q.a) b.classList.add('ok'); else if (k === i) b.classList.add('no'); else b.classList.add('dim'); });
       let msg;
       if (ok) {
         F.right++; F.streak++; F.top = Math.max(F.top, F.streak); F.sub[q._s] = (F.sub[q._s] || 0) + 1;
         const crit = Math.random() < st.pet.crit, x = []; let d = (st.atk + ri(-2, 3)) * (1 + .1 * Math.min(5, F.streak - 1));
         if (crit) { d *= 2; x.push('chí mạng!'); } if (F.bolt) { d *= 2; F.bolt = false; x.push('sấm sét!'); }
-        if (F.charge) { d *= 1.5; x.push('phản đòn!'); }
+        if (F.charge) { d *= 1.5; x.push('phản đòn!'); } if (q._echo) { d *= 1.5; x.push('sửa sai!'); }
         if (q._sh) { d *= 1.5; j.sh = j.sh.filter(o => o !== q._sh); j.shk = (j.shk || 0) + 1; F.fixed++; }
         let ar = '';
         if (F.armor > 0) { F.armor--; if (F.armor > 0) { d *= .5; ar = ' 🛡️ Giáp nứt rồi, đúng thêm câu nữa là vỡ!'; } else ar = ' 💥 Giáp vỡ tan!'; }
@@ -459,12 +546,13 @@
         msg = `💥 ${pick(PRAISE)} ${f.name} bị đánh ${d}${x.length ? ` (${x.join(' ')})` : ''}.${q._sh ? ' 👻 Quái bóng biến mất!' : ''}${ar}${note}`; SND.ok();
       } else {
         F.wrong++; F.streak = 0; if (F.armor > 0) F.armor = 2;
-        if (q._sh) q._sh.t = Date.now(); else addShadow(p, q);
+        if (q._sh) q._sh.t = Date.now(); else addShadow(p, q); if (t === 'echo' && !q._echo) F.echo = q;
         if (F.shield) { F.shield = false; msg = `🛡️ Khiên tre đã chặn đòn của ${f.name}!`; }
         else {
           let m = 1; if (t === 'quick') m *= 1.35; if (t === 'rage' && F.foe <= f.hp / 2) m *= 1.4; if (F.charge) m *= 2;
           let d = (f.atk + ri(-2, 2)) * m; if (F.poison) d += st.hp * .08;
-          d = Math.max(3, Math.round(d * (1 - st.pet.def))); F.me = Math.max(0, F.me - d); anim('me', m > 1); float('.f-me', `−${d}`); msg = `😵 ${f.name} đánh trúng! Gấu mất ${d} máu.`;
+          d = Math.max(3, Math.round(d * (1 - st.pet.def))); F.me = Math.max(0, F.me - d); anim('me', m > 1); float('.f-me', `−${d}`); msg = `😵 ${f.name} đánh trúng! Gấu mất ${d} máu.`; if (i < 0) msg = '⏰ Hết giờ! ' + msg;
+          if (F.me <= 0 && TW && TW.bl && TW.bl.life > 0) { TW.bl.life--; F.me = Math.round(st.hp * .4); msg += ' 🪽 Đôi Cánh Cứu Sinh giúp Gấu đứng dậy!'; }
           if (t === 'poison') { F.poison = true; msg += ' ☠️ Gấu trúng độc!'; }
           if (t === 'freeze') { F.frozen = true; msg += ' ❄️ Kỹ năng bị đóng băng!'; }
         }
@@ -477,12 +565,7 @@
       fb.innerHTML = `<div class="in"><div class="msg"><b>${msg}</b><span>${ok ? '' : `Đáp án đúng: <u>${q.ch[q.a]}</u>. `}${q.ex || ''}</span></div><button class="btn ${ok ? '' : 'red'}" id="goOn">${end ? 'Xem kết quả' : 'Đánh tiếp ⚔️'}</button></div>`;
       $('#goOn').onclick = () => { fb.className = 'feedback'; if (end) finish(); else render(); };
     }
-    const xpGain = xp => { // XP: học nhiều trong ngày thì giảm một nửa
-      if (!window.HERO) return []; const h = HERO.H(p); h.day.runs++; if (h.day.runs > HERO.TIRED_AFTER) xp /= 2;
-      const map = { toan: 'tt', tv: 'nt', van: 'nt', en: 'nn' }, subs = Object.entries(F.sub).filter(x => map[x[0]]);
-      subs.slice(1).forEach(([s, n]) => h.st[map[s]] += n);
-      return HERO.gain(p, xp, subs.length ? map[subs[0][0]] : null, subs.length ? subs[0][1] : 0, n => { n.n.adv = (n.n.adv || 0) + 1; });
-    };
+    const xpGain = xp => xpFor(p, F.sub, xp);
     const extra = out => { if (F.top >= 5) out.push(`🔥 Chuỗi đúng dài nhất: ${F.top}`); if (F.fixed) { const l = F.fixed * 3; p.bamboo += l; out.push(`👻 Sửa đúng ${F.fixed} câu từng sai: +${l} lá tre`); } };
     function finish() {
       if (F.done) return; F.done = true; $('#fb').className = 'feedback';
@@ -520,19 +603,16 @@
       if (win && f.boss && !((j.story[A.L] || 0) & 2)) { j.story[A.L] = (j.story[A.L] || 0) | 2; save(); after(() => talk(v, A.L, STORY[A.L].b), 1200); }
     }
     function finishTower() {
-      const n = TW.n, win = F.foe <= 0 && F.me > 0, t = j.tw = j.tw || { best: 0 }, rec = win && n > t.best, out = [];
-      if (win) {
-        j.win++; j.kill++; const leaf = rec ? Math.min(40, 6 + n) : 2; p.bamboo += leaf; out.push(`🎋 +${leaf} lá tre`);
-        if (rec) { t.best = n; out.push(`🏅 Kỉ lục mới: tầng ${n}`); if (n % 5 === 0) out.push(`🚩 Mốc mới: lần sau leo từ tầng ${n + 1}`); if (n % 10 === 0 && window.ISLAND) { const s = ISLAND.I(p); s.inv.kc = (s.inv.kc || 0) + 2; out.push('💎 +2 khối kim cương cho Đảo Gấu'); } }
-      } else j.lose++;
+      const n = TW.n, win = F.foe <= 0 && F.me > 0, t = j.tw = j.tw || { best: 0 }, out = []; let rec = false;
+      if (win) { j.win++; j.kill++; const r = passFloor(p, n, TW.bl); rec = r[0]; out.push(...r[1]); } else j.lose++;
       extra(out); out.unshift(...xpGain(F.right * 8 + (win ? 15 : 0))); save();
       if (win) { confetti(rec ? 80 : 30); SND.win(); }
       const heal = Math.round(st.hp * .25), hp = Math.min(st.hp, F.me + heal);
-      v.innerHTML = `<div class="result adv-result">${win ? `<div class="foe-ic big dead">${f.ic}</div>` : panda(120, 'shake')}<h2>${win ? `🗼 Qua tầng ${n}!` : `Dừng ở tầng ${n}. Cao nhất: tầng ${t.best}`}</h2>
+      v.innerHTML = `<div class="result adv-result">${win ? `<div class="foe-ic big dead">${f.ic}</div>` : panda(120, 'shake')}<h2>${win ? `🗼 Qua tầng ${n}!${n % 10 === 0 ? ` Hạ trùm ${zoneName(n)}!` : ''}` : `Dừng ở tầng ${n}. Cao nhất: tầng ${t.best}`}</h2>
         <div class="score">Đúng <b>${F.right}</b> · Sai <b>${F.wrong}</b> · Máu còn ${F.me}/${st.hp}</div><div class="rewards">${out.map(r => `<span class="rw">${r}</span>`).join('')}</div>
         <div class="actions">${win ? `<button class="btn" id="up">⬆️ Lên tầng ${n + 1} (hồi máu còn ${hp})</button>` : ''}<button class="btn ghost" id="tw0">🗼 Về chân tháp</button><button class="btn ghost" data-go="home">🏡 Về làng</button></div></div>`;
       $('#tw0').onclick = () => go('adventure', { tab: 'tower' });
-      const u = $('#up'); if (u) u.onclick = () => go('advfight', { tw: { n: n + 1, hp, used: n % 5 === 0 ? {} : F.used }, next: towerMaker(p.grade, n + 1) });
+      const u = $('#up'); if (u) u.onclick = () => goTower(p, { n: n + 1, hp, used: n % 5 === 0 || TW.bl && TW.bl.skill ? {} : F.used, bl: TW.bl || {} });
     }
     function finishWeek() {
       const W = wb(p), dealt = A.wb.left - F.foe, out = [];
@@ -581,9 +661,11 @@
   if (window.HERO) HERO.BADGES.push(
     ['adv1', '🗡️', 'Dũng sĩ nhí', 'Thắng 1 trận phiêu lưu', p => [J(p).win, 1]],
     ['boss1', '👑', 'Hạ Boss đầu tiên', 'Hạ gục 1 Boss', p => [J(p).boss, 1]],
-    ['land8', '🌌', 'Chinh phục 8 vùng', 'Qua cả 8 vùng của một lớp', p => [Math.max(0, ...Object.values(J(p).g).map(pg => LANDS.filter((_, L) => (pg[sid(L, NS - 1)] || 0) > 0).length)), NL]],
+    ['land8', '🌌', 'Chinh phục 8 vùng', 'Qua cả 8 vùng của một lớp', p => [Math.max(0, ...Object.values(J(p).g).map(pg => LANDS.filter((_, L) => (pg[sid(L, NS - 1)] || 0) > 0).length)), BASE]],
+    ['land12', '🪞', 'Người giữ Sách Trí Tuệ', 'Qua cả 12 vùng của một lớp', p => [Math.max(0, ...Object.values(J(p).g).map(pg => LANDS.filter((_, L) => (pg[sid(L, NS - 1)] || 0) > 0).length)), NL]],
     ['shadow10', '👻', 'Xua Bóng Quên', 'Sửa đúng 10 câu từng làm sai', p => [J(p).shk || 0, 10]],
     ['tower10', '🗼', 'Leo tháp', 'Lên tầng 10 Tháp Thử Thách', p => [(J(p).tw || {}).best || 0, 10]],
+    ['tower30', '🏰', 'Chủ ba khu tháp', 'Hạ trùm 3 khu của Tháp (tầng 30)', p => [(J(p).tw || {}).best || 0, 30]], ['tower60', '🌙', 'Lên tới Cung Trăng', 'Hạ trùm Cung Trăng (tầng 60)', p => [(J(p).tw || {}).best || 0, 60]],
     ['gear12', '🎒', 'Nhà sưu tầm', 'Có 12 món trang bị', p => [J(p).bag.length, 12]],
   );
 
@@ -604,9 +686,9 @@
   const oldHero = SCREENS.hero;
   SCREENS.hero = (v, A) => {
     oldHero(v, A);
-    v.querySelector('.hero-main')?.insertAdjacentHTML('afterend', `<button class="adv-btn quest-btn" data-go="adventure">⚔️ <b>Phiêu lưu đánh quái</b><small>Bản đồ 8 vùng, Boss, trang bị, kỹ năng, bảng xếp hạng</small></button>`);
+    v.querySelector('.hero-main')?.insertAdjacentHTML('afterend', `<button class="adv-btn quest-btn" data-go="adventure">⚔️ <b>Phiêu lưu đánh quái</b><small>Bản đồ 12 vùng, Boss, trang bị, kỹ năng, bảng xếp hạng</small></button>`);
   };
 
   if (window.HERO) HERO.BADGES.push(['wboss', '🔥', 'Săn Boss tuần', 'Hạ 1 Boss tuần', p => [J(p).wkWins || 0, 1]]);
-  window.ADVENTURE = { LANDS, GEAR, SKILLS, foe, stats, questionMaker, landGens, J, wb, landsDone, mcOnly, hardMaker, mixHard, towerFoe, petLv, dexOf };
+  window.ADVENTURE = { LANDS, GEAR, SKILLS, foe, stats, questionMaker, landGens, J, wb, landsDone, mcOnly, hardMaker, mixHard, towerFoe, floorKind, goTower, bless, petLv, dexOf };
 })();

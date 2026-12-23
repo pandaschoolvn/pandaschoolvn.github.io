@@ -24,11 +24,12 @@ const res = vm.runInContext(`(() => {
       if (!(q.a >= 0 && q.a < q.ch.length) || new Set(q.ch.map(String)).size !== q.ch.length) errs.push([g, 'hard', 'CH ' + q.q.slice(0, 80) + q.ch.join('|')]); }
     if (kinds.size < 3) errs.push([g, 'hard', 'thiếu môn: ' + [...kinds]]);
     per[g] = n; }
-  for (let L = 0; L < 8; L++) { if (ADVD.STORY[L].a.length < 3 || ADVD.SCENE[L].length !== 3) errs.push(['truyện', L]); for (let k = 0; k < 6; k++) if (!ADVENTURE.foe(L, k).tr.every(t => ADVD.TRICK[t])) errs.push(['chiêu', L, k]); }
-  for (let n = 1; n <= 80; n++) { const f = ADVENTURE.towerFoe(n); if (!f.ic || !(f.hp > 0) || !f.tr.length) errs.push(['tháp', n]); }
+  for (let L = 0; L < ADVENTURE.LANDS.length; L++) { if (ADVD.STORY[L].a.length < 3 || ADVD.SCENE[L].length !== 3) errs.push(['truyện', L]); for (let k = 0; k < 6; k++) if (!ADVENTURE.foe(L, k).tr.every(t => ADVD.TRICK[t])) errs.push(['chiêu', L, k]); }
+  for (let n = 1; n <= 130; n++) { const f = ADVENTURE.towerFoe(n); if (!f.ic || !f.name || !(f.hp > 0) || !f.tr.length || !f.tr.every(t => ADVD.TRICK[t]) || !f.zone || n % 5 === 0 && ADVENTURE.floorKind(n) !== 'fight') errs.push(['tháp', n]); }
+  if (new Set(ADVENTURE.GEAR.map(g => g[0])).size !== 38) errs.push(['đồ', ADVENTURE.GEAR.length]);
   const p = { grade: 5, lessons: {}, games: {}, exams: [], journey: null };
   const st = ADVENTURE.stats(p);
-  return { errs, per, total, st, foes: [0, 7].map(L => [ADVENTURE.foe(L, 0), ADVENTURE.foe(L, 5)]) };
+  return { errs, per, total, st, foes: [0, 7, 11].map(L => [ADVENTURE.foe(L, 0), ADVENTURE.foe(L, 5)]) };
 })()`, ctx);
 console.log('questions:', res.total, JSON.stringify(res.per));
 console.log('hero lv1:', JSON.stringify(res.st));

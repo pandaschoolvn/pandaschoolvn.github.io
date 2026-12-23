@@ -159,3 +159,6 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Phiêu lưu: bản đồ đường mòn, cốt truyện 8 vùng, rương, đường dễ / khó, chiêu của quái, Boss đổi chiêu, quái bóng (câu từng sai quay lại), thú cưng lớn nhờ học, sưu tập quái, Tháp thử thách (`js/advdata.js`, `js/adventure.js`). Kiểm tra `node tools/advcheck2.js .`.
 - [x] Vượt chướng ngại 3D: thêm 8 đường hạng khó (9–16), tính giờ, kỉ lục nhà mình. Đã cho máy tự chạy qua cả 8 đường. Kiểm tra `node tools/obbycheck.js .`.
 - [x] Đồng bộ: tiến độ Phiêu lưu và Vượt chướng ngại ở hai máy được gộp, giữ kết quả tốt nhất.
+- [x] Vượt chướng ngại, đợt 2: Đường của tuần (tự đổi mỗi thứ Hai, cả nhà chạy chung), Đường vô tận, vật cản mới (thang nâng, bục co giãn, cổng tia sáng), xu đổi 8 món đồ.
+- [x] Tháp, đợt 2: 6 khu, mỗi khu 10 tầng có quái và trùm riêng; tầng nghỉ chọn phép giúp, kho báu, đố nhanh.
+- [x] Phiêu lưu phần 2: thêm 4 vùng (9–12), 24 quái, 12 món đồ, 3 chiêu mới, truyện tiếp.

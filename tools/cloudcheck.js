@@ -32,8 +32,8 @@ const P=(m,id)=>m.DB.profiles.find(p=>p.id===id);
  // cài đặt
  C.DB.sound=false;C.save();await W(200);await A.CLOUD.push();T('âm thanh',A.DB.sound===false);
  // Phiêu lưu, Vượt chướng ngại chơi ở hai máy: giữ kết quả tốt nhất
- await B.CLOUD.push();await A.CLOUD.push();down=true;P(A,'a').journey={g:{3:{0:3,1:1}},bag:['w0','w1'],dex:{0:2}};P(A,'a').obby={best:{0:3},tm:{0:50},runs:1};A.save();await W(150);down=false;
- P(B,'a').journey={g:{3:{0:1,1:2,2:1}},bag:['w0','a1'],tw:{best:4}};P(B,'a').obby={best:{0:1,1:2},tm:{0:40},runs:2};B.save();await W(250);await A.CLOUD.push();
- const J=srv.profiles.find(p=>p.id==='a'),j=J.journey;T('gộp phiêu lưu',j.g[3][0]===3&&j.g[3][1]===2&&j.g[3][2]===1&&['w1','a1'].every(x=>j.bag.includes(x))&&j.tw.best===4&&j.dex[0]===2);T('gộp chướng ngại',J.obby.best[0]===3&&J.obby.best[1]===2&&J.obby.tm[0]===40);
+ await B.CLOUD.push();await A.CLOUD.push();down=true;P(A,'a').journey={g:{3:{0:3,1:1}},bag:['w0','w1'],dex:{0:2}};P(A,'a').obby={best:{0:3},tm:{0:50},runs:1,xu:9,far:300,got:['o1'],wk:{w:5,st:2,tm:80}};A.save();await W(150);down=false;
+ P(B,'a').journey={g:{3:{0:1,1:2,2:1}},bag:['w0','a1'],tw:{best:4}};P(B,'a').obby={best:{0:1,1:2},tm:{0:40},runs:2,xu:7,far:120,got:['o2'],wk:{w:5,st:3,tm:95}};B.save();await W(250);await A.CLOUD.push();
+ const J=srv.profiles.find(p=>p.id==='a'),j=J.journey;T('gộp phiêu lưu',j.g[3][0]===3&&j.g[3][1]===2&&j.g[3][2]===1&&['w1','a1'].every(x=>j.bag.includes(x))&&j.tw.best===4&&j.dex[0]===2);T('gộp chướng ngại',J.obby.best[0]===3&&J.obby.best[1]===2&&J.obby.tm[0]===40);T('gộp đường tuần, xu',J.obby.far===300&&J.obby.got.length===2&&J.obby.wk.st===3&&J.obby.wk.tm===80);
  console.log('đạt',ok,'sai',bad);process.exit(bad?1:0);
 })();

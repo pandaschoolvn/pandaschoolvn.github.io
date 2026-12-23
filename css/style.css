@@ -902,3 +902,7 @@ label.full select { width: 100%; }
 .ob-h { margin: 14px 0 2px; color: #bf360c; font-size: 1.05em; grid-column: 1 / -1; }
 .gear .mini-bar { width: 86%; }
 .ob-t { background: rgba(255, 255, 255, .82); border-radius: 12px; padding: 6px 12px; color: #263238; }
+.tw-room { text-align: center; color: #263238; } .tw-room .card { text-align: left; } .tw-deco { display: flex; justify-content: space-around; font-size: 34px; opacity: .8; } .tw-deco i { font-style: normal; } .tw-got { font-size: 1.15em; }
+.bless { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0; } .bless button { background: #fff; border: 3px solid #ffb300; border-radius: 20px; padding: 16px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #263238; } .bless button:hover { transform: translateY(-3px); } .bless span { font-size: 48px; } .bless b { font-size: 1.1em; } .bless small { line-height: 1.35; }
+.choices.swapping { transform: rotateX(80deg); transition: transform .3s; } .tw-z { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; } .tw-z span { background: #fff; border-radius: 99px; padding: 4px 12px; font-weight: 700; font-size: .85em; color: #263238; } .tw-z .no { opacity: .5; }
+.fx { display: inline-block; white-space: nowrap; margin: 2px; } .ob-list + .ob-list { margin-top: 10px; }

@@ -18,6 +18,7 @@
     mine: n => p => [(p.mine && p.mine.deep) || 0, n, `Đào tới tầng ${n} Hầm mỏ`],
     fos: n => p => [(p.mine && p.mine.fos && p.mine.fos.length) || 0, n, `Tìm ${n} hóa thạch`],
     obby: n => p => [p.obby ? Object.keys(p.obby.best || {}).length : 0, n, `Vượt ${n} đường chướng ngại`],
+    xu: id => p => [((p.obby || {}).got || []).includes(id) ? 1 : 0, 1, 'Đổi bằng xu 🪙 ở Vượt chướng ngại'],
     badge: n => p => [window.HERO ? Object.keys(HERO.H(p).b).length : 0, n, `Có ${n} huy hiệu`],
     isl: n => p => [(p.island && p.island.done.length) || 0, n, `Xây ${n} công trình ở Đảo Gấu`],
   };
@@ -35,8 +36,12 @@
     ['b1', 'buddy', '🐥', 'Gà con', 100], ['b2', 'buddy', '🐱', 'Mèo mướp', 150], ['b3', 'buddy', '🐶', 'Cún con', 150], ['b4', 'buddy', '🐰', 'Thỏ trắng', 150],
     ['b5', 'buddy', '🦜', 'Vẹt biết nói', 220], ['b6', 'buddy', '🐲', 'Rồng nhỏ', 300, C.lv(20)], ['b7', 'buddy', '🦄', 'Kỳ lân', 0, C.obby(6)], ['b8', 'buddy', '🦕', 'Khủng long con', 0, C.fos(12)],
     ['x1', 'fx', '✨', 'Lấp lánh', 120], ['x2', 'fx', '💖', 'Tim bay', 120], ['x3', 'fx', '🫧', 'Bong bóng', 100], ['x4', 'fx', '🌸', 'Hoa rơi', 150], ['x5', 'fx', '⭐', 'Sao vàng', 0, C.lv(10)], ['x6', 'fx', '❄️', 'Tuyết rơi', 100, null, 'noel'],
+    // đổi bằng xu nhặt ở Vượt chướng ngại (XU_SHOP trong obby.js)
+    ['o1', 'neck', '🧦', 'Tất may mắn', 0, C.xu('o1')], ['o2', 'hand', '🥏', 'Đĩa bay', 0, C.xu('o2')], ['o3', 'fx', '🪽', 'Đôi cánh', 0, C.xu('o3')], ['o4', 'hand', '🛹', 'Ván trượt', 0, C.xu('o4')],
+    ['o5', 'buddy', '🐿️', 'Sóc chuột', 0, C.xu('o5')], ['o6', 'buddy', '🚀', 'Tên lửa mini', 0, C.xu('o6')], ['o7', 'fx', '🌈', 'Vệt cầu vồng', 0, C.xu('o7')], ['o8', 'hand', '🏆', 'Cúp vượt rào', 0, C.xu('o8')],
   ].map(([id, slot, ic, name, price, cond, se]) => ({ id, slot, ic, name, price, cond, se }));
   const item = id => ITEMS.find(x => x.id === id);
+  window.WARD_GIVE = (p, id) => { const w = W(p); if (item(id) && !w.own.includes(id)) w.own.push(id); };
   function W(p) { if (!p.ward) p.ward = { own: [], on: {}, px: [], pin: null }; return p.ward; }
 
   /* ================= vẽ Gấu mặc đồ ================= */
