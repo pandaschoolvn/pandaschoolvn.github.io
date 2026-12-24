@@ -86,6 +86,7 @@ function startLesson({ g, s, ci, li }) {
   const qs = buildQs(doc.length ? () => { const q = r.gen(); return q && q.pass ? null : q; } : r.gen, n + 1 - doc.length), demo = qs.pop();
   qs.unshift(...doc);
   if (s === 'en' && g <= 2 && window.EN12) for (const k of [2, 5]) if (qs[k]) qs[k] = EN12.pairQ(g, T.t + ' ' + r.title);
+  if (s === 'en' && window.EN35) for (const k of [2, 5]) { const o = qs[k] && EN35.order(g, T.t + ' ' + r.title); if (o && !qs.some(x => x.ans === o.ans && x.type === 'order')) qs[k] = o; } // câu xếp từ (en35.js)
   if (s === 'tv' && window.VIET && /Tuần \d/.test(T.t) && qs.length > 5) { const v = VIET.layoutQ(g, T.t); if (v) qs[4] = Object.assign(v, { sk: 'Bố cục đoạn văn' }); } // câu về bố cục đoạn văn
   addHard(qs, g, s, r.kind === 'mixed' ? T.t + ' ' + r.title : r.title);
   go('quiz', { mode: 'lesson', g, s, title: r.title, topic: T.t, qs, demo, key: lessonKey(g, s, ci, li), kind: r.kind, back: { g, s, ci }, after: s === 'tv' && window.VIET ? VIET.card(g, T.t) : '' });
@@ -277,7 +278,7 @@ SCREENS.quiz = (v, A) => {
   render();
 };
 function tipsHTML(A) {
-  const t = A.tips || (A.kind === 'lesson' ? (A.s === 'toan' ? mathTipsFor(A.g, A.title) : A.s === 'tv' && window.tvTipsFor ? tvTipsFor(A.g, A.title) : A.s === 'van' && window.vanTipsFor ? vanTipsFor(A.g, A.title) : window.MK ? MK.tipsFor(A.g, A.s, A.title) : null) : null);
+  const t = A.tips || (A.kind === 'lesson' || (A.s === 'en' && A.kind === 'mixed') ? (A.s === 'toan' ? mathTipsFor(A.g, A.title) : A.s === 'tv' && window.tvTipsFor ? tvTipsFor(A.g, A.title) : A.s === 'van' && window.vanTipsFor ? vanTipsFor(A.g, A.title) : A.s === 'en' && window.EN35 ? EN35.tipsFor(A.g, A.topic + ' ' + A.title) : window.MK ? MK.tipsFor(A.g, A.s, A.title) : null) : null);
   if (!t) return '';
   return `<div class="tips"><h4>🎯 Trọng tâm</h4><ul>${t[0].map(x => `<li>${x}</li>`).join('')}</ul>${t[1] ? `<div class="oops"><b>⚠️ Con hay nhầm:</b> ${t[1]}</div>` : ''}</div>`;
 }

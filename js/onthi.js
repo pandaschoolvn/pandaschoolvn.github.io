@@ -98,8 +98,8 @@
     return { qs: [...doc, ...qs], demo };
   }
   function tipsOf(g, s, L) {
-    const f = s === 'toan' ? mathTipsFor : s === 'tv' ? window.tvTipsFor : s === 'van' ? window.vanTipsFor : window.MK && MK.has(g, s) ? (x, t) => MK.tipsFor(x, s, t) : null, A = new Set(), W = new Set();
-    if (f) shuf(L).forEach(x => { const t = f(g, x.title); if (!t || !t[0]) return; if (A.size < 5) A.add(t[0][0]); if (t[1]) W.add(t[1]); });
+    const f = s === 'toan' ? mathTipsFor : s === 'tv' ? window.tvTipsFor : s === 'van' ? window.vanTipsFor : s === 'en' ? window.EN35 && EN35.tipsFor : window.MK && MK.has(g, s) ? (x, t) => MK.tipsFor(x, s, t) : null, A = new Set(), W = new Set();
+    if (f) shuf(L).forEach(x => { const t = f(g, s === 'en' ? x.topic : x.title); if (!t || !t[0]) return; if (A.size < 5) A.add(s === 'en' ? pick(t[0]) : t[0][0]); if (t[1]) W.add(t[1]); });
     return A.size ? [[...A], [...W][0] || ''] : null;
   }
   function run(term, t) {

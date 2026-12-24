@@ -158,7 +158,7 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 ## 2026-12-24 (rà lại, bổ sung Toán lớp 3, 5)
 - [x] Toán lớp 3 (10 bài, `js/toanthem4.js`) và lớp 5 (13 bài, `js/toanthem5.js`) trước chỉ có 2–7 kiểu câu, nay mỗi bài từ 17 kiểu. Kiểm tra `node tools/toancheck.js . te`, `node tools/mathvar.js . <lớp>`.
 - [ ] Còn bài dưới 8 kiểu câu: Toán lớp 1 (6 bài), 2 (5), 4 (24), 6 (22), 7 (12), 8 (18), 9 (12).
-- [ ] Tiếng Anh lớp 3 (Unit 7, 10, 11…), lớp 5 (mục Vocabulary & Grammar): vài bài mới có 35–60 câu khác nhau.
+- [x] Tiếng Anh lớp 3, 5 (`js/en35.js`): câu riêng cho 40 Unit (từ vựng, điền từ, chọn câu đúng, hỏi – đáp, nghe, đọc hiểu, xếp từ) có lời giải; thẻ Trọng tâm cho từng Unit. Bài ít nhất có khoảng 65 câu khác nhau. Kiểm tra: `node tools/encheck.js .`.
 - [x] Ôn câu sai (`js/onsai.js`): câu con làm sai tự quay lại sau 1, 3, 7 ngày; thẻ ở trang chủ, danh sách ở Góc phụ huynh. Kiểm tra `node tools/onsaicheck.js .`.
 - [x] Lộ trình ôn cuối kì 1 và cuối năm, lớp 1–9 (`js/onthi.js`): 14 chặng, điền ngày thi thì tự chia nhịp. Kiểm tra `node tools/onthicheck.js .`.
 - [x] Sửa phạm vi đề cuối kì Toán lớp 9 (`cuts` trong `js/dethi.js`): học kì 1 là chương I–V, học kì 2 từ chương VI.
