@@ -155,6 +155,12 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Tiếng Việt lớp 1, 2, 4: thêm 75 bài đọc (`js/docthem2.js`), mỗi chủ điểm có từ 5 bài. Bài học lớp 2, 4 mở đầu bằng 3 câu đọc hiểu như lớp 3, 5. Kiểm tra `node tools/doccheck.js . [dai]`.
 - [ ] Để sau (user dặn): app cài trên điện thoại Android và iOS.
 
+## 2026-12-24 (rà lại, bổ sung Toán lớp 3, 5)
+- [x] Toán lớp 3 (10 bài, `js/toanthem4.js`) và lớp 5 (13 bài, `js/toanthem5.js`) trước chỉ có 2–7 kiểu câu, nay mỗi bài từ 17 kiểu. Kiểm tra `node tools/toancheck.js . te`, `node tools/mathvar.js . <lớp>`.
+- [ ] Còn bài dưới 8 kiểu câu: Toán lớp 1 (6 bài), 2 (5), 4 (24), 6 (22), 7 (12), 8 (18), 9 (12).
+- [ ] Tiếng Anh lớp 3 (Unit 7, 10, 11…), lớp 5 (mục Vocabulary & Grammar): vài bài mới có 35–60 câu khác nhau.
+- [ ] Đã đề xuất với user: "Ôn câu sai" mỗi ngày ở phần học, lộ trình ôn cuối kì 1, xem lại độ dài Tháp.
+
 ## 2026-12-23 (nâng cấp khu vui chơi)
 - [x] Phiêu lưu: bản đồ đường mòn, cốt truyện 8 vùng, rương, đường dễ / khó, chiêu của quái, Boss đổi chiêu, quái bóng (câu từng sai quay lại), thú cưng lớn nhờ học, sưu tập quái, Tháp thử thách (`js/advdata.js`, `js/adventure.js`). Kiểm tra `node tools/advcheck2.js .`.
 - [x] Vượt chướng ngại 3D: thêm 8 đường hạng khó (9–16), tính giờ, kỉ lục nhà mình. Đã cho máy tự chạy qua cả 8 đường. Kiểm tra `node tools/obbycheck.js .`.

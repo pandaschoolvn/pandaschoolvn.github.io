@@ -1,4 +1,4 @@
-// Kiểm tra các dạng t3_*, t5_* : tính lại mọi phép tính trong lời giải, phạm vi số, đáp án trùng. node tools/toancheck.js . [show]
+// Kiểm tra các dạng t3_*, t5_*, te3_*, te5_* : tính lại mọi phép tính trong lời giải, phạm vi số, đáp án trùng. node tools/toancheck.js . [show]
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const root = process.argv[2] || '.', show = process.argv[3];
 const el = () => ({ innerHTML: '', className: '', classList: { add() { }, remove() { } }, style: {}, querySelector: () => el(), querySelectorAll: () => [], appendChild() { } });
@@ -7,7 +7,7 @@ const ctx = { console, Math, JSON, Date, Set, Map, String, Number, Array, Object
 ctx.window = ctx; vm.createContext(ctx);
 const all = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
 for (const f of all.slice(0, all.indexOf('js/content.js') + 1)) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx, { filename: f });
-const JOBS = vm.runInContext(`(() => { const S = new Map(); MATH_RULES.forEach(r => r.skills.forEach(s => { if (/^t[35]_/.test(s[0])) S.set(JSON.stringify(s), s); })); return [...S.values()]; })()`, ctx);
+const JOBS = vm.runInContext(`(() => { const S = new Map(); MATH_RULES.forEach(r => r.skills.forEach(s => { if (/^te?[35]_/.test(s[0])) S.set(JSON.stringify(s), s); })); return [...S.values()]; })()`, ctx);
 const SK = vm.runInContext('SK', ctx), plain = s => String(s).replace(/(\d)<span class="fr"><b>(.*?)<\/b><b>(.*?)<\/b><\/span>/g, '($1+$2/$3)').replace(/<span class="fr"><b>(.*?)<\/b><b>(.*?)<\/b><\/span>/g, '($1/$2)').replace(/<[^>]+>/g, ' ');
 const ev = s => { s = s.replace(/\.(?=\d{3}(?!\d))/g, '').replace(/,/g, '.').replace(/−/g, '-').replace(/×/g, '*').replace(/:/g, '/'); if (!/^[\d\s.+\-*/()]+$/.test(s) || !/\d/.test(s)) return null; try { return Function('return (' + s + ')')(); } catch (e) { return null; } };
 const LIM = { '"r":1000}': 1000, '"r":10000,': 10000, '"r":100000': 100000, '"d":2': 100, '"d":3': 1000, '"d":4': 10000, '"d":5': 100000 };
