@@ -562,7 +562,7 @@
         const ans = q.type === 'input' ? fmt(+q.ans) + (q.unit ? ' ' + q.unit : '') : q.ch[q.a];
         const judge = good => {
           if (done || over) return; done = true;
-          if (good) { ok++; pos++; SND.ok(); } else { pos = Math.max(0, pos - 1); SND.no(); wr.push({ q: q.q, ans, ex: q.ex, ch: q.ch, art: q.art, pass: q.pass }); }
+          if (good) { ok++; pos++; SND.ok(); } else { pos = Math.max(0, pos - 1); SND.no(); wr.push({ q: q.q, ans, ex: q.ex, ch: q.ch, art: q.art, pass: q.pass, raw: q }); }
           if (sk === 'leo') { const h = box.querySelector('.lt-hp'); if (h) { h.style.left = Math.min(100, pos / m * 100) + '%'; h.classList.add(good ? 'up' : 'down'); } }
           box.querySelector('#ltRes').innerHTML = `<div class="lt-ans ${good ? 'good' : ''}">${good ? '✅ Đúng rồi!' : `Đáp án đúng: <b>${ans}</b>`}</div>`;
           after(() => { if (over) return; it++; if (it < m) show(); else { over = true; finish(ok / m, wr); } }, good ? 800 : 2000);
@@ -672,7 +672,8 @@
       rec.best[A.r] = Math.max(prev || 0, tot);
       let opened = false; if (pct >= .5 && rec.open <= A.r && A.r < ROUNDS) { rec.open = A.r + 1; opened = true; }
       if (window.TK) TK.logRound(p, A, Z.log, (Date.now() - Z.t0) / 1000);
-      const rw = giveRewards(p, Math.round(pct * 10), 10, 'lesson'); save();
+      const kept = window.ONSAI ? ONSAI.take(p, A, Z.wrong.filter(w => w.raw).map(w => ({ q: w.raw, ok: false }))) : 0;
+      const rw = giveRewards(p, Math.round(pct * 10), 10, 'lesson'); save(); if (kept) rw.push(`🔁 ${kept} câu sai sẽ quay lại để ôn từ ngày mai`);
       if (st >= 2) { confetti(); SND.win(); }
       v.innerHTML = `<div class="result">${panda(130, st ? 'hop' : 'shake')}
         <h2>${st === 3 ? 'Xuất sắc!' : st === 2 ? 'Giỏi lắm!' : st === 1 ? 'Qua vòng rồi!' : 'Chưa qua vòng, thử lại nhé!'}</h2>

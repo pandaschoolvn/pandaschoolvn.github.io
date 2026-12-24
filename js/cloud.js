@@ -38,6 +38,7 @@
     ['lessons', 'games', 'lt'].forEach(k => { if (o[k]) { r[k] = r[k] || {}; for (const i in o[k]) if (!(i in r[k]) || better(r[k][i], o[k][i])) r[k][i] = o[k][i]; } });
     if (Array.isArray(o.stickers)) r.stickers = [...new Set([...(r.stickers || []), ...o.stickers])];
     if (Array.isArray(o.viet)) { const has = new Set((r.viet || []).map(x => JSON.stringify(x))); r.viet = (r.viet || []).concat(o.viet.filter(x => !has.has(JSON.stringify(x)))).slice(0, 40); }
+    if (window.ONSAI && (r.on || o.on)) r.on = ONSAI.mix(r.on, o.on); // câu sai cần ôn: giữ của cả hai máy
     // Phiêu lưu, Vượt chướng ngại: giữ kết quả tốt nhất của cả hai máy
     const top = (x, y, low) => { for (const i in y || {}) if (!(i in x) || (low ? y[i] < x[i] : y[i] > x[i])) x[i] = y[i]; return x; }, a1 = r.journey, b1 = o.journey;
     if (a1 && b1) {

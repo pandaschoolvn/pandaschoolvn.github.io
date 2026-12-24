@@ -38,6 +38,8 @@ function mineOf(q, a) {
   if (q.type === 'order') return a.map(j => q.tiles[j]).join(' ');
   return q.ch[a];
 }
+/** đã trả lời đủ mọi ý (bài học, lượt ôn: mới cho bấm Kiểm tra) */
+const allFilled = (q, a) => { const n = (q.items || q.parts || q.left || []).length; return filled(a) && (!n || Array.from({ length: n }, (_, k) => a[k]).every(x => x != null && x !== '')); };
 const filled = a => a != null && a !== '' && !(Array.isArray(a) && !a.some(x => x != null && x !== ''));
 /** thời gian cho một bài học (giây) */
 function lessonSecs(A) { const per = { toan: 75, tv: 60, van: 60, en: 45 }[A.s] || 60; return A.qs.length * (per + (A.g <= 2 ? 20 : 0)); }
@@ -128,7 +130,7 @@ SCREENS.quiz = (v, A) => {
   }
 
   let timerId = null, endAt = 0;
-  const timed = isExamMode || (A.mode === 'lesson' && !DB.noTimer);
+  const timed = isExamMode || (A.mode === 'lesson' && !DB.noTimer && !A.noTime);
   if (timed) { endAt = Date.now() + (isExamMode ? A.minutes * 60 : lessonSecs(A)) * 1000; timerId = every(() => { const t = Math.max(0, endAt - Date.now()); const el = $('#timer'); if (el) { el.textContent = `⏱ ${String(Math.floor(t / 60000)).padStart(2, '0')}:${String(Math.floor(t / 1000) % 60).padStart(2, '0')}`; el.classList.toggle('low', t < 30000); } if (t <= 0) { Z.timeUp = true; toast('⏰ Hết giờ!'); finish(); } }, 1000); }
 
   function render() {
@@ -179,7 +181,10 @@ SCREENS.quiz = (v, A) => {
     });
     draw();
   }
-  const markDot = () => v.querySelector(`.dot[data-j="${Z.i}"]`)?.classList.toggle('done', filled(Z.answers[Z.i]));
+  const markDot = () => {
+    v.querySelector(`.dot[data-j="${Z.i}"]`)?.classList.toggle('done', filled(Z.answers[Z.i]));
+    if (!isExamMode && $('#check')) $('#check').disabled = Z.done || !allFilled(A.qs[Z.i], Z.answers[Z.i]);
+  };
   function bind(q) {
     v.querySelectorAll('.ds-b').forEach(b => b.onclick = () => { SND.tap(); const k = +b.dataset.k; Z.answers[Z.i][k] = b.dataset.v === '1'; v.querySelectorAll(`.ds-b[data-k="${k}"]`).forEach(x => x.classList.toggle('sel', x === b)); markDot(); });
     v.querySelectorAll('.mt-sel').forEach(x => x.onchange = () => { SND.tap(); Z.answers[Z.i][+x.dataset.k] = x.value === '' ? null : +x.value; markDot(); });
@@ -208,10 +213,11 @@ SCREENS.quiz = (v, A) => {
     let ok;
     if (q.type === 'input') ok = !gaveUp && sameAnswer(Z.input, q.ans);
     else if (q.type === 'pair') { const a = Z.answers[Z.i]; ok = !gaveUp && fracOf(q, a) === 1; v.querySelectorAll('.pr-b').forEach(b => { b.disabled = true; const n = b.dataset.l != null ? +b.dataset.l : q.ans.indexOf(+b.dataset.r); b.className = `pr-b ${b.dataset.l != null ? 'pic' : ''} c${n}`; }); }
+    else if (['ds', 'multi', 'order', 'match'].includes(q.type)) { ok = !gaveUp && fracOf(q, Z.answers[Z.i]) === 1; v.querySelectorAll('.ds-b, .mt-sel, .mp-box, .key, .lt-tile, #ordClr').forEach(b => { b.disabled = true; b.style.pointerEvents = 'none'; }); } // câu nhiều ý, gặp khi ôn câu sai
     else { ok = !gaveUp && Z.picked === q.a; v.querySelectorAll('.ch').forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add('ok'); else if (k === Z.picked) b.classList.add('no'); else b.classList.add('dim'); }); }
     if (q.type === 'input') $('#inpBox').classList.add(ok ? 'ok' : 'no');
     const ans = ansOf(q);
-    Z.log.push({ q, ok, ans, mine: gaveUp ? '(xem lời giải)' : q.type === 'input' ? Z.input : q.type === 'pair' ? mineOf(q, Z.answers[Z.i]) : q.ch[Z.picked] });
+    Z.log.push({ q, ok, ans, mine: gaveUp ? '(xem lời giải)' : q.type === 'input' ? Z.input : !q.ch ? mineOf(q, Z.answers[Z.i]) : q.ch[Z.picked] });
     if (ok) { Z.right++; SND.ok(); } else { SND.no(); Z.wrong.push({ q: q.q, ans, ex: q.ex, ch: q.ch, art: q.art, pass: q.pass }); }
     const fb = $('#fb'); fb.className = 'feedback show ' + (ok ? 'good' : 'bad');
     fb.innerHTML = `<div class="in">${panda(56, ok ? 'hop' : 'shake')}<div class="msg"><b>${ok ? pick(PRAISE) : gaveUp ? 'Cùng xem lời giải nhé!' : pick(CHEER)}</b>
@@ -234,11 +240,13 @@ SCREENS.quiz = (v, A) => {
     const paperMax = (A.paper || []).reduce((t, x) => t + x.max, 0);
     const p = me(), n = A.qs.length, pct = isExamMode ? got / (max + paperMax) : Z.right / n, st = starOf(isExamMode && paperMax ? got / max : pct);
     if (A.key) { const r = p.lessons[A.key] || (p.lessons[A.key] = { best: 0, pct: 0, plays: 0, right: 0, total: 0 }); r.plays++; r.right += Z.right; r.total += n; r.best = Math.max(r.best, st); r.pct = Math.max(r.pct, pct); r.last = todayStr(); }
-    if (window.TK && p) TK.log(p, A, Z.log, (Date.now() - Z.t0) / 1000);
+    if (window.TK && p && !A.finish) TK.log(p, A, Z.log, (Date.now() - Z.t0) / 1000);
+    const kept = window.ONSAI && p && !A.finish ? ONSAI.take(p, A, Z.log) : 0; // câu sai quay lại để ôn (onsai.js)
     const ent = isExamMode ? { date: todayStr(), g: A.g, s: A.s, title: A.title, score: Math.round(pct * 100) / 10 } : null;
     if (ent && paperMax) ent.pending = 1;
     if (ent) p.exams.unshift(ent);
-    const rewards = isExamMode ? giveRewards(p, Math.floor(got / max * 10 + 1e-9), 10, 'exam') : giveRewards(p, Z.right, n, 'lesson');
+    const rewards = A.finish ? A.finish(p, A, Z.log, (Date.now() - Z.t0) / 1000) : isExamMode ? giveRewards(p, Math.floor(got / max * 10 + 1e-9), 10, 'exam') : giveRewards(p, Z.right, n, 'lesson');
+    if (kept) rewards.push(`🔁 ${kept} câu sai sẽ quay lại để ôn từ ngày mai`);
     if (st >= 2) { confetti(); SND.win(); } else SND.ok();
     const score10 = Math.round(pct * 100) / 10;
     const steps = m => { const st = m <= 2 ? .25 : .5, r = []; for (let x = 0; x <= m + 1e-9; x += st) r.push(+x.toFixed(2)); return r; };
@@ -251,10 +259,10 @@ SCREENS.quiz = (v, A) => {
       ${isExamMode ? `<div class="score10" id="sc10">${fmt(score10)}<small>/10 điểm${paperMax ? ' (chưa gồm phần bố mẹ chấm)' : ''}</small></div>` : `<div class="bigstars">${[0, 1, 2].map(i => `<i class="${i < st ? 'on' : ''}">★</i>`).join('')}</div>`}
       <div class="score">Đúng <b>${Z.right}</b>/${n} câu · ${esc(A.title)}</div>
       <div class="rewards">${rewards.map(r => `<span class="rw">${r}</span>`).join('')}</div>
-      <div class="actions"><button class="btn" id="again">🔁 Làm lại</button>${A.back ? `<button class="btn ghost" id="toMap">🗺️ Về bản đồ</button>` : ''}${A.backTo ? `<button class="btn ghost" id="toAdv">${A.backTo[0] === 'exams' ? '📝 Về Phòng thi' : A.backTo[0] === 'luyenthi' ? '🏅 Về Luyện thi' : '🚀 Về Nâng cao'}</button>` : ''}<button class="btn ghost" data-go="home">🏡 Về làng</button></div>
+      <div class="actions">${A.againText && !A.againText() ? '' : `<button class="btn" id="again">${A.againText ? A.againText() : '🔁 Làm lại'}</button>`}${A.back ? `<button class="btn ghost" id="toMap">🗺️ Về bản đồ</button>` : ''}${A.backTo ? `<button class="btn ghost" id="toAdv">${A.backTo[0] === 'exams' ? '📝 Về Phòng thi' : A.backTo[0] === 'luyenthi' ? '🏅 Về Luyện thi' : '🚀 Về Nâng cao'}</button>` : ''}<button class="btn ghost" data-go="home">🏡 Về làng</button></div>
       ${A.after || ''}${paperHTML}
       ${Z.wrong.length ? `<div class="review"><h3>📌 Xem lại câu sai</h3><ol>${Z.wrong.map(w => `<li><div>${w.q}</div>${w.mine ? `<div class="mine">Con chọn: ${w.mine}</div>` : ''}<div class="right">Đáp án: <b>${w.ans}</b></div>${w.ex ? `<div class="ex">${w.ex}</div>` : ''}${window.BAOLOI ? BAOLOI.btn(w) : ''}</li>`).join('')}</ol></div>` : ''}</div>`;
-    $('#again').onclick = () => { if (A.again) A.again(); else if (A.mode === 'lesson') { const [g, s, ci, li] = A.key.split('|'); startLesson({ g: +g, s, ci: +ci, li: +li }); } else go('exams'); };
+    if ($('#again')) $('#again').onclick = () => { if (A.again) A.again(); else if (A.mode === 'lesson') { const [g, s, ci, li] = A.key.split('|'); startLesson({ g: +g, s, ci: +ci, li: +li }); } else go('exams'); };
     if (A.backTo) $('#toAdv').onclick = () => go(...A.backTo);
     if (paperMax) {
       const pp = A.paper.map(() => null);

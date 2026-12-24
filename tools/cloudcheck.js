@@ -1,5 +1,5 @@
 // Thử đồng bộ tài khoản (js/cloud.js) với máy chủ giả: hai máy, mạng chậm, mất mạng, xóa hồ sơ. Chạy: node tools/cloudcheck.js
-const vm=require('vm'),fs=require('fs');const src=fs.readFileSync('js/cloud.js','utf8');
+const vm=require('vm'),fs=require('fs');const src="TK={addD:x=>x};SCREENS.home=SCREENS.home||(()=>{});SCREENS.parent=SCREENS.parent||(()=>{});\n"+fs.readFileSync('js/onsai.js','utf8')+'\n'+fs.readFileSync('js/cloud.js','utf8');
 let srv=null,delay=5,down=false;
 // đồng hồ giả lập: hẹn giờ chạy theo thứ tự, không phụ thuộc máy nhanh hay chậm
 let now=1.8e12,tid=0;const Q=new Map(),realImm=setImmediate;const setT=(f,ms=0)=>{Q.set(++tid,{f,t:now+ms,i:tid});return tid},clearT=i=>Q.delete(i);
@@ -35,5 +35,10 @@ const P=(m,id)=>m.DB.profiles.find(p=>p.id===id);
  await B.CLOUD.push();await A.CLOUD.push();down=true;P(A,'a').journey={g:{3:{0:3,1:1}},bag:['w0','w1'],dex:{0:2}};P(A,'a').obby={best:{0:3},tm:{0:50},runs:1,xu:9,far:300,got:['o1'],wk:{w:5,st:2,tm:80}};A.save();await W(150);down=false;
  P(B,'a').journey={g:{3:{0:1,1:2,2:1}},bag:['w0','a1'],tw:{best:4}};P(B,'a').obby={best:{0:1,1:2},tm:{0:40},runs:2,xu:7,far:120,got:['o2'],wk:{w:5,st:3,tm:95}};B.save();await W(250);await A.CLOUD.push();
  const J=srv.profiles.find(p=>p.id==='a'),j=J.journey;T('gộp phiêu lưu',j.g[3][0]===3&&j.g[3][1]===2&&j.g[3][2]===1&&['w1','a1'].every(x=>j.bag.includes(x))&&j.tw.best===4&&j.dex[0]===2);T('gộp chướng ngại',J.obby.best[0]===3&&J.obby.best[1]===2&&J.obby.tm[0]===40);T('gộp đường tuần, xu',J.obby.far===300&&J.obby.got.length===2&&J.obby.wk.st===3&&J.obby.wk.tm===80);
+ // Ôn câu sai: hai máy cùng ghi câu sai, một máy đã thuộc 1 câu
+ const O=(id,t,n=0)=>({id,t,n,w:1,due:'2026-01-01',q:{q:id}});await B.CLOUD.push();await A.CLOUD.push();
+ P(A,'a').on={q:[O('c1',now),O('c2',now)],ok:{},k:0};A.save();await W(250);await B.CLOUD.push();down=true;const oa=P(A,'a').on;oa.q=[oa.q[1],O('c3',now)];oa.ok={c1:now+1};oa.k=1;A.save();await W(150);down=false;
+ P(B,'a').on.q.push(O('c4',now));P(B,'a').on.q[1].n=1;P(B,'a').on.q[1].t=now+5;B.save();await W(250);await A.CLOUD.push();
+ const on=srv.profiles.find(p=>p.id==='a').on;T('gộp câu sai',on.q.map(x=>x.id).sort().join()==='c2,c3,c4'&&on.q.find(x=>x.id==='c2').n===1&&on.k===1);
  console.log('đạt',ok,'sai',bad);process.exit(bad?1:0);
 })();
