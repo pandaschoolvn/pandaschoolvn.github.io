@@ -39,6 +39,7 @@
     if (Array.isArray(o.stickers)) r.stickers = [...new Set([...(r.stickers || []), ...o.stickers])];
     if (Array.isArray(o.viet)) { const has = new Set((r.viet || []).map(x => JSON.stringify(x))); r.viet = (r.viet || []).concat(o.viet.filter(x => !has.has(JSON.stringify(x)))).slice(0, 40); }
     if (window.ONSAI && (r.on || o.on)) r.on = ONSAI.mix(r.on, o.on); // câu sai cần ôn: giữ của cả hai máy
+    if (window.ONTHI && (r.ot || o.ot)) r.ot = ONTHI.mix(r.ot, o.ot); // lộ trình ôn thi
     // Phiêu lưu, Vượt chướng ngại: giữ kết quả tốt nhất của cả hai máy
     const top = (x, y, low) => { for (const i in y || {}) if (!(i in x) || (low ? y[i] < x[i] : y[i] > x[i])) x[i] = y[i]; return x; }, a1 = r.journey, b1 = o.journey;
     if (a1 && b1) {

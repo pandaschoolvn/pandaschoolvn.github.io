@@ -160,7 +160,9 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [ ] Còn bài dưới 8 kiểu câu: Toán lớp 1 (6 bài), 2 (5), 4 (24), 6 (22), 7 (12), 8 (18), 9 (12).
 - [ ] Tiếng Anh lớp 3 (Unit 7, 10, 11…), lớp 5 (mục Vocabulary & Grammar): vài bài mới có 35–60 câu khác nhau.
 - [x] Ôn câu sai (`js/onsai.js`): câu con làm sai tự quay lại sau 1, 3, 7 ngày; thẻ ở trang chủ, danh sách ở Góc phụ huynh. Kiểm tra `node tools/onsaicheck.js .`.
-- [ ] Đã đề xuất với user: lộ trình ôn cuối kì 1, xem lại độ dài Tháp.
+- [x] Lộ trình ôn cuối kì 1 và cuối năm, lớp 1–9 (`js/onthi.js`): 14 chặng, điền ngày thi thì tự chia nhịp. Kiểm tra `node tools/onthicheck.js .`.
+- [x] Sửa phạm vi đề cuối kì Toán lớp 9 (`cuts` trong `js/dethi.js`): học kì 1 là chương I–V, học kì 2 từ chương VI.
+- [ ] Đã đề xuất với user: xem lại độ dài Tháp.
 
 ## 2026-12-23 (nâng cấp khu vui chơi)
 - [x] Phiêu lưu: bản đồ đường mòn, cốt truyện 8 vùng, rương, đường dễ / khó, chiêu của quái, Boss đổi chiêu, quái bóng (câu từng sai quay lại), thú cưng lớn nhờ học, sưu tập quái, Tháp thử thách (`js/advdata.js`, `js/adventure.js`). Kiểm tra `node tools/advcheck2.js .`.

@@ -23,10 +23,12 @@
       let tot = 0; for (let i = a; i < b; i++) tot += Math.max(1, tops[i].l.length);
       let acc = 0; for (let i = a; i < b; i++) { acc += Math.max(1, tops[i].l.length); if (acc >= tot / 2) return i + 1; } return b; };
     let m2 = idx(/cuối (học )?kì (1|I)\b|HỌC KÌ I$|Review 2|HOẠT ĐỘNG THỰC HÀNH/i);
-    if (m2 < 0) m2 = half(0, n);
+    let hk2 = m2 + 1;
+    if (m2 >= n * .75) { const k = idx(/^CHƯƠNG VI\b/i); if (k > 0) m2 = hk2 = k; } // Toán 9: phần trải nghiệm chỉ có ở cuối năm, học kì 2 bắt đầu từ chương VI
+    if (m2 < 0) { m2 = half(0, n); hk2 = m2 + 1; }
     let m1 = idx(/giữa (học )?kì (1|I)\b|Review 1/i, 0, m2); if (m1 <= 0) m1 = half(0, m2);
-    let m3 = idx(/giữa (học )?kì (2|II)\b|Review 3/i, m2 + 1); if (m3 <= m2 + 1) m3 = half(m2 + 1, n);
-    return { gk1: [0, m1], ck1: [0, m2], gk2: [m2 + 1, m3], ck2: [m2 + 1, n] };
+    let m3 = idx(/giữa (học )?kì (2|II)\b|Review 3/i, hk2); if (m3 <= hk2) m3 = half(hk2, n);
+    return { gk1: [0, m1], ck1: [0, m2], gk2: [hk2, m3], ck2: [hk2, n] };
   }
   const WEEKS = { gk1: [1, 8], ck1: [1, 17], gk2: [19, 26], ck2: [19, 34] };
   function gensFor(g, s, term) {
@@ -123,9 +125,9 @@
   const deKey = (g, s, term, k) => `de|${g}|${s}|${term}|${k}`;
   const writeHTML = w => w ? `<div class="de-write"><h3>✍️ Phần làm trên giấy (bố mẹ chấm)</h3><ol>${w.map(x => `<li>${x}</li>`).join('')}</ol></div>` : '';
 
-  function startDe(g, s, term, k) {
+  function startDe(g, s, term, k, from) { // from: nơi quay về (lộ trình ôn thi)
     const d = buildDe(g, s, term, k); if (!d || !d.qs.length) return toast('Chưa đủ nội dung cho đề này');
-    go('quiz', { mode: 'exam', g, s, title: deTitle(g, s, term, k), qs: d.qs, paper: d.paper, half: d.half, minutes: d.minutes || MIN[s] || 40, key: deKey(g, s, term, k), after: writeHTML(d.write), again: () => startDe(g, s, term, k), backTo: ['exams', { g, s }] });
+    go('quiz', { mode: 'exam', g, s, title: deTitle(g, s, term, k), qs: d.qs, paper: d.paper, half: d.half, minutes: d.minutes || MIN[s] || 40, key: deKey(g, s, term, k), after: writeHTML(d.write), again: () => startDe(g, s, term, k, from), backTo: from || ['exams', { g, s }] });
   }
   const ansText = q => q.type === 'input' ? fmt(+q.ans) + ' ' + (q.unit || '') : q.type === 'multi' ? q.parts.map((p, i) => `${'abcd'[i]}) ${fmt(+p.ans)}`).join('; ') : q.type === 'ds' ? q.items.map((it, i) => `${'abcd'[i]}) ${it.ok ? 'Đ' : 'S'}`).join('; ') : q.type === 'order' ? q.full : q.type === 'match' ? q.left.map((l, i) => `${'abcd'[i]} → ${q.ans[i] + 1}`).join('; ') : 'ABCD'[q.a] + '. ' + q.ch[q.a];
   const ptTxt = x => fmt(Math.round(x * 100) / 100) + ' điểm';
@@ -188,5 +190,5 @@
     v.querySelectorAll('.de-print').forEach(b => b.onclick = () => printDe(g, s, b.dataset.t, +b.dataset.k));
     $('#quick').onclick = () => { const gens = gensInRange(g, s, 0, topicsOf(g, s).length); if (!gens.length) return toast('Chưa có nội dung'); startExam({ g, s, title: `Đề tổng hợp nhanh ${subjName(g, s)} ${g}`, gen: () => pick(gens)(), n: 10, minutes: 15 }); };
   };
-  window.DETHI = { buildDe, gensFor, cuts, TERMS, N_DE, nDe };
+  window.DETHI = { buildDe, startDe, gensFor, cuts, TERMS, N_DE, nDe };
 })();
