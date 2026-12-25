@@ -19,6 +19,8 @@ const r = vm.runInContext(`(() => {
     for (const kind of Object.keys(E.K)) { const S = new Set(); for (let i = 0; i < 60; i++) { const q = E.make(u, kind); n++; T(id + ' ' + kind, q && q.ch.length >= 3 && new Set(q.ch).size === q.ch.length && q.ch[q.a] && q.ex && !/undefined|null|NaN/.test(JSON.stringify(q)), q); S.add(q.q + (q.say || '')); if (SHOW === id && S.size > (S.sz || 0)) { S.sz = S.size; out.push(kind + ': ' + q.q.replace(/<[^>]+>/g, ' ') + (q.say ? ' [đọc: ' + q.say + ']' : '') + ' → ' + q.ch[q.a] + ' | ' + q.ch.filter((_, j) => j !== q.a).join(' | ')); } } }
     for (let i = 0; i < 30; i++) { const q = E.orderQ(u); T(id + ' xếp từ', q && fracOf(q, (() => { const L = [...q.tiles], w = [...q.ans.slice(0, -1).split(' '), q.ans.slice(-1)]; return w.map(x => { const j = L.indexOf(x); L[j] = null; return j; }); })()) === 1, q); }
   }
+  // thẻ Trọng tâm: mọi lớp, mọi bài học đều có
+  for (const g of [1, 2, 3, 4, 5, 6, 7, 8, 9]) topicsOf(g, 'en').forEach(t => { if (!/Unit|Review|Funtime/.test(t.t)) return; const x = E.tipsFor(g, t.t); T('trọng tâm ' + g + ' ' + t.t, x && x[0].length >= 2 && x[0].every(y => y && y.length < 220 && !/undefined| \\| /.test(y)) && x[1], x); });
   // số câu khác nhau của mỗi bài
   const few = []; for (const g of [3, 5]) topicsOf(g, 'en').forEach((t, ci) => t.l.forEach((x, li) => { if (lessonKind(x) !== 'lesson') return; const f = rawGen(g, 'en', ci, li), M = new Set(); for (let i = 0; i < 700; i++) { const q = f(); if (q) M.add(q.q + '|' + (q.say || '') + '|' + (q.ch ? q.ch[q.a] : q.ans)); } few.push([M.size, g + ' ' + t.t + ' / ' + x]); }));
   few.sort((a, b) => a[0] - b[0]); return { bad, out, n, long, nd, few: few.slice(0, 6), med: few[few.length >> 1][0], cnt: few.length };
