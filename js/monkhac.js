@@ -1,4 +1,4 @@
-/* PandaSchool – CÁC MÔN KHÁC lớp 3, 5 (Kết nối tri thức): Tự nhiên và Xã hội (lớp 3), Khoa học, Lịch sử và Địa lí (lớp 5), Tin học, Công nghệ.
+/* PandaSchool – CÁC MÔN KHÁC lớp 3, 4, 5 (Kết nối tri thức): Tự nhiên và Xã hội (lớp 3), Khoa học, Lịch sử và Địa lí (lớp 5), Tin học, Công nghệ.
    Ngân hàng câu hỏi tự soạn nằm ở mk3.js, mk5.js, mk5b.js. File này đọc ngân hàng, ghép mục lục vào CURRICULUM,
    sinh câu ôn theo bài và dựng đề giữa kì / cuối kì theo cấu trúc đề kiểm tra (Thông tư 27).
    Cú pháp mỗi dòng trong một bài:
@@ -15,10 +15,11 @@
     tnxh: { name: 'Tự nhiên và Xã hội', icon: '🌱', color: '#66bb6a' },
     kh: { name: 'Khoa học', icon: '🔬', color: '#26c6da' },
     lsdl: { name: 'Lịch sử và Địa lí', icon: '🗺️', color: '#d4a056' },
+    dd: { name: 'Đạo đức', icon: '🤝', color: '#ff8a65' },
     tin: { name: 'Tin học', icon: '💻', color: '#7986cb' },
     cn: { name: 'Công nghệ', icon: '🛠️', color: '#f06292' },
   };
-  const ORDER = ['tnxh', 'kh', 'lsdl', 'tin', 'cn'];
+  const ORDER = ['tnxh', 'kh', 'lsdl', 'dd', 'tin', 'cn'];
   const BANK = {}; // 'g|s' -> { les: {số bài: {…}}, topics: [[tên chủ đề, [số bài]]], terms: {gk1: [a, b]…} }
 
   function parse(text) {
@@ -176,6 +177,12 @@
       ck1: ['Đặt tay ở hàng phím cơ sở, mở phần mềm soạn thảo và gõ: tên, lớp và trường của em (gõ không dấu).', 'Mở trình duyệt, vào một trang web thiếu nhi an toàn do bố mẹ chọn và kể lại một thông tin em đọc được.'],
       gk2: ['Tạo một thư mục mang tên em, bên trong tạo hai thư mục con: HocTap và VuiChoi.', 'Đổi tên thư mục VuiChoi thành GiaiTri, rồi xóa thư mục đó.'],
       ck2: ['Tạo bài trình chiếu 2 trang giới thiệu về bản thân (có tiêu đề, vài dòng chữ), lưu vào thư mục mang tên em.', 'Luyện chuột: di chuyển, nháy, nháy đúp, kéo thả để sắp xếp lại các biểu tượng hoặc làm bài trong một phần mềm luyện chuột.'],
+    },
+    4: {
+      gk1: ['Tìm trên Internet (có bố mẹ bên cạnh) thông tin về một loài hoa bằng từ khoá phù hợp, đọc và kể lại 2 ý.', 'Tạo thư mục HocTap, trong đó tạo thư mục con Toan. Sao chép một tệp vào thư mục Toan rồi đổi tên tệp đó.'],
+      ck1: ['Tạo bài trình chiếu 3 trang giới thiệu một cảnh đẹp: có trang tiêu đề, có ảnh.', 'Định dạng tiêu đề chữ đậm, cỡ to, màu nổi bật; lưu bài vào thư mục mang tên em.'],
+      gk2: ['Gõ kiểu Telex một khổ thơ 4 dòng em thuộc, có đủ dấu, rồi lưu lại.', 'Sao chép khổ thơ xuống dưới, sau đó đổi chỗ dòng 1 và dòng 2 bằng lệnh Cut và Paste.'],
+      ck2: ['Trong Scratch: cho nhân vật nói “Xin chào” trong 2 giây rồi di chuyển 100 bước.', 'Trong Scratch: chọn phông nền và hai nhân vật, cho hai nhân vật lần lượt nói với nhau một câu.'],
     },
     5: {
       gk1: ['Tìm trên website (địa chỉ bố mẹ cho phép) thông tin về một loài vật em thích, dùng từ khoá phù hợp, ghi lại 3 ý chính.', 'Tạo cây thư mục: HocTap có 3 thư mục con Toan, TiengViet, KhoaHoc. Di chuyển một tệp vào đúng thư mục.'],
