@@ -189,7 +189,7 @@
   const HINT = ['⚙️ Băng chuyền đẩy Gấu sang một bên, bóng gai đỏ thì phải tránh.', '⛸️ Bục băng rất trơn: thả phím sớm một chút. Cầu vàng hẹp, đi cho thẳng.', '🎡 Nhảy qua cánh quạt đỏ khi nó quét tới, đừng chạm cột giữa.', '🌃 Bục xanh chớp nhanh là sắp biến mất: đợi nó hiện lại rồi mới nhảy.',
     '🌵 Nhiều bóng gai và bục sụp: nhìn trước rồi đi liền một mạch.', '🕰️ Đường leo cao: nhảy sát mép để lên bục.', '☄️ Trộn bục nhấp nháy, băng và bóng gai.', '👑 Đủ mọi vật cản. Chỉ huyền thoại mới qua được!'];
   function play(v, A, T) {
-    const p = me(), o = O(p), [name, ic, , , SEC] = courseOf(A.ci), END = A.ci === 'e', WEEK = A.ci === 'w', SP = END || WEEK, HARDC = SP || A.ci >= HARD_FROM, FALL = END ? 4 : 6;
+    const p = me(), o = O(p), [name, ic, , , SEC] = courseOf(A.ci), END = A.ci === 'e', WEEK = A.ci === 'w', SP = END || WEEK, HARDC = SP || A.ci >= HARD_FROM, DF = p.df || 0, FALL = (END ? 4 : 6) + (DF < 0 ? 4 : DF > 0 ? -2 : 0);
     let look = LOOK[WEEK ? (OBBY.weekNo() * 5 + 8) % LOOK.length : END ? 5 : A.ci];
     const C = buildCourse(A.ci), NG = END ? '∞' : C.gates.length;
     C.P.push(...coins(C.P, END ? 7 : 99 + (WEEK ? OBBY.weekNo() * 17 : A.ci) * 31));

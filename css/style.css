@@ -923,3 +923,10 @@ label.full select { width: 100%; }
 .ot-step .pill { background: #e8eaf6; color: #303f9f; }
 .ot-task { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; color: inherit; background: #f7f8fc; border: 2px solid #e3e6f3; border-radius: 14px; padding: 10px 12px; margin: 6px 0; cursor: pointer; }
 .ot-task > span:nth-child(2) { flex: 1; min-width: 0; } .ot-task b, .ot-task small { display: block; } .ot-task small { color: #546e7a; } .ot-ic { font-size: 1.4em; } .ot-task em { font-style: normal; font-weight: 800; color: #303f9f; white-space: nowrap; } .ot-task.done { background: #f1f8e9; border-color: #a5d6a7; } .ot-task.done em { color: #2e7d32; }
+
+/* ---- Mục tiêu tuần cả nhà (nha.js), Tết của Gấu (tet.js) ---- */
+.nh-card { border-color: #a5d6a7; background: #e8f5e9; } .nh-card i { color: #2e7d32; }
+.nh-s { display: flex; align-items: center; gap: 12px; } .nh-s > div { flex: 1; min-width: 0; } .nh-s .pbar { margin: 6px 0; } .nh-s small { color: #546e7a; } .nh-s.ok { background: #f1f8e9; } .nh-ic { font-size: 2em; }
+.tt-home { border-color: #ef9a9a; background: #ffebee; } .tt-home i { color: #c62828; }
+.tt-card { text-align: center; background: linear-gradient(#fff8e1, #fff); } .tt-card h2 { margin: 4px 0; color: #c62828; } .tt-tree { width: min(100%, 380px); }
+.tt-lx { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; } .tt-lx button { display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit; color: #37474f; background: #fafafa; border: 2px solid #e0e0e0; border-radius: 16px; padding: 10px 6px; } .tt-lx span { font-size: 2.2em; filter: grayscale(.8); opacity: .7; } .tt-lx .ok, .tt-lx .got { background: #ffebee; border-color: #ef5350; } .tt-lx .ok { cursor: pointer; } .tt-lx .ok span, .tt-lx .got span { filter: none; opacity: 1; }

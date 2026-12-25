@@ -63,7 +63,7 @@
       ${window.OBBY3D && OBBY3D.webgl() ? spCards(p, o) : ''}
       <div class="ob-list">${COURSES.map(([name, ic, bg, n, sec], i) => { const ok = open(p, i), b = o.best[i] || 0, tm = (o.tm || {})[i];
         const rec = DB.profiles.map(x => [((x.obby || {}).tm || {})[i], x.name]).filter(x => x[0]).sort((a, b) => a[0] - b[0])[0];
-        return `${i === HARD_FROM ? '<h3 class="ob-h">🔥 Hạng KHÓ: vật cản mới, câu hỏi khó hơn. Cứ rơi 6 lần thì mất 1 tim!</h3>' : ''}<button class="ob-c ${ok ? '' : 'lock'}" data-i="${i}" style="background:${bg}" ${ok ? '' : 'disabled'}><span class="ob-ic">${ok ? ic : '🔒'}</span>
+        return `${i === HARD_FROM ? `<h3 class="ob-h">🔥 Hạng KHÓ: vật cản mới, câu hỏi khó hơn. Cứ rơi ${6 + ((me() || {}).df < 0 ? 4 : (me() || {}).df > 0 ? -2 : 0)} lần thì mất 1 tim!</h3>` : ''}<button class="ob-c ${ok ? '' : 'lock'}" data-i="${i}" style="background:${bg}" ${ok ? '' : 'disabled'}><span class="ob-ic">${ok ? ic : '🔒'}</span>
           <span class="ob-t"><b>${i + 1}. ${name}</b><small>${window.OBBY3D ? OBBY3D.buildCourse(i).gates.length + ' cổng câu hỏi' : n + ' bước'} · ${sec + (window.OBBY3D ? 6 : 0)} giây mỗi câu</small>${tm ? `<small>⏱️ Nhanh nhất của con: ${mmss(tm)}${rec && DB.profiles.length > 1 ? ` · 🏅 Nhà mình: ${esc(rec[1])} ${mmss(rec[0])}` : ''}</small>` : ''}${b ? starsHTML(b) : ok ? '<small>Chưa vượt qua</small>' : '<small>Vượt đường trước để mở</small>'}</span></button>`; }).join('')}</div>
       <p class="muted center">Đã chạy ${o.runs} lượt · ngã ${o.fall} lần · vượt ${Object.keys(o.best).length}/${COURSES.length} đường</p>${window.OBBY3D && OBBY3D.webgl() ? shopCard(o) : ''}`;
     v.querySelectorAll('.ob-c').forEach(b => b.onclick = () => {

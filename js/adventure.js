@@ -89,10 +89,12 @@
     return { atk: 18 + Math.floor(lv / 3) + (w ? w[4] + UP_ATK * (up[w[0]] || 0) : 0), hp: 100 + lv + (a ? a[4] + UP_HP * (up[a[0]] || 0) : 0), pet: petFx(j.eq.p, (j.px || {})[j.eq.p] || 0), lv };
   }
   const power = p => { const s = stats(p); return s.atk * 5 + s.hp; };
+  /* độ khó bố mẹ chọn (p.df): dễ thì quái ít máu, đánh nhẹ hơn; khó thì ngược lại */
+  const soft = f => { const d = (me() || {}).df || 0; if (d) { f.hp = Math.round(f.hp * (d < 0 ? .75 : 1.2)); f.atk = Math.round(f.atk * (d < 0 ? .7 : 1.2)); } return f; };
   function foe(L, k) {
     const boss = k === NS - 1, [ic, name] = boss ? LANDS[L].boss : LANDS[L].mon[k];
     const hp = Math.round((60 + L * 22 + k * 8) * (boss ? 1.8 : 1)), atk = Math.round((12 + L * 4 + k) * (boss ? 1.35 : 1) * (L === NL - 1 ? 1.25 : 1));
-    return { ic, name, hp, atk, boss, hue: boss && L === 3 ? 160 : 0, tr: [].concat(TR[L][k]) };
+    return soft({ ic, name, hp, atk, boss, hue: boss && L === 3 ? 160 : 0, tr: [].concat(TR[L][k]) });
   }
 
   /* câu hỏi: vùng L ứng với phần L/8 của mục lục mỗi môn trong lớp; quái thứ k nghiêng về một môn, Boss trộn cả ba */
@@ -260,7 +262,7 @@
   const towerOpen = p => DB.freePlay || Object.keys(J(p).g).some(g => LANDS.slice(0, BASE).every((_, L) => J(p).g[g][sid(L, NS - 1)] > 0));
   function towerFoe(n) {
     const Z = zoneOf(n), i = (n - 1) % 10 + 1, m = i === 10 ? Z.boss : i === 5 ? Z.mid : Z.mon[(n * 3 + Math.floor(n / 10)) % 4], big = i === 10 ? 1.55 : i === 5 ? 1.3 : 1;
-    return { ic: m[0], name: m[1], tr: m.slice(2), boss: i === 10, hue: 0, L: 0, zone: Z, hp: Math.round((190 + n * 13 + n * n * .16) * big), atk: Math.round((34 + n * 2.6 + n * n * .06) * (big > 1 ? 1.1 : 1)) };
+    return soft({ ic: m[0], name: m[1], tr: m.slice(2), boss: i === 10, hue: 0, L: 0, zone: Z, hp: Math.round((190 + n * 13 + n * n * .16) * big), atk: Math.round((34 + n * 2.6 + n * n * .06) * (big > 1 ? 1.1 : 1)) });
   }
   const zoneNo = n => Math.floor((n - 1) / 10), zoneOf = n => ZONES[zoneNo(n) % ZONES.length];
   const zoneName = n => { const r = Math.floor(zoneNo(n) / ZONES.length); return zoneOf(n).name + (r ? ` (vòng ${r + 1})` : ''); };
@@ -268,10 +270,19 @@
   const floorKind = n => ({ 2: 'rest', 7: 'rest', 3: 'chest', 8: 'quick' })[(n - 1) % 10 + 1] || 'fight';
   const KIND = { rest: ['⛺', 'Tầng nghỉ: chọn 1 phép giúp'], chest: ['🎁', 'Kho báu: 3 rương, 3 câu khó'], quick: ['⏱️', 'Đố nhanh: 5 câu, mỗi câu 25 giây'] };
   const blTxt = bl => Object.entries(bl || {}).filter(x => x[1] > 0).map(([k, c]) => { const b = BLESS.find(x => x[0] === k); return b ? `<span class="fx" title="${b[3]}">${b[1]} ${b[2]}${c > 1 ? ' ×' + c : ''}</span>` : ''; }).join('');
+  /* lượt leo đang dở: j.twr = {t: giờ ghi, n, hp, used, bl, in: đang ở trong tầng} hoặc {t, off: 1}. Nghỉ rồi leo tiếp không tốn vé.
+     Thoát khi đang đánh: mất 1/3 máu và đánh lại tầng đó; thoát giữa kho báu / đố nhanh: coi như đã qua tầng, không có quà. */
+  const keepRun = (p, T, inside) => { J(p).twr = T ? Object.assign({ t: Date.now(), n: T.n, hp: T.hp || 0, used: T.used || {}, bl: Object.assign({}, T.bl) }, inside ? { in: 1 } : {}) : { t: Date.now(), off: 1 }; };
+  function runOf(p) {
+    const r = J(p).twr; if (!r || r.off) return null; const T = { n: r.n, hp: r.hp, used: Object.assign({}, r.used), bl: Object.assign({}, r.bl) }, k = floorKind(r.n);
+    if (r.in) { if (k === 'fight') T.hp = Math.max(1, Math.round((r.hp || bless(stats(p), T.bl).hp) * 2 / 3)); else if (k !== 'rest') T.n++; }
+    return Object.assign(T, { hurt: !!r.in && k === 'fight' });
+  }
   /** vào tầng n của Tháp (T = {n, hp, used, bl}) */
   function goTower(p, T) {
-    if (floorKind(T.n) !== 'fight') return go('towerroom', { tw: T });
-    const next = towerMaker(p.grade, T.n); if (!next) return toast('Lớp này chưa có câu hỏi');
+    const next = floorKind(T.n) === 'fight' && towerMaker(p.grade, T.n); if (next === null) return toast('Lớp này chưa có câu hỏi');
+    keepRun(p, T, 1); save();
+    if (!next) return go('towerroom', { tw: T });
     go('advfight', { tw: T, next });
   }
   /** ghi nhận qua tầng n: trả về [kỉ lục mới?, dòng thưởng] */
@@ -286,8 +297,8 @@
     const p = me(), T = A.tw, n = T.n, Z = zoneOf(n), kind = floorKind(n), st = bless(stats(p), T.bl), bl = T.bl = T.bl || {}; if (!T.hp) T.hp = st.hp;
     const frame = (h, act = '') => { v.innerHTML = `${topbar(`🗼 Tầng ${n} · ${Z.icon} ${zoneName(n)}`)}<div class="card tw-room" style="background:${Z.bg}"><div class="tw-deco">${Z.sc[1].map(x => `<i>${x}</i>`).join('')}</div><h2>${KIND[kind][0]} ${KIND[kind][1]}</h2><p class="center">❤️ ${T.hp}/${st.hp} ${blTxt(bl)}</p><div id="twB">${h}</div><div class="actions">${act}</div></div>`; const u = $('#up'); if (u) u.onclick = up; };
     const up = () => goTower(p, { n: n + 1, hp: T.hp, used: T.used, bl });
-    const upBtn = `<button class="btn" id="up">⬆️ Lên tầng ${n + 1}</button>`;
-    const pay = extra => { const [rec, out] = passFloor(p, n, bl, extra); save(); if (rec) SND.win(); return `<div class="rewards">${out.map(r => `<span class="rw">${r}</span>`).join('')}</div>`; };
+    const upBtn = `<button class="btn" id="up">⬆️ Lên tầng ${n + 1}</button><button class="btn ghost" onclick="go('adventure',{tab:'tower'})">⏸️ Nghỉ, lần sau leo tiếp</button>`;
+    const pay = extra => { const [rec, out] = passFloor(p, n, bl, extra); keepRun(p, { n: n + 1, hp: T.hp, used: T.used, bl }); save(); if (rec) SND.win(); return `<div class="rewards">${out.map(r => `<span class="rw">${r}</span>`).join('')}</div>`; };
     if (kind === 'rest') {
       const opts = sample(BLESS.filter(b => b[4] || !bl[b[0]]).filter(b => b[0] !== 'heal' || T.hp < st.hp * .9), 3);
       frame(`<div class="bless">${opts.map(b => `<button data-b="${b[0]}"><span>${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small></button>`).join('')}</div>`);
@@ -335,15 +346,16 @@
   const twStart = best => Math.floor(best / 5) * 5 + 1;
   function towerMaker(g, n) { const M = LANDS.map((_, L) => questionMaker(g, L, NS - 1)).filter(Boolean); return M.length ? mixHard(() => pick(M)(), g, Math.min(.7, .25 + n * .02)) : null; }
   function towerView(el, p) {
-    const j = J(p), best = (j.tw || {}).best || 0, open = towerOpen(p), s = twStart(best);
+    const j = J(p), best = (j.tw || {}).best || 0, open = towerOpen(p), s = twStart(best), R = runOf(p);
     if (!open) { el.innerHTML = `<div class="card center"><div class="foe-ic big">🗼</div><h3>🔒 Tháp Thử Thách</h3><p>Tìm đủ 8 trang của Cuốn Sách Trí Tuệ (hạ Boss cả 8 vùng) thì cửa tháp mở ra.</p><p class="muted">Con đã có ${Math.min(BASE, landsDone(p))}/${BASE} trang.</p></div>`; return; }
     const rows = DB.profiles.map(x => ({ x, b: ((x.journey || {}).tw || {}).best || 0 })).sort((a, b) => b.b - a.b);
     el.innerHTML = `<div class="card tw-card"><h3>🗼 Tháp Thử Thách · ${zoneOf(s).icon} Khu ${zoneName(s)}</h3><div class="tw">${[4, 3, 2, 1, 0].map(i => { const n = s + i, K = KIND[floorKind(n)], f = K ? { ic: K[0], name: K[1].split(':')[0] } : towerFoe(n); return `<div class="tw-f ${n <= best ? 'done' : ''} ${i === 0 ? 'now' : ''}"><b>Tầng ${n}</b><span>${f.ic}</span><small>${f.boss ? '👑 ' : ''}${f.name}</small></div>`; }).join('')}</div>
-      <p class="center">Cao nhất: <b>tầng ${best}</b></p><div class="center"><button class="btn big" id="twGo">⬆️ Leo từ tầng ${s} (1 🎟️)</button></div>
+      <p class="center">Cao nhất: <b>tầng ${best}</b></p>${R ? `<div class="center tw-run"><p>⏸️ Con đang nghỉ trước <b>tầng ${R.n}</b>${R.hp ? ` · ❤️ ${R.hp}` : ''}${R.hurt ? ' (rút khỏi trận nên mất 1/3 máu)' : ''} ${blTxt(R.bl)}</p><button class="btn big" id="twOn">▶️ Leo tiếp tầng ${R.n} (không tốn vé)</button></div>` : ''}<div class="center"><button class="btn ${R ? 'ghost' : 'big'}" id="twGo">⬆️ Leo ${R ? 'lượt mới ' : ''}từ tầng ${s} (1 🎟️)</button></div>
       <div class="tw-z">${ZONES.map((z, i) => `<span class="${best >= i * 10 + 10 ? '' : 'no'}">${best >= i * 10 + 10 ? z.icon : '🔒'} ${z.name} · tầng ${i * 10 + 10}</span>`).join('')}</div></div>
-      <div class="card"><h3>📜 Luật leo tháp</h3><ul class="rules"><li>Một vé leo được <b>nhiều tầng</b>, tới khi Gấu hết máu.</li><li>Lên một tầng được hồi 25% máu. Kỹ năng chỉ dùng lại được sau mỗi mốc 5 tầng.</li><li>⛺ Tầng nghỉ được chọn 1 trong 3 phép giúp, có tác dụng tới hết lượt leo. 🎁 Tầng kho báu mở rương bằng câu khó. ⏱️ Tầng đố nhanh trả lời đúng thì được hồi máu.</li><li>Cứ 10 tầng là một khu mới, có quái và trùm riêng. Hạ trùm khu được huy hiệu.</li><li>Cứ qua tầng 5, 10, 15… là có mốc: lần sau bắt đầu từ mốc đó.</li><li>Tầng cao có nhiều câu khó hơn. Phá kỉ lục thì được nhiều lá tre.</li></ul></div>
+      <div class="card"><h3>📜 Luật leo tháp</h3><ul class="rules"><li>Một vé leo được <b>nhiều tầng</b>, tới khi Gấu hết máu. Mệt thì bấm <b>Nghỉ</b>, lần sau leo tiếp không tốn vé.</li><li>Lên một tầng được hồi 25% máu. Kỹ năng chỉ dùng lại được sau mỗi mốc 5 tầng.</li><li>⛺ Tầng nghỉ được chọn 1 trong 3 phép giúp, có tác dụng tới hết lượt leo. 🎁 Tầng kho báu mở rương bằng câu khó. ⏱️ Tầng đố nhanh trả lời đúng thì được hồi máu.</li><li>Cứ 10 tầng là một khu mới, có quái và trùm riêng. Hạ trùm khu được huy hiệu.</li><li>Cứ qua tầng 5, 10, 15… là có mốc: lần sau bắt đầu từ mốc đó.</li><li>Tầng cao có nhiều câu khó hơn. Phá kỉ lục thì được nhiều lá tre.</li></ul></div>
       ${rows.length > 1 ? `<div class="card"><h3>🏁 Ai leo cao nhất nhà?</h3><div class="rank-tbl">${rows.map((r, i) => `<div class="rk ${r.x.id === p.id ? 'me' : ''}"><span class="rk-n">${['🥇', '🥈', '🥉'][i] || i + 1}</span><div class="rk-who"><b>${esc(r.x.name)}</b><small>Lớp ${r.x.grade}</small></div><div class="rk-st"><span>🗼 Tầng <b>${r.b}</b></span></div></div>`).join('')}</div></div>` : ''}`;
-    $('#twGo').onclick = () => { if (!towerMaker(p.grade, s)) return toast('Lớp này chưa có câu hỏi'); if (!useTicket(p, 'leo tháp')) return; goTower(p, { n: s, bl: {} }); };
+    if (R) $('#twOn').onclick = () => { delete R.hurt; goTower(p, R); };
+    $('#twGo').onclick = () => { if (R && !confirm(`Bỏ lượt đang leo dở ở tầng ${R.n} để leo lượt mới?`)) return; if (!towerMaker(p.grade, s)) return toast('Lớp này chưa có câu hỏi'); if (!useTicket(p, 'leo tháp')) return; goTower(p, { n: s, bl: {} }); };
   }
 
   function bagView(el, p) {
@@ -484,7 +496,7 @@
       if (ink && ch) { ch.classList.add('inked'); after(() => ch.classList.remove('inked'), 3000); }
       if (tr() === 'swap' && ch) after(() => { if (F.lock || F.q !== q) return; const bs = [...ch.children], ls = bs.map(b => b.firstElementChild && b.firstElementChild.textContent); ch.classList.add('swapping'); after(() => { shuf(bs.slice()).forEach((b, x) => { ch.appendChild(b); if (b.firstElementChild) b.firstElementChild.textContent = ls[x]; }); ch.classList.remove('swapping'); }, 350); }, q.pass ? 9000 : 4000);
       if (clock) { const t0 = Date.now(); tick = every(() => { const el = (Date.now() - t0) / 1000, b = $('#tbar'); if (b) { b.style.width = Math.max(0, 100 - el / clock * 100) + '%'; b.style.background = el > clock * .7 ? '#ef5350' : ''; } if (el >= clock) answer(-1); }, 250); }
-      $('#flee').onclick = () => { if (A.wb) { if (confirm('Dừng lượt đánh Boss? Sát thương đã gây vẫn được tính.')) finish(); return; } if (confirm('Rút lui khỏi trận này?')) go('adventure', TW ? { tab: 'tower' } : { land: A.L }); };
+      $('#flee').onclick = () => { if (A.wb) { if (confirm('Dừng lượt đánh Boss? Sát thương đã gây vẫn được tính.')) finish(); return; } if (confirm(TW ? 'Rút khỏi trận này? Lần sau vẫn leo tiếp được, nhưng Gấu mất 1/3 máu.' : 'Rút lui khỏi trận này?')) go('adventure', TW ? { tab: 'tower' } : { land: A.L }); };
       v.querySelectorAll('.ch').forEach(b => b.onclick = () => answer(+b.dataset.i));
       v.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => skill(b.dataset.sk));
     }
@@ -605,14 +617,15 @@
     function finishTower() {
       const n = TW.n, win = F.foe <= 0 && F.me > 0, t = j.tw = j.tw || { best: 0 }, out = []; let rec = false;
       if (win) { j.win++; j.kill++; const r = passFloor(p, n, TW.bl); rec = r[0]; out.push(...r[1]); } else j.lose++;
+      const heal = Math.round(st.hp * .25), hp = Math.min(st.hp, F.me + heal), nextT = { n: n + 1, hp, used: n % 5 === 0 || TW.bl && TW.bl.skill ? {} : F.used, bl: TW.bl || {} };
+      keepRun(p, win ? nextT : null);
       extra(out); out.unshift(...xpGain(F.right * 8 + (win ? 15 : 0))); save();
       if (win) { confetti(rec ? 80 : 30); SND.win(); }
-      const heal = Math.round(st.hp * .25), hp = Math.min(st.hp, F.me + heal);
       v.innerHTML = `<div class="result adv-result">${win ? `<div class="foe-ic big dead">${f.ic}</div>` : panda(120, 'shake')}<h2>${win ? `🗼 Qua tầng ${n}!${n % 10 === 0 ? ` Hạ trùm ${zoneName(n)}!` : ''}` : `Dừng ở tầng ${n}. Cao nhất: tầng ${t.best}`}</h2>
         <div class="score">Đúng <b>${F.right}</b> · Sai <b>${F.wrong}</b> · Máu còn ${F.me}/${st.hp}</div><div class="rewards">${out.map(r => `<span class="rw">${r}</span>`).join('')}</div>
-        <div class="actions">${win ? `<button class="btn" id="up">⬆️ Lên tầng ${n + 1} (hồi máu còn ${hp})</button>` : ''}<button class="btn ghost" id="tw0">🗼 Về chân tháp</button><button class="btn ghost" data-go="home">🏡 Về làng</button></div></div>`;
+        <div class="actions">${win ? `<button class="btn" id="up">⬆️ Lên tầng ${n + 1} (hồi máu còn ${hp})</button>` : ''}<button class="btn ghost" id="tw0">${win ? '⏸️ Nghỉ, lần sau leo tiếp' : '🗼 Về chân tháp'}</button><button class="btn ghost" data-go="home">🏡 Về làng</button></div></div>`;
       $('#tw0').onclick = () => go('adventure', { tab: 'tower' });
-      const u = $('#up'); if (u) u.onclick = () => goTower(p, { n: n + 1, hp, used: n % 5 === 0 || TW.bl && TW.bl.skill ? {} : F.used, bl: TW.bl || {} });
+      const u = $('#up'); if (u) u.onclick = () => goTower(p, nextT);
     }
     function finishWeek() {
       const W = wb(p), dealt = A.wb.left - F.foe, out = [];
@@ -690,5 +703,5 @@
   };
 
   if (window.HERO) HERO.BADGES.push(['wboss', '🔥', 'Săn Boss tuần', 'Hạ 1 Boss tuần', p => [J(p).wkWins || 0, 1]]);
-  window.ADVENTURE = { LANDS, GEAR, SKILLS, foe, stats, questionMaker, landGens, J, wb, landsDone, mcOnly, hardMaker, mixHard, towerFoe, floorKind, goTower, bless, petLv, dexOf };
+  window.ADVENTURE = { runOf, keepRun, LANDS, GEAR, SKILLS, foe, stats, questionMaker, landGens, J, wb, landsDone, mcOnly, hardMaker, mixHard, towerFoe, floorKind, goTower, bless, petLv, dexOf };
 })();

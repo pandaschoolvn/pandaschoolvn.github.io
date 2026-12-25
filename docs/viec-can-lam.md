@@ -171,3 +171,12 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Vượt chướng ngại, đợt 2: Đường của tuần (tự đổi mỗi thứ Hai, cả nhà chạy chung), Đường vô tận, vật cản mới (thang nâng, bục co giãn, cổng tia sáng), xu đổi 8 món đồ.
 - [x] Tháp, đợt 2: 6 khu, mỗi khu 10 tầng có quái và trùm riêng; tầng nghỉ chọn phép giúp, kho báu, đố nhanh.
 - [x] Phiêu lưu phần 2: thêm 4 vùng (9–12), 24 quái, 12 món đồ, 3 chiêu mới, truyện tiếp.
+
+## 2026-12-26
+- [x] Môn khác lớp 4: Khoa học, Lịch sử và Địa lí, Tin học, Công nghệ; Đạo đức lớp 3, 4, 5 (`mk4*.js`, `mkdd.js`).
+- [x] Toán lớp 1, 2, 4, 6–9: mọi bài có từ 8 kiểu câu trở lên (`toanthem6.js`, `toanthem7.js`).
+- [x] Tiếng Anh: thẻ Trọng tâm cho mọi Unit lớp 1–9 (`entips.js`); ngữ pháp theo Unit lớp 4, 6, 8, 9 sửa cho khớp sách (`UNIT_GR`).
+- [x] Tháp: nghỉ giữa chừng rồi leo tiếp không tốn vé. Mục tiêu tuần cả nhà (`nha.js`). Tết của Gấu, tự mở 15/1–25/2 (`tet.js`). Chỉnh độ khó ở Góc phụ huynh. Kiểm tra: `node tools/vuicheck.js .`.
+- [ ] Môn khác lớp 1, 2, 6–9; Âm nhạc, Mĩ thuật, Giáo dục thể chất, Hoạt động trải nghiệm: chưa làm.
+- [ ] Phần phát âm ghi trong thẻ Trọng tâm Tiếng Anh lớp 6–9 chưa đối chiếu với sách.
+- [ ] Độ khó Dễ / Khó mới đặt theo ước lượng, chưa đo khi bé chơi thật.
