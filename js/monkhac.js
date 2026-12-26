@@ -49,7 +49,7 @@
       const names = [], nos = [];
       lessons.forEach(([no, title, tips, trap, text]) => {
         // Lịch sử và Địa lí lớp 6–9 đánh số riêng từng phân môn: số bài 'L3' (Lịch sử), 'D3' (Địa lí)
-        const P = { L: 'Lịch sử – ', D: 'Địa lí – ', M: 'Mô đun điện – ' }[String(no)[0]] || '', name = `${P}Bài ${String(no).replace(/^[LDM]/, '')}. ${title}`;
+        const P = { L: 'Lịch sử – ', D: 'Địa lí – ', M: 'Mô đun điện – ' }[String(no)[0]] || '', name = `${P}${String(no)[0] === 'C' ? 'Chủ đề chung' : 'Bài'} ${String(no).replace(/^[LDMC]/, '')}. ${title}`;
         B.les[name] = Object.assign(parse(text || ''), { no: String(no), name, title, tips, trap, topic: B.topics.length });
         B.list.push(name); names.push(name); nos.push(name);
       });
@@ -107,7 +107,7 @@
   function lessonsOf(g, s, term) {
     const B = BANK[g + '|' + s], R = B.terms[term];
     // phạm vi: [bài đầu, bài cuối], hoặc { L: […], D: […] } khi đánh số riêng; bài nhánh b (8b, 9b…: sách cho chọn a hoặc b) không vào đề
-    const inR = no => { const m = no.match(/^([LDM]?)(\d+)(.*)$/), r = m[1] ? R[m[1]] : R; return !!r && +m[2] >= r[0] && +m[2] <= r[1] && m[3] !== 'b'; };
+    const inR = no => { const m = no.match(/^([LDMC]?)(\d+)(.*)$/), r = m[1] ? R[m[1]] : R; return !!r && +m[2] >= r[0] && +m[2] <= r[1] && m[3] !== 'b'; };
     return B.list.filter(n => inR(B.les[n].no) && !empty(B.les[n])).map(n => B.les[n]);
   }
   function exam(g, s, term) {
