@@ -21,7 +21,7 @@
   function scope(g, s, term) {
     const k = [g, s, term].join('|'); if (memo[k]) return memo[k];
     const tops = topicsOf(g, s), out = [], put = (ci, li) => { const title = li < 0 ? tops[ci].t : tops[ci].l[li]; if (lessonKind(title) !== 'lesson') return; const gen = rawGen(g, s, ci, li); if (gen) out.push({ ci, li, title, topic: tops[ci].t, gen }); };
-    const mk = window.MK && MK.has(g, s) ? new Set(MK.lessonsOf(g, s, term).map(l => 'Bài ' + l.no + '. ' + l.title)) : null;
+    const mk = window.MK && MK.has(g, s) ? new Set(MK.lessonsOf(g, s, term).map(l => l.name)) : null;
     const [a, b] = mk ? [0, tops.length] : s === 'tv' && g >= 2 ? [WEEKS[term][0], WEEKS[term][1] + 1] : DETHI.cuts(g, s)[term];
     for (let ci = a; ci < Math.min(b, tops.length); ci++) {
       if (/khảo sát|Đề cương|hàng ngày|buổi học thứ 2|THỰC HÀNH TRẢI NGHIỆM/i.test(tops[ci].t)) continue;

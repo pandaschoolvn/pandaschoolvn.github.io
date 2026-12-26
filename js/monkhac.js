@@ -15,11 +15,13 @@
     tnxh: { name: 'Tự nhiên và Xã hội', icon: '🌱', color: '#66bb6a' },
     kh: { name: 'Khoa học', icon: '🔬', color: '#26c6da' },
     lsdl: { name: 'Lịch sử và Địa lí', icon: '🗺️', color: '#d4a056' },
+    khtn: { name: 'Khoa học tự nhiên', icon: '🔬', color: '#26c6da' },
+    gdcd: { name: 'Giáo dục công dân', icon: '⚖️', color: '#ff8a65' },
     dd: { name: 'Đạo đức', icon: '🤝', color: '#ff8a65' },
     tin: { name: 'Tin học', icon: '💻', color: '#7986cb' },
     cn: { name: 'Công nghệ', icon: '🛠️', color: '#f06292' },
   };
-  const ORDER = ['tnxh', 'kh', 'lsdl', 'dd', 'tin', 'cn'];
+  const ORDER = ['tnxh', 'kh', 'khtn', 'lsdl', 'dd', 'gdcd', 'tin', 'cn'];
   const BANK = {}; // 'g|s' -> { les: {số bài: {…}}, topics: [[tên chủ đề, [số bài]]], terms: {gk1: [a, b]…} }
 
   function parse(text) {
@@ -46,8 +48,9 @@
     topics.forEach(([t, lessons]) => {
       const names = [], nos = [];
       lessons.forEach(([no, title, tips, trap, text]) => {
-        const name = `Bài ${no}. ${title}`;
-        B.les[name] = Object.assign(parse(text || ''), { no: String(no), title, tips, trap, topic: B.topics.length });
+        // Lịch sử và Địa lí lớp 6–9 đánh số riêng từng phân môn: số bài 'L3' (Lịch sử), 'D3' (Địa lí)
+        const P = { L: 'Lịch sử – ', D: 'Địa lí – ' }[String(no)[0]] || '', name = `${P}Bài ${String(no).replace(/^[LD]/, '')}. ${title}`;
+        B.les[name] = Object.assign(parse(text || ''), { no: String(no), name, title, tips, trap, topic: B.topics.length });
         B.list.push(name); names.push(name); nos.push(name);
       });
       B.topics.push(nos); cur.push({ t, l: names });
@@ -102,9 +105,10 @@
   /* ---------- đề giữa kì / cuối kì ---------- */
   const TERM_ORDER = ['gk1', 'ck1', 'gk2', 'ck2'];
   function lessonsOf(g, s, term) {
-    const B = BANK[g + '|' + s], [a, b] = B.terms[term];
-    const num = n => parseInt(B.les[n].no, 10);
-    return B.list.filter(n => num(n) >= a && num(n) <= b && !empty(B.les[n])).map(n => B.les[n]);
+    const B = BANK[g + '|' + s], R = B.terms[term];
+    // phạm vi: [bài đầu, bài cuối], hoặc { L: […], D: […] } khi đánh số riêng; bài nhánh b (8b, 9b…: sách cho chọn a hoặc b) không vào đề
+    const inR = no => { const m = no.match(/^([LD]?)(\d+)(.*)$/), r = m[1] ? R[m[1]] : R; return !!r && +m[2] >= r[0] && +m[2] <= r[1] && m[3] !== 'b'; };
+    return B.list.filter(n => inR(B.les[n].no) && !empty(B.les[n])).map(n => B.les[n]);
   }
   function exam(g, s, term) {
     const L = lessonsOf(g, s, term), seen = new Set(), out = [], paper = [];
@@ -145,7 +149,13 @@
     const S1 = 'PHẦN I. TRẮC NGHIỆM';
     const end = term.startsWith('ck');
     let minutes = 40;
-    if (s === 'tin') {
+    if (g >= 6) { // cấp 2: 12 câu chọn đáp án 3đ, 2 câu Đúng/Sai 2đ, 1 câu nối cột 1đ, tự luận hoặc thực hành 4đ
+      minutes = 45;
+      const S = ['PHẦN I. CHỌN ĐÁP ÁN ĐÚNG', 'PHẦN II. ĐÚNG – SAI', 'PHẦN III. NỐI CỘT'], ds = [1, 2].filter(() => dsQ(S[1], 1)).length, mt = matchQ(S[2], 1);
+      const main = out.splice(0); mcq(12 + (2 - ds) * 4 + (mt ? 0 : 4), S[0], .25); out.push(...main);
+      if (s === 'tin') PRACTICE[g][term].forEach((t, i) => paper.push({ name: `Thực hành trên máy – bài ${i + 1}`, max: 2, html: t + '<div class="muted">Con làm trên máy tính (hoặc viết ra giấy nếu không có máy), bố mẹ xem và chấm.</div>' }));
+      else essay(2, [2, 2]);
+    } else if (s === 'tin') {
       minutes = 35; const sec = 'A. LÝ THUYẾT';
       const extra = [dsQ, matchQ].filter(f => !f(sec, 1)).length;
       const main = out.splice(0); mcq(8 + extra * 2, sec, .5); out.push(...main);
@@ -191,5 +201,31 @@
       ck2: ['Trong Scratch: cho nhân vật hỏi một số, nếu số đó chẵn thì nói “Số chẵn”, ngược lại nói “Số lẻ”.', 'Trong Scratch: tạo biến “Điểm”, mỗi lần bấm vào nhân vật thì điểm tăng thêm 1.'],
     },
   };
+  Object.assign(PRACTICE, {
+    6: {
+      gk1: ['Đổi ra bit: dãy 3 bit biểu diễn được bao nhiêu trạng thái? Viết hết các dãy đó ra giấy.', 'Xem dung lượng ổ đĩa của máy tính đang dùng (đơn vị GB), ghi lại dung lượng còn trống.'],
+      ck1: ['Dùng máy tìm kiếm với từ khoá đặt trong dấu ngoặc kép để tìm thông tin về một di tích, ghi lại 3 ý và địa chỉ trang web.', 'Vẽ sơ đồ tư duy (trên giấy hoặc phần mềm) có chủ đề “An toàn trên Internet”, ít nhất 3 nhánh.'],
+      gk2: ['Soạn một đoạn văn 5 dòng: tiêu đề căn giữa, chữ đậm; thân bài căn đều hai bên, thụt dòng đầu.', 'Tạo bảng thời khoá biểu 6 cột, có tô màu hàng tiêu đề.'],
+      ck2: ['Vẽ sơ đồ khối thuật toán: nhập điểm, nếu điểm ≥ 5 thì in “Đạt”, ngược lại in “Chưa đạt”.', 'Dùng lệnh Tìm kiếm và Thay thế để đổi một từ trong toàn văn bản.'],
+    },
+    7: {
+      gk1: ['Tạo cây thư mục HocTap có hai thư mục con Toan và Tin; sao lưu cả thư mục sang USB hoặc ổ đĩa khác.', 'Kể tên thiết bị vào, thiết bị ra của máy tính em đang dùng và chỉ ra cổng nối của từng thiết bị.'],
+      ck1: ['Lập bảng tính: cột Tên, Toán, Văn, Tổng; dùng công thức tính cột Tổng rồi sao chép xuống các hàng dưới.', 'Dùng hàm AVERAGE, MAX, MIN để tính điểm trung bình, cao nhất, thấp nhất của một môn.'],
+      gk2: ['Định dạng bảng tính: kẻ khung, tô màu hàng tiêu đề, gộp ô tiêu đề, số có 1 chữ số thập phân.', 'Tạo bài trình chiếu 3 trang có trang tiêu đề và bố cục phù hợp.'],
+      ck2: ['Thêm hình ảnh, hiệu ứng xuất hiện hợp lí cho một trang chiếu rồi trình bày trước bố mẹ.', 'Viết từng bước tìm số 7 trong dãy 1, 3, 4, 7, 9, 12 bằng tìm kiếm nhị phân.'],
+    },
+    8: {
+      gk1: ['Tìm trên trang web của cơ quan nhà nước một số liệu về dân số, ghi nguồn và ngày đăng.', 'Lập bảng tính có công thức dùng địa chỉ tuyệt đối để đổi tiền USD ra VND.'],
+      ck1: ['Sắp xếp danh sách lớp theo điểm giảm dần, sau đó lọc các bạn có điểm từ 8 trở lên.', 'Vẽ biểu đồ cột cho một bảng số liệu, có tiêu đề và chú giải.'],
+      gk2: ['Tạo văn bản có danh sách dấu đầu dòng, một hình ảnh, đầu trang ghi tên em, chân trang có số trang.', 'Tạo bài trình chiếu từ một bản mẫu có sẵn, đổi màu và phông chữ cho phù hợp.'],
+      ck2: ['Trong Scratch: nhập số n, tính tổng các số từ 1 đến n bằng biến và lệnh lặp.', 'Trong Scratch: nhập ba số, cho nhân vật nói số lớn nhất.'],
+    },
+    9: {
+      gk1: ['Tìm hai nguồn thông tin về cùng một vấn đề, so sánh tính mới, chính xác, đầy đủ của từng nguồn.', 'Kể một tình huống vi phạm bản quyền trên mạng và nêu cách làm đúng.'],
+      ck1: ['Dùng một phần mềm mô phỏng (pha màu, mạch điện…), thay đổi thông số và ghi lại điều quan sát được.', 'Tạo sơ đồ hoặc bài trình chiếu có đính kèm tệp để trình bày một kế hoạch của nhóm.'],
+      gk2: ['Lập bảng thu chi, dùng COUNTIF đếm số khoản “Ăn uống” và SUMIF tính tổng tiền khoản đó.', 'Tạo danh sách chọn cho cột “Loại khoản chi” bằng công cụ xác thực dữ liệu.'],
+      ck2: ['Vẽ sơ đồ khối hoặc viết chương trình Scratch tìm số lớn nhất trong một danh sách.', 'Viết đầu vào, đầu ra và các bước giải bài toán: tính tiền điện theo hai mức giá.'],
+    },
+  });
   window.MK = { add, more, has, subjects, gen, tipsFor, exam, lessonsOf, BANK, TERM_ORDER };
 })();
