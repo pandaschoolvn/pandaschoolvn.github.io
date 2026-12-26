@@ -17,7 +17,8 @@ MK.add(6, 'lsdl', { gk1: { L: [1, 6], D: [1, 7] }, ck1: { L: [1, 13], D: [1, 14]
       ~ Lịch sử = những gì đã xảy ra
       ~ Nhà sử học = người nghiên cứu quá khứ
       ~ Bảo tàng = nơi lưu giữ, trưng bày hiện vật
-      ~ Truyền thống = điều tốt đẹp truyền từ đời trước`],
+      ~ Truyền thống = điều tốt đẹp truyền từ đời trước
+      T Vì sao chúng ta cần học lịch sử? = Biết cội nguồn của gia đình, dân tộc; hiểu quá khứ, rút bài học cho hiện tại và tương lai.`],
     ['L2', 'Dựa vào đâu để biết và phục dựng lại lịch sử?', ['Tư liệu hiện vật, chữ viết, truyền miệng; tư liệu gốc có giá trị tin cậy nhất.'], 'Truyền thuyết có yếu tố hoang đường nhưng vẫn chứa phần sự thật.', `
       Trống đồng Đông Sơn thuộc loại tư liệu = hiện vật | chữ viết | truyền miệng | ghi âm
       Truyện Sơn Tinh, Thuỷ Tinh thuộc loại tư liệu = truyền miệng | hiện vật | chữ viết trên đá | bản đồ
@@ -102,7 +103,8 @@ MK.add(6, 'lsdl', { gk1: { L: [1, 6], D: [1, 7] }, ck1: { L: [1, 13], D: [1, 14]
       ~ Khoảng 3500 TCN = đồng đỏ
       ~ Khoảng 2000 TCN = đồng thau
       ~ Đầu thiên niên kỉ I TCN = đồ sắt
-      ~ Đồng Đậu = văn hoá đồ đồng ở Bắc Bộ`],
+      ~ Đồng Đậu = văn hoá đồ đồng ở Bắc Bộ
+      T Kim loại ra đời đã làm xã hội nguyên thuỷ thay đổi thế nào? = Năng suất tăng, có của cải dư thừa, nam giới có vai trò lớn, xuất hiện tư hữu, phân hoá giàu nghèo, xã hội tan rã.`],
   ]],
   ['Lịch sử – Chương 3. Xã hội cổ đại', [
     ['L7', 'Ai Cập và Lưỡng Hà cổ đại', ['Ai Cập: sông Nin, vua Pha-ra-ông, kim tự tháp, chữ tượng hình, giấy pa-pi-rút.', 'Lưỡng Hà: sông Ti-grơ, Ơ-phrát, chữ hình nêm, bộ luật Ha-mu-ra-bi, hệ đếm 60.'], 'Phù sa sông làm đất màu mỡ, thuận lợi trồng trọt.', `
@@ -272,7 +274,8 @@ MK.add(6, 'lsdl', { gk1: { L: [1, 6], D: [1, 7] }, ck1: { L: [1, 13], D: [1, 14]
       ~ Hai Bà Trưng = chống nhà Hán
       ~ Bà Triệu = chống nhà Ngô
       ~ Lý Bí = chống nhà Lương
-      ~ Phùng Hưng = chống nhà Đường`],
+      ~ Phùng Hưng = chống nhà Đường
+      T Lập bảng ba cuộc khởi nghĩa thời Bắc thuộc: tên, năm, người lãnh đạo. = Ví dụ: Hai Bà Trưng 40; Bà Triệu 248; Lý Bí 542; Mai Thúc Loan 713; Phùng Hưng cuối thế kỉ VIII.`],
     ['L17', 'Cuộc đấu tranh bảo tồn và phát triển văn hoá dân tộc của người Việt', ['Giữ tiếng Việt, tín ngưỡng thờ tổ tiên, phong tục: nhuộm răng, ăn trầu, làm bánh chưng.', 'Tiếp thu chọn lọc: chữ Hán, kĩ thuật làm giấy, Phật giáo.'], 'Tiếng Việt vẫn được truyền dạy dù chữ Hán được dùng.', `
       Trong thời Bắc thuộc, người Việt vẫn giữ gìn = tiếng nói của tổ tiên | luật pháp của nhà Hán | trang phục nhà Đường | chữ hình nêm
       Phong tục nào của người Việt được giữ gìn? = Ăn trầu, nhuộm răng, xăm mình | Bó chân | Tết tóc đuôi sam kiểu nhà Thanh | Mặc ki-mô-nô
@@ -288,7 +291,8 @@ MK.add(6, 'lsdl', { gk1: { L: [1, 6], D: [1, 7] }, ck1: { L: [1, 13], D: [1, 14]
       ~ Tiếng Việt = ngôn ngữ được giữ gìn
       ~ Chữ Hán = tiếp thu từ Trung Quốc
       ~ Thờ tổ tiên = tín ngưỡng bản địa
-      ~ Phật giáo = tôn giáo từ Ấn Độ`],
+      ~ Phật giáo = tôn giáo từ Ấn Độ
+      T Kể bốn phong tục người Việt giữ được trong thời Bắc thuộc và nêu ý nghĩa. = Ăn trầu, nhuộm răng, thờ cúng tổ tiên, làm bánh chưng, nói tiếng Việt; giữ bản sắc, không bị đồng hoá.`],
     ['L18', 'Bước ngoặt lịch sử đầu thế kỉ X', ['905: Khúc Thừa Dụ dựng quyền tự chủ; Khúc Hạo cải cách.', '931: Dương Đình Nghệ đánh Nam Hán. 938: Ngô Quyền thắng trên sông Bạch Đằng.'], 'Chiến thắng Bạch Đằng chấm dứt thời Bắc thuộc.', `
       Chiến thắng Bạch Đằng do Ngô Quyền chỉ huy diễn ra năm = 938 | 905 | 931 | 981
       Năm 905, người giành quyền tự chủ là = Khúc Thừa Dụ | Dương Đình Nghệ | Ngô Quyền | Kiều Công Tiễn
@@ -372,7 +376,8 @@ MK.add(6, 'lsdl', { gk1: { L: [1, 6], D: [1, 7] }, ck1: { L: [1, 13], D: [1, 14]
       ~ Trên = hướng bắc
       ~ Dưới = hướng nam
       ~ Bên phải = hướng đông
-      ~ Bên trái = hướng tây`],
+      ~ Bên trái = hướng tây
+      T Nêu các bước xác định phương hướng trên bản đồ có lưới kinh, vĩ tuyến. = Kinh tuyến: đầu trên chỉ bắc, đầu dưới chỉ nam; vĩ tuyến: bên phải chỉ đông, bên trái chỉ tây.`],
     ['D3', 'Tỉ lệ bản đồ. Tính khoảng cách thực tế dựa vào tỉ lệ bản đồ', ['Tỉ lệ bản đồ cho biết mức độ thu nhỏ. Hai loại: tỉ lệ số, tỉ lệ thước.', 'Khoảng cách thực = khoảng cách bản đồ × mẫu số tỉ lệ.'], 'Mẫu số càng nhỏ, tỉ lệ càng lớn, bản đồ càng chi tiết.', `
       Bản đồ tỉ lệ 1 : 100 000, 1 cm ứng với thực tế = 1 km | 10 km | 100 m | 100 km
       Trên bản đồ 1 : 500 000, hai điểm cách nhau 4 cm, thực tế cách nhau = 20 km | 2 km | 200 km | 125 km
@@ -406,7 +411,8 @@ MK.add(6, 'lsdl', { gk1: { L: [1, 6], D: [1, 7] }, ck1: { L: [1, 13], D: [1, 14]
       ~ Kí hiệu điểm = sân bay, cảng biển
       ~ Kí hiệu đường = ranh giới, đường ô tô
       ~ Kí hiệu diện tích = vùng trồng cây
-      ~ Màu xanh dương = biển, hồ`],
+      ~ Màu xanh dương = biển, hồ
+      T Vì sao phải đọc bảng chú giải trước khi đọc bản đồ? Kể tên ba loại kí hiệu bản đồ. = Để hiểu ý nghĩa kí hiệu; kí hiệu điểm, đường, diện tích.`],
     ['D5', 'Lược đồ trí nhớ', ['Lược đồ trí nhớ: hình ảnh về một địa điểm hình thành trong trí óc.', 'Vẽ: hình dung, sắp xếp, vẽ từ điểm bắt đầu với vật mốc.'], 'Mỗi người có lược đồ trí nhớ khác nhau.', `
       Lược đồ trí nhớ là = hình ảnh về địa điểm có trong trí óc | bản đồ in trong sách | ảnh vệ tinh | quả Địa Cầu
       Lược đồ trí nhớ giúp ta = tìm đường, cảm nhận không gian quen thuộc | đo chính xác từng mét khoảng cách | dự báo thời tiết | tính dân số
@@ -594,7 +600,8 @@ MK.add(6, 'lsdl', { gk1: { L: [1, 6], D: [1, 7] }, ck1: { L: [1, 13], D: [1, 14]
       ~ Vũ kế = đo lượng mưa
       ~ Nhiệt kế = đo nhiệt độ không khí
       ~ Ẩm kế = đo độ ẩm không khí
-      ~ Khí áp kế = đo khí áp`],
+      ~ Khí áp kế = đo khí áp
+      T Trình bày quá trình hình thành mây và mưa. = Hơi nước bốc lên, gặp lạnh ngưng tụ thành hạt nước nhỏ tạo mây; hạt nước to dần, đủ nặng rơi xuống thành mưa.`],
     ['D17', 'Thời tiết và khí hậu. Biến đổi khí hậu', ['Thời tiết: trạng thái khí quyển tại thời điểm; khí hậu: tổng hợp thời tiết lâu dài.', 'Năm đới khí hậu: 1 nóng, 2 ôn hoà, 2 lạnh.', 'Biến đổi khí hậu: do khí nhà kính.'], 'Thời tiết thay đổi hằng ngày; khí hậu có tính quy luật.', `
       “Chiều nay Hà Nội có mưa rào” là nói về = thời tiết | khí hậu | đới khí hậu | mùa
       Trái Đất có mấy đới khí hậu? = 5 | 3 | 7 | 2
@@ -631,7 +638,8 @@ MK.add(6, 'lsdl', { gk1: { L: [1, 6], D: [1, 7] }, ck1: { L: [1, 13], D: [1, 14]
       ~ Nước mặn = biển, đại dương
       ~ Băng = khoảng hai phần ba lượng nước ngọt
       ~ Nước ngầm = nằm dưới bề mặt đất
-      ~ Bốc hơi = nước thành hơi`],
+      ~ Bốc hơi = nước thành hơi
+      T Vẽ hoặc mô tả vòng tuần hoàn lớn của nước. = Nước biển, đại dương bốc hơi, tạo mây, gió đưa vào đất liền, mưa, tuyết rơi, chảy theo sông và nước ngầm về biển.`],
     ['D20', 'Sông và hồ. Nước ngầm và băng hà', ['Hệ thống sông: sông chính, phụ lưu, chi lưu. Lưu vực: vùng cung cấp nước.', 'Hồ, nước ngầm, băng hà; sử dụng tổng hợp nước.'], 'Phụ lưu đổ nước vào sông chính; chi lưu thoát nước đi.', `
       Sông đổ nước vào sông chính gọi là = phụ lưu | chi lưu | cửa sông | hồ
       Vùng đất cung cấp nước cho sông gọi là = lưu vực sông | cửa sông | chi lưu | bờ sông

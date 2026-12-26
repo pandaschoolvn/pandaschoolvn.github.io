@@ -17,7 +17,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Lãnh chúa = có nhiều ruộng đất, quyền lực
       ~ Nông nô = nhận ruộng cày cấy, nộp tô
       ~ Phường hội = tổ chức của thợ thủ công
-      ~ Thương hội = tổ chức của thương nhân`],
+      ~ Thương hội = tổ chức của thương nhân
+      T Vì sao thành thị trung đại ra đời? Nêu vai trò của thành thị. = Thủ công nghiệp phát triển, thợ cần nơi trao đổi; phá vỡ kinh tế tự cung tự cấp, phát triển hàng hoá, văn hoá.`],
     ['L2', 'Các cuộc phát kiến địa lí và sự hình thành quan hệ sản xuất tư bản chủ nghĩa ở Tây Âu', ['Đi-a-xơ (1487), Cô-lôm-bô (1492), Va-xcô đơ Ga-ma (1497–1498), Ma-gien-lăng (1519–1522).', 'Hệ quả: thị trường mở rộng, vàng bạc, nạn buôn nô lệ, thuộc địa. Hình thành tư sản và vô sản.'], 'Cô-lôm-bô tìm ra châu Mỹ nhưng tưởng là Ấn Độ.', `
       Người tìm ra châu Mỹ năm 1492 là = Cô-lôm-bô | Ma-gien-lăng | Va-xcô đơ Ga-ma | Đi-a-xơ
       Đoàn thuyền đầu tiên đi vòng quanh thế giới do ai khởi xướng? = Ma-gien-lăng | Cô-lôm-bô | Đi-a-xơ | Cô-péc-ních
@@ -34,7 +35,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Năm 1487 = Đi-a-xơ đến cực Nam châu Phi
       ~ Năm 1492 = Cô-lôm-bô đến châu Mỹ
       ~ Năm 1498 = Va-xcô đơ Ga-ma đến Ấn Độ
-      ~ Năm 1519 = Ma-gien-lăng khởi hành`],
+      ~ Năm 1519 = Ma-gien-lăng khởi hành
+      T Nêu hai tác động tích cực và hai tác động tiêu cực của các cuộc phát kiến địa lí. = Tích cực: tìm đường mới, mở rộng thị trường, giao lưu; tiêu cực: buôn nô lệ, cướp bóc thuộc địa.`],
     ['L3', 'Phong trào Văn hoá Phục hưng và Cải cách tôn giáo', ['Phục hưng (thế kỉ XIV–XVII) bắt đầu ở I-ta-li-a, đề cao con người, khoa học.', 'Đan-tê, Lê-ô-na đơ Vanh-xi, Mi-ken-lăng-giơ, Sếch-xpia, Cô-péc-ních, Ga-li-lê.', 'Cải cách tôn giáo: Lu-thơ (Đức), Can-vanh (Thuỵ Sĩ) → đạo Tin Lành.'], 'Phục hưng không phải chỉ khôi phục, mà còn sáng tạo mới.', `
       Quê hương của phong trào Văn hoá Phục hưng là = I-ta-li-a | Anh | Đức | Pháp
       Tác giả bức tranh La Giô-công-đơ (Mô-na Li-sa) là = Lê-ô-na đơ Vanh-xi | Mi-ken-lăng-giơ | Ra-pha-en | Sếch-xpia
@@ -70,7 +72,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ La Quán Trung = Tam quốc diễn nghĩa
       ~ Thi Nại Am = Thuỷ hử
       ~ Ngô Thừa Ân = Tây du kí
-      ~ Tào Tuyết Cần = Hồng lâu mộng`],
+      ~ Tào Tuyết Cần = Hồng lâu mộng
+      T Nêu bốn thành tựu văn hoá tiêu biểu của Trung Quốc thời phong kiến. = Nho giáo, thơ Đường, tiểu thuyết Minh – Thanh, Tử Cấm Thành, la bàn, thuốc súng, kĩ thuật in…`],
     ['L5', 'Ấn Độ từ thế kỉ IV đến giữa thế kỉ XIX', ['Gúp-ta (thế kỉ IV–VI) thịnh vượng, Đê-li (Hồi giáo, XIII–XVI), Mô-gôn (XVI–XIX, vua A-cơ-ba).', 'Văn hoá: Hin-đu, Phật giáo, Hồi giáo; chữ Phạn; đền Ta-giơ Ma-han.'], 'A-cơ-ba thi hành chính sách hoà hợp dân tộc.', `
       Vương triều nào được coi là thời kì hoàng kim của Ấn Độ? = Gúp-ta | Đê-li | Mô-gôn suy yếu | Hác-sa
       Vị vua nổi tiếng của vương triều Mô-gôn là = A-cơ-ba | A-sô-ca | Tần Thuỷ Hoàng | Thành Cát Tư Hãn
@@ -155,7 +158,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Năm 939 = Ngô Quyền xưng vương
       ~ Năm 944 = Ngô Quyền mất
       ~ Năm 967 = dẹp xong loạn 12 sứ quân
-      ~ Cờ lau tập trận = tuổi thơ Đinh Bộ Lĩnh`],
+      ~ Cờ lau tập trận = tuổi thơ Đinh Bộ Lĩnh
+      T Nêu công lao của Ngô Quyền và Đinh Bộ Lĩnh trong buổi đầu độc lập. = Ngô Quyền: thắng Bạch Đằng 938, xưng vương, dựng nền độc lập; Đinh Bộ Lĩnh: dẹp loạn 12 sứ quân, thống nhất, lập nước Đại Cồ Việt.`],
     ['L10', 'Đại Cồ Việt thời Đinh và Tiền Lê (968 – 1009)', ['968: Đinh Bộ Lĩnh lên ngôi, đặt tên nước Đại Cồ Việt, đóng đô Hoa Lư.', '981: Lê Hoàn đánh thắng quân Tống. Chia nước thành 10 đạo.'], 'Dương Vân Nga trao áo bào cho Lê Hoàn.', `
       Tên nước ta thời Đinh – Tiền Lê là = Đại Cồ Việt | Đại Việt | Vạn Xuân | Đại Ngu
       Kinh đô thời Đinh – Tiền Lê đặt ở = Hoa Lư | Thăng Long | Cổ Loa | Phú Xuân
@@ -188,7 +192,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Năm 1010 = dời đô ra Thăng Long
       ~ Năm 1042 = ban hành Hình thư
       ~ Năm 1070 = xây Văn Miếu
-      ~ Năm 1076 = lập Quốc Tử Giám`],
+      ~ Năm 1076 = lập Quốc Tử Giám
+      T Vì sao Lý Công Uẩn dời đô từ Hoa Lư ra Đại La? = Đại La ở trung tâm, đất rộng, bằng phẳng, cao thoáng, giao thông thuận lợi để phát triển lâu dài; Hoa Lư chật hẹp, hợp phòng thủ.`],
     ['L12', 'Cuộc kháng chiến chống quân xâm lược Tống (1075 – 1077)', ['Lý Thường Kiệt: "tiên phát chế nhân", đánh sang Ung Châu, Khâm Châu, Liêm Châu.', 'Phòng tuyến sông Như Nguyệt; kết thúc chiến tranh bằng giảng hoà.'], 'Nam quốc sơn hà được coi là bản tuyên ngôn độc lập đầu tiên.', `
       Người chỉ huy kháng chiến chống Tống (1075 – 1077) là = Lý Thường Kiệt | Lê Hoàn | Trần Quốc Tuấn | Tông Đản
       Phòng tuyến chặn giặc Tống được xây trên sông = Như Nguyệt (sông Cầu) | Bạch Đằng | Mã | Hương
@@ -205,7 +210,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Thành Ung Châu = nơi quân ta tập kích
       ~ Sông Như Nguyệt = phòng tuyến
       ~ Quách Quỳ = tướng Tống
-      ~ Tông Đản = chỉ huy quân bộ của ta`],
+      ~ Tông Đản = chỉ huy quân bộ của ta
+      T Nêu những nét độc đáo trong cách đánh giặc của Lý Thường Kiệt. = Tiến công trước để tự vệ, lập phòng tuyến Như Nguyệt, dùng thơ khích lệ quân sĩ, bất ngờ phản công, chủ động giảng hoà.`],
     ['L13', 'Đại Việt thời Trần (1226 – 1400)', ['1226 nhà Trần thành lập. Thái thượng hoàng, điền trang, Hà đê sứ, Hình luật.', 'Văn hoá: chữ Nôm, Đại Việt sử kí (Lê Văn Hưu), Chu Văn An, Trúc Lâm Yên Tử.'], 'Trần Cảnh là vua đầu tiên của nhà Trần.', `
       Vị vua đầu tiên của nhà Trần là = Trần Cảnh (Trần Thái Tông) | Trần Hưng Đạo | Trần Nhân Tông | Trần Quốc Toản
       Chức quan trông coi đê điều thời Trần là = Hà đê sứ | Khuyến nông sứ | Đồn điền sứ | Tiết độ sứ
@@ -213,7 +219,7 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       Người sáng lập Thiền phái Trúc Lâm Yên Tử là = Trần Nhân Tông | Trần Thái Tông | Vạn Hạnh | Tuệ Tĩnh
       Vua Trần nhường ngôi sớm cho con và cùng trông coi việc nước với tên gọi = Thái thượng hoàng | Hoàng đế trẻ | Tể tướng | Thái tử
       + Chu Văn An là thầy giáo nổi tiếng thời Trần.
-      + Nhà Trần đặt chuông ở điện Long Trì để dân đến kêu oan.
+      + Nhà Trần đặt chuông ở thềm cung điện để dân đến kêu oan.
       + Tuệ Tĩnh là thầy thuốc nổi tiếng.
       - Vương hầu nhà Trần không được lập điền trang. # Được khuyến khích.
       - Nhà Trần cấm chữ Nôm. # Chữ Nôm phát triển.
@@ -291,7 +297,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Nguyễn Trãi = Quốc âm thi tập
       ~ Ngô Sĩ Liên = Đại Việt sử kí toàn thư
       ~ Lương Thế Vinh = Đại thành toán pháp
-      ~ Lê Thánh Tông = Hồng Đức quốc âm thi tập`],
+      ~ Lê Thánh Tông = Hồng Đức quốc âm thi tập
+      T Nêu ba việc làm của vua Lê Thánh Tông giúp đất nước phát triển. = Cải cách hành chính, ban hành luật Hồng Đức, khuyến khích nông nghiệp, coi trọng giáo dục, thi cử…`],
     ['L18', 'Vương quốc Chăm-pa và vùng đất Nam Bộ từ đầu thế kỉ X đến đầu thế kỉ XVI', ['Chăm-pa: kinh đô Vi-giay-a (Bình Định), lãnh thổ thu hẹp dần. Kinh tế nông nghiệp, buôn bán, gốm.', 'Nam Bộ: Chân Lạp, dân cư thưa, còn nhiều vùng hoang.'], 'Văn hoá Chăm: Hin-đu giáo, đền tháp, Hồi giáo từ thế kỉ XI về sau.', `
       Kinh đô của Chăm-pa từ năm 1000 đến 1471 là = Vi-giay-a (Bình Định) | Hoa Lư (Ninh Bình) | Phnôm Pênh | Óc Eo
       Nhóm tháp nào là của người Chăm? = Tháp Bánh Ít, tháp Dương Long | Tháp Phổ Minh, tháp Báo Thiên | Tháp Rùa | Thạt Luổng
@@ -325,7 +332,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Khí hậu ôn đới hải dương = ven biển phía tây
       ~ Khí hậu ôn đới lục địa = phía đông, sâu trong đất liền
       ~ Khí hậu cận nhiệt địa trung hải = phía nam
-      ~ Khí hậu cực = các đảo phía bắc`],
+      ~ Khí hậu cực = các đảo phía bắc
+      T Nêu đặc điểm hai khu vực địa hình chính của châu Âu. = Đồng bằng chiếm khoảng 2/3, chủ yếu ở phía đông; miền núi gồm núi già phía bắc, trung tâm và núi trẻ phía nam.`],
     ['D2', 'Đặc điểm dân cư, xã hội châu Âu', ['Cơ cấu dân số già, tỉ lệ dưới 15 tuổi thấp; trình độ học vấn cao.', 'Đô thị hoá cao (75%), nhập cư nhiều. Dân số khoảng 740 triệu.'], 'Dân số già gây thiếu lao động.', `
       Đặc điểm cơ cấu dân số châu Âu là = dân số già | dân số trẻ | dân số rất trẻ và tăng nhanh | chỉ có người trẻ
       Tỉ lệ dân thành thị ở châu Âu khoảng = 75% | 25% | 40% | 10%
@@ -341,7 +349,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Dân số già = nhiều người trên 65 tuổi
       ~ Nhập cư = người đến sinh sống từ nơi khác
       ~ Đô thị hoá = tăng tỉ lệ dân thành thị
-      ~ Đô thị vệ tinh = đô thị nhỏ quanh thành phố lớn`],
+      ~ Đô thị vệ tinh = đô thị nhỏ quanh thành phố lớn
+      T Cơ cấu dân số già gây khó khăn gì cho châu Âu? Nêu hai giải pháp. = Thiếu lao động, chi phí an sinh lớn; thu hút nhập cư, khuyến khích sinh con, kéo dài tuổi lao động.`],
     ['D3', 'Khai thác, sử dụng và bảo vệ thiên nhiên ở châu Âu', ['Bảo vệ môi trường nước, không khí; tăng rừng; năng lượng tái tạo; ứng phó biến đổi khí hậu.'], 'Đánh thuế các-bon, giảm khí thải.', `
       Biện pháp bảo vệ môi trường không khí ở châu Âu là = đánh thuế các-bon, dùng năng lượng sạch | tăng số nhà máy nhiệt điện chạy bằng than | khuyến khích xe cũ | đốt rác
       Nguồn năng lượng châu Âu đang tăng sử dụng là = gió, mặt trời, sinh khối | than đá, dầu mỏ, củi | khí đốt | năng lượng của gia súc
@@ -392,7 +401,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Hi-ma-lay-a = dãy núi cao nhất thế giới
       ~ Dầu mỏ = Tây Á, Đông Nam Á
       ~ Khí hậu gió mùa = Đông Á, Đông Nam Á, Nam Á
-      ~ Khí hậu lục địa = Trung Á, Tây Á`],
+      ~ Khí hậu lục địa = Trung Á, Tây Á
+      T Nêu ý nghĩa của địa hình và khoáng sản châu Á đối với việc sử dụng, bảo vệ tự nhiên. = Đồng bằng để trồng trọt, dân cư; núi, cao nguyên phát triển rừng, chăn nuôi; khoáng sản cho công nghiệp; cần chống xói mòn, khai thác hợp lí.`],
     ['D6', 'Đặc điểm dân cư, xã hội châu Á', ['Đông dân nhất (hơn 4,6 tỉ, gần 60% thế giới); cơ cấu dân số trẻ, đang già hoá.', 'Cái nôi của Phật giáo, Hin-đu giáo, Hồi giáo, Thiên Chúa giáo. Ba chủng tộc.'], 'Dân tập trung ở Đông Á, Nam Á, Đông Nam Á.', `
       Châu Á chiếm khoảng bao nhiêu dân số thế giới? = Gần 60% | Khoảng 20% | 90% | 10%
       Hai nước đông dân nhất châu Á là = Ấn Độ và Trung Quốc | Nhật Bản và Hàn Quốc | Việt Nam và Lào | Mông Cổ và I-ran
@@ -424,7 +434,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Bắc Á = Xi-bia của Nga
       ~ Tây Á = A-rập Xê-út, I-rắc
       ~ Nam Á = Ấn Độ, Băng-la-đét
-      ~ Đông Á = Trung Quốc, Hàn Quốc`],
+      ~ Đông Á = Trung Quốc, Hàn Quốc
+      T Kể tên sáu khu vực của châu Á và cho biết Việt Nam thuộc khu vực nào. = Bắc Á, Trung Á, Tây Á, Nam Á, Đông Á, Đông Nam Á; Việt Nam thuộc Đông Nam Á.`],
     ['D8', 'Thực hành: Tìm hiểu về các nền kinh tế lớn và kinh tế mới nổi của châu Á', ['Trung Quốc, Nhật Bản, Hàn Quốc, Xin-ga-po: sưu tầm tư liệu, viết báo cáo ngắn.'], 'Ghi rõ nguồn số liệu.', ''],
   ]],
   ['Địa lí – Chương 3. Châu Phi', [
@@ -443,7 +454,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Sa-ha-ra = hoang mạc lớn nhất
       ~ Ki-li-man-gia-rô = núi cao nhất châu Phi
       ~ Vích-to-ri-a = hồ lớn nhất châu Phi
-      ~ Công-gô = rừng nhiệt đới`],
+      ~ Công-gô = rừng nhiệt đới
+      T Vì sao khí hậu châu Phi khô nóng bậc nhất thế giới? = Phần lớn nằm giữa hai chí tuyến, lục địa hình khối, bờ biển ít cắt xẻ, dòng biển lạnh, áp cao chí tuyến.`],
     ['D10', 'Đặc điểm dân cư, xã hội châu Phi', ['Dân số tăng nhanh nhất thế giới, dân số trẻ; nạn đói, HIV/AIDS, xung đột.', 'Nhiều di sản: kim tự tháp, nhân sư.'], 'Bùng nổ dân số làm kinh tế khó phát triển.', `
       Đặc điểm nổi bật của dân số châu Phi là = tăng nhanh nhất thế giới | giảm nhanh và già hoá | ít nhất thế giới | không thay đổi
       Vấn đề xã hội lớn của châu Phi là = nghèo đói, xung đột, dịch bệnh | dân số quá già và thiếu trẻ em | thiếu đất hoang | dư thừa lương thực
@@ -459,7 +471,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Bùng nổ dân số = dân số tăng quá nhanh
       ~ Xung đột quân sự = gây tị nạn, đói nghèo
       ~ HIV/AIDS = dịch bệnh nguy hiểm
-      ~ Kim tự tháp = di sản lịch sử`],
+      ~ Kim tự tháp = di sản lịch sử
+      T Dân số tăng nhanh gây ra những vấn đề gì cho châu Phi? = Thiếu lương thực, việc làm, y tế, giáo dục; nghèo đói; khai thác quá mức tài nguyên.`],
     ['D11', 'Phương thức con người khai thác, sử dụng và bảo vệ thiên nhiên ở châu Phi', ['Xích đạo ẩm: cây công nghiệp (cọ dầu, ca cao); nhiệt đới: chăn thả, lạc, bông; hoang mạc: ốc đảo, dầu mỏ; địa trung hải: ô liu, nho, cam.'], 'Hoang mạc hoá là vấn đề lớn.', `
       Cây trồng chủ yếu ở môi trường xích đạo châu Phi là = cọ dầu, ca cao | ô liu, nho | chà là, lúa mì | khoai tây, củ cải đường
       Cư dân ở ốc đảo trong hoang mạc trồng = chà là | ca cao | cao su | lúa nước
@@ -510,7 +523,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Coóc-đi-e = phía tây, núi trẻ cao
       ~ Đồng bằng Trung tâm = ở giữa, rộng lớn
       ~ A-pa-lát = phía đông, núi già
-      ~ Ngũ Hồ = hệ thống hồ nước ngọt`],
+      ~ Ngũ Hồ = hệ thống hồ nước ngọt
+      T Trình bày sự phân hoá địa hình Bắc Mỹ từ tây sang đông. = Phía tây: Coóc-đi-e cao đồ sộ; ở giữa: đồng bằng Trung tâm; phía đông: A-pa-lát thấp, cổ.`],
     ['D15', 'Đặc điểm dân cư, xã hội, phương thức khai thác tự nhiên bền vững ở Bắc Mỹ', ['Dân nhập cư đa chủng tộc; đô thị hoá trên 80%; trung tâm kinh tế: Niu Oóc, Lốt An-giơ-lét.', 'Khai thác bền vững: đất, nước, rừng, khoáng sản.'], 'Hoa Kỳ, Ca-na-đa là hai nước lớn.', `
       Đặc điểm dân cư Bắc Mỹ là = đa dạng chủng tộc do nhập cư | chỉ có một chủng tộc bản địa duy nhất | ít người nhập cư | dân số trẻ nhất thế giới
       Tỉ lệ dân thành thị ở Bắc Mỹ khoảng = trên 80% | dưới 30% | 50% | 10%
@@ -558,7 +572,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Bra-xin = nói tiếng Bồ Đào Nha
       ~ Ác-hen-ti-na = nói tiếng Tây Ban Nha
       ~ Các-na-van = lễ hội hoá trang
-      ~ Cà phê Bra-xin = xuất khẩu hàng đầu`],
+      ~ Cà phê Bra-xin = xuất khẩu hàng đầu
+      T Vì sao cần bảo vệ rừng A-ma-dôn? Nêu ba biện pháp. = Điều hoà khí hậu, đa dạng sinh học, nguồn nước; giám sát khai thác, trồng phục hồi, tuyên truyền, vai trò của người bản địa.`],
   ]],
   ['Địa lí – Chương 5. Châu Đại Dương và châu Nam Cực', [
     ['D18', 'Châu Đại Dương', ['Gồm lục địa Ô-xtrây-li-a, Niu Di-len, nhiều đảo ở Thái Bình Dương; diện tích 8,5 triệu km².', 'Lục địa khô hạn; căng-gu-ru, gấu túi, bạch đàn. Dân thưa, đô thị hoá cao.'], 'Thủ đô Ô-xtrây-li-a là Can-bê-ra.', `
@@ -576,7 +591,8 @@ MK.add(7, 'lsdl', { gk1: { L: [1, 5], D: [1, 4] }, ck1: { L: [1, 10], D: [1, 8] 
       ~ Can-bê-ra = thủ đô Ô-xtrây-li-a
       ~ Oen-lin-tơn = thủ đô Niu Di-len
       ~ Gấu túi (kô-a-la) = ăn lá bạch đàn
-      ~ Thú mỏ vịt = động vật độc đáo của Ô-xtrây-li-a`],
+      ~ Thú mỏ vịt = động vật độc đáo của Ô-xtrây-li-a
+      T Vì sao phần lớn lục địa Ô-xtrây-li-a có khí hậu khô hạn? = Đường chí tuyến Nam chạy qua giữa, áp cao; núi phía đông chắn gió ẩm; dòng biển lạnh phía tây.`],
     ['D19', 'Châu Nam Cực', ['Nằm quanh cực Nam, diện tích 14,1 triệu km²; băng bao phủ khoảng 98%; lạnh nhất, khô nhất.', 'Hiệp ước Nam Cực 1959: chỉ dùng vì hoà bình, nghiên cứu.'], 'Không có dân cư sinh sống thường xuyên.', `
       Châu lục lạnh nhất thế giới là = châu Nam Cực | châu Á | châu Âu | châu Mỹ
       Hiệp ước Nam Cực (1959) quy định châu Nam Cực dùng cho = hoà bình, nghiên cứu khoa học | xây dựng căn cứ quân sự của các nước lớn | khai thác dầu tự do | định cư đông người

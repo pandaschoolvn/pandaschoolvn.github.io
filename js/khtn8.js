@@ -325,7 +325,8 @@ MK.add(8, 'khtn', { gk1: [1, 8], ck1: [1, 19], gk2: [20, 34], ck2: [20, 47] }, [
       ~ Điện tích dương gặp dương = đẩy nhau
       ~ Điện tích dương gặp âm = hút nhau
       ~ Mất electron = nhiễm điện dương
-      ~ Nhận electron = nhiễm điện âm`],
+      ~ Nhận electron = nhiễm điện âm
+      T Vì sao vào ngày hanh khô, khi chải tóc bằng lược nhựa, tóc bị hút theo lược? = Lược và tóc cọ xát, electron dịch chuyển, chúng nhiễm điện trái dấu nên hút nhau.`],
     [21, 'Dòng điện, nguồn điện', ['Dòng điện: dòng các hạt mang điện dịch chuyển có hướng.', 'Vật dẫn điện: kim loại, dung dịch muối; vật cách điện: nhựa, sứ, cao su.', 'Nguồn điện có cực dương, cực âm.'], 'Trong kim loại, dòng điện là dòng electron tự do.', `
       Dòng điện là = dòng các hạt mang điện dịch chuyển có hướng | các hạt mang điện đứng yên trong vật | dòng nước chảy | dòng ánh sáng
       Vật nào là vật dẫn điện? = Dây đồng | Thước nhựa | Cốc sứ | Găng cao su
@@ -358,7 +359,8 @@ MK.add(8, 'khtn', { gk1: [1, 8], ck1: [1, 19], gk2: [20, 34], ck2: [20, 47] }, [
       ~ Công tắc = đóng, mở mạch
       ~ Cầu chì = bảo vệ mạch
       ~ Biến trở = điều chỉnh dòng điện
-      ~ Chuông điện = phát tín hiệu âm thanh`],
+      ~ Chuông điện = phát tín hiệu âm thanh
+      T Vẽ sơ đồ mạch điện gồm một pin, một công tắc đóng và một bóng đèn; vẽ mũi tên chỉ chiều dòng điện. = Mạch kín, đúng kí hiệu; chiều từ cực dương qua dây, đèn về cực âm của nguồn.`],
     [23, 'Tác dụng của dòng điện', ['Tác dụng nhiệt, phát sáng, hoá học, sinh lí (và từ).'], 'Mạ điện dựa vào tác dụng hoá học.', `
       Bàn là hoạt động dựa vào tác dụng = nhiệt | hoá học | sinh lí | phát sáng
       Mạ vàng, mạ bạc dựa vào tác dụng = hoá học | nhiệt | sinh lí | phát sáng
@@ -426,7 +428,8 @@ MK.add(8, 'khtn', { gk1: [1, 8], ck1: [1, 19], gk2: [20, 34], ck2: [20, 47] }, [
       ~ Dẫn nhiệt = thìa nóng dần lên
       ~ Đối lưu = nước sôi cuộn lên xuống
       ~ Bức xạ nhiệt = sưởi nắng thấy ấm
-      ~ Áo len = cách nhiệt tốt`],
+      ~ Áo len = cách nhiệt tốt
+      T Nêu ba hình thức truyền nhiệt, mỗi hình thức cho một ví dụ trong đời sống. = Dẫn nhiệt (thìa nóng trong cốc nước), đối lưu (đun nước), bức xạ nhiệt (sưởi nắng, bếp lửa).`],
     [29, 'Sự nở vì nhiệt', ['Chất rắn, lỏng, khí nở ra khi nóng, co lại khi lạnh. Chất khí nở nhiều nhất, rồi lỏng, rồi rắn.', 'Ứng dụng: băng kép, nhiệt kế; phòng hại: khe hở đường ray, cầu.'], 'Các chất khí khác nhau nở vì nhiệt gần như nhau.', `
       Chất nào nở vì nhiệt nhiều nhất? = Không khí | Nước | Sắt | Đồng
       Giữa các thanh ray có khe hở để = ray có chỗ nở ra khi trời nóng | tiết kiệm sắt | tàu chạy êm hơn trên đường ray | thoát nước
@@ -442,7 +445,8 @@ MK.add(8, 'khtn', { gk1: [1, 8], ck1: [1, 19], gk2: [20, 34], ck2: [20, 47] }, [
       ~ Băng kép = rơ le nhiệt
       ~ Khe hở ở cầu = tránh cong, nứt khi nóng
       ~ Nhiệt kế rượu = chất lỏng nở vì nhiệt
-      ~ Khinh khí cầu = khí nở ra, nhẹ hơn`],
+      ~ Khinh khí cầu = khí nở ra, nhẹ hơn
+      T Vì sao không nên đổ đầy nước vào ấm khi đun và vì sao giữa hai thanh ray có khe hở? = Nước nóng lên nở ra sẽ tràn; ray thép nở vì nhiệt, có khe hở để không bị cong.`],
   ]],
   ['Chương VII. Sinh học cơ thể người', [
     [30, 'Khái quát về cơ thể người', ['Cơ thể gồm đầu, cổ, thân, tay, chân. Các hệ: vận động, tuần hoàn, hô hấp, tiêu hoá, bài tiết, thần kinh, nội tiết, sinh dục.'], 'Cơ hoành ngăn khoang ngực và khoang bụng.', `
@@ -476,7 +480,8 @@ MK.add(8, 'khtn', { gk1: [1, 8], ck1: [1, 19], gk2: [20, 34], ck2: [20, 47] }, [
       ~ Chất hữu cơ = xương mềm dẻo
       ~ Chất khoáng = xương cứng chắc
       ~ Khớp động = khớp gối, khớp vai
-      ~ Khớp bất động = khớp ở hộp sọ`],
+      ~ Khớp bất động = khớp ở hộp sọ
+      T Nêu ba việc nên làm để phòng tật cong vẹo cột sống ở học sinh. = Ngồi học đúng tư thế, bàn ghế phù hợp, không mang cặp quá nặng, đeo hai vai, tập thể dục, ăn đủ calcium, vitamin D.`],
     [32, 'Dinh dưỡng và tiêu hoá ở người', ['Ống tiêu hoá: miệng, thực quản, dạ dày, ruột non, ruột già; tuyến: nước bọt, gan, tuỵ, vị, ruột.', 'Bệnh: sâu răng, viêm loét dạ dày. An toàn vệ sinh thực phẩm.'], 'Ruột non: tiêu hoá hoàn toàn và hấp thụ chính.', `
       Enzyme trong nước bọt biến đổi = tinh bột chín thành đường maltose | protein thành amino acid | lipid thành acid béo | vitamin thành nước
       Tuyến tiết dịch mật là = gan | tuỵ | dạ dày | nước bọt
@@ -527,7 +532,8 @@ MK.add(8, 'khtn', { gk1: [1, 8], ck1: [1, 19], gk2: [20, 34], ck2: [20, 47] }, [
       ~ Mũi = lọc, làm ấm không khí
       ~ Thanh quản = phát âm
       ~ Phế nang = trao đổi khí
-      ~ Cơ hoành = tham gia cử động hô hấp`],
+      ~ Cơ hoành = tham gia cử động hô hấp
+      T Nêu các tác hại của khói thuốc lá đối với hệ hô hấp. = Làm tê liệt lông rung, viêm đường dẫn khí, chất CO chiếm chỗ oxygen, gây ung thư phổi.`],
     [35, 'Hệ bài tiết ở người', ['Cơ quan bài tiết: thận, da, phổi. Hệ bài tiết nước tiểu: thận, ống dẫn, bóng đái, ống đái.', 'Đơn vị chức năng của thận: nephron.', 'Bệnh: sỏi thận, viêm cầu thận, suy thận.'], 'Uống đủ nước, không ăn quá mặn, không nhịn tiểu.', `
       Đơn vị chức năng của thận là = nephron | phế nang | neuron | nang trứng
       Cơ quan tạo thành nước tiểu là = thận | bóng đái | ống đái | gan
@@ -576,7 +582,8 @@ MK.add(8, 'khtn', { gk1: [1, 8], ck1: [1, 19], gk2: [20, 34], ck2: [20, 47] }, [
       ~ Cận thị = nhìn rõ vật ở gần
       ~ Viễn thị = nhìn rõ vật ở xa
       ~ Loạn thị = nhìn hình bị mờ, méo
-      ~ Ốc tai = tiếp nhận kích thích âm thanh`],
+      ~ Ốc tai = tiếp nhận kích thích âm thanh
+      T Nêu nguyên nhân và cách phòng tật cận thị ở học sinh. = Nhìn gần lâu, thiếu ánh sáng, dùng màn hình nhiều, di truyền; giữ khoảng cách, đủ sáng, nghỉ mắt, ra ngoài trời, khám mắt.`],
     [38, 'Hệ nội tiết ở người', ['Tuyến nội tiết tiết hormone vào máu: tuyến yên, giáp, tuỵ, trên thận, sinh dục.', 'Bệnh: đái tháo đường (thiếu insulin), bướu cổ do thiếu iodine.'], 'Hormone lượng rất nhỏ, tác dụng mạnh, đặc hiệu.', `
       Hormone được tuyến nội tiết đổ vào = máu | dạ dày | mồ hôi | ruột non
       Thiếu iodine dễ gây bệnh = bướu cổ | cận thị | còi xương | sâu răng
@@ -723,7 +730,8 @@ MK.add(8, 'khtn', { gk1: [1, 8], ck1: [1, 19], gk2: [20, 34], ck2: [20, 47] }, [
       ~ Thiên địch = loài ăn sâu hại
       ~ Phá rừng = mất nơi ở, mất cân bằng
       ~ Khống chế sinh học = loài này kìm hãm loài kia
-      ~ Loài ngoại lai = lấn át loài bản địa`],
+      ~ Loài ngoại lai = lấn át loài bản địa
+      T Thế nào là cân bằng tự nhiên? Nêu ba việc con người cần làm để duy trì cân bằng tự nhiên. = Trạng thái ổn định của các cấp độ tổ chức sống; bảo vệ rừng, không săn bắt, giảm ô nhiễm, trồng cây…`],
     [47, 'Bảo vệ môi trường', ['Ô nhiễm do khí thải, hoá chất bảo vệ thực vật, chất phóng xạ, rác, vi sinh vật.', 'Biến đổi khí hậu: tăng khí nhà kính. Biện pháp: năng lượng sạch, xử lí rác thải, trồng rừng.'], 'Phân loại rác tại nguồn giúp tái chế.', `
       Nguyên nhân chủ yếu gây biến đổi khí hậu là = phát thải khí nhà kính | trồng nhiều rừng | dùng năng lượng gió | tái chế giấy
       Hoạt động nào làm giảm ô nhiễm môi trường? = Dùng năng lượng tái tạo, phân loại rác | Đốt rác thải nhựa ngoài trời | Xả nước thải ra sông | Phun thuốc quá liều

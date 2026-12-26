@@ -18,7 +18,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Năm 1642 = nội chiến ở Anh bùng nổ
       ~ Năm 1688 = chính biến, lập quân chủ lập hiến
       ~ Năm 1776 = Tuyên ngôn Độc lập của Mỹ
-      ~ Năm 1783 = Anh công nhận Mỹ độc lập`],
+      ~ Năm 1783 = Anh công nhận Mỹ độc lập
+      T Nêu kết quả và ý nghĩa của Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ. = Giành độc lập, lập Hợp chúng quốc Mỹ; mở đường cho chủ nghĩa tư bản, cổ vũ phong trào giành độc lập.`],
     ['L2', 'Cách mạng tư sản Pháp cuối thế kỉ XVIII', ['Ba đẳng cấp: tăng lữ, quý tộc, đẳng cấp thứ ba. 14-7-1789 phá ngục Ba-xti.', 'Tuyên ngôn Nhân quyền và Dân quyền; đỉnh cao: nền chuyên chính Gia-cô-banh (Rô-be-spie).'], 'Là cuộc cách mạng tư sản triệt để nhất.', `
       Ngày 14-7-1789 nhân dân Pa-ri đánh chiếm = ngục Ba-xti | cung điện Véc-xai | tháp Ép-phen | nhà thờ Đức Bà
       Đẳng cấp phải đóng mọi thứ thuế ở Pháp trước cách mạng là = đẳng cấp thứ ba | tăng lữ | quý tộc | hoàng gia
@@ -52,7 +53,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Năm 1764 = máy kéo sợi Gien-ni
       ~ Năm 1784 = máy hơi nước của Giêm Oát
       ~ Xti-phen-xơn = đầu máy xe lửa
-      ~ Ét-mơn Các-rai = máy dệt chạy bằng sức nước`],
+      ~ Ét-mơn Các-rai = máy dệt chạy bằng sức nước
+      T Nêu tác động của cách mạng công nghiệp đối với sản xuất và đời sống. = Năng suất tăng, nhiều đô thị, giao thông phát triển; hình thành tư sản, vô sản; ô nhiễm, bóc lột lao động.`],
   ]],
   ['Lịch sử – Chương 2. Đông Nam Á từ nửa sau thế kỉ XVI đến giữa thế kỉ XIX', [
     ['L4', 'Đông Nam Á từ nửa sau thế kỉ XVI đến giữa thế kỉ XIX', ['Bồ Đào Nha chiếm Ma-lắc-ca (1511); Tây Ban Nha: Phi-líp-pin; Hà Lan: In-đô-nê-xi-a; Anh: Mi-an-ma, Ma-lai.', 'Đấu tranh: Đi-pô-nê-gô-rô (Gia-va, 1825–1830).'], 'Xiêm giữ được độc lập nhờ ngoại giao khéo léo.', `
@@ -88,7 +90,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Năm 1527 = nhà Mạc thành lập
       ~ Năm 1558 = Nguyễn Hoàng vào Thuận Hoá
       ~ Năm 1592 = kết thúc Nam – Bắc triều
-      ~ Năm 1672 = ngừng chiến Trịnh – Nguyễn`],
+      ~ Năm 1672 = ngừng chiến Trịnh – Nguyễn
+      T Nêu hậu quả của các cuộc xung đột Nam – Bắc triều và Trịnh – Nguyễn. = Đất nước chia cắt, dân chết chóc, li tán, sản xuất bị tàn phá.`],
     ['L6', 'Công cuộc khai phá vùng đất phía Nam từ thế kỉ XVI đến thế kỉ XVIII', ['Nguyễn Hữu Cảnh lập phủ Gia Định 1698. Khai phá đồng bằng sông Cửu Long.', 'Hải đội Hoàng Sa, Bắc Hải thực thi chủ quyền Hoàng Sa, Trường Sa.'], 'Các chúa Nguyễn tổ chức khai hoang, lập làng.', `
       Người lập phủ Gia Định năm 1698 là = Nguyễn Hữu Cảnh | Nguyễn Hoàng | Mạc Cửu | Nguyễn Ánh
       Đội được chúa Nguyễn lập để khai thác và quản lí quần đảo Hoàng Sa là = hải đội Hoàng Sa | hải đội Hạ Long | cấm quân | hương binh
@@ -172,7 +175,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Anh = nhiều thuộc địa nhất
       ~ Pháp = cho vay lấy lãi
       ~ Đức = quân phiệt, hiếu chiến
-      ~ Mỹ = các tờ-rớt khổng lồ`],
+      ~ Mỹ = các tờ-rớt khổng lồ
+      T Nêu những biểu hiện chính của sự hình thành chủ nghĩa đế quốc. = Công ti độc quyền, tư bản tài chính, xuất khẩu tư bản, xâm chiếm và tranh giành thuộc địa.`],
     ['L11', 'Phong trào công nhân từ cuối thế kỉ XVIII đến đầu thế kỉ XX và sự ra đời của chủ nghĩa xã hội khoa học', ['Đập phá máy móc → bãi công, công đoàn → đấu tranh chính trị. Li-ông, Xi-lê-di, Hiến chương ở Anh.', 'C. Mác, Ph. Ăng-ghen: Tuyên ngôn của Đảng Cộng sản (1848).'], 'Ngày 1-5 bắt nguồn từ cuộc bãi công ở Chi-ca-gô 1886.', `
       Tác giả Tuyên ngôn của Đảng Cộng sản (1848) là = C. Mác và Ph. Ăng-ghen | V. I. Lê-nin | Vôn-te và Rút-xô | Rô-be-spie
       Hình thức đấu tranh đầu tiên của công nhân là = đập phá máy móc | thành lập chính đảng | khởi nghĩa vũ trang | bầu cử
@@ -205,7 +209,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Năm 1914 = chiến tranh bùng nổ
       ~ Năm 1917 = Cách mạng tháng Mười
       ~ Năm 1918 = Đức đầu hàng
-      ~ Phe Hiệp ước = Anh, Pháp, Nga`],
+      ~ Phe Hiệp ước = Anh, Pháp, Nga
+      T Nêu nguyên nhân và hậu quả của Chiến tranh thế giới thứ nhất. = Mâu thuẫn về thuộc địa giữa các đế quốc, vụ ám sát Thái tử Áo – Hung; khoảng 10 triệu người chết, kinh tế kiệt quệ.`],
     ['L13', 'Sự phát triển của khoa học, kĩ thuật, văn học, nghệ thuật trong các thế kỉ XVIII – XIX', ['Niu-tơn (vạn vật hấp dẫn), Lô-mô-nô-xốp, Đác-uyn (tiến hoá), Men-đen.', 'Tàu thuỷ, xe lửa, điện tín. Mô-da, Bét-tô-ven, Ban-dắc, V. Huy-gô, Tôn-xtôi.'], 'Khoa học thúc đẩy công nghiệp, giao thông.', `
       Người tìm ra định luật vạn vật hấp dẫn là = Niu-tơn | Đác-uyn | Men-đen | Ê-đi-xơn
       Tác giả học thuyết tiến hoá là = Đác-uyn | Niu-tơn | Lô-mô-nô-xốp | Bét-tô-ven
@@ -239,7 +244,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Năm 1842 = Điều ước Nam Kinh
       ~ Năm 1868 = Duy tân Minh Trị
       ~ Năm 1895 = Nhật thắng Trung Quốc
-      ~ Năm 1911 = Cách mạng Tân Hợi`],
+      ~ Năm 1911 = Cách mạng Tân Hợi
+      T Vì sao nói Duy tân Minh Trị giúp Nhật Bản thoát khỏi số phận thuộc địa? = Cải cách toàn diện chính trị, kinh tế, giáo dục, quân sự; đất nước mạnh lên, giữ được độc lập.`],
     ['L15', 'Ấn Độ và Đông Nam Á từ nửa sau thế kỉ XIX đến đầu thế kỉ XX', ['Ấn Độ: thuộc địa của Anh; khởi nghĩa Xi-pay (1857), Đảng Quốc đại (1885).', 'Đông Nam Á: Phi-líp-pin 1896–1898, In-đô-nê-xi-a, Mi-an-ma, Cam-pu-chia, Lào.'], 'Xi-pay là lính Ấn Độ trong quân đội Anh.', `
       Ấn Độ là thuộc địa của = Anh | Pháp | Hà Lan | Đức
       Chính đảng đầu tiên của giai cấp tư sản Ấn Độ là = Đảng Quốc đại | Đảng Cộng sản | Đảng Bôn-sê-vích | Quốc dân đảng
@@ -307,7 +313,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Ba Đình = Phạm Bành, Đinh Công Tráng
       ~ Bãi Sậy = Nguyễn Thiện Thuật
       ~ Hương Khê = Phan Đình Phùng, Cao Thắng
-      ~ Yên Thế = Hoàng Hoa Thám`],
+      ~ Yên Thế = Hoàng Hoa Thám
+      T Vì sao Hương Khê là cuộc khởi nghĩa tiêu biểu nhất trong phong trào Cần vương? = Thời gian dài, địa bàn rộng bốn tỉnh, tổ chức chặt chẽ, chế tạo được súng, nhiều trận thắng.`],
     ['L19', 'Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917', ['Phan Bội Châu: Hội Duy tân, phong trào Đông du (1905–1908). Phan Châu Trinh: cải cách, Đông Kinh nghĩa thục.', '5-6-1911 Nguyễn Tất Thành ra đi tìm đường cứu nước từ bến Nhà Rồng.'], 'Phan Bội Châu bạo động, Phan Châu Trinh cải cách ôn hoà.', `
       Người khởi xướng phong trào Đông du là = Phan Bội Châu | Phan Châu Trinh | Nguyễn Tất Thành | Lương Văn Can
       Nguyễn Tất Thành ra đi tìm đường cứu nước từ = bến Nhà Rồng (Sài Gòn) | bến Bạch Đằng (Hải Phòng) | cảng Đà Nẵng | cảng Hội An
@@ -342,7 +349,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Phía bắc = giáp Trung Quốc
       ~ Phía tây = giáp Lào, Cam-pu-chia
       ~ Phía đông và nam = giáp Biển Đông
-      ~ Cột cờ Lũng Cú = điểm cực Bắc`],
+      ~ Cột cờ Lũng Cú = điểm cực Bắc
+      T Vị trí địa lí ảnh hưởng thế nào đến khí hậu và sinh vật nước ta? = Khí hậu nhiệt đới ẩm gió mùa; sinh vật phong phú do nằm trên đường di cư; chịu nhiều bão.`],
     ['D2', 'Địa hình Việt Nam', ['Đồi núi chiếm 3/4 diện tích, chủ yếu đồi núi thấp; hướng tây bắc – đông nam và vòng cung.', 'Phan-xi-păng 3147 m. Bốn vùng núi: Đông Bắc, Tây Bắc, Trường Sơn Bắc, Trường Sơn Nam.'], 'Đồng bằng sông Cửu Long không có đê lớn, nhiều kênh rạch.', `
       Đồi núi chiếm khoảng bao nhiêu diện tích đất liền nước ta? = 3/4 | 1/4 | 1/2 | 1/10
       Đỉnh núi cao nhất Việt Nam là = Phan-xi-păng | Ngọc Linh | Bà Đen | Tam Đảo
@@ -358,7 +366,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Đông Bắc = bốn cánh cung núi
       ~ Tây Bắc = Hoàng Liên Sơn
       ~ Trường Sơn Nam = các cao nguyên ba-dan
-      ~ Đồng bằng sông Hồng = có hệ thống đê ngăn lũ`],
+      ~ Đồng bằng sông Hồng = có hệ thống đê ngăn lũ
+      T So sánh địa hình vùng núi Đông Bắc và Tây Bắc. = Đông Bắc: đồi núi thấp, hướng vòng cung; Tây Bắc: cao nhất nước, hướng tây bắc – đông nam, có Hoàng Liên Sơn.`],
     ['D3', 'Khoáng sản Việt Nam', ['Trên 60 loại, phần lớn trữ lượng trung bình và nhỏ. Than, dầu khí, sắt, bô-xít, thiếc, a-pa-tit.', 'Than ở Quảng Ninh, a-pa-tit ở Lào Cai, bô-xít ở Tây Nguyên, dầu khí ở thềm lục địa.'], 'Khoáng sản không thể tái tạo, cần dùng tiết kiệm.', `
       Mỏ than lớn nhất nước ta nằm ở = Quảng Ninh | Lào Cai | Nghệ An | Tây Nguyên
       Bô-xít của nước ta tập trung ở = Tây Nguyên | Quảng Ninh | đồng bằng sông Cửu Long | Hà Tĩnh
@@ -374,7 +383,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Than đá = Quảng Ninh
       ~ Bô-xít = Tây Nguyên
       ~ A-pa-tit = Lào Cai
-      ~ Dầu khí = thềm lục địa`],
+      ~ Dầu khí = thềm lục địa
+      T Vì sao phải sử dụng hợp lí và tiết kiệm khoáng sản? Nêu ba biện pháp. = Không tái tạo, có mỏ sắp cạn, khai thác gây ô nhiễm; công nghệ hiện đại, chế biến sâu, quản lí chặt, dùng vật liệu thay thế.`],
   ]],
   ['Địa lí – Chương 2. Khí hậu và thuỷ văn Việt Nam', [
     ['D4', 'Khí hậu Việt Nam', ['Nhiệt đới ẩm gió mùa: nhiệt độ TB trên 20 °C (trừ vùng núi cao), mưa 1500–2000 mm. Phân hoá đa dạng.', 'Gió mùa mùa đông (đông bắc), gió mùa mùa hạ (tây nam). Dãy Bạch Mã là ranh giới hai miền.'], 'Miền Bắc có mùa đông lạnh, miền Nam có hai mùa mưa – khô.', `
@@ -392,7 +402,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Miền Bắc = mùa đông lạnh
       ~ Miền Nam = nóng quanh năm, hai mùa mưa, khô
       ~ Bắc Trung Bộ = có gió Tây khô nóng (phơn)
-      ~ Sa Pa = khí hậu mát do núi cao`],
+      ~ Sa Pa = khí hậu mát do núi cao
+      T Chứng minh khí hậu nước ta phân hoá theo chiều bắc – nam. = Phía bắc dãy Bạch Mã: có mùa đông lạnh; phía nam: nóng quanh năm, hai mùa mưa, khô.`],
     ['D5', 'Thực hành: Vẽ và phân tích biểu đồ khí hậu', ['Vẽ biểu đồ kết hợp: cột (mưa), đường (nhiệt độ); nêu tháng cao nhất, thấp nhất, mùa mưa.'], 'So sánh ba trạm: Hà Nội, Huế, TP. Hồ Chí Minh.', ''],
     ['D6', 'Thuỷ văn Việt Nam', ['2360 sông dài trên 10 km; chủ yếu nhỏ, ngắn, dốc; hướng tây bắc – đông nam, vòng cung; nhiều phù sa.', 'Hồ, đầm, nước ngầm.'], 'Hệ thống sông Mê Công có Biển Hồ (Tôn-lê Sáp) điều tiết.', `
       Nước ta có khoảng bao nhiêu con sông dài trên 10 km? = 2360 | 236 | 3260 | 100
@@ -442,7 +453,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Trồng rừng = giảm nhẹ
       ~ Chọn giống lúa chịu mặn = thích ứng
       ~ Điện gió = giảm khí thải nhà kính
-      ~ Xây kè biển = ngăn sạt lở, nước dâng`],
+      ~ Xây kè biển = ngăn sạt lở, nước dâng
+      T Nêu ba tác động của biến đổi khí hậu với nước ta và hai việc em có thể làm. = Nhiệt độ tăng, mưa lũ, hạn, nước biển dâng; tiết kiệm điện, trồng cây, giảm rác nhựa, đi xe đạp.`],
   ]],
   ['Địa lí – Chương 3. Thổ nhưỡng và sinh vật Việt Nam', [
     ['D9', 'Thổ nhưỡng Việt Nam', ['Ba nhóm chính: đất feralit (65%), đất phù sa (24%), đất mùn núi cao (11%).', 'Feralit chua, nghèo mùn, trồng cây công nghiệp; phù sa trồng lúa. Thoái hoá đất.'], 'Feralit trên đá ba-dan màu đỏ, tốt nhất.', `
@@ -460,7 +472,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Đất feralit = khoảng 65% diện tích
       ~ Đất phù sa = khoảng 24% diện tích
       ~ Đất mùn núi cao = khoảng 11% diện tích
-      ~ Đất ba-dan = Tây Nguyên, Đông Nam Bộ`],
+      ~ Đất ba-dan = Tây Nguyên, Đông Nam Bộ
+      T Nêu đặc điểm và giá trị sử dụng của đất feralit và đất phù sa. = Feralit: chua, nghèo mùn, trồng cây công nghiệp, cây ăn quả, rừng; phù sa: màu mỡ, trồng lúa, rau màu, nuôi thuỷ sản.`],
     ['D10', 'Sinh vật Việt Nam', ['Đa dạng: trên 50 000 loài đã xác định; hệ sinh thái rừng, ngập mặn, nông nghiệp.', 'Suy giảm do phá rừng, săn bắt, loài ngoại lai. Vườn quốc gia: Cúc Phương, Cát Tiên…'], 'Sách Đỏ ghi các loài nguy cấp.', `
       Hệ sinh thái rừng ngập mặn ở nước ta có nhiều ở = ven biển đồng bằng sông Cửu Long | núi Hoàng Liên Sơn | Tây Nguyên | Đồng Văn
       Vườn quốc gia đầu tiên của nước ta là = Cúc Phương | Cát Tiên | Ba Bể | Phú Quốc
@@ -512,7 +525,8 @@ MK.add(8, 'lsdl', { gk1: { L: [1, 5], D: [1, 3] }, ck1: { L: [1, 10], D: [1, 6] 
       ~ Dầu khí = thềm lục địa phía nam
       ~ Làm muối = Cà Ná, Sa Huỳnh
       ~ Du lịch biển = Nha Trang, Hạ Long
-      ~ Nuôi thuỷ sản = Cà Mau, Bạc Liêu`],
+      ~ Nuôi thuỷ sản = Cà Mau, Bạc Liêu
+      T Nêu ba nguyên nhân gây ô nhiễm môi trường biển và ba biện pháp bảo vệ. = Rác, nước thải, dầu tràn; thu gom rác, xử lí nước thải, trồng rừng ngập mặn, tuyên truyền.`],
   ]],
   ['Chủ đề chung', [
     ['C1', 'Văn minh châu thổ sông Hồng và sông Cửu Long', ['Châu thổ do phù sa sông bồi đắp; con người khai khẩn, đắp đê, đào kênh.', 'Sông Hồng: đê điều, văn minh Việt cổ; sông Cửu Long: sống chung với lũ, Óc Eo.'], 'Ở sông Hồng đắp đê, ở sông Cửu Long không đắp đê bao lớn.', `

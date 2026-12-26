@@ -17,7 +17,8 @@ MK.add(6, 'khtn', { gk1: [1, 11], ck1: [1, 24], gk2: [25, 39], ck2: [25, 55] }, 
       ~ Vật lí = lực, ánh sáng, điện
       ~ Hoá học = chất và biến đổi của chất
       ~ Sinh học = thực vật, động vật, con người
-      ~ Khoa học Trái Đất = cấu tạo Trái Đất, khí quyển`],
+      ~ Khoa học Trái Đất = cấu tạo Trái Đất, khí quyển
+      T Phân biệt vật sống và vật không sống, mỗi loại cho hai ví dụ. = Vật sống có trao đổi chất, lớn lên, sinh sản (cây, con gà); vật không sống không có (đá, cái bàn).`],
     [2, 'An toàn trong phòng thực hành', ['Đeo kính, găng, áo choàng; chỉ làm khi có giáo viên hướng dẫn.', 'Không ăn uống, không ngửi, nếm hoá chất.', 'Biển báo: vàng – cảnh báo, đỏ – cấm, xanh – bắt buộc.'], 'Biển cấm hình tròn viền đỏ; biển cảnh báo hình tam giác nền vàng.', `
       Biển báo hình tam giác, viền đen, nền vàng là biển = cảnh báo nguy hiểm | cấm thực hiện | bắt buộc thực hiện | chỉ lối thoát hiểm
       Khi hoá chất bắn vào tay, việc cần làm ngay là = rửa dưới vòi nước sạch và báo giáo viên | lau vào quần áo rồi làm tiếp | bôi kem | chờ hết giờ
@@ -133,7 +134,8 @@ MK.add(6, 'khtn', { gk1: [1, 11], ck1: [1, 24], gk2: [25, 39], ck2: [25, 55] }, 
       ~ Nước sôi = 100 °C
       ~ Thân nhiệt người = 37 °C
       ~ Nhiệt độ phòng = khoảng 25 °C
-      > Đo thân nhiệt bằng nhiệt kế thuỷ ngân : Vẩy cho thuỷ ngân tụt xuống > Lau sạch > Kẹp vào nách 2–3 phút > Lấy ra đọc nhiệt độ`],
+      > Đo thân nhiệt bằng nhiệt kế thuỷ ngân : Vẩy cho thuỷ ngân tụt xuống > Lau sạch > Kẹp vào nách 2–3 phút > Lấy ra đọc nhiệt độ
+      T Nêu các bước đo nhiệt độ cơ thể bằng nhiệt kế y tế điện tử. = Lau sạch, bật máy, đặt đúng vị trí (nách, miệng), chờ tín hiệu, đọc kết quả, lau và cất.`],
   ]],
   ['Chương II. Chất quanh ta', [
     [9, 'Sự đa dạng của chất', ['Vật thể tự nhiên, nhân tạo; vật sống, vật không sống. Vật thể được tạo từ chất.', 'Tính chất vật lí: màu, mùi, độ tan, nhiệt độ sôi…; tính chất hoá học: khả năng biến đổi thành chất khác.'], 'Cốc là vật thể, thuỷ tinh là chất.', `
@@ -167,7 +169,8 @@ MK.add(6, 'khtn', { gk1: [1, 11], ck1: [1, 24], gk2: [25, 39], ck2: [25, 55] }, 
       ~ Nóng chảy = rắn thành lỏng
       ~ Đông đặc = lỏng thành rắn
       ~ Bay hơi = lỏng thành khí
-      ~ Ngưng tụ = khí thành lỏng`],
+      ~ Ngưng tụ = khí thành lỏng
+      T Vì sao khăn ướt phơi ngoài nắng khô nhanh hơn trong bóng râm? = Nhiệt độ cao hơn, có gió nên nước bay hơi nhanh hơn.`],
     [11, 'Oxygen. Không khí', ['Oxygen: khí không màu, không mùi, ít tan, duy trì sự sống và sự cháy.', 'Không khí: khoảng 78% nitrogen, 21% oxygen, 1% khí khác.'], 'Oxygen duy trì sự cháy chứ không tự cháy.', `
       Trong không khí, khí chiếm thể tích nhiều nhất là = nitrogen | oxygen | carbon dioxide | hơi nước
       Oxygen chiếm khoảng bao nhiêu phần trăm thể tích không khí? = 21% | 78% | 1% | 50%

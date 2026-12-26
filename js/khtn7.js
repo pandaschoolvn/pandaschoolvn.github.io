@@ -18,7 +18,8 @@ MK.add(7, 'khtn', { gk1: [1, 8], ck1: [1, 17], gk2: [18, 30], ck2: [18, 42] }, [
       ~ Quan sát = thấy lá cây héo khi thiếu nước
       ~ Phân loại = xếp cây theo rễ cọc, rễ chùm
       ~ Đo = dùng thước xác định chiều cao cây
-      ~ Dự báo = đoán cây sẽ cao bao nhiêu sau một tuần`],
+      ~ Dự báo = đoán cây sẽ cao bao nhiêu sau một tuần
+      T Nêu các bước của phương pháp tìm hiểu tự nhiên và áp dụng cho câu hỏi: Hạt đậu có nảy mầm được khi không có nước không? = Quan sát, đặt câu hỏi; giả thuyết; kế hoạch; thực hiện (hai cốc có và không có nước); kết luận.`],
   ]],
   ['Chương I. Nguyên tử. Sơ lược về bảng tuần hoàn các nguyên tố hoá học', [
     [2, 'Nguyên tử', ['Nguyên tử gồm hạt nhân (proton p mang điện dương, neutron n không mang điện) và vỏ electron (e) mang điện âm.', 'Số p = số e; khối lượng nguyên tử tập trung ở hạt nhân (amu).', 'Lớp electron 1 tối đa 2e, lớp 2 tối đa 8e.'], 'Nguyên tử trung hoà về điện.', `
@@ -69,7 +70,8 @@ MK.add(7, 'khtn', { gk1: [1, 8], ck1: [1, 17], gk2: [18, 30], ck2: [18, 42] }, [
       ~ Nhóm IA = kim loại kiềm
       ~ Nhóm VIIA = halogen
       ~ Nhóm VIIIA = khí hiếm
-      ~ Số thứ tự chu kì = số lớp electron`],
+      ~ Số thứ tự chu kì = số lớp electron
+      T Biết vị trí một nguyên tố trong bảng tuần hoàn, em biết được những gì về nguyên tử của nó? Lấy ví dụ với ô số 11. = Số hiệu bằng số proton, chu kì bằng số lớp electron, nhóm A bằng số electron lớp ngoài cùng; Na: 11 p, 3 lớp, 1 electron ngoài cùng.`],
   ]],
   ['Chương II. Phân tử. Liên kết hoá học', [
     [5, 'Phân tử – Đơn chất – Hợp chất', ['Đơn chất: từ một nguyên tố; hợp chất: từ hai nguyên tố trở lên.', 'Khối lượng phân tử = tổng khối lượng các nguyên tử (amu).'], 'H₂, O₂ là đơn chất; H₂O là hợp chất.', `
@@ -87,7 +89,8 @@ MK.add(7, 'khtn', { gk1: [1, 8], ck1: [1, 17], gk2: [18, 30], ck2: [18, 42] }, [
       ~ O₂ = 32 amu
       ~ NaCl = 58,5 amu
       ~ N₂ = 28 amu
-      ~ CH₄ = 16 amu`],
+      ~ CH₄ = 16 amu
+      T Phân biệt đơn chất và hợp chất, mỗi loại cho hai ví dụ. = Đơn chất tạo từ một nguyên tố (O₂, Cu); hợp chất từ hai nguyên tố trở lên (H₂O, NaCl).`],
     [6, 'Giới thiệu về liên kết hoá học', ['Khí hiếm bền vì lớp electron ngoài cùng bão hoà (8e, He 2e).', 'Liên kết ion: cho – nhận electron (kim loại – phi kim). Liên kết cộng hoá trị: dùng chung electron (phi kim – phi kim).'], 'NaCl liên kết ion; H₂O, O₂ liên kết cộng hoá trị.', `
       Liên kết trong phân tử NaCl là = liên kết ion | liên kết cộng hoá trị | liên kết kim loại | không có liên kết
       Liên kết cộng hoá trị hình thành do = các nguyên tử dùng chung electron | nguyên tử cho hẳn electron cho nguyên tử khác | hạt nhân hút nhau | neutron trao đổi
@@ -310,7 +313,8 @@ MK.add(7, 'khtn', { gk1: [1, 8], ck1: [1, 17], gk2: [18, 30], ck2: [18, 42] }, [
       ~ N gần N = đẩy nhau
       ~ N gần S = hút nhau
       ~ Thép = bị nam châm hút
-      ~ Nhôm = không bị nam châm hút`],
+      ~ Nhôm = không bị nam châm hút
+      T Có hai thanh giống hệt nhau, một thanh là nam châm, một thanh là sắt. Nêu một cách phân biệt. = Treo tự do: thanh luôn chỉ hướng bắc – nam là nam châm; hoặc đưa đầu thanh này vào giữa thanh kia, hút mạnh thì thanh đưa vào là nam châm.`],
     [19, 'Từ trường', ['Từ trường có xung quanh nam châm, dòng điện, Trái Đất.', 'Đường sức từ: ngoài nam châm đi từ cực Bắc vào cực Nam; chỗ dày từ trường mạnh.', 'La bàn xác định phương hướng.'], 'Từ phổ là hình ảnh mạt sắt sắp xếp quanh nam châm.', `
       Từ trường tồn tại xung quanh = nam châm và dây dẫn có dòng điện | thanh gỗ | dây đồng không có dòng điện | cốc nước
       Bên ngoài thanh nam châm, đường sức từ có chiều = đi ra cực Bắc, đi vào cực Nam | đi ra cực Nam, đi vào cực Bắc | chỉ đi ra | vòng quanh ngẫu nhiên
@@ -343,7 +347,8 @@ MK.add(7, 'khtn', { gk1: [1, 8], ck1: [1, 17], gk2: [18, 30], ck2: [18, 42] }, [
       ~ Tăng số vòng dây = lực hút mạnh hơn
       ~ Giảm dòng điện = lực hút yếu hơn
       ~ Ngắt điện = hết từ tính
-      ~ Đổi chiều dòng điện = đổi cực từ`],
+      ~ Đổi chiều dòng điện = đổi cực từ
+      T Nêu cấu tạo của nam châm điện và hai cách làm nam châm điện mạnh hơn. = Cuộn dây quấn quanh lõi sắt có dòng điện; tăng số vòng dây, tăng dòng điện.`],
   ]],
   ['Chương VII. Trao đổi chất và chuyển hoá năng lượng ở sinh vật', [
     [21, 'Khái quát về trao đổi chất và chuyển hoá năng lượng', ['Trao đổi chất: lấy chất cần thiết, biến đổi, thải chất không cần.', 'Chuyển hoá năng lượng: biến đổi từ dạng này sang dạng khác.', 'Giúp sinh vật tồn tại, sinh trưởng, phát triển, sinh sản.'], 'Hai quá trình luôn gắn liền nhau.', `
@@ -394,7 +399,8 @@ MK.add(7, 'khtn', { gk1: [1, 8], ck1: [1, 17], gk2: [18, 30], ck2: [18, 42] }, [
       ~ Cây ưa sáng = trồng nơi quang đãng
       ~ Cây ưa bóng = trồng dưới tán cây
       ~ Che lưới ngày nắng gắt = giảm nhiệt, giảm cháy lá
-      ~ Tưới nước = khí khổng mở, lấy carbon dioxide`],
+      ~ Tưới nước = khí khổng mở, lấy carbon dioxide
+      T Vì sao trồng cây với mật độ quá dày làm giảm năng suất? = Cây che nhau, thiếu ánh sáng, nước, khoáng, khí carbon dioxide nên quang hợp kém.`],
     [24, 'Thực hành: Chứng minh quang hợp ở cây xanh', ['Dùng iodine thử tinh bột (chuyển xanh tím); que đóm còn tàn đỏ thử oxygen.'], 'Phần lá bị che kín không có tinh bột.', ''],
     [25, 'Hô hấp tế bào', ['Phân giải chất hữu cơ thành carbon dioxide và nước, giải phóng năng lượng (ATP, nhiệt).', 'Xảy ra ở ti thể: glucose + oxygen → carbon dioxide + nước + năng lượng.'], 'Hô hấp và quang hợp ngược nhau nhưng phụ thuộc nhau.', `
       Bào quan chính diễn ra hô hấp tế bào là = ti thể | lục lạp | nhân | không bào
@@ -427,7 +433,8 @@ MK.add(7, 'khtn', { gk1: [1, 8], ck1: [1, 17], gk2: [18, 30], ck2: [18, 42] }, [
       ~ Thóc, ngô = phơi khô
       ~ Rau, hoa quả = để lạnh
       ~ Kho kín bơm carbon dioxide = giảm hô hấp
-      ~ Xới đất = cung cấp oxygen cho rễ`],
+      ~ Xới đất = cung cấp oxygen cho rễ
+      T Vì sao phải phơi khô hạt trước khi cất giữ? = Giảm lượng nước trong hạt làm hô hấp tế bào giảm, hạt không hao chất, không mốc, nảy mầm.`],
     [27, 'Thực hành: Hô hấp ở thực vật', ['Hạt nảy mầm thải carbon dioxide làm đục nước vôi trong.'], 'Dùng bông ẩm giữ hạt nảy mầm.', ''],
     [28, 'Trao đổi khí ở sinh vật', ['Trao đổi khí: lấy oxygen hoặc carbon dioxide và thải khí ngược lại, theo cơ chế khuếch tán.', 'Thực vật qua khí khổng; động vật qua da, mang, ống khí, phổi.'], 'Ếch thở bằng da và phổi.', `
       Thực vật trao đổi khí chủ yếu qua = khí khổng ở lá | gân lá | rễ chính | hoa
@@ -478,7 +485,8 @@ MK.add(7, 'khtn', { gk1: [1, 8], ck1: [1, 17], gk2: [18, 30], ck2: [18, 42] }, [
       ~ Lông hút = hấp thụ nước, khoáng
       ~ Mạch gỗ = dòng đi lên
       ~ Mạch rây = dòng đi xuống
-      ~ Khí khổng = thoát hơi nước`],
+      ~ Khí khổng = thoát hơi nước
+      T Vì sao khi trời nắng nóng cần tưới nhiều nước hơn cho cây? = Thoát hơi nước mạnh, cây mất nhiều nước; thiếu nước cây héo, quang hợp giảm.`],
     [31, 'Trao đổi nước và chất dinh dưỡng ở động vật', ['Nhu cầu nước tuỳ loài, tuổi, môi trường: người khoảng 40 mL/kg mỗi ngày.', 'Thức ăn: miệng → thực quản → dạ dày → ruột non → ruột già → hậu môn. Vận chuyển qua hệ tuần hoàn.'], 'Ruột non là nơi hấp thụ chất dinh dưỡng chủ yếu.', `
       Cơ quan hấp thụ chất dinh dưỡng chủ yếu là = ruột non | dạ dày | thực quản | miệng
       Người nặng 50 kg cần khoảng bao nhiêu nước mỗi ngày (40 mL cho 1 kg)? = 2 lít | 4 lít | 0,5 lít | 5 lít
@@ -495,7 +503,8 @@ MK.add(7, 'khtn', { gk1: [1, 8], ck1: [1, 17], gk2: [18, 30], ck2: [18, 42] }, [
       ~ Miệng = nghiền nhỏ thức ăn
       ~ Dạ dày = co bóp, tiêu hoá một phần
       ~ Ruột non = hấp thụ chất dinh dưỡng
-      ~ Ruột già = hấp thụ lại nước, tạo phân`],
+      ~ Ruột già = hấp thụ lại nước, tạo phân
+      T Vì sao mỗi ngày em cần uống đủ nước? Nêu hai thời điểm cần uống nhiều nước hơn. = Nước vận chuyển chất, điều hoà nhiệt, tham gia trao đổi chất; khi vận động nhiều, trời nóng, sốt, tiêu chảy.`],
     [32, 'Thực hành: Chứng minh thân vận chuyển nước và lá thoát hơi nước', ['Cắm hoa trắng vào nước màu; trùm túi nilon lên cành lá.'], 'Cánh hoa đổi màu theo màu nước.', ''],
   ]],
   ['Chương VIII. Cảm ứng ở sinh vật', [
@@ -530,7 +539,8 @@ MK.add(7, 'khtn', { gk1: [1, 8], ck1: [1, 17], gk2: [18, 30], ck2: [18, 42] }, [
       ~ Bẫy đèn = bắt côn trùng hại
       ~ Bù nhìn = đuổi chim phá lúa
       ~ Làm giàn = cây leo bám, quấn
-      ~ Vun gốc = rễ phát triển hướng xuống đất`],
+      ~ Vun gốc = rễ phát triển hướng xuống đất
+      T Nêu một ví dụ về ứng dụng cảm ứng ở sinh vật trong trồng trọt hoặc chăn nuôi và giải thích. = Làm giàn cho cây leo (hướng tiếp xúc), dùng bẫy đèn bắt côn trùng (hướng sáng), gõ kẻng gọi cá ăn (tập tính học được)…`],
     [35, 'Thực hành: Cảm ứng ở sinh vật', ['Thí nghiệm hướng sáng: đặt chậu cây trong hộp có lỗ một bên; hướng nước: khay mùn cưa có chậu nước.'], 'Thay đổi một yếu tố, giữ nguyên các yếu tố khác.', ''],
   ]],
   ['Chương IX. Sinh trưởng và phát triển ở sinh vật', [
@@ -566,7 +576,8 @@ MK.add(7, 'khtn', { gk1: [1, 8], ck1: [1, 17], gk2: [18, 30], ck2: [18, 42] }, [
       ~ Đậy kín chum nước = ngăn muỗi đẻ trứng
       ~ Bón phân hợp lí = cây lớn nhanh
       ~ Ngắt ngọn cây bầu = ra nhiều cành, quả
-      ~ Úm gà con = giữ ấm cho gà lớn nhanh`],
+      ~ Úm gà con = giữ ấm cho gà lớn nhanh
+      T Nêu một biện pháp diệt muỗi dựa vào vòng đời của muỗi và giải thích. = Dọn nước đọng, thả cá ăn bọ gậy: diệt giai đoạn trứng, ấu trùng sống trong nước, dễ diệt nhất.`],
     [38, 'Thực hành: Quan sát, mô tả sự sinh trưởng và phát triển ở một số sinh vật', ['Gieo hạt đỗ, ghi chiều cao mỗi ngày; xem video vòng đời động vật.'], 'Ghi số liệu vào bảng, vẽ đồ thị.', ''],
   ]],
   ['Chương X. Sinh sản ở sinh vật', [
@@ -602,7 +613,8 @@ MK.add(7, 'khtn', { gk1: [1, 8], ck1: [1, 17], gk2: [18, 30], ck2: [18, 42] }, [
       ~ Nhị = tạo hạt phấn
       ~ Nhuỵ = chứa noãn
       ~ Hợp tử = trứng đã thụ tinh
-      ~ Đài hoa = bảo vệ nụ hoa`],
+      ~ Đài hoa = bảo vệ nụ hoa
+      T So sánh sinh sản vô tính và sinh sản hữu tính ở sinh vật. = Vô tính: không kết hợp giao tử, con giống mẹ; hữu tính: kết hợp giao tử đực và cái, con mang đặc điểm cả bố và mẹ, đa dạng hơn.`],
     [41, 'Một số yếu tố ảnh hưởng và điều hoà, điều khiển sinh sản ở sinh vật', ['Yếu tố: ánh sáng, nhiệt độ, dinh dưỡng, độ ẩm, hormone.', 'Điều khiển: thụ phấn bổ sung, thụ tinh nhân tạo, điều khiển giới tính.'], 'Kế hoạch hoá gia đình là điều khiển số con ở người.', `
       Thụ phấn bổ sung cho ngô nhằm = tăng tỉ lệ tạo hạt, năng suất | giảm số hạt trên bắp để hạt to | diệt sâu | cây thấp hơn
       Thắp đèn cho gà đẻ nhằm = tăng số trứng | giảm số trứng | gà ngủ nhiều hơn | gà bé đi

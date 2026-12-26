@@ -35,7 +35,9 @@ MK.add(6, 'cn', { gk1: [1, 3], ck1: [1, 6], gk2: [7, 10], ck2: [7, 14] }, [
       ~ Xi măng = chất kết dính
       ~ Thép = tăng khả năng chịu lực
       ~ Kính = làm cửa lấy sáng
-      ~ Ngói = lợp mái`],
+      ~ Ngói = lợp mái
+      T Kể tên ba bước chính khi xây dựng một ngôi nhà và nêu hai việc cần làm để giữ an toàn lao động. = Chuẩn bị, thi công, hoàn thiện; an toàn: đội mũ, đi giày bảo hộ, có lưới che, biển báo…
+      T Vữa xi măng – cát dùng để làm gì trong xây nhà? Kể tên ba loại vật liệu xây dựng khác. = Vữa để xây tường, trát tường; vật liệu khác: gạch, thép, đá, gỗ, kính, tôn, ngói…`],
     [3, 'Ngôi nhà thông minh', ['Lắp đặt hệ thống điều khiển tự động, bán tự động.', 'Đặc điểm: tiện ích, an ninh an toàn, tiết kiệm năng lượng.', 'Hệ thống: chiếu sáng, kiểm soát nhiệt độ, an ninh, giải trí…'], 'Nhà nhiều đồ đắt tiền chưa phải là nhà thông minh.', `
       Đèn tự bật khi có người bước vào thuộc hệ thống = chiếu sáng thông minh | an ninh | giải trí | kiểm soát nhiệt độ
       Chuông báo khi có người lạ đột nhập thuộc hệ thống = an ninh, an toàn | chiếu sáng | giải trí | tưới cây
@@ -124,7 +126,8 @@ MK.add(6, 'cn', { gk1: [1, 3], ck1: [1, 6], gk2: [7, 10], ck2: [7, 14] }, [
       ~ Cây bông = vải cotton
       ~ Con tằm = vải tơ tằm
       ~ Lông cừu = vải len
-      ~ Dầu mỏ, than đá = vải sợi tổng hợp`],
+      ~ Dầu mỏ, than đá = vải sợi tổng hợp
+      T Nêu ba vai trò của trang phục, mỗi vai trò cho một ví dụ. = Che chở cơ thể (áo ấm, áo mưa); tôn vẻ đẹp; cho biết nghề nghiệp, thời điểm, hoàn cảnh (đồng phục, áo cưới…).`],
     [8, 'Sử dụng và bảo quản trang phục', ['Chọn theo vóc dáng, lứa tuổi, hoàn cảnh, thời tiết.', 'Bảo quản: làm sạch, làm khô, làm phẳng, cất giữ.'], 'Đọc kí hiệu giặt là trên nhãn áo.', `
       Người gầy muốn trông đầy đặn hơn nên mặc áo = kẻ ngang, màu sáng | kẻ dọc, màu tối | bó sát màu đen | trơn, màu sẫm
       Người mập muốn trông thon gọn hơn nên chọn = kẻ dọc, màu tối | kẻ ngang to | màu trắng, vải bóng | hoa to
@@ -141,7 +144,8 @@ MK.add(6, 'cn', { gk1: [1, 3], ck1: [1, 6], gk2: [7, 10], ck2: [7, 14] }, [
       ~ Đi lao động = vải bền, sẫm màu
       ~ Đi dự lễ = trang trọng, lịch sự
       ~ Ở nhà = thoải mái, đơn giản
-      > Quy trình bảo quản trang phục : Làm sạch > Làm khô > Làm phẳng > Cất giữ`],
+      > Quy trình bảo quản trang phục : Làm sạch > Làm khô > Làm phẳng > Cất giữ
+      T Vì sao cần giặt, phơi và cất giữ quần áo đúng cách? Nêu các bước em thường làm. = Giữ quần áo sạch, bền, đẹp, bảo vệ sức khoẻ; phân loại, ngâm, giặt, xả, phơi, là, cất.`],
     [9, 'Thời trang', ['Thời trang là kiểu trang phục phổ biến trong một thời gian.', 'Phong cách: cổ điển, thể thao, dân gian, lãng mạn.'], 'Thời trang thay đổi theo thời gian.', `
       Thời trang là = kiểu trang phục phổ biến trong một thời gian nhất định | bộ quần áo đắt tiền nhất của mỗi người | bộ đồ đắt nhất | đồng phục
       Phong cách dân gian có đặc điểm = mang nét văn hoá dân tộc | khoẻ khoắn, năng động | nghiêm túc, lịch sự | nhiều ren, nơ
@@ -176,7 +180,8 @@ MK.add(6, 'cn', { gk1: [1, 3], ck1: [1, 6], gk2: [7, 10], ck2: [7, 14] }, [
       ~ V (vôn) = đơn vị điện áp
       ~ W (oát) = đơn vị công suất
       ~ L (lít) = dung tích nồi cơm, tủ lạnh
-      ~ kWh = lượng điện năng tiêu thụ`],
+      ~ kWh = lượng điện năng tiêu thụ
+      T Nêu bốn việc cần làm để sử dụng đồ dùng điện trong gia đình an toàn. = Không chạm chỗ hở điện, tay khô, rút phích khi không dùng, đặt nơi khô ráo, dùng đúng điện áp, kiểm tra định kì…`],
     [11, 'Đèn điện', ['Bóng đèn sợi đốt, huỳnh quang, LED.', 'LED tiết kiệm điện, tuổi thọ cao, bảo vệ môi trường.'], 'Đèn sợi đốt toả nhiều nhiệt, tốn điện.', `
       Loại bóng nào tiết kiệm điện nhất? = Bóng đèn LED | Bóng đèn sợi đốt | Bóng đèn huỳnh quang ống | Nến
       Bóng đèn sợi đốt phát sáng nhờ = sợi đốt nóng đến nhiệt độ cao | lớp bột huỳnh quang | chip LED | khí cháy
@@ -192,7 +197,8 @@ MK.add(6, 'cn', { gk1: [1, 3], ck1: [1, 6], gk2: [7, 10], ck2: [7, 14] }, [
       ~ Sợi đốt = dây wolfram bên trong
       ~ Đuôi đèn = nối bóng với mạch điện
       ~ Lớp bột huỳnh quang = phủ trong ống thuỷ tinh
-      ~ Bảng mạch LED = lắp các chip phát sáng`],
+      ~ Bảng mạch LED = lắp các chip phát sáng
+      T So sánh ưu điểm và nhược điểm của bóng đèn sợi đốt với bóng đèn LED. = Sợi đốt: rẻ, ánh sáng liên tục nhưng tốn điện, mau hỏng; LED: tiết kiệm điện, bền, giá mua cao hơn.`],
     [12, 'Nồi cơm điện', ['Cấu tạo: nắp nồi, thân nồi, nồi nấu, bộ phận sinh nhiệt, bộ phận điều khiển.', 'Chế độ nấu rồi tự chuyển sang giữ ấm.'], 'Lau khô mặt ngoài nồi nấu trước khi đặt vào.', `
       Bộ phận sinh nhiệt của nồi cơm điện là = mâm nhiệt | nắp nồi | nồi nấu | van thoát hơi
       Khi cơm cạn nước, nồi tự chuyển sang = chế độ giữ ấm | chế độ nấu lại | tắt hẳn đèn | chế độ rã đông
@@ -209,7 +215,8 @@ MK.add(6, 'cn', { gk1: [1, 3], ck1: [1, 6], gk2: [7, 10], ck2: [7, 14] }, [
       ~ Nồi nấu = chứa gạo và nước
       ~ Mâm nhiệt = sinh nhiệt
       ~ Bộ điều khiển = bật, tắt, chọn chế độ
-      > Nấu cơm bằng nồi cơm điện : Vo gạo > Đong nước > Lau khô đáy nồi > Bật chế độ nấu > Chờ giữ ấm rồi ăn`],
+      > Nấu cơm bằng nồi cơm điện : Vo gạo > Đong nước > Lau khô đáy nồi > Bật chế độ nấu > Chờ giữ ấm rồi ăn
+      T Nêu các bước nấu cơm bằng nồi cơm điện và một lưu ý an toàn. = Vo gạo, cho nước, lau khô mặt ngoài nồi nấu, đặt vào, đậy nắp, cắm điện, chọn nấu; không che van thoát hơi, không dùng tay ướt.`],
     [13, 'Bếp hồng ngoại', ['Mâm nhiệt nóng đỏ truyền nhiệt tới nồi qua mặt kính.', 'Không kén nồi; mặt bếp còn nóng sau khi tắt.'], 'Bếp hồng ngoại dùng được mọi loại nồi, bếp từ thì không.', `
       Bộ phận nào cấp nhiệt cho bếp hồng ngoại? = Mâm nhiệt hồng ngoại | Quạt gió | Bảng điều khiển | Chân bếp
       Sau khi tắt bếp, mặt kính = vẫn còn nóng, không được chạm | nguội ngay, có thể lau liền | lạnh | phát điện
@@ -281,7 +288,8 @@ MK.add(7, 'cn', { gk1: [1, 4], ck1: [1, 8], gk2: [9, 12], ck2: [9, 16] }, [
       ~ Phần lỏng = cung cấp nước cho cây
       ~ Phần khí = cung cấp ô-xi cho rễ
       ~ Lên luống = chống úng, tạo tầng đất dày
-      > Quy trình làm đất trồng rau : Cày đất > Bừa nhỏ đất > Lên luống > Bón phân lót`],
+      > Quy trình làm đất trồng rau : Cày đất > Bừa nhỏ đất > Lên luống > Bón phân lót
+      T Nêu mục đích của cày đất, bừa (đập) đất và lên luống. = Cày: lật đất, làm tơi, vùi cỏ; bừa: làm nhỏ, thu gom cỏ; lên luống: thoát nước, tầng đất dày, dễ chăm sóc.`],
     [3, 'Gieo trồng, chăm sóc và phòng trừ sâu, bệnh cho cây trồng', ['Gieo trồng đúng thời vụ, mật độ, khoảng cách, độ nông sâu.', 'Chăm sóc: tỉa, dặm cây; làm cỏ, vun xới; tưới, tiêu; bón thúc.', 'Phòng là chính; biện pháp canh tác, thủ công, sinh học, hoá học.'], 'Thuốc hoá học: đúng loại, đúng lúc, đúng cách, đúng liều.', `
       Dùng ong mắt đỏ diệt sâu là biện pháp = sinh học | hoá học | thủ công | canh tác
       Bắt sâu bằng tay, dùng bẫy đèn là biện pháp = thủ công | hoá học | sinh học | kiểm dịch
@@ -314,7 +322,8 @@ MK.add(7, 'cn', { gk1: [1, 4], ck1: [1, 8], gk2: [9, 12], ck2: [9, 16] }, [
       ~ Hái = nhãn, chôm chôm
       ~ Nhổ = su hào, củ cải
       ~ Đào = khoai tây
-      ~ Cắt = lúa, hoa`],
+      ~ Cắt = lúa, hoa
+      T Kể tên ba phương pháp thu hoạch sản phẩm trồng trọt, mỗi phương pháp cho một ví dụ. = Hái (chè, cam), nhổ (cà rốt, su hào), cắt (lúa, hoa), đào (khoai).`],
     [5, 'Nhân giống vô tính cây trồng', ['Giâm cành: cắt đoạn cành cắm vào đất ẩm.', 'Chiết cành: tạo rễ trên cành khi còn ở cây mẹ.', 'Ghép: gắn mắt, cành lên gốc ghép.'], 'Cây con giữ đặc tính của cây mẹ.', `
       Cắt đoạn cành cắm vào đất ẩm cho ra rễ là = giâm cành | chiết cành | ghép mắt | gieo hạt
       Bóc khoanh vỏ, bó bầu đất trên cành là = chiết cành | giâm cành | ghép cành | gieo hạt
@@ -419,7 +428,8 @@ MK.add(7, 'cn', { gk1: [1, 4], ck1: [1, 8], gk2: [9, 12], ck2: [9, 16] }, [
       ~ Vật nuôi non = sưởi ấm, bú sữa đầu
       ~ Đực giống = tăng chất lượng đàn con
       ~ Cái sinh sản = nhiều con, con khoẻ mạnh
-      ~ Nuôi dưỡng = cung cấp đủ chất dinh dưỡng`],
+      ~ Nuôi dưỡng = cung cấp đủ chất dinh dưỡng
+      T Nêu cách nuôi dưỡng, chăm sóc vật nuôi non và giải thích vì sao phải giữ ấm. = Giữ ấm, cho bú sữa đầu, tập ăn sớm, vận động, giữ vệ sinh; vì khả năng điều hoà thân nhiệt chưa hoàn chỉnh.`],
     [11, 'Phòng và trị bệnh cho vật nuôi', ['Nguyên nhân: vi sinh vật, kí sinh trùng, động vật kí sinh, môi trường, dinh dưỡng.', 'Phòng: tiêm vắc-xin, vệ sinh chuồng, cách li con ốm, báo thú y.'], 'Bệnh truyền nhiễm do vi sinh vật gây ra, lây lan nhanh.', `
       Bệnh cúm gia cầm do = virus gây ra | giun gây ra | thiếu vitamin | trời lạnh
       Biện pháp phòng bệnh truyền nhiễm hiệu quả là = tiêm vắc-xin | cho ăn thật nhiều | tắm liên tục | nhốt chật
@@ -435,7 +445,8 @@ MK.add(7, 'cn', { gk1: [1, 4], ck1: [1, 8], gk2: [9, 12], ck2: [9, 16] }, [
       ~ Virus = cúm gia cầm
       ~ Kí sinh trùng = ghẻ, ve, giun
       ~ Thức ăn kém = suy dinh dưỡng
-      ~ Vắc-xin = giúp tạo miễn dịch`],
+      ~ Vắc-xin = giúp tạo miễn dịch
+      T Vì sao nói “phòng bệnh hơn chữa bệnh” trong chăn nuôi? Nêu ba biện pháp phòng bệnh. = Chữa tốn kém, lây lan, giảm năng suất; tiêm vắc-xin, vệ sinh chuồng, cho ăn đủ chất, cách li vật mới hoặc bệnh.`],
     [12, 'Chăn nuôi gà thịt trong nông hộ', ['Chuồng cao ráo, thoáng, hướng Đông Nam; úm gà con đủ ấm.', 'Quan sát gà quanh nguồn nhiệt để chỉnh nhiệt.'], 'Gà tụm lại dưới đèn là đang lạnh.', `
       Gà con tụm lại dưới đèn sưởi chứng tỏ = nhiệt độ thấp, gà bị lạnh | gà bị nóng | gà no | gà khoẻ
       Gà con tản ra xa đèn sưởi, há miệng thở là do = nhiệt độ quá cao | nhiệt độ quá thấp | gà đói | gà khát ngủ
@@ -451,7 +462,8 @@ MK.add(7, 'cn', { gk1: [1, 4], ck1: [1, 8], gk2: [9, 12], ck2: [9, 16] }, [
       ~ Gà phân bố đều = nhiệt độ phù hợp
       ~ Gà tụm sát đèn = bị lạnh
       ~ Gà tránh xa đèn = bị nóng
-      ~ Gà dồn về một phía = có gió lùa`],
+      ~ Gà dồn về một phía = có gió lùa
+      T Nêu ba yêu cầu của chuồng nuôi gà thịt và giải thích một yêu cầu. = Thoáng, khô, cao ráo, ấm mùa đông mát mùa hè, có độn chuồng, xa nơi ở; giúp gà ít bệnh…`],
     [13, 'Thực hành: Lập kế hoạch nuôi vật nuôi trong gia đình', ['Chọn vật nuôi, tìm hiểu cách nuôi, liệt kê dụng cụ, tính chi phí.', 'Tổng chi phí = giống + chuồng + thức ăn + phòng bệnh.'], 'Tính cả chi phí thức ăn hằng tháng.', `
       Việc đầu tiên khi lập kế hoạch nuôi thú cưng là = xác định vật nuôi và điều kiện gia đình | mua ngay con vật mình thích | xây chuồng thật to | tiêm thuốc
       Chi phí thức ăn mỗi ngày 5 000 đồng, một tháng 30 ngày hết = 150 000 đồng | 15 000 đồng | 1 500 000 đồng | 35 000 đồng
@@ -503,7 +515,8 @@ MK.add(7, 'cn', { gk1: [1, 4], ck1: [1, 8], gk2: [9, 12], ck2: [9, 16] }, [
       ~ Trắm cỏ = ăn thực vật, rau cỏ
       ~ Cá rô phi = ăn tạp
       ~ Nước màu đen = thiếu ô-xi, nhiều khí độc
-      ~ Nước xanh nõn chuối = nhiều tảo lục, tốt cho cá`],
+      ~ Nước xanh nõn chuối = nhiều tảo lục, tốt cho cá
+      T Nêu các bước chuẩn bị ao trước khi thả cá và tác dụng của việc bón vôi. = Tháo cạn, vét bùn, lấp hang hốc, bón vôi, phơi đáy, lấy nước qua lưới lọc; vôi diệt mầm bệnh, khử chua.`],
     [16, 'Thực hành: Lập kế hoạch nuôi cá cảnh', ['Chọn loài cá, bể, máy lọc, thức ăn; tính chi phí.', 'Thay nước định kì khoảng 1/3 bể.'], 'Nước máy cần khử clo hoặc để qua 1–2 ngày.', `
       Trước khi thả cá, nước máy cần = để qua 1–2 ngày cho bay clo | đun sôi rồi thả ngay | cho xà phòng | cho đường
       Khi thay nước bể cá nên thay = khoảng 1/3 lượng nước | toàn bộ mỗi ngày | không bao giờ thay | khi cá chết
@@ -541,7 +554,8 @@ MK.add(8, 'cn', { gk1: [1, 5], ck1: [1, 9], gk2: [11, 15], ck2: [11, 19] }, [
       ~ Nét liền đậm = đường bao thấy, cạnh thấy
       ~ Nét đứt mảnh = đường bao khuất, cạnh khuất
       ~ Nét liền mảnh = đường kích thước, đường gióng
-      ~ Nét gạch dài chấm mảnh = đường tâm, đường trục`],
+      ~ Nét gạch dài chấm mảnh = đường tâm, đường trục
+      T Kể tên các khổ giấy chính dùng vẽ kĩ thuật và cho biết tỉ lệ 1 : 2, 2 : 1 nghĩa là gì. = A0, A1, A2, A3, A4; 1 : 2 là hình vẽ nhỏ bằng nửa vật thật (thu nhỏ), 2 : 1 là phóng to gấp đôi.`],
     [2, 'Hình chiếu vuông góc', ['Hình chiếu đứng: từ trước; bằng: từ trên; cạnh: từ trái.', 'Hình chiếu bằng ở dưới, hình chiếu cạnh ở bên phải hình chiếu đứng.'], 'Hình cầu có ba hình chiếu đều là hình tròn.', `
       Hình chiếu bằng có hướng chiếu từ = trên xuống | trước tới | trái sang | dưới lên
       Hình chiếu đứng có hướng chiếu từ = trước tới | trên xuống | phải sang | sau tới
@@ -575,7 +589,8 @@ MK.add(8, 'cn', { gk1: [1, 5], ck1: [1, 9], gk2: [11, 15], ck2: [11, 19] }, [
       ~ Khung tên = tên gọi, vật liệu, tỉ lệ
       ~ Hình biểu diễn = hình chiếu, hình cắt
       ~ Kích thước = độ lớn của chi tiết
-      ~ Yêu cầu kĩ thuật = gia công, xử lí bề mặt`],
+      ~ Yêu cầu kĩ thuật = gia công, xử lí bề mặt
+      T Nêu nội dung và trình tự đọc một bản vẽ chi tiết. = Hình biểu diễn, kích thước, yêu cầu kĩ thuật, khung tên; đọc: khung tên, hình biểu diễn, kích thước, yêu cầu kĩ thuật.`],
     [4, 'Bản vẽ lắp', ['Nội dung: hình biểu diễn, kích thước, bảng kê, khung tên.', 'Dùng trong thiết kế, lắp ráp, sử dụng sản phẩm.'], 'Bảng kê chỉ có ở bản vẽ lắp.', `
       Bản vẽ lắp khác bản vẽ chi tiết ở chỗ có = bảng kê | khung tên | kích thước | hình biểu diễn
       Bản vẽ lắp dùng để = biết vị trí, cách lắp các chi tiết | gia công một chi tiết | tính giá nhà | vẽ tranh
@@ -592,7 +607,8 @@ MK.add(8, 'cn', { gk1: [1, 5], ck1: [1, 9], gk2: [11, 15], ck2: [11, 19] }, [
       ~ Bảng kê = liệt kê các chi tiết
       ~ Khung tên = tên sản phẩm, tỉ lệ
       ~ Phân tích chi tiết = vị trí từng chi tiết
-      ~ Tổng hợp = trình tự tháo lắp, công dụng`],
+      ~ Tổng hợp = trình tự tháo lắp, công dụng
+      T Bản vẽ lắp khác bản vẽ chi tiết ở điểm nào? = Bản vẽ lắp diễn tả nhiều chi tiết ghép với nhau, có bảng kê, dùng để lắp ráp, vận hành; bản vẽ chi tiết chỉ một chi tiết, dùng để chế tạo, kiểm tra.`],
     [5, 'Bản vẽ nhà', ['Gồm mặt bằng, mặt đứng, mặt cắt.', 'Mặt bằng quan trọng nhất: vị trí, kích thước tường, cửa, phòng.'], 'Mặt cắt cho biết chiều cao.', `
       Hình biểu diễn quan trọng nhất của bản vẽ nhà là = mặt bằng | mặt đứng | mặt cắt | khung tên
       Mặt đứng thể hiện = hình dạng bên ngoài ngôi nhà | cách bố trí phòng | chiều sâu móng | đồ đạc
@@ -609,7 +625,8 @@ MK.add(8, 'cn', { gk1: [1, 5], ck1: [1, 9], gk2: [11, 15], ck2: [11, 19] }, [
       ~ Mặt bằng = bố trí phòng, tường, cửa
       ~ Mặt đứng = hình dáng bên ngoài
       ~ Mặt cắt = chiều cao tầng, mái, móng
-      ~ Kí hiệu quy ước = cửa, cầu thang, thiết bị`],
+      ~ Kí hiệu quy ước = cửa, cầu thang, thiết bị
+      T Bản vẽ nhà gồm những hình biểu diễn nào? Mỗi hình cho biết điều gì? = Mặt đứng: hình dạng bên ngoài; mặt bằng: vị trí, kích thước các phòng, cửa; mặt cắt: các bộ phận, kích thước theo chiều cao.`],
   ]],
   ['Chương II. Cơ khí', [
     [6, 'Vật liệu cơ khí', ['Kim loại đen: gang, thép (chính là Fe và C). Kim loại màu: đồng, nhôm.', 'Phi kim: chất dẻo, cao su.'], 'Gang có C trên 2,14%, thép từ 2,14% trở xuống.', `
@@ -696,7 +713,8 @@ MK.add(8, 'cn', { gk1: [1, 5], ck1: [1, 9], gk2: [11, 15], ck2: [11, 19] }, [
       ~ Chạm dây hở = tiếp xúc trực tiếp
       ~ Trèo cột cao áp = vi phạm khoảng cách an toàn
       ~ Lại gần dây đứt = bị điện áp bước
-      ~ Chạm vỏ máy rò điện = tiếp xúc gián tiếp`],
+      ~ Chạm vỏ máy rò điện = tiếp xúc gián tiếp
+      T Nêu ba nguyên nhân gây tai nạn điện và cách tránh từng nguyên nhân. = Chạm vật mang điện: dùng vật cách điện, cắt điện khi sửa; vi phạm khoảng cách lưới điện cao áp: giữ khoảng cách; đến gần dây đứt rơi: tránh xa, báo người lớn.`],
     [12, 'Biện pháp an toàn điện', ['Cách điện dây dẫn, nối đất, kiểm tra thiết bị, giữ khoảng cách.', 'Khi sửa: cắt nguồn, dùng dụng cụ cách điện.'], 'Bút thử điện sáng nghĩa là có điện.', `
       Trước khi sửa điện phải = cắt nguồn điện | đi chân đất | đeo găng ướt | bật hết công tắc
       Dụng cụ nào có tay cầm cách điện? = Kìm điện | Thìa i-nốc | Dao sắt | Đinh
@@ -712,7 +730,8 @@ MK.add(8, 'cn', { gk1: [1, 5], ck1: [1, 9], gk2: [11, 15], ck2: [11, 19] }, [
       ~ Bút thử điện = kiểm tra có điện hay không
       ~ Găng cao su = cách điện cho tay
       ~ Kìm cách điện = cắt, giữ dây điện
-      ~ Aptomat = tự ngắt mạch khi có sự cố`],
+      ~ Aptomat = tự ngắt mạch khi có sự cố
+      T Nêu bốn biện pháp an toàn khi sử dụng điện trong nhà. = Bọc cách điện, dùng thiết bị chống giật, nối đất, không dùng dây sờn, không cắm quá tải, kiểm tra thường xuyên…`],
     [13, 'Sơ cứu người bị tai nạn điện', ['Tách nạn nhân khỏi nguồn điện, sơ cứu, đưa đi cấp cứu.', 'Ngừng thở: hô hấp nhân tạo; ngừng tim: ép tim.'], 'Không dùng tay trần kéo nạn nhân.', `
       Việc đầu tiên khi cứu người bị điện giật là = tách nạn nhân khỏi nguồn điện | hô hấp nhân tạo | cho uống nước | lay gọi nạn nhân
       Không ngắt được điện, có thể dùng = gậy gỗ khô gạt dây điện | thanh sắt | tay trần | khăn ướt
@@ -729,7 +748,8 @@ MK.add(8, 'cn', { gk1: [1, 5], ck1: [1, 9], gk2: [11, 15], ck2: [11, 19] }, [
       ~ Ngắt cầu dao = tách nguồn điện nhanh nhất
       ~ Gậy gỗ khô = vật cách điện để gạt dây
       ~ Hô hấp nhân tạo = khi nạn nhân ngừng thở
-      ~ Ép tim = khi tim ngừng đập`],
+      ~ Ép tim = khi tim ngừng đập
+      T Khi thấy bạn bị điện giật, em làm gì theo thứ tự? Vì sao không được kéo bạn bằng tay trần? = Cắt nguồn điện hoặc dùng vật khô cách điện tách ra, kiểm tra, sơ cứu, gọi 115, người lớn; vì mình cũng bị điện giật.`],
   ]],
   ['Chương IV. Kĩ thuật điện', [
     [14, 'Khái quát về mạch điện', ['Mạch điện gồm nguồn điện, dây dẫn, phụ tải và bộ phận đóng cắt, bảo vệ, điều khiển.', 'Sơ đồ khối: nguồn → truyền dẫn, bảo vệ, điều khiển → phụ tải.'], 'Bóng đèn, quạt là phụ tải.', `
@@ -747,7 +767,8 @@ MK.add(8, 'cn', { gk1: [1, 5], ck1: [1, 9], gk2: [11, 15], ck2: [11, 19] }, [
       ~ Nguồn điện = pin, ắc quy, máy phát
       ~ Truyền dẫn = dây dẫn điện
       ~ Đóng cắt, bảo vệ = aptomat, cầu chì, công tắc
-      ~ Phụ tải = đèn, quạt, bàn là`],
+      ~ Phụ tải = đèn, quạt, bàn là
+      T Vẽ hoặc mô tả mạch điện gồm nguồn, công tắc, bóng đèn và nêu chức năng từng bộ phận. = Nguồn cấp điện; công tắc đóng, cắt; bóng đèn (tải) biến điện thành ánh sáng; dây nối dẫn điện.`],
     [15, 'Cảm biến và mô đun cảm biến', ['Cảm biến biến đổi đại lượng cần đo (ánh sáng, nhiệt, ẩm) thành tín hiệu điện.', 'Mô đun cảm biến gồm cảm biến và mạch điện tử, thường có rơ le.'], 'Đèn đường tự bật khi trời tối dùng cảm biến ánh sáng.', `
       Đèn đường tự bật khi trời tối dùng cảm biến = ánh sáng | nhiệt độ | độ ẩm | hồng ngoại
       Hệ thống tưới tự động dùng cảm biến = độ ẩm đất | âm thanh | ánh sáng | vân tay
@@ -763,7 +784,8 @@ MK.add(8, 'cn', { gk1: [1, 5], ck1: [1, 9], gk2: [11, 15], ck2: [11, 19] }, [
       ~ Cảm biến ánh sáng = đèn tự bật khi trời tối
       ~ Cảm biến nhiệt độ = máy điều hoà
       ~ Cảm biến độ ẩm = tưới cây tự động
-      ~ Cảm biến khí gas = báo rò rỉ gas`],
+      ~ Cảm biến khí gas = báo rò rỉ gas
+      T Nêu một ứng dụng của cảm biến ánh sáng và một ứng dụng của cảm biến nhiệt độ. = Ánh sáng: đèn đường tự bật khi trời tối; nhiệt độ: quạt, điều hoà, máy ấp trứng tự điều chỉnh…`],
     [16, 'Mạch điện điều khiển sử dụng mô đun cảm biến', ['Các bước lắp: tìm hiểu sơ đồ, chuẩn bị, lắp ráp, kiểm tra, vận hành.', 'Rơ le của mô đun đóng, cắt phụ tải.'], 'Chỉ cấp nguồn sau khi đã kiểm tra mạch.', `
       Trong mạch tưới tự động, phụ tải là = máy bơm | cảm biến độ ẩm | dây dẫn | nguồn điện
       Trước khi cấp điện cho mạch cần = kiểm tra các mối nối | chạm thử tay | tháo hết dây | tưới nước
@@ -872,7 +894,8 @@ MK.add(9, 'cn', { gk1: [1, 3], ck1: [1, 5], gk2: { M: [1, 4] }, ck2: { M: [1, 7]
       ~ Tiểu học = lớp 1 đến lớp 5
       ~ THCS = lớp 6 đến lớp 9
       ~ THPT = lớp 10 đến lớp 12
-      ~ Trung cấp = đào tạo nghề sau THCS hoặc THPT`],
+      ~ Trung cấp = đào tạo nghề sau THCS hoặc THPT
+      T Sau khi tốt nghiệp trung học cơ sở, học sinh có những hướng đi nào? Nêu ưu điểm của một hướng. = Học THPT, giáo dục thường xuyên, trung cấp nghề, vừa học vừa làm; nêu ưu điểm hợp lí.`],
     [3, 'Thị trường lao động kĩ thuật, công nghệ tại Việt Nam', ['Thị trường lao động: nơi trao đổi giữa người lao động và người sử dụng lao động.', 'Yếu tố ảnh hưởng: khoa học công nghệ, chuyển dịch cơ cấu kinh tế, cung – cầu.'], 'Cung lớn hơn cầu thì khó tìm việc.', `
       Thị trường lao động là nơi = người lao động và người sử dụng thoả thuận về việc làm, tiền công | các cửa hàng bày bán máy móc, dụng cụ lao động | bán máy cũ | tổ chức hội chợ hoa
       Cung lao động lớn hơn cầu lao động sẽ = nhiều người khó tìm việc | thiếu người làm | tiền công tăng mạnh | không ai thất nghiệp
@@ -888,7 +911,9 @@ MK.add(9, 'cn', { gk1: [1, 3], ck1: [1, 5], gk2: { M: [1, 4] }, ck2: { M: [1, 7]
       ~ Cung lao động = số người sẵn sàng làm việc
       ~ Cầu lao động = nhu cầu thuê lao động
       ~ Tiền công = giá trả cho sức lao động
-      ~ Thất nghiệp = muốn làm nhưng không có việc`],
+      ~ Thất nghiệp = muốn làm nhưng không có việc
+      T Thị trường lao động là gì? Nêu hai yếu tố ảnh hưởng đến thị trường lao động. = Nơi trao đổi, thoả thuận giữa người lao động và người sử dụng lao động; khoa học công nghệ, chuyển dịch cơ cấu kinh tế, nhu cầu lao động, nguồn cung.
+      T Vì sao khi chọn nghề cần tìm hiểu thị trường lao động? = Biết nghề đang cần, yêu cầu trình độ, thu nhập, xu hướng; tránh thất nghiệp, chọn hướng học phù hợp.`],
     [4, 'Quy trình lựa chọn nghề nghiệp', ['Lí thuyết mật mã Holland: 6 nhóm sở thích R, I, A, S, E, C.', 'Các bước: đánh giá bản thân, tìm hiểu thị trường, ra quyết định.'], 'Nhóm R (kĩ thuật) thích làm việc với máy móc.', `
       Người thích làm việc với máy móc, dụng cụ thuộc nhóm = kĩ thuật (R) | nghệ thuật (A) | xã hội (S) | quản lí (E)
       Người thích khám phá, phân tích thuộc nhóm = nghiên cứu (I) | nghiệp vụ (C) | quản lí (E) | xã hội (S)
@@ -941,7 +966,8 @@ MK.add(9, 'cn', { gk1: [1, 3], ck1: [1, 5], gk2: { M: [1, 4] }, ck2: { M: [1, 7]
       ~ Công tắc = đóng cắt một đèn, quạt
       ~ Cầu dao = đóng cắt bằng tay ở đường chính
       ~ Aptomat = đóng cắt và bảo vệ
-      ~ Ổ cắm = lấy điện cho đồ dùng`],
+      ~ Ổ cắm = lấy điện cho đồ dùng
+      T Phân biệt cầu dao, aptomat và công tắc về công dụng. = Cầu dao: đóng cắt bằng tay cả mạch; aptomat: tự cắt khi quá tải, ngắn mạch; công tắc: đóng cắt một đồ dùng công suất nhỏ.`],
     ['M2', 'Dụng cụ đo điện cơ bản', ['Đồng hồ vạn năng đo điện áp, dòng điện, điện trở; ampe kìm đo dòng điện; công tơ đo điện năng.'], 'Chọn đúng đại lượng và thang đo trước khi đo.', `
       Dụng cụ đo điện năng tiêu thụ là = công tơ điện | bút thử điện | ampe kìm | vôn kế
       Đo dòng điện mà không cần cắt mạch dùng = ampe kìm | công tơ | thước cặp | nhiệt kế
@@ -958,7 +984,8 @@ MK.add(9, 'cn', { gk1: [1, 3], ck1: [1, 5], gk2: { M: [1, 4] }, ck2: { M: [1, 7]
       ~ Ampe kế = cường độ dòng điện
       ~ Ôm kế = điện trở
       ~ Công tơ = điện năng
-      > Đo điện áp bằng đồng hồ vạn năng : Chọn đại lượng và thang đo > Cắm que đo > Chạm que vào hai điểm cần đo > Đọc kết quả > Tắt đồng hồ`],
+      > Đo điện áp bằng đồng hồ vạn năng : Chọn đại lượng và thang đo > Cắm que đo > Chạm que vào hai điểm cần đo > Đọc kết quả > Tắt đồng hồ
+      T Nêu cách dùng đồng hồ vạn năng để đo điện áp xoay chiều 220 V và một lưu ý an toàn. = Chọn thang đo điện áp xoay chiều lớn hơn 220 V, cắm que đúng, chạm hai que vào hai điểm, đọc; không chạm phần kim loại, không để thang đo điện trở.`],
     ['M3', 'Thiết kế mạng điện trong nhà', ['Sơ đồ nguyên lí: quan hệ điện; sơ đồ lắp đặt: vị trí, cách lắp.', 'Các bước: xác định nhu cầu, vẽ sơ đồ nguyên lí, vẽ sơ đồ lắp đặt.'], 'Sơ đồ nguyên lí không chỉ vị trí thật.', `
       Sơ đồ chỉ thể hiện mối liên hệ điện giữa các phần tử là = sơ đồ nguyên lí | sơ đồ lắp đặt | mặt bằng | bản vẽ chi tiết
       Sơ đồ thể hiện rõ vị trí, cách lắp đặt là = sơ đồ lắp đặt | sơ đồ nguyên lí | sơ đồ khối | biểu đồ
@@ -975,7 +1002,8 @@ MK.add(9, 'cn', { gk1: [1, 3], ck1: [1, 5], gk2: { M: [1, 4] }, ck2: { M: [1, 7]
       ~ Sơ đồ nguyên lí = tìm hiểu nguyên lí làm việc
       ~ Sơ đồ lắp đặt = dự trù vật liệu, lắp đặt
       ~ Mạch chính = từ sau công tơ tới bảng điện
-      ~ Mạch nhánh = tới từng phòng, đồ dùng`],
+      ~ Mạch nhánh = tới từng phòng, đồ dùng
+      T Phân biệt sơ đồ nguyên lí và sơ đồ lắp đặt của mạng điện trong nhà. = Nguyên lí: chỉ mối liên hệ điện, để hiểu cách làm việc; lắp đặt: vị trí, cách đi dây thực tế, để dự trù vật liệu, lắp, sửa.`],
     ['M4', 'Vật liệu, thiết bị và dụng cụ dùng cho lắp đặt mạng điện trong nhà', ['Vật liệu: dây dẫn, ống luồn, băng cách điện. Thiết bị: công tắc, ổ cắm, aptomat. Dụng cụ: kìm, tua vít, khoan, bút thử điện.'], 'Chọn tiết diện dây theo dòng điện.', `
       Vật liệu dẫn điện là = lõi đồng của dây điện | vỏ nhựa PVC | băng dính điện | ống nhựa
       Vật liệu cách điện là = nhựa, cao su, sứ | đồng | nhôm | thép
@@ -991,7 +1019,8 @@ MK.add(9, 'cn', { gk1: [1, 3], ck1: [1, 5], gk2: { M: [1, 4] }, ck2: { M: [1, 7]
       ~ Kìm cắt = cắt dây dẫn
       ~ Tua vít = vặn vít
       ~ Máy khoan = tạo lỗ lắp bảng điện
-      ~ Thước = đo chiều dài dây`],
+      ~ Thước = đo chiều dài dây
+      T Kể tên bốn dụng cụ và ba vật liệu dùng lắp đặt mạng điện trong nhà. = Dụng cụ: kìm, tua vít, bút thử điện, khoan, thước…; vật liệu: dây dẫn, ống luồn dây, bảng điện, băng dính cách điện…`],
     ['M5', 'Tính toán chi phí mạng điện trong nhà', ['Liệt kê vật liệu, thiết bị; tra giá; tính thành tiền = số lượng × đơn giá; cộng tổng.'], 'Nên dự phòng thêm một ít vật liệu.', `
       Dây điện 25 m, giá 8 000 đồng/m, thành tiền là = 200 000 đồng | 33 000 đồng | 20 000 đồng | 250 000 đồng
       4 ổ cắm giá 45 000 đồng/chiếc hết = 180 000 đồng | 160 000 đồng | 49 000 đồng | 200 000 đồng

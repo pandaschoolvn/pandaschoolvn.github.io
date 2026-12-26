@@ -142,7 +142,7 @@
       const o = pick(all); let tiles = shuf(o.steps); if (tiles.join() === o.steps.join()) tiles = tiles.reverse();
       out.push({ type: 'order', q: o.q, tiles, ans: o.steps.join(' '), full: o.steps.join(' → '), sec, ins: 'Sắp xếp theo đúng thứ tự.', pt }); return true;
     }
-    const essays = shuf(L.flatMap(l => l.tl));
+    const essays = g >= 6 && s === 'lsdl' ? ['L', 'D'].map(c => shuf(L.filter(l => l.no[0] === c).flatMap(l => l.tl))[0]).filter(Boolean) : shuf(L.flatMap(l => l.tl)); // cấp 2: một câu Lịch sử, một câu Địa lí
     function essay(n, max, name = 'Tự luận') {
       essays.splice(0, n).forEach(([q, a], i) => paper.push({ name: n > 1 ? `${name} – câu ${i + 1}` : name, max: Array.isArray(max) ? max[i] : max, html: `${q}<div class="muted">${g <= 2 ? 'Con trả lời bằng lời, bố mẹ nghe và chấm.' : 'Con viết câu trả lời ra giấy.'}</div>`, key: a }));
     }
