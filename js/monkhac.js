@@ -144,7 +144,7 @@
     }
     const essays = shuf(L.flatMap(l => l.tl));
     function essay(n, max, name = 'Tự luận') {
-      essays.splice(0, n).forEach(([q, a], i) => paper.push({ name: n > 1 ? `${name} – câu ${i + 1}` : name, max: Array.isArray(max) ? max[i] : max, html: `${q}<div class="muted">Con viết câu trả lời ra giấy.</div>`, key: a }));
+      essays.splice(0, n).forEach(([q, a], i) => paper.push({ name: n > 1 ? `${name} – câu ${i + 1}` : name, max: Array.isArray(max) ? max[i] : max, html: `${q}<div class="muted">${g <= 2 ? 'Con trả lời bằng lời, bố mẹ nghe và chấm.' : 'Con viết câu trả lời ra giấy.'}</div>`, key: a }));
     }
     const S1 = 'PHẦN I. TRẮC NGHIỆM';
     const end = term.startsWith('ck');
