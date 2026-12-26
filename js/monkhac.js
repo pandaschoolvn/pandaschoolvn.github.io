@@ -1,5 +1,5 @@
-/* PandaSchool – CÁC MÔN KHÁC lớp 3, 4, 5 (Kết nối tri thức): Tự nhiên và Xã hội (lớp 3), Khoa học, Lịch sử và Địa lí (lớp 5), Tin học, Công nghệ.
-   Ngân hàng câu hỏi tự soạn nằm ở mk3.js, mk5.js, mk5b.js. File này đọc ngân hàng, ghép mục lục vào CURRICULUM,
+/* PandaSchool – CÁC MÔN KHÁC lớp 1–9 (Kết nối tri thức): Tự nhiên và Xã hội, Khoa học, Khoa học tự nhiên, Lịch sử và Địa lí, Đạo đức, GDCD, Tin học, Công nghệ.
+   Ngân hàng câu hỏi tự soạn nằm ở mk3.js, mk4*.js, mk5*.js, mkdd.js, mk12.js, tin67.js, tin89.js, gdcd.js, cn69.js, khtn6–9.js, lsdl6–9.js. File này đọc ngân hàng, ghép mục lục vào CURRICULUM,
    sinh câu ôn theo bài và dựng đề giữa kì / cuối kì theo cấu trúc đề kiểm tra (Thông tư 27).
    Cú pháp mỗi dòng trong một bài:
      câu hỏi = đáp án đúng | sai | sai | sai
@@ -88,8 +88,12 @@
     if (rights.length >= 3) l.pairs.forEach(([a, b]) => out.push(() => Q(`Chọn ý ghép đúng với: <b>${a}</b>`, b, sample(rights.filter(x => x !== b), 3), ex(l, `${a} – ${b}`))));
     return out;
   }
-  function deckOf(lessons) { // rút xáo trộn, hết lượt mới lặp
-    const all = lessons.flatMap(pool); if (!all.length) return null;
+  /* Khi trộn nhiều bài (đề thi, bài ôn tập), câu như "Khí hậu của vùng là…", "Câu nào dưới đây đúng?" cần ghi kèm tên bài mới rõ nghĩa */
+  const NEED = /^(Câu nào dưới đây|Chọn ý ghép|Đúng hay sai)|(của|ở|nữ) vùng( này)?( là| có|\?|$)|vùng này|nghĩa này|thời đó|thời kì này|^Dân cư của vùng/;
+  const head = l => `<small class="muted">Bài “${l.title}”</small><br>`;
+  const named = (l, g, q) => { if (g >= 3 && NEED.test(q.q)) q.q = head(l) + q.q; return q; };
+  function deckOf(lessons, g) { // rút xáo trộn, hết lượt mới lặp
+    const all = lessons.flatMap(l => lessons.length > 1 ? pool(l).map(f => () => named(l, g, f())) : pool(l)); if (!all.length) return null;
     let deck = [];
     return () => { if (!deck.length) deck = shuf(all); return deck.pop()(); };
   }
@@ -97,7 +101,7 @@
     const B = BANK[g + '|' + s], T = B && B.topics[ci]; if (!T) return null;
     const l = B.les[T[li]];
     if (l && !empty(l)) return deckOf([l]);
-    return deckOf(T.map(n => B.les[n])) || deckOf(B.list.map(n => B.les[n])); // bài ôn tập: trộn cả chủ đề
+    return deckOf(T.map(n => B.les[n]), g) || deckOf(B.list.map(n => B.les[n]), g); // bài ôn tập: trộn cả chủ đề
   }
   const byTitle = (g, s, title) => BANK[g + '|' + s] && BANK[g + '|' + s].les[title];
   const tipsFor = (g, s, title) => { const l = byTitle(g, s, title); return l && l.tips && l.tips.length ? [l.tips, l.trap] : null; };
@@ -121,10 +125,19 @@
         const q = pick(all)(); if (q.ch.length < 3) continue; // trong đề chỉ lấy câu khoanh A, B, C, D (Đúng/Sai có câu riêng)
         const keys = [q.q + (q.q.length < 45 ? q.ch[q.a] : ''), q.ch[q.a].length > 6 ? q.ch[q.a] : null].filter(Boolean);
         if (keys.some(k => seen.has(k))) continue;
-        keys.forEach(k => seen.add(k)); out.push(Object.assign(q, { sec, ins: 'Khoanh vào chữ đặt trước câu trả lời đúng.', pt })); got++;
+        keys.forEach(k => seen.add(k)); out.push(Object.assign(named(l, g, q), { sec, ins: 'Khoanh vào chữ đặt trước câu trả lời đúng.', pt })); got++;
       }
     }
+    const dsUsed = new Set();
     function dsQ(sec, pt) {
+      if (g >= 6 || s === 'lsdl') { // bốn ý cùng một bài, như đề cấp 2
+        const l = shuf(L).find(l => !dsUsed.has(l) && l.ds.filter(x => !seen.has(x.s)).length >= 4 && [true, false].every(ok => l.ds.some(x => !!x.ok === ok && !seen.has(x.s))));
+        if (l) {
+          dsUsed.add(l); const A = shuf(l.ds.filter(x => !seen.has(x.s))), t = A.find(x => x.ok), f = A.find(x => !x.ok), items = shuf([t, f, ...A.filter(x => x !== t && x !== f).slice(0, 2)]);
+          items.forEach(x => seen.add(x.s));
+          out.push({ type: 'ds', q: head(l) + 'Đúng ghi Đ, sai ghi S:', items: items.map(x => ({ s: x.s, ok: x.ok })), sec, ins: 'Đúng ghi Đ, sai ghi S.', pt }); return true;
+        }
+      }
       const all = shuf(shuf(L).flatMap(l => shuf(l.ds).slice(0, 2))).filter(x => !seen.has(x.s));
       const T = all.filter(x => x.ok), F = all.filter(x => !x.ok); if (all.length < 4 || !T.length || !F.length) return false;
       const items = shuf([T[0], F[0], ...shuf(T.slice(1).concat(F.slice(1))).slice(0, 2)]);
@@ -132,10 +145,10 @@
       out.push({ type: 'ds', q: 'Đúng ghi Đ, sai ghi S:', items: items.map(x => ({ s: x.s, ok: x.ok })), sec, ins: 'Đúng ghi Đ, sai ghi S.', pt }); return true;
     }
     function matchQ(sec, pt) {
-      const cands = shuf(L).map(l => { const m = new Map(); shuf(l.pairs).forEach(([a, b]) => { if (![...m.values()].includes(b)) m.set(a, b); }); return [...m]; }).filter(p => p.length >= 3);
+      const cands = shuf(L).map(l => { const m = new Map(); shuf(l.pairs).forEach(([a, b]) => { if (![...m.values()].includes(b)) m.set(a, b); }); return Object.assign([...m], { l }); }).filter(p => p.length >= 3);
       if (!cands.length) return false;
       const ps = cands[0].slice(0, 4), right = shuf(ps.map(p => p[1]));
-      out.push({ type: 'match', q: 'Nối mỗi ý ở cột trái với một ý phù hợp ở cột phải:', left: ps.map(p => p[0]), right, ans: ps.map(p => right.indexOf(p[1])), sec, ins: 'Nối cột.', pt }); return true;
+      out.push({ type: 'match', q: (g >= 3 ? head(cands[0].l) : '') + 'Nối mỗi ý ở cột trái với một ý phù hợp ở cột phải:', left: ps.map(p => p[0]), right, ans: ps.map(p => right.indexOf(p[1])), sec, ins: 'Nối cột.', pt }); return true;
     }
     function orderQ(sec, pt) {
       const all = L.flatMap(l => l.ord); if (!all.length) return false;

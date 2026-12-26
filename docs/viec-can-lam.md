@@ -177,6 +177,10 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Toán lớp 1, 2, 4, 6–9: mọi bài có từ 8 kiểu câu trở lên (`toanthem6.js`, `toanthem7.js`).
 - [x] Tiếng Anh: thẻ Trọng tâm cho mọi Unit lớp 1–9 (`entips.js`); ngữ pháp theo Unit lớp 4, 6, 8, 9 sửa cho khớp sách (`UNIT_GR`).
 - [x] Tháp: nghỉ giữa chừng rồi leo tiếp không tốn vé. Mục tiêu tuần cả nhà (`nha.js`). Tết của Gấu, tự mở 15/1–25/2 (`tet.js`). Chỉnh độ khó ở Góc phụ huynh. Kiểm tra: `node tools/vuicheck.js .`.
-- [ ] Môn khác lớp 1, 2, 6–9; Âm nhạc, Mĩ thuật, Giáo dục thể chất, Hoạt động trải nghiệm: chưa làm.
+- [x] Môn khác lớp 1, 2 (Tự nhiên và Xã hội, Đạo đức: `mk12.js`) và lớp 6–9 (Khoa học tự nhiên `khtn6–9.js`, Lịch sử và Địa lí `lsdl6–9.js`, GDCD `gdcd.js`, Tin học `tin67.js`, `tin89.js`, Công nghệ `cn69.js`). Tin học có đủ từ lớp 3 đến lớp 9.
+- [x] Đề giữa kì / cuối kì môn khác lớp 6–9: 45 phút, 12 câu chọn + 2 câu Đúng/Sai (4 ý cùng bài) + 1 nối cột + 2 tự luận (Tin: 2 bài thực hành). Câu trộn nhiều bài có ghi kèm tên bài.
+- [ ] Công nghệ 9 mới có Định hướng nghề nghiệp và mô đun Lắp đặt mạng điện; chưa có Trồng cây ăn quả, Chế biến thực phẩm.
+- [ ] Tên bài Tự nhiên và Xã hội lớp 1 chưa đối chiếu với sách.
+- [ ] Âm nhạc, Mĩ thuật, Giáo dục thể chất, Hoạt động trải nghiệm: chưa làm.
 - [ ] Phần phát âm ghi trong thẻ Trọng tâm Tiếng Anh lớp 6–9 chưa đối chiếu với sách.
 - [ ] Độ khó Dễ / Khó mới đặt theo ước lượng, chưa đo khi bé chơi thật.
