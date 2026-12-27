@@ -184,3 +184,8 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [ ] Âm nhạc, Mĩ thuật, Giáo dục thể chất, Hoạt động trải nghiệm: chưa làm.
 - [ ] Phần phát âm ghi trong thẻ Trọng tâm Tiếng Anh lớp 6–9 chưa đối chiếu với sách.
 - [ ] Độ khó Dễ / Khó mới đặt theo ước lượng, chưa đo khi bé chơi thật.
+
+## 2026-12-27
+- [x] Khu Python riêng, không chia theo lớp (`js/python.js`, `pyrun.js`, `pydata.js`, `pybai.js`): 7 chặng 36 bài, 24 thử thách, Sân chơi viết mã, Sổ tay, phần cho bố mẹ. Bé viết và chạy mã ngay trên web, có rùa vẽ tranh. Kiểm tra `node tools/pycheck.js .`.
+- [ ] Chưa thử khu Python trên điện thoại thật (gõ mã bằng bàn phím cảm ứng).
+- [ ] Thể lệ Tin học trẻ trong phần cho bố mẹ lấy từ quy chế 2025; có bản mới thì cập nhật (`PYD.INFO` trong `js/pybai.js`).

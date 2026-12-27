@@ -28,6 +28,7 @@ SCREENS.home = v => {
     { go: 'map', a: { s: subs[1].id }, ic: '📖', t: 'Lớp ' + subs[1].name, c: '#4fc3f7', sub: progressText(p, subs[1].id) },
     { go: 'map', a: { s: 'en' }, ic: '🔤', t: 'Lớp Tiếng Anh', c: '#ba68c8', sub: progressText(p, 'en') },
     ...subs.filter(x => x.extra).map(x => ({ go: 'map', a: { s: x.id }, ic: x.icon, t: x.name, c: x.color, sub: progressText(p, x.id) })),
+    { go: 'python', ic: '🐍', t: 'Học Python', c: '#3f7cac', sub: `${PYUI.doneN(p)}/${PYUI.total} bài lập trình` },
     { go: 'games', ic: '🎮', t: 'Trò chơi nhỏ', c: '#ffca28', sub: `11 trò · 🎟️ ${p.tickets} vé` },
     { go: 'exams', ic: '📝', t: 'Phòng thi', c: '#ef5350', sub: 'Bộ đề giữa kì, cuối kì' },
     { go: 'handbook', ic: '📒', t: 'Cẩm nang', c: '#5c6bc0', sub: 'Công thức, ngữ pháp' },

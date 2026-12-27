@@ -1,0 +1,164 @@
+=== số
+print(7/2, 4/2, 7//2, -7//2, 7%3, -7%3, 7%-3, 2**10, 2**-1, 2**100, 7.5//2, -7.5%2)
+print(0.1+0.2, 1e16, 1e15, 1.5e-5, 0.0001, 100000000000000000000.0, 3.0, -0.5, 1/3)
+print(round(2.5), round(3.5), round(2.675, 2), round(0.125, 2), round(5), round(3.14159, 3), round(-2.5))
+print(10 - 2 * 3 + 4, (10 - 2) * 3, -2 ** 2, True + 1, 5 == 5.0, 1 < 2 < 3, 1 < 3 < 2)
+print(abs(-5), max(3, 9, 2), min([4, 1, 8]), sum([1, 2, 3]), sum([0.5, 1]), divmod(17, 5), pow(2, 5))
+=== chuỗi
+s = "Gấu Trúc"
+print(len(s), s[0], s[-1], s[1:3], s[::-1], s[:3], s[4:], s.upper(), s.lower(), s * 2)
+print("a,b,c".split(","), "  x  y ".split(), "-".join(["a", "b"]), "banana".count("an"), "banana".replace("a", "o"), "banana".find("n"), "banana".find("z"))
+print("hi there".title(), "hELLO".capitalize(), "12".isdigit(), "1a".isdigit(), "ab".isalpha(), "  a ".strip() + "|", "abc".startswith("ab"))
+print("a" in "cat", "z" not in "cat", "a" < "b", "Z" < "a", ord("A"), chr(98), "7".zfill(3), "ab".center(7, "*"), "abc".center(6, "*"), "ab".rjust(5) + "|", len("🐼🐼"))
+print('it\'s', "tab\tx", "a\nb", 'say "hi"', """nhiều
+dòng""")
+=== fstring
+x = 3.14159; n = 1234567; t = "An"
+print(f"{x:.2f} {n:,} {t:>5}| {t:<5}| {t:^6}| {7:03d} {n} {x} {{}} {t!r} {2+3} {t.upper()} {'k'} {0.256:.1%} {5:+d} {n:,.2f} {10:b}")
+print("{} và {1}".format(1) if False else "{} + {} = {}".format(1, 2, 3), "%d tuổi, %s, %.1f" % (9, "An", 2.55))
+=== repr
+print([1, "a", 2.0, None, True, (1,), (1, 2), {"a": 1}, []], ["it's", 'q"'], "x\ny", ["x\ny"], {1, }, set(), range(3), range(1, 9, 2))
+print(type(5), type("a"), type(2.5), type([]), type(True))
+=== list
+a = [5, 3, 8]
+a.append(1); a.insert(1, 9); print(a, len(a)); a.sort(); print(a); a.sort(reverse=True); print(a, a.index(8), a.pop(), a.pop(0), a)
+a.remove(3); a += [7, 7]; print(a, a.count(7), 8 in a, a[-1], a[1:], sorted("cab"), list(range(5)), list(reversed([1, 2])))
+b = a; b.append(0); print(a, a is b, a == list(b)); c = a[:]; c.clear(); print(a, c); a[0] = 100; print(a); del a[0]; print(a)
+m = [[0] * 3 for _ in range(2)]; m[1][2] = 5; print(m, [x * x for x in range(6) if x % 2], [i + j for i in "ab" for j in "xy"])
+print(sorted(["bb", "a", "ccc"], key=len, reverse=True), sorted([3, 1, 2], key=lambda v: -v), [1, 2] + [3], [0] * 3, [1, 2] < [1, 3])
+=== dict set tuple
+d = {"a": 1, "b": 2}
+d["c"] = 3; d["a"] += 10; print(d, d.get("z"), d.get("z", 0), "a" in d, len(d), list(d.keys()), list(d.values()))
+for k, v in d.items(): print(k, v, end="; ")
+print(); del d["b"]; print(d, d.pop("a"), d, {i: i * i for i in range(3)})
+s = set([1, 2, 2, 3]); s.add(9); print(len(s), 2 in s, {1, 2} | {2, 3}, {1, 2} & {2, 3}); x, y = 1, 2; x, y = y, x; print(x, y, (x, y))
+=== lặp
+for i in range(10, 0, -3): print(i, end=" ")
+for i in range(3):
+    for j in range(2):
+        if j == 1: break
+        print(i, j)
+else:
+    print("xong")
+n = 0
+while True:
+    n += 1
+    if n % 2: continue
+    if n > 6: break
+    print(n)
+for i, c in enumerate("ab", 1): print(i, c)
+for a, b in zip([1, 2], "xy"): print(a, b)
+print(i)
+=== hàm
+def f(a, b=2, *c):
+    """tài liệu"""
+    return a + b + sum(c)
+print(f(1), f(1, 5), f(b=1, a=9), f(1, 2, 3, 4))
+def gt(n): return 1 if n <= 1 else n * gt(n - 1)
+def khong(): pass
+print(gt(20), khong())
+dem = 0
+def tang():
+    global dem
+    dem += 1
+tang(); tang(); print(dem)
+def ngoai():
+    k = 5
+    def trong(): return k + 1
+    return trong()
+print(ngoai(), (lambda a, b: a * b)(3, 4), list(map(int, "1 2 3".split())), any([0, 1]), all([]))
+=== nhập
+n = int(input("n: ")); t = input("tên "); a, b, c = map(int, input().split()); print(n * 2, t, a + b + c, float("2.5"), int(3.9), int("-4"), str(5) + "1", bool(""), bool("0"))
+=== điều kiện
+for x in [5, 0, -1]:
+    if x > 0 and not x == 3: print("dương")
+    elif x == 0 or False: print("không")
+    else: print("âm")
+print(0 or "a", 1 and 2, not 0, None == 0, "a" if 1 else "b")
+if (1 +
+    2) == 3:   # nối dòng
+    print("ok")
+=== try
+try: print(1 / 0)
+except ZeroDivisionError: print("chia 0")
+try: int("abc")
+except (ValueError, TypeError): print("sai")
+finally: print("cuối")
+def doc():
+    try: return int("x")
+    except: return -1
+print(doc())
+=== math
+import math
+from math import sqrt, pi as p
+print(math.sqrt(16), math.floor(2.7), math.ceil(2.1), math.gcd(12, 18), math.factorial(5), sqrt(2), p, math.pi)
+=== print
+print(); print("a", "b", sep="-", end="!\n"); print(1, "2", None); print("a" "b"); print("*" * 5, end=""); print("")
+=== lỗi tên
+print("trước")
+Print("a")
+=== lỗi kiểu
+print("a" + 1)
+=== lỗi so sánh
+print("5" > 3)
+=== lỗi vị trí
+a = [1]
+print(a[1])
+=== lỗi khóa
+print({}["a"])
+=== lỗi số
+int("3.5")
+=== lỗi cộng None
+def f(): print(1)
+print(f() + 1)
+=== lỗi thiếu đối số
+def f(a): pass
+f()
+=== lỗi biến trong hàm
+x = 1
+def f():
+    x = x + 1
+f()
+=== lỗi thiếu hai chấm
+if 1 == 1
+    print(1)
+=== lỗi thụt lề
+if 1 == 1:
+print(1)
+=== lỗi thụt lề thừa
+x = 1
+  y = 2
+=== lỗi dấu bằng
+x = 5
+if x = 5:
+    print(1)
+=== lỗi nháy
+print("abc)
+=== lỗi ngoặc
+print("abc"
+=== lỗi print không ngoặc
+print "abc"
+=== lỗi tên số
+2a = 5
+=== lỗi thuộc tính
+"a".append("b")
+=== lỗi thư viện
+import khongco
+=== lỗi đệ quy
+def f(n): return f(n + 1)
+f(1)
+=== lỗi eof
+for i in range(9): input()
+=== lỗi lặp số
+for i in 5: print(i)
+=== lỗi sửa chuỗi
+s = "abc"
+s[0] = "x"
+=== lỗi gán số
+5 = x
+=== lỗi gọi số
+print(2(3))
+=== lỗi unpack
+a, b = 1, 2, 3
+=== lỗi return ngoài hàm
+return 5
