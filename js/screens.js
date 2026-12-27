@@ -28,6 +28,7 @@ SCREENS.home = v => {
     { go: 'map', a: { s: subs[1].id }, ic: '📖', t: 'Lớp ' + subs[1].name, c: '#4fc3f7', sub: progressText(p, subs[1].id) },
     { go: 'map', a: { s: 'en' }, ic: '🔤', t: 'Lớp Tiếng Anh', c: '#ba68c8', sub: progressText(p, 'en') },
     ...subs.filter(x => x.extra).map(x => ({ go: 'map', a: { s: x.id }, ic: x.icon, t: x.name, c: x.color, sub: progressText(p, x.id) })),
+    { go: 'thuchanh', ic: '🧩', t: 'Thực hành Tin', c: '#5c6bc0', sub: THUI.sub(p) },
     { go: 'python', ic: '🐍', t: 'Học Python', c: '#3f7cac', sub: `${PYUI.doneN(p)}/${PYUI.total} bài lập trình` },
     { go: 'games', ic: '🎮', t: 'Trò chơi nhỏ', c: '#ffca28', sub: `11 trò · 🎟️ ${p.tickets} vé` },
     { go: 'exams', ic: '📝', t: 'Phòng thi', c: '#ef5350', sub: 'Bộ đề giữa kì, cuối kì' },
@@ -64,6 +65,7 @@ SCREENS.map = (v, A) => {
   v.innerHTML = `${topbar(`${subj.icon} ${subj.name} · Lớp ${g}`)}
   <div class="grade-row">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(x => `<button class="gchip ${x === g ? 'on' : ''}" data-g="${x}">Lớp ${x}</button>`).join('')}</div>
   ${advTopics(g, subj.id).length ? `<button class="adv-btn" id="toAdvanced">🚀 <b>${subj.name} nâng cao</b><small>Luyện thi học sinh giỏi · ${advTopics(g, subj.id).length} dạng bài</small></button>` : ''}
+  ${subj.id === 'tin' && g >= 3 && g <= 5 ? `<button class="adv-btn" data-go="thuchanh" data-args='{"tab":${g}}'>🧩 <b>Phòng thực hành</b><small>Ghép khối lệnh, gõ phím, thư mục, soạn thảo, vẽ</small></button>` : ''}
   <div class="path">${tops.map((T, ci) => {
     const items = T.l.length ? T.l : [T.t]; let done = 0;
     items.forEach((t, li) => { const r = p.lessons[lessonKey(g, subj.id, ci, T.l.length ? li : -1)]; if (r && r.best >= 2) done++; });
@@ -80,7 +82,7 @@ SCREENS.map = (v, A) => {
       const r = resolveLesson(g, subj.id, ci, li), rec = p.lessons[lessonKey(g, subj.id, ci, li)];
       const ic = !r.gen ? '⏳' : r.kind === 'exam' ? '🏆' : r.kind === 'mixed' ? '🔁' : '📘';
       let wk = ''; if (r.kind === 'lesson' && li >= 0) { const nxt = T.l.slice(li).find(x => /Tuần \d+/.test(x)); if (nxt) wk = `<span class="wk">· ${nxt.match(/Tuần \d+/)[0]}</span>`; }
-      return `<button class="lrow ${r.gen ? '' : 'soon'}" data-li="${li}"><span class="lic">${ic}</span><span class="lt">${esc(t)}${wk}${r.gen ? '' : '<small>Gấu đang soạn</small>'}</span>${rec ? starsHTML(rec.best) : ''}</button>`;
+      return `<button class="lrow ${r.gen ? '' : 'soon'}" data-li="${li}"><span class="lic">${ic}</span><span class="lt">${esc(t)}${wk}${r.gen ? '' : '<small>Gấu đang soạn</small>'}</span>${rec ? starsHTML(rec.best) : ''}</button>${subj.id === 'tin' && window.THUI ? THUI.btns(p, g, t) : ''}`;
     }).join('');
     sh.innerHTML = `<div class="sheet-in"><div class="sheet-head"><b>${esc(T.t)}</b><button class="round" id="closeSheet">✕</button></div>${rows}${subj.id === 'tv' && window.VIET ? VIET.rowHTML(p, g, T.t) : ''}</div>`;
     sh.classList.add('show');

@@ -89,7 +89,7 @@ function startLesson({ g, s, ci, li }) {
   if (s === 'en' && window.EN35) for (const k of [2, 5]) { const o = qs[k] && EN35.order(g, T.t + ' ' + r.title); if (o && !qs.some(x => x.ans === o.ans && x.type === 'order')) qs[k] = o; } // câu xếp từ (en35.js)
   if (s === 'tv' && window.VIET && /Tuần \d/.test(T.t) && qs.length > 5) { const v = VIET.layoutQ(g, T.t); if (v) qs[4] = Object.assign(v, { sk: 'Bố cục đoạn văn' }); } // câu về bố cục đoạn văn
   addHard(qs, g, s, r.kind === 'mixed' ? T.t + ' ' + r.title : r.title);
-  go('quiz', { mode: 'lesson', g, s, title: r.title, topic: T.t, qs, demo, key: lessonKey(g, s, ci, li), kind: r.kind, back: { g, s, ci }, after: s === 'tv' && window.VIET ? VIET.card(g, T.t) : '' });
+  go('quiz', { mode: 'lesson', g, s, title: r.title, topic: T.t, qs, demo, key: lessonKey(g, s, ci, li), kind: r.kind, back: { g, s, ci }, after: s === 'tv' && window.VIET ? VIET.card(g, T.t) : s === 'tin' && window.THUI && li >= 0 ? THUI.card(g, T.l[li]) : '' });
 }
 /** thay 2 câu cuối bài học bằng câu nâng cao cùng mạch kiến thức (kho Violympic / Trạng Nguyên / IOE) */
 function addHard(qs, g, s, title) {

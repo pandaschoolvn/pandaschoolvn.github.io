@@ -9,7 +9,7 @@
 (() => {
   // [mã, biểu tượng, tên, màu, các trang thuộc khu]
   const ZONES = [
-    ['learn', '📚', 'Khu học tập', '#43a047', ['map', 'exams', 'luyenthi', 'handbook', 'worksheet', 'advanced', 'python']],
+    ['learn', '📚', 'Khu học tập', '#43a047', ['map', 'exams', 'luyenthi', 'handbook', 'worksheet', 'advanced', 'thuchanh', 'python']],
     ['play', '🎪', 'Khu vui chơi', '#fb8c00', ['adventure', 'obby', 'mine', 'island', 'arena', 'games']],
     ['bear', '🐼', 'Nhà của Gấu', '#8d6e63', ['pandahome', 'wardrobe', 'stickers', 'hero']],
   ];

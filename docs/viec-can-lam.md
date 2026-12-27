@@ -189,3 +189,6 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Khu Python riêng, không chia theo lớp (`js/python.js`, `pyrun.js`, `pydata.js`, `pybai.js`): 7 chặng 36 bài, 24 thử thách, Sân chơi viết mã, Sổ tay, phần cho bố mẹ. Bé viết và chạy mã ngay trên web, có rùa vẽ tranh. Kiểm tra `node tools/pycheck.js .`.
 - [ ] Chưa thử khu Python trên điện thoại thật (gõ mã bằng bàn phím cảm ứng).
 - [ ] Thể lệ Tin học trẻ trong phần cho bố mẹ lấy từ quy chế 2025; có bản mới thì cập nhật (`PYD.INFO` trong `js/pybai.js`).
+- [x] Phòng thực hành Tin học (`js/thtin.js`, `khoi.js`, `khoiui.js`, `thkhoi.js`, `thdata.js`): 81 bài cho mọi bài Tin học lớp 3, 4, 5, có bàn ghép khối lệnh kiểu Scratch và Sân chơi. Kiểm tra `node tools/thcheck.js .`.
+- [ ] Tin học lớp 6–9: mới có thực hành cho phần lập trình; bảng tính (lớp 7, 8), sơ đồ tư duy (lớp 6) chưa có.
+- [ ] Chưa thử kéo thả khối lệnh trên điện thoại, máy tính bảng thật.
