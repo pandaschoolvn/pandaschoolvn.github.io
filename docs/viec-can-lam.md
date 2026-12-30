@@ -192,3 +192,4 @@ Xếp theo thứ tự nên làm. Đánh dấu [x] khi xong.
 - [x] Phòng thực hành Tin học (`js/thtin.js`, `khoi.js`, `khoiui.js`, `thkhoi.js`, `thdata.js`): 81 bài cho mọi bài Tin học lớp 3, 4, 5, có bàn ghép khối lệnh kiểu Scratch và Sân chơi. Kiểm tra `node tools/thcheck.js .`.
 - [ ] Tin học lớp 6–9: mới có thực hành cho phần lập trình; bảng tính (lớp 7, 8), sơ đồ tư duy (lớp 6) chưa có.
 - [ ] Chưa thử kéo thả khối lệnh trên điện thoại, máy tính bảng thật.
+- [x] (30/12) Nhật ký từng ngày cho bố mẹ (`js/nhatky.js`) và luật khu vui chơi mới: 3 đề đủ 3 môn, có 1 đề khó → 60 phút; thêm 1 đề → 30 phút (`js/hub.js`). Kiểm tra `node tools/nkcheck.js .`.

@@ -165,7 +165,7 @@ SCREENS.parent = (v, A) => {
   ${p.exams.length ? `<h4>📝 Điểm thi thử gần đây</h4><table class="tbl">${p.exams.slice(0, 6).map(e => `<tr><td>${e.date}</td><td>${esc(e.title)}</td><td><b>${fmt(e.score)}</b>${e.pending ? ' <small>(chờ chấm)</small>' : ''}</td></tr>`).join('')}</table>` : ''}
   <h4>🎮 Điểm cao trò chơi</h4><div>${Object.entries(p.games).map(([k, s]) => `<span class="pill g">${(GAMES.find(x => x.id === k) || {}).name || k}: ${s}</span>`).join(' ') || '<span class="muted">Chưa chơi</span>'}</div></div>
   <div class="card"><h3>Cài đặt</h3>
-    <label class="row"><input type="checkbox" id="free" ${DB.freePlay ? 'checked' : ''}> Cho chơi trò chơi tự do (không cần vé)</label>
+    <label class="row"><input type="checkbox" id="free" ${DB.freePlay ? 'checked' : ''}> Cho chơi tự do (không khóa, không tính giờ, không cần vé)</label>
     <label class="row"><input type="checkbox" id="timer" ${DB.noTimer ? '' : 'checked'}> Bài học có giới hạn thời gian (đồng hồ đếm ngược)</label>
     <label class="row">Lớp của bé: <select id="grade">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(g => `<option ${g === p.grade ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
     <div class="actions" style="justify-content:flex-start"><button class="btn ghost sm" id="rename">✏️ Đổi tên</button><button class="btn ghost sm" id="export">💾 Sao lưu dữ liệu</button><button class="btn ghost sm" id="import">📂 Khôi phục</button><button class="btn red sm" id="del">🗑️ Xóa hồ sơ bé</button></div></div>`;

@@ -672,6 +672,7 @@
       rec.best[A.r] = Math.max(prev || 0, tot);
       let opened = false; if (pct >= .5 && rec.open <= A.r && A.r < ROUNDS) { rec.open = A.r + 1; opened = true; }
       if (window.TK) TK.logRound(p, A, Z.log, (Date.now() - Z.t0) / 1000);
+      if (window.NK) { const c = Z.log.map(({ st: s2, pct: x }) => { const m = (s2.items || s2.qs || []).length || 10; return [Math.round(x / 100 * m), m]; }); NK.add(p, { s: A.s, g: A.g, n: `${Ar.name} · Vòng ${A.r}`, k: 'de', r: c.reduce((a, x) => a + x[0], 0), m: c.reduce((a, x) => a + x[1], 0), d: Math.round(pct * 100) / 10, sec: Math.min((Date.now() - Z.t0) / 1000, 5400) }, Z.wrong); }
       const kept = window.ONSAI ? ONSAI.take(p, A, Z.wrong.filter(w => w.raw).map(w => ({ q: w.raw, ok: false }))) : 0;
       const rw = giveRewards(p, Math.round(pct * 10), 10, 'lesson'); save(); if (kept) rw.push(`🔁 ${kept} câu sai sẽ quay lại để ôn từ ngày mai`);
       if (st >= 2) { confetti(); SND.win(); }

@@ -246,6 +246,7 @@ SCREENS.quiz = (v, A) => {
     const ent = isExamMode ? { date: todayStr(), g: A.g, s: A.s, title: A.title, score: Math.round(pct * 100) / 10 } : null;
     if (ent && paperMax) ent.pending = 1;
     if (ent) p.exams.unshift(ent);
+    const nkT = window.NK ? NK.add(p, { s: A.s === 'on' ? null : A.s, g: A.g, n: A.title, k: isExamMode ? 'de' : A.kind === 'review' ? 'on' : 'bai', r: Z.right, m: n, d: Math.round(pct * 100) / 10, sec: Math.min((Date.now() - Z.t0) / 1000, n * 180), ...(ent && paperMax ? { pd: 1 } : {}) }, Z.log.filter(x => !x.ok).map(x => ({ ...x, ans: x.ans ?? ansOf(x.q) }))) : 0; // nhật ký cho bố mẹ (nhatky.js)
     const rewards = A.finish ? A.finish(p, A, Z.log, (Date.now() - Z.t0) / 1000) : isExamMode ? giveRewards(p, Math.floor(got / max * 10 + 1e-9), 10, 'exam') : giveRewards(p, Z.right, n, 'lesson');
     if (kept) rewards.push(`🔁 ${kept} câu sai sẽ quay lại để ôn từ ngày mai`);
     if (st >= 2) { confetti(); SND.win(); } else SND.ok();
@@ -271,7 +272,7 @@ SCREENS.quiz = (v, A) => {
       v.querySelectorAll('.pp').forEach(b => b.onclick = () => { const k = +b.dataset.k; pp[k] = +b.dataset.v; v.querySelectorAll(`.pp[data-k="${k}"]`).forEach(x => x.classList.toggle('sel', x === b));
         $('#sc10').innerHTML = `${fmt(total())}<small>/10 điểm${pp.includes(null) ? ' (còn phần chưa chấm)' : ''}</small>`; });
       $('#ppSave').onclick = () => { if (pp.includes(null) && !confirm('Còn phần chưa chấm (tính 0 điểm). Vẫn lưu?')) return;
-        ent.score = total(); delete ent.pending; if (A.key) { const r = p.lessons[A.key]; if (r) r.pct = Math.max(r.pct, ent.score / 10); } save(); toast('Đã lưu điểm: ' + fmt(ent.score)); $('#ppSave').disabled = true; };
+        ent.score = total(); delete ent.pending; if (window.NK) NK.grade(p, nkT, ent.score); if (A.key) { const r = p.lessons[A.key]; if (r) r.pct = Math.max(r.pct, ent.score / 10); } save(); toast('Đã lưu điểm: ' + fmt(ent.score)); $('#ppSave').disabled = true; };
     }
     if (A.back) $('#toMap').onclick = () => go('map', { s: A.back.s, g: A.back.g, open: A.back.ci });
   }

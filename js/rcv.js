@@ -220,6 +220,7 @@
       if (Z.over) return; Z.over = true; stopTimers();
       const p = me(), passed = Z.i, win = passed >= N_Q;
       p.rcv = p.rcv || {}; const best = p.rcv[g] || 0; if (passed > best) p.rcv[g] = passed;
+      if (window.NK) NK.add(p, { s: null, g, n: 'Rung chuông vàng', k: 'rcv', r: passed, m: N_Q, d: Math.round(passed / N_Q * 100) / 10 });
       ROUTE.args = { g, s: null };
       const rw = passed ? giveRewards(p, passed, N_Q, 'exam') : []; save();
       if (win) { confetti(140); SND.win(); setTimeout(() => SND.win(), 700); }

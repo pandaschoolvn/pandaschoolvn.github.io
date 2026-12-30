@@ -602,7 +602,7 @@ K Mười lăm phút ra chơi ngắn ngủi mà đong đầy tiếng cười. Ma
     v.querySelectorAll('[data-tu]').forEach(b => b.onclick = () => { SND.tap(); const a = ta.selectionStart ?? ta.value.length, pre = ta.value.slice(0, a); ta.value = pre + (pre && !/\s$/.test(pre) ? ' ' : '') + b.dataset.tu + ta.value.slice(a); ta.focus(); ta.oninput(); });
     if ($('#vtOther')) $('#vtOther').onclick = () => { if (tm) { clearTimeout(tm); p.vdraft[t.id] = ta.value; save(); } go('viet', Object.assign({}, A, { i: (A.i || 0) + 1 })); };
     const ticked = () => v.querySelectorAll('.vt-ck input:checked').length;
-    function push(e) { const first = !last(p, t.id); p.viet = (p.viet || []).filter(x => x.id !== t.id || x.d !== todayStr()); p.viet.unshift(Object.assign({ id: t.id, d: todayStr() }, e)); p.viet.length = Math.min(p.viet.length, 40); return first; }
+    function push(e) { const first = !last(p, t.id); if (window.NK && !(p.viet || []).some(x => x.id === t.id && x.d === todayStr())) NK.add(p, { s: 'tv', g: A.g || p.grade, n: t.de, k: 'viet' }); p.viet = (p.viet || []).filter(x => x.id !== t.id || x.d !== todayStr()); p.viet.unshift(Object.assign({ id: t.id, d: todayStr() }, e)); p.viet.length = Math.min(p.viet.length, 40); return first; }
     $('#vtDone').onclick = () => {
       const text = ta.value.trim(); if (wordsOf(text).length < 8) return toast('✏️ Con viết bài đã nhé!');
       const R = review(t, text), bad = R.filter(x => x.ok === false), box = $('#vtRev');

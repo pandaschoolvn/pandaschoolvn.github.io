@@ -12,7 +12,7 @@
     if (h == null) return '';
     const d = new DOMParser().parseFromString(String(h).replace(/<br\s*\/?>/gi, '\n').replace(/<\/(div|p|li|tr)>/gi, '\n').replace(/<\/t[dh]>/gi, ' | '), 'text/html');
     d.querySelectorAll('style, script').forEach(x => x.remove());
-    d.querySelectorAll('.fr').forEach(x => { if (x.children.length === 2) x.textContent = `${x.children[0].textContent}/${x.children[1].textContent}`; });
+    d.querySelectorAll('.fr').forEach(x => { if (x.children.length === 2) x.textContent = `${/\d$/.test((x.previousSibling || {}).textContent || '') ? ' ' : ''}${x.children[0].textContent}/${x.children[1].textContent}`; });
     d.querySelectorAll('sup').forEach(x => { x.textContent = '^' + x.textContent; });
     const t = d.body.textContent.replace(/[ \t]+/g, ' ').replace(/ *\n\s*/g, '\n').trim();
     return t.length > max ? t.slice(0, max) + '…' : t;

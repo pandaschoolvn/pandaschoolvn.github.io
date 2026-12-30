@@ -140,7 +140,7 @@
     const foot = rw => { $('#pyEnd').innerHTML = r.ok ? `<div class="card center-col">${panda(100, 'bob')}<h2>🎉 Xong bài “${Z.t}”!</h2><p>Câu hỏi đúng ngay lần đầu: ${r.q.filter(x => x === 1).length}/${NQ} · Tự viết: ${r.t.filter(x => x === 1).length}/${NB}</p>${rw ? `<div class="rewards">${rw.map(x => `<span class="rw">${x}</span>`).join('')}</div>` : ''}<div class="actions">${nx ? '<button class="btn big" id="pyN">Bài tiếp ▶</button>' : '<button class="btn big" id="pyC">🏆 Sang Thử thách</button>'}<button class="btn ghost" data-go="python">🗺️ Lộ trình</button></div></div>` : ''; const n = $('#pyN'), c = $('#pyC'); if (n) n.onclick = () => go('pylesson', { id: nx.id, s: 'py' }); if (c) c.onclick = () => go('python', { tab: 'ch' }); };
     const tick = () => {
       const all = steps(); let rw = null;
-      if (all && !r.ok) { r.ok = todayStr(); const sc = (r.g ? 1 : 0) + r.q.filter(x => x === 1).length + r.t.reduce((s, x) => s + (x === 1 ? 2 : x === 2 ? 1 : 0), 0); save(); rw = giveRewards(p, Math.round(sc / (1 + NQ + 2 * NB) * 10), 10, 'lesson'); SND.win(); confetti(); foot(rw); $('#pyEnd').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      if (all && !r.ok) { r.ok = todayStr(); const sc = (r.g ? 1 : 0) + r.q.filter(x => x === 1).length + r.t.reduce((s, x) => s + (x === 1 ? 2 : x === 2 ? 1 : 0), 0); if (window.NK) NK.add(p, { s: 'py', n: 'Python: ' + Z.t, k: 'bai', d: Math.round(sc / (1 + NQ + 2 * NB) * 100) / 10 }); save(); rw = giveRewards(p, Math.round(sc / (1 + NQ + 2 * NB) * 10), 10, 'lesson'); SND.win(); confetti(); foot(rw); $('#pyEnd').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       save();
     };
     const opts = (box, q, was, pickd) => { // was: undefined = chưa trả lời
@@ -158,7 +158,7 @@
   SCREENS.pych = (v, A) => {
     const p = me(), d = D(p), k = Math.max(0, PYD.CH.findIndex(c => c.id === A.id)), c = PYD.CH[k], nx = PYD.CH.slice(k + 1).find(x => !d.c[x.id]);
     v.innerHTML = `${topbar(`🏆 ${c.name}`, 'python')}<div class="card py-sec"><div id="pyT"></div><p class="muted">Ví dụ: khi nhập</p><div class="py-cmp"><div><small>Nhập</small><pre>${esc(c.t[0][0].join('\n'))}</pre></div><div><small>In ra</small><pre>${esc(c.t[0][1])}</pre></div></div></div><div class="actions">${nx ? '<button class="btn" id="pyN">Thử thách khác ▶</button>' : ''}<button class="btn ghost" id="pyL">🏆 Danh sách</button></div>`;
-    task($('#pyT'), c, 'ch.' + c.id, `${'⭐'.repeat(c.m)} ${LV[c.m]}`, d.c[c.id], x => { d.c[c.id] = x; const n = x === 1 ? LEAF[c.m] : 2; p.bamboo += n; save(); confetti(40); toast(`🎋 +${n} lá tre`); });
+    task($('#pyT'), c, 'ch.' + c.id, `${'⭐'.repeat(c.m)} ${LV[c.m]}`, d.c[c.id], x => { d.c[c.id] = x; if (window.NK) NK.add(p, { s: 'py', n: 'Thử thách Python: ' + c.name, k: 'th' }); const n = x === 1 ? LEAF[c.m] : 2; p.bamboo += n; save(); confetti(40); toast(`🎋 +${n} lá tre`); });
     if (nx) $('#pyN').onclick = () => go('pych', { id: nx.id, s: 'py' }); $('#pyL').onclick = () => go('python', { tab: 'ch' });
   };
 

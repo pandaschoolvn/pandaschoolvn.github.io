@@ -41,6 +41,8 @@
     if (window.ONSAI && (r.on || o.on)) r.on = ONSAI.mix(r.on, o.on); // câu sai cần ôn: giữ của cả hai máy
     if (window.ONTHI && (r.ot || o.ot)) r.ot = ONTHI.mix(r.ot, o.ot); // lộ trình ôn thi
     if (window.THUI && (r.th || o.th)) r.th = THUI.mix(r.th, o.th); // thực hành Tin học
+    if (window.NK && (r.nk || o.nk)) r.nk = NK.mix(r.nk, o.nk); // nhật ký từng ngày
+    if (window.HUB && HUB.mix && (r.vui || o.vui)) r.vui = HUB.mix(r.vui, o.vui); // giờ khu vui chơi
     if (window.PYUI && (r.py || o.py)) r.py = PYUI.mix(r.py, o.py); // khu Python
     // Phiêu lưu, Vượt chướng ngại: giữ kết quả tốt nhất của cả hai máy
     const top = (x, y, low) => { for (const i in y || {}) if (!(i in x) || (low ? y[i] < x[i] : y[i] > x[i])) x[i] = y[i]; return x; }, a1 = r.journey, b1 = o.journey;
